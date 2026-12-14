@@ -170,3 +170,28 @@ Output: `docs/v2/generated/economy-audit.md`. Static expected-value analysis of 
 4. Gathering gold/hr at L100 ranges from ~84k (hunter) to ~348k (forestry), a 4× spread between gathering skills at the same level. Not necessarily wrong, but it means some skills are not worth training for gold.
 
 **Limits:** per-minute gather rate is an assumed 15/min, upper bound (ignores banking, depletion, competition); combat income ignores food and potion costs and deaths; Grand Exchange prices are player-set and not modelled; quest and diary XP/item rewards are not valued.
+
+## Update 2026-12-14 (f): Supabase and trust boundaries (read-only review)
+
+**Scope and limits.** Read from the repo only: `server/SUPABASE.md`, `server/ops.sql`, `server/README.md`, `server/serverStub.ts`, `src/client/{exchange,trade,cloudSave}.ts`, and the `GE_MOVE`, `TRADE_APPLY`, `DUEL_STAKE` cases in `src/core/worldCore.ts`. **The deployed database was not inspected**: the sandbox cannot reach Supabase, so the RLS policies and functions actually live may differ from the repo's SQL. Nothing was changed. Every item below is a *documented-design* finding, not a live exploit confirmed against production.
+
+**Trust model in one line:** the game is single-player with the client as the authority. The only server-authoritative component is the Grand Exchange's order matching. `server/serverStub.ts` is documentation, not a running server.
+
+| Surface | Authority | Finding |
+|---|---|---|
+| `world_saves` | client | RLS is own-row only (good). The `data` jsonb is client-authored; `save.ts` load validates types and clamps, but it cannot tell a legitimate save from an edited one. Any player can give themselves any XP, items or gold. Acceptable for single-player, not for anything shared. |
+| `world_hiscores` | client | A user can upsert any stats on their own row, so hiscores can be forged. Public read. |
+| GE (`ge_*`) | server for matching only | `ge_deposit_gold` and `ge_deposit_item` take any amount or item id with no proof of ownership. Core `GE_MOVE` `give`-direction just *adds* gold/items locally. A modified client can mint gold or items into the wallet and sell them. This is the **highest-severity item**, because it affects other players (market prices, buyers' real gold). No qty/price upper bound visible, so `qty*price` overflow of bigint is worth a test. `p_item` is unvalidated text. No GE fee. |
+| `trades` | client | Goods live in each save; each client applies its own half via `TRADE_APPLY`. The `get` side comes from the intent the client dispatches, not from the server row, so a modified client can claim to have received anything. Duplication is possible. `tradesApplied` stops accidental replay only. |
+| Duels | client | `DUEL_STAKE` validates against local state; the settle path is likewise client-applied. Same model. |
+| `world_presence`, `world_chat`, `world_names` | mixed | Public read. Chat insert is limited to own user id and 200 chars, with no rate limit or moderation. |
+| `bug_reports`, `telemetry` (`ops.sql`) | open insert | `with check (true)` for anon and authenticated: spam vector, `user_id` not bound to `auth.uid()`, no size limit on `description` or `state` jsonb. |
+
+**What this means for V2.**
+1. Single-player progression is fine as it is. Do not spend effort anti-cheating it.
+2. Anything *shared* (GE, trade, duels, hiscores) is forgeable. The roadmap must not describe any of these as secure (directive §27/§34). Until fixed, GE and trade should be treated as "friendly, trust-based".
+3. The cheapest real fix for the GE is **server-side**: make the GE wallet the *only* place GE gold lives (deposit becomes a one-way, rate-limited conversion with a server-held cap per day), or drop deposits-from-client and credit GE gold only from GE sales. This is a design decision for Trevor (it changes how the GE feels), so it is logged as an open decision rather than done.
+4. Cheap hardening with no gameplay change: `check` constraints on `ge_*` quantities/prices; size limits and `user_id = auth.uid()` on `bug_reports`/`telemetry`; a per-user daily deposit cap.
+5. Authoritative multiplayer would need the core running server-side (the architecture already allows it: pure core, injected `now`/`rng`, intents in/events out) plus per-player intent validation. That is a Phase-9 question, out of V2 scope.
+
+**Constraint for any SQL change** (GOVERNANCE §2a): the Supabase project and `auth.users` are shared with Varath Idle and Hearthkeep. Changes must be additive, reviewed, proven not to break those games, and have a rollback script. Nothing was applied; no SQL file was edited. Next step if approved: write `server/migrations/` proposals, test them in a local Postgres, and apply only after Trevor confirms.
