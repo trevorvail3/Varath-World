@@ -24,6 +24,7 @@
     "sim:ironman": "tsx sims/ironman.ts",
     "sim:mastery": "tsx sims/mastery.ts",
     "sim:quests": "tsx sims/quests.ts",
+    "sim:matrix": "tsx sims/combatMatrix.ts",
     "sim:rates": "tsx sims/rates.ts",
     "sim:routines": "tsx sims/routines.ts",
     "sim:status": "tsx sims/status.ts",

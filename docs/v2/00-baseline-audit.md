@@ -127,3 +127,29 @@ Two bugs in my own bot were found and fixed along the way (it ignored creatures 
 **Limits of this evidence:** gather steps are *granted* to the bot (acquisition is the validator's job, and it flagged items with no source); the bot is level 100 and invincible (level-gate comfort and difficulty are untested); it proves the graph completes, not that any quest is good or that a real player can find the NPCs.
 
 Regression after the quest fix: collection, towns, zones, feats, mastery, routines, storage sims exit 0; validator 0 errors; negative control still catches all planted defects; build passes.
+
+---
+
+## Update 2026-12-14 (d): melee vs ranged vs magic (`npm run sim:matrix`, ~45 s)
+
+Output: `docs/v2/generated/combat-matrix.md`. Seeded (4 seeds), single-target, best *wearable* weapon per family at levels 20/50/80/100, same armour for every loadout, 5 targets per band (including bosses), offence pass (unkillable player) plus survival pass (20 food, eats at 55%).
+
+**A bug in my first run, caught by reading the rows:** the harness equipped mastery-gated Ascendant weapons at level 50 because `equipRequirement` checks level only. Those numbers were discarded; the sim now excludes `equipMastery` gear. The shared `levelMatchedPlayer` helper that the older sims use has the same blind spot (it picks by tier and ignores mastery); worth fixing before anyone trusts those fixtures for high bands.
+
+**Findings (median TTK relative to the fastest melee family on the same target; 1.00 = fastest):**
+
+| Band | sword | dagger | spear | hammer | claymore | bow | staff (free bolt) | staff (autocast) |
+|---|---|---|---|---|---|---|---|---|
+| L20 | 1.55 | 1.00 | 1.00 | 2.61 | 2.40 | 1.97 | 3.59 | 1.44 |
+| L50 | 2.13 | 1.33 | 1.00 | 3.11 | 2.00 | 1.86 | 3.59 | 1.49 |
+| L80 | 1.33 | 1.86 | 1.00 | 2.14 | 1.00 | 1.33 | 3.63 | 1.08 |
+| L100 | 3.72 | 1.45 | 1.00 | 3.78 | 2.99 | 2.66 | 5.77 | 1.44 |
+
+1. **Spear is the fastest melee family at every band** (and it is the tier-10 weapon wearable at only Edge 50). Sword, hammer and claymore are 1.3–3.8× slower on the same target. This matches the static finding that daggers are outclassed by spears, and extends it to every non-spear family. Whether hammer/claymore earn their place through crush/slash weakness is **not tested**: this sim does not pick weakness-matched targets or switch attack options.
+2. **Ranged is 1.3–2.7× slower than best melee, and uses ammo** (median 1–18 arrows per kill; real costs not yet priced).
+3. **Magic's free bolt is 3.6–5.8× slower**; autocast is competitive (1.1–1.5×) but spends Grace (12–60 per kill) and depends on altar refills. The code comment says this is deliberate ("magic's sustained DPS under melee"). The result is a style that is mostly a Grace-management minigame, not a free alternative.
+4. **Survival is about the target, not the style.** All eight loadouts die in 22–27 of 80 survival fights (28–34%). At L100 every loadout dies 8/8 against the Greyback, Cindrath, the Delve Horror, the Dread Ferryman and the Gaunt Below with food alone; the L60 Spine Warlord kills 7 of 8. **This does not show these bosses are unfair.** The bot uses no blessings, potions, specials or prayer-style prep, which the game intends players to use. Re-run with consumables before drawing a conclusion.
+5. **The gear ladder tops out early.** Tier-10 melee weapons require only Edge 50. Between level 50 and 100 the weapon progression is a handful of boss uniques and the mastery-gated Ascendant tier, so levels 50–100 add accuracy/strength only through the level itself. This is a progression-design lead for Phase 5, matching the skills finding of unlocks ending 8–15 levels early.
+6. **Armour is style-agnostic** in this harness (one best set for all). Armour-triangle depth was not tested.
+
+**Not yet done in combat:** consumable/blessing/special use; weakness-matched targets and attack-option switching; enemy behaviour variety; death penalty and gravestone recovery; ranged/magic *progression* across tiers (both families are untiered, ~10 weapons each).
