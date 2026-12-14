@@ -45,7 +45,8 @@
     "validate:negative": "tsx tools/validate-content.ts --inject",
     "test:cloud": "npm run build && tsx tools/cloud-test.ts",
     "sim:matrix:kit": "KIT=1 tsx sims/combatMatrix.ts",
-    "sim:matrix:dodge": "KIT=1 DODGE=1 tsx sims/combatMatrix.ts"
+    "sim:matrix:dodge": "KIT=1 DODGE=1 tsx sims/combatMatrix.ts",
+    "test:firsthour": "tsx tools/firsthour.ts"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
