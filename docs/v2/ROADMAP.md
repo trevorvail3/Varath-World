@@ -34,7 +34,7 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 
 ### Phase 0 — Discovery, audit, baseline, reconciliation · `in progress`
 - **Objective:** know exactly what exists and what is broken before changing anything.
-- **Done:** build/type/sim baseline; generated counts; content validator + negative control; 68-shot screenshot tour; V2 plan located and merged (Phase 2 scope); governance and roadmap drafted.
+- **Done:** build/type/sim baseline; structural audits of quests, skills and weapons (`npm run audit:*`); generated counts; content validator + negative control; 68-shot screenshot tour; V2 plan located and merged (Phase 2 scope); governance and roadmap drafted.
 - **Remaining:** feature inventory with the nine classifications; per-quest audit (49) and quest-dependency run; per-skill time-to-level for 21 skills; combat sims split melee/ranged/magic and per weapon family; item purpose audit (35 orphaned items); first-hour playthrough; perf, memory and save-reliability baselines; TODO triage (46 markers); asset/audio inventory; accessibility audit; Supabase/RLS and trust-boundary review (read-only); external research log with real sources.
 - **Acceptance:** each remaining item has an evidence entry in `00-baseline-audit.md` (or a successor audit file). R4, R5, R6, R7, R10, R11, R14, R15, R16.
 - **Risk:** low. **Effort:** ~6–8 sessions. **Rollback:** none needed (read-only plus docs/tools). **Approvals:** none.

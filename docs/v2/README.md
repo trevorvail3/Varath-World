@@ -8,7 +8,7 @@
 | [ROADMAP.md](ROADMAP.md) | Phases 0–9, status, traceability from older plans | Plan + status |
 | [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
-| [generated/counts.md](generated/counts.md) | Registry counts and validator summary | **Generated**, never hand-edit |
+| [generated/](generated/) | `counts.md`, `quests-audit.md`, `skills-audit.md`, `weapons-audit.md` | **Generated**, never hand-edit |
 
 ## Precedence
 
@@ -26,6 +26,7 @@ npm run build              # typecheck + vite build
 npm run validate           # content validator (exit 1 on any ERROR)
 npm run validate:negative  # plants 7 defects; must CATCH all 7
 npm run docs:counts        # regenerate generated/counts.md
+npm run audit:quests       # also audit:skills, audit:weapons
 npm run sim:<name>         # 20 seeded sims; see package.json
 npm run shots              # browser screenshot tour (needs /opt/pw-browsers)
 ```

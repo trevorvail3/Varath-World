@@ -1,6 +1,6 @@
 # Varath World V2 — Governance
 
-**Status: DRAFT, written by Claude on 2026-12-14 because no prior governance documents could be found** (searched: this repo and its 33 branches, `The-Vault`, and `trevorvail3/Varath-World` history; not found: IVPF docs, World Bible, Ivy Foundations, the "21-requirement roadmap standard"). Trevor directed that new ones be created. These are **not** the original IVPF documents and must not be cited as such. If the originals surface, they supersede this file and §3 must be re-mapped to them. **Owner ratification: pending** (see DECISIONS.md D-004).
+**Status: RATIFIED by Trevor on 2026-12-14, with the waivers in §2a.** Originally drafted by Claude the same day because no prior governance documents could be found (searched: this repo and its branches, `The-Vault`, and `Varath-World` history; not found: IVPF docs, World Bible, Ivy Foundations, the "21-requirement roadmap standard"). These are **not** the original IVPF documents and must not be cited as such. If the originals surface, they supersede this file and §3 must be re-mapped to them.
 
 ## 1. Principles (from the V2 directive)
 
@@ -27,6 +27,16 @@
 **Does not need approval** (decide, record in DECISIONS.md, proceed): content within existing systems, balance changes backed by a sim, UI work within the design system, validators and tools, bug fixes, docs.
 
 **Independent review required** (a second reviewer, not the author, reads the diff and the evidence) for: save compatibility, security/trust-boundary changes, economy changes that move faucets or sinks, and each phase's exit. A review is a written note in the phase's evidence, not a chat remark.
+
+### 2a. Owner waivers (2026-12-14)
+
+Trevor ratified this document and waived the approval gates in §2 **except spending money**. Specifically authorised: canon changes (including shared Varath canon), architecture changes, save-format changes, Supabase changes, and releases per the roadmap. **Still prohibited without a new explicit approval: any spend** (paid APIs, services, assets, hosting upgrades, subscriptions, ads, payment systems).
+
+Waived gates are not waived care. Standing safeguards that remain mine to uphold:
+- Other games share the Supabase project and `auth.users`. Any schema or RLS change must be additive, reviewed, and proven not to break Varath Idle or Hearthkeep before it ships. No destructive production change without a backup path.
+- A save-format change needs a tested migration and old-save fixtures (R3). Nothing is deleted from a player's save.
+- Canon changes are logged in DECISIONS.md with the affected games named, so they can be reconciled later.
+- Independent review (§2) still applies; it is a quality gate, not an approval gate.
 
 ## 3. The 21-requirement standard (V2 draft)
 

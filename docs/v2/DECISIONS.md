@@ -9,7 +9,7 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 | D-001 | 2026-12-14 | `docs/v2/` in the Varath-World repo is the V2 source of truth; Vault notes point to it | Trevor (directive: "new source of truth") |
 | D-002 | 2026-12-14 | The unmerged Phase 2 scope (`castle/worlddev/…add-2a-scope-phase-2…`) is merged into the V2 roadmap as its starting point | Trevor ("yes for 2") |
 | D-003 | 2026-12-14 | No new skills until the existing 21 have depth (brief §12); WS2.5 deferred. Any new skill is a canon question for the Varath idle game first | Directive, recorded by Claude |
-| D-004 | 2026-12-14 | No governance docs exist; new ones created in GOVERNANCE.md. **Ratification pending** until Trevor has read the walkthrough | Trevor directed creation; ratification open |
+| D-004 | 2026-12-14 | GOVERNANCE.md **ratified**. §2 approval gates waived except spending money (canon, architecture, saves, Supabase). See GOVERNANCE §2a | Trevor |
 | D-005 | 2026-12-14 | `rpg/` to move to its own repo; V2 work stays out of it (move itself not yet performed) | Trevor ("yes to everything else") |
 | D-006 | 2026-12-14 | Ironvale + Knuckle Hills is the vertical-slice region, subject to the Phase 0 inventory not contradicting it | Trevor |
 | D-007 | 2026-12-14 | Original governance/canon docs: Trevor does not know where they are. New ones stand; re-map if originals surface | Trevor |
@@ -17,8 +17,8 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 
 ## Open owner questions
 
-None besides D-004 (ratify GOVERNANCE.md after reading it).
+None.
 
-## Not authorised (so not done)
+## Not authorised
 
-Production releases, `SAVE_VERSION` changes, Supabase changes, monetisation, new paid dependencies, shared-canon edits, merging to `main`.
+Any spend (paid APIs, services, assets, hosting, subscriptions, ads, payment systems). Everything else in GOVERNANCE §2 is waived as of 2026-12-14; see §2a for the safeguards that remain.

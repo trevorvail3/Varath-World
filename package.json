@@ -35,6 +35,9 @@
     "sim:world": "tsx sims/world.ts",
     "sim:zones": "tsx sims/zones.ts",
     "docs:counts": "tsx tools/gen-counts.ts",
+    "audit:skills": "tsx tools/audit-skills.ts",
+    "audit:quests": "tsx tools/audit-quests.ts",
+    "audit:weapons": "tsx tools/audit-weapons.ts",
     "validate": "tsx tools/validate-content.ts",
     "validate:negative": "tsx tools/validate-content.ts --inject",
     "test:cloud": "npm run build && tsx tools/cloud-test.ts"

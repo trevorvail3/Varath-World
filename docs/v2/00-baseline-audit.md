@@ -89,3 +89,22 @@ Deterministic, read-only, reads the live `content` bundle. Checks: duplicate ids
 ## Governance documents not found
 
 Full brief received. Not found in either accessible repo, the vault, or any branch: the **IVPF governance docs**, the **World Bible**, the **Canon Transfer Ledger as a vault document** (only the repo's `docs/CANON_LEDGER.md` exists), **Ivy Foundations**, and the **21-requirement roadmap standard**. They may live in repos outside this session's scope (`Varath-Idle`, `ivstudios`, an IronVail governance repo). Roadmap §29 can't claim to address the 21 requirements until I have them. No owner approvals have been recorded as seen; I treat none as granted.
+
+---
+
+## Update 2026-12-14 (b): quests, skills, weapons, gathering (commit see git log)
+
+New generators, all deterministic and structural: `npm run audit:quests`, `audit:skills`, `audit:weapons` → `docs/v2/generated/*.md`. They flag leads for human review; they do not judge fun or writing.
+
+**Quests (49).** Average length is **3.0 steps** (147 steps / 49). 41 of 49 have ≤3 steps; 25 have ≤2 step types; 3 are fetch-only; none has a kill count ≥15 and none lacks a reward. Step mix: choice 40, kill 38, talk 24, gather 17, deliver 12, visit 6, reach 4, learn 4, claim 1, build 1. Read: the quest set is wide but thin. It is dialogue-choice heavy and short, with little exploration (6 `visit` steps), no multi-stage investigations, puzzles beyond riddle choices, or skill-driven steps. This is the strongest evidence for the brief's "improve shallow quests before adding new ones". Caveat: a short quest can still be good; this is structure, not quality.
+
+**Skills (21).** 9 skills have no registry actions (farming, bounty, thieving, agility, vitality, edge, vigour, ward, draw, faith are trained by other systems; mining, forestry, fishing and hunter nodes do have actions). Of the skills with actions, **eight stop unlocking anything 8–15 levels before 99** (forestry, hunter, fishing, survivalist, herblore at L90; construction at L85; crafting L92; cooking L92). Biggest unlock gaps are 12–18 levels (e.g. woodcraft L75→88, hunter L75→90, construction L60→75, forestry L30→45). The upper tail of these skills has no new content to chase. An earlier draft of this audit that estimated hours from XP/baseTime was misleading for gathering and was dropped.
+
+**Gathering throughput** (`sim:rates`, TICK_MS 600, single node, ±10% noise): at level 100 a tier-1 pickaxe yields 17.9 ore/min and a tier-10 pickaxe 22.8/min, only ~27% more, though swing time falls from 1500 ms to 675 ms. Node depletion and respawn, not swing speed, appear to cap throughput, so **tool tiers barely change gathering rate**. Lead, not proven: needs a multi-node sim to confirm it is the depletion model and not the harness.
+
+**Weapons (63 non-tool mainhand: 43 melee / 10 ranged / 10 magic).**
+- Ranged and magic are each only **one family** with 10 weapons, all untiered (tier 0); melee has six families across tiers 1–10. Ranged and magic have no tier ladder in this view, so "audit melee, ranged and magic separately" starts from the fact that two of the three styles are thin.
+- **Real dominance:** at tiers 4, 6, 9 and 10, `spear_N` has the same speed as `dagger_N` (1800 ms) with higher accuracy (23 vs 18 at T4) and strength (11 vs 6). Daggers are strictly worse stabbers unless they carry a special or a different attack option the data doesn't show. **Claymores beat hammers the same way** (same 3400 ms, 25 vs 18 strength at T4), but hammers deal crush, so the weakness triangle may justify them against crush-weak enemies. 20 static dominance pairs in total.
+- Static stats only. Specials, attack options, enemy weakness mix and real fights are not modelled yet; the combat sims (`sim:styles`, `sim:ttk`) are the next stop.
+
+**Next in Phase 0:** feature inventory with the nine classifications; combat sims split melee/ranged/magic including consumables; quest completion by deterministic run (the real test of dependency and soft-lock risk); economy faucet/sink sim; first-hour playthrough; perf, memory, save reliability; TODO triage; asset/audio and accessibility audits; read-only review of `server/ops.sql`.
