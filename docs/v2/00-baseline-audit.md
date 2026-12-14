@@ -195,3 +195,27 @@ Output: `docs/v2/generated/economy-audit.md`. Static expected-value analysis of 
 5. Authoritative multiplayer would need the core running server-side (the architecture already allows it: pure core, injected `now`/`rng`, intents in/events out) plus per-player intent validation. That is a Phase-9 question, out of V2 scope.
 
 **Constraint for any SQL change** (GOVERNANCE §2a): the Supabase project and `auth.users` are shared with Varath Idle and Hearthkeep. Changes must be additive, reviewed, proven not to break those games, and have a rollback script. Nothing was applied; no SQL file was edited. Next step if approved: write `server/migrations/` proposals, test them in a local Postgres, and apply only after Trevor confirms.
+
+## Update 2026-12-14 (g): combat re-run with consumables, blessing, special and slam-dodging
+
+Outputs: `docs/v2/generated/combat-matrix-kit.md` (`npm run sim:matrix:kit`) and `combat-matrix-kit-dodge.md` (`npm run sim:matrix:dodge`). Same seeds, targets and loadouts as update (c). Offence numbers (TTK) are unchanged by design; this changes only the survival pass.
+
+**Kit pass:** 14 food plus the style's buff potions (Vigour/Edge for melee, Draw for ranged, Ward and Brace for all) drunk before the fight, an offensive blessing held when Faith allows (Zealot's Fury, else Keen Devotion), and the special armed whenever the bar is full. **Dodge pass:** the same, and the bot steps out of an armed boss slam, then walks back.
+
+Mean death rate across the 40 loadout/target fights per band:
+
+| Band | Food only | + kit | + kit and dodge |
+|---|---|---|---|
+| L20 | 1% | 2% | 2% |
+| L50 | 19% | 17% | 0% |
+| L80 | 4% | 3% | 3% |
+| L100 | 100% | 97% | 1% |
+
+**Findings (what the evidence supports, and what it does not)**
+1. **The earlier L100 result was a bot limitation, not an unfair game.** Consumables alone changed almost nothing (100% to 97%). Dodging the slam is what separates death from survival (97% to 1%). The slam is a position-based mechanic with a 2.2 s windup, so a bot that never moves cannot win. My earlier note that "all loadouts die 8/8 at L100" should be read that way.
+2. **Slam damage can exceed a full health bar.** Dread Ferryman: max hit 63 x 2.4 slam = 151, against 110 HP for a level-100 Vitality character. Standing in a slam is a guaranteed one-shot death at that level. That is a legitimate design (it is telegraphed), but it makes the game a *reaction check* for these bosses, and the directive says not to drift towards high-input action. Open question for the design bible: is a 2.2 s tell on a phone enough, and should a slam be capped at a fraction of max HP (e.g. 75%) so a mistake costs food, not the run?
+3. **With a perfect dodge the bosses look easy.** Zero deaths in 40 L100 fights with kills in 14 to 65 s. Caveat: `levelMatchedPlayer` hands the bot best-wearable tier-10 gear for free and an unlimited quiver and Grace, and the bot has a perfect, instant dodge. The real difficulty sits between the two extremes and needs a human playtest or a dodge model with reaction latency. I am not claiming bosses are too easy, only that this sim cannot show they are hard.
+4. The L50 band is the only place the kit matters (19% to 17%, 0% with dodge): mid-game bosses with slams are where an undodged mistake costs the most.
+5. **Not measured:** deflect blessings (monsters have no melee/ranged/magic field, only `attackRange` and a weapon-style string, so the right protection cannot be chosen from data; itself a finding), weakness-matched attack-style switching, prayers' Grace drain over long fights, and potion/food cost.
+
+**Next for combat:** add a reaction-latency option to the dodge model (e.g. 600 to 1200 ms), then decide on the slam cap and whether monsters should declare a combat style.

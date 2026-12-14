@@ -23,6 +23,10 @@ const BANDS = [20, 50, 80, 100];
 const SEEDS = [7, 19, 43, 61];
 const FOOD: ItemId = "health_elixir";
 const LIMIT = 5 * 60_000;
+/** KIT=1: survival pass also drinks buff potions, holds an offensive blessing and fires the special. */
+const KIT = process.env["KIT"] === "1";
+/** DODGE=1: the bot steps out of an armed boss slam (2+ s of warning) and walks back after. Models a player who reads the tell. */
+const DODGE = process.env["DODGE"] === "1";
 
 type Loadout = { name: string; kind: "melee" | "ranged" | "magic"; pick: (s: WorldState) => ItemId | null; autocast?: boolean };
 const wearable = (s: WorldState, id: ItemId) => { const r = equipRequirement(content, id); return !r || levelOf(s.player, r.skill) >= r.level; };
@@ -57,13 +61,28 @@ function fight(L: Loadout, band: number, _monster: string, objId: string, seed: 
   const def = content.objects.find((o) => o.id === objId)!;
   if (def.requiresFlag && !p.flags.includes(def.requiresFlag)) p.flags.push(def.requiresFlag);
   if (!heal) for (let i = 0; i < 20; i++) p.inventory[i] = { item: FOOD, qty: 1 };
+  if (!heal && KIT) {
+    // 14 food + a full set of useful potions; Faith/Grace as the band allows.
+    for (let i = 14; i < 20; i++) p.inventory[i] = null;
+    const pots: ItemId[] = L.kind === "melee" ? ["pot_warrior", "pot_battlemind", "pot_ironhide", "brace_tonic"] : L.kind === "ranged" ? ["pot_archer", "pot_ironhide", "brace_tonic"] : ["pot_ironhide", "brace_tonic"];
+    pots.forEach((id, k) => { if (content.items[id]) p.inventory[14 + k] = { item: id, qty: 1 }; });
+    for (let k = 14; k < 20; k++) { const it = p.inventory[k]; if (it) applyIntent(state, content, { type: "EAT", slot: k }, clock.ctx()); }
+    const bl = ["zealots_fury", "keen_prayer"].find((id) => { const sp = content.spells.find((x) => x.id === id); return sp && levelOf(p, "faith") >= sp.faithReq; });
+    if (bl) applyIntent(state, content, { type: "TOGGLE_BLESSING", spell: bl }, clock.ctx());
+  }
   const q0 = (p as any).quiver, g0 = (p as any).grace;
   const place = () => { const live = state.objects[objId]?.pos ?? { x: def.x, y: def.y }; p.pos = { x: live.x + 1, y: live.y }; p.prevPos = { ...p.pos }; p.path = []; };
   place();
   applyIntent(state, content, { type: "INTERACT", objId, path: [] }, clock.ctx());
-  const t0 = clock.now; let swings = 0, hits = 0, ate = 0, died = false, ttk: number | null = null;
+  const t0 = clock.now; let swings = 0, hits = 0, ate = 0, died = false, dodged = false, ttk: number | null = null;
   while (clock.now - t0 < LIMIT) {
     clock.now += 100;
+    if (DODGE && !heal) {
+      const o = state.objects[objId] as any; const sl = o?.slam;
+      if (sl && Math.max(Math.abs(p.pos.x - sl.x), Math.abs(p.pos.y - sl.y)) <= sl.radius) { p.pos = { x: sl.x + sl.radius + 1, y: sl.y }; p.prevPos = { ...p.pos }; p.path = []; dodged = true; }
+      else if (!sl && dodged) { dodged = false; place(); applyIntent(state, content, { type: "INTERACT", objId, path: [] }, clock.ctx()); }
+    }
+    if (!heal && KIT && (p as any).spec >= 100 && !(p as any).specArmed) applyIntent(state, content, { type: "SPECIAL" }, clock.ctx());
     if (heal) { p.maxHp = 1_000_000; p.hp = 1_000_000; }
     else if (p.hp < p.maxHp * 0.55) { const slot = p.inventory.findIndex((i) => i?.item === FOOD); if (slot >= 0) for (const e of applyIntent(state, content, { type: "EAT", slot }, clock.ctx())) if (e.type === "HEALED" && e.amount > 0) ate++; }
     for (const e of tick(state, content, clock.ctx())) {
@@ -113,5 +132,5 @@ for (const band of BANDS) {
   });
   md += `| L${band} | ${cells.join(" | ")} |\n`;
 }
-writeFileSync(new URL("../docs/v2/generated/combat-matrix.md", import.meta.url), md);
+writeFileSync(new URL(DODGE ? "../docs/v2/generated/combat-matrix-kit-dodge.md" : KIT ? "../docs/v2/generated/combat-matrix-kit.md" : "../docs/v2/generated/combat-matrix.md", import.meta.url), md);
 console.log(md.split("\n").filter((l) => l.startsWith("## ") || l.startsWith("| L") || l.startsWith("| Band") || l.startsWith("|---|---|---|---|---|---|---|")).join("\n"));
