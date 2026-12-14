@@ -1,0 +1,38 @@
+# Varath World V2 — source of truth
+
+**As of 2026-12-14.** This folder is the single authoritative home for V2 planning, governance, decisions and status. If another document disagrees with it, this folder wins, except where a row below says otherwise.
+
+| Document | Holds | Kind |
+|---|---|---|
+| [GOVERNANCE.md](GOVERNANCE.md) | Operating rules, approval gates, evidence rules, the 21-requirement standard | Rules (new, pending owner ratification) |
+| [ROADMAP.md](ROADMAP.md) | Phases 0–9, status, traceability from older plans | Plan + status |
+| [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
+| [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
+| [generated/counts.md](generated/counts.md) | Registry counts and validator summary | **Generated**, never hand-edit |
+
+## Precedence
+
+1. **Code and registries** (`src/content/*`, `src/core/*`) are the truth about what the game *is*. Counts come only from `npm run docs:counts`.
+2. `docs/v2/*` is the truth about what the game *will be* and the rules for getting there.
+3. `docs/OSRS_PARITY.md` is the **historical record** of Phases 1–4 (combat parity, thieving, endgame, Greater World), with a Phase 2 scope that is now folded into ROADMAP.md. It is not edited further except to fix factual errors.
+4. `docs/CANON_LEDGER.md` governs the canon relationship to the Varath idle game.
+5. The Vault notes under `Projects/Brands/ironvail-studios/varath-world/` are a **map that points here**. They hold no counts and no plan detail of their own.
+
+## Commands
+
+```bash
+npm run typecheck          # tsc --noEmit
+npm run build              # typecheck + vite build
+npm run validate           # content validator (exit 1 on any ERROR)
+npm run validate:negative  # plants 7 defects; must CATCH all 7
+npm run docs:counts        # regenerate generated/counts.md
+npm run sim:<name>         # 20 seeded sims; see package.json
+npm run shots              # browser screenshot tour (needs /opt/pw-browsers)
+```
+
+## How to keep this true
+
+- Change behaviour → update ROADMAP.md status in the same commit.
+- A decision is made → one line in DECISIONS.md, dated.
+- Never write a count by hand. Link `generated/counts.md`.
+- Evidence goes in an audit file with the exact command, commit and exit code. "Passed" means a command ran and exited 0 in this repo; it does not mean the game is good.

@@ -1,5 +1,7 @@
 # Varath World — Canon Transfer Ledger
 
+> **Status note (2026-12-14):** this ledger names `varath_21.html`; the Vault records the idle game's canon file as now `varath.html` (21,014 lines at 2026-10-19). Not re-verified against the Varath-Idle repo (outside this session's scope). Treat file names here as possibly stale until checked. See `docs/v2/DECISIONS.md` D-007.
+
 The single source of truth for porting the **Varath idle game** (`varath_21.html`,
 ~19,400 lines) into this spatial world game. Every datum the idle game defines is
 listed here with a destination and a status, so nothing is invented and nothing is

@@ -178,7 +178,10 @@ export function validate(c: Content): Finding[] {
 }
 
 const args = process.argv.slice(2);
-if (args.includes("--inject")) {
+const isMain = process.argv[1] !== undefined && import.meta.url.endsWith(process.argv[1].split("/").pop()!);
+if (!isMain) {
+  /* imported as a library: do nothing */
+} else if (args.includes("--inject")) {
   // Negative control: clone content, plant one defect per check, require each be caught.
   const clone: any = structuredClone({ ...realContent, map: undefined });
   clone.map = realContent.map;

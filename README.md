@@ -16,14 +16,14 @@ Varath World is **generated from the idle game's canon** — see
 `docs/CANON_LEDGER.md` — so the items, skills and creatures are the same world,
 walked rather than watched.
 
-| | |
-|---|---|
-| Skills | **21**, on the idle game's own XP curve |
-| Items | **467**, ported verbatim from canon |
-| World | **8 zones**, 6 towns, 8 dungeons |
-| Creatures | 33 |
-| Quests | 49, with a dialogue system behind them |
-| Also | banking, a grand exchange, shops, duels, trade, friends and chat, hiscores, achievements, a collection log, diaries, farming, construction, spellcasting |
+Counts are generated from the live registries, not written by hand:
+see [`docs/v2/generated/counts.md`](docs/v2/generated/counts.md)
+(`npm run docs:counts`). At the time of writing: 21 skills, 710 items,
+85 monsters, 49 quests, a 400-wide overworld, banking, a grand exchange,
+shops, duels, trade, friends, chat, hiscores, achievements, a collection log,
+diaries, farming, construction and spellcasting.
+
+**V2 planning, governance, decisions and status live in [`docs/v2/`](docs/v2/README.md).**
 
 Tap the ground to walk. Tap a person, rock, tree or beast to act on it. Hold to
 inspect. It is mobile-first and plays in a browser with no install.
@@ -107,6 +107,7 @@ and tap around The Knuckle Hills.
 ```bash
 npm run typecheck   # check the TypeScript types — should report zero errors
 npm run build       # type-check then produce an optimised /dist folder
+npm run validate    # content validator (references, reachability)
 npm run preview     # serve the built /dist locally to test it
 ```
 

@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 · Commit: `bf035ab` (branch `claude/zealous-maxwell-gmbk4y`, tree clean) · Node v22.23.5, npm 10.9.9, Linux container, headless Chromium (`/opt/pw-browsers/chromium`).
 
-Status: **Phase Zero is partly done.** This file records only what was actually run or counted. Anything not listed under "Verified" has not been done.
+Status: **Phase Zero is partly done.** (Superseded for planning by [README.md](README.md); this file stays as evidence.) This file records only what was actually run or counted. Anything not listed under "Verified" has not been done.
 
 ## Verified (commands run, exit codes)
 

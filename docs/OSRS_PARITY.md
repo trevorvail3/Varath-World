@@ -1,5 +1,8 @@
 # OSRS Parity — the plan to finish the clone
 
+> **Status note (2026-12-14):** this file is the historical record of Phases 1–4 and the Phase 2 scope. Planning, status and decisions now live in [`docs/v2/`](v2/README.md); where they disagree, `docs/v2/` wins. Counts here are as of their writing.
+
+
 Varath World is already an OSRS-shaped game. This document records the gap
 between where it is and real OSRS, the batch that closes most of that gap
 (**Phase 1 — Combat parity**), and the four phases after it.

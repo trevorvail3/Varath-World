@@ -1,0 +1,87 @@
+# Varath World V2 — Roadmap
+
+**As of 2026-12-14.** Status values: `done` · `in progress` · `not started` · `gated` (needs owner approval). Effort figures are **rough estimates in focused work sessions**, not measurements. Rules and the R1–R21 standard: [GOVERNANCE.md](GOVERNANCE.md).
+
+## Where the game really is (summary; numbers in [generated/counts.md](generated/counts.md))
+
+Built and passing its own checks: 600 ms tick combat with OSRS-style rolls, equipment bonus sheet, attack options, statuses, gravestones and quick bar; Thieving (21st skill); collection log, combat achievements, Ironman/Hardcore/Ultimate, mastery beyond 99 and the Ascendant tier; a 400-wide overworld with 14 camps, 6 towns with NPC routines and 8 wild zones; character creator and gear-on-figure rendering; shared sign-in with an offline door.
+
+Not built: random events, diary tiers and perks, faction ranks and rep sinks, functional housing, any new skill, authoritative multiplayer.
+
+## Traceability: older plans → V2 phases
+
+| Older item (source) | Reality | V2 phase |
+|---|---|---|
+| Combat parity (Vault 2.0 Ph0; repo "Phase 1") | Built | 5 (audit and tune per §13), 8 |
+| Greater World 400×400 (Vault Ph1; repo "Phase 4") | Built; one monster unreachable on foot | 4 (slice), 6 |
+| Thieving (Vault Ph2; WS2.0) | Built | 5 (progression audit) |
+| Random events (WS2.1) | Not built | 5 |
+| Diary tiers and perks (WS2.2) | Not built; 9 diaries × 1 tier today | 7 |
+| Faction ranks, rep sinks, lore (WS2.3) | Not built; rep earned in ~50 choices, spent in 5 places | 6 |
+| Functional housing (WS2.4) | Not built | 7 |
+| New skills to 22–24 (WS2.5; Vault Ph2) | Not built | **Deferred**: brief says deepen the 21 first; needs canon decision (D-003) |
+| Collection log, combat achievements, Ironman, mastery (repo "Phase 3") | Built | 7 (audit and extend) |
+| Real multiplayer (Vault Ph4; repo "Phase 5") | Server stub only | **Out of V2 scope**; Phase 8 writes an honest gap analysis only |
+| Raids, new gear tier (Vault Ph3) | Ascendant tier exists; raids not built | 7 (design only until the slice proves out) |
+| Character overhaul, auth, offline door (recent commits) | Built | 3 (style guide baseline) |
+| `rpg/` first-person prototype | Separate app inside this repo | Out of scope; recommend moving to its own repo (D-005) |
+
+**Contradictions resolved:** the Vault 2.0 index said Phase 0 was "not yet built" (stale; built 2026-08-30). Phase numbering differs between Vault and repo; V2 phases below replace both. The Vault's "~22–24 skills" target conflicts with the V2 brief's "do not add skills until existing ones have depth"; the brief wins.
+
+## Phases
+
+Each phase lists: objective · depends on · deliverables · acceptance · verification · risk · effort · rollback · approvals. Requirements (R#) refer to [GOVERNANCE.md](GOVERNANCE.md#3-the-21-requirement-standard-v2-draft).
+
+### Phase 0 — Discovery, audit, baseline, reconciliation · `in progress`
+- **Objective:** know exactly what exists and what is broken before changing anything.
+- **Done:** build/type/sim baseline; generated counts; content validator + negative control; 68-shot screenshot tour; V2 plan located and merged (Phase 2 scope); governance and roadmap drafted.
+- **Remaining:** feature inventory with the nine classifications; per-quest audit (49) and quest-dependency run; per-skill time-to-level for 21 skills; combat sims split melee/ranged/magic and per weapon family; item purpose audit (35 orphaned items); first-hour playthrough; perf, memory and save-reliability baselines; TODO triage (46 markers); asset/audio inventory; accessibility audit; Supabase/RLS and trust-boundary review (read-only); external research log with real sources.
+- **Acceptance:** each remaining item has an evidence entry in `00-baseline-audit.md` (or a successor audit file). R4, R5, R6, R7, R10, R11, R14, R15, R16.
+- **Risk:** low. **Effort:** ~6–8 sessions. **Rollback:** none needed (read-only plus docs/tools). **Approvals:** none.
+
+### Phase 1 — Design bible, canon reconciliation, expansion planning · `not started`
+- **Objective:** one design bible folded into `docs/v2/` (identity, pillars, loops, progression, skills, combat, economy, items, quests, art, UI, audio, accessibility, scope).
+- **Depends on:** Phase 0 inventory. **Deliverables:** `DESIGN_BIBLE.md` with sections indexed, regional expansion plan, lore timeline, shared-canon change list separated from World-only.
+- **Acceptance:** every claim about current state links to generated data; every shared-canon change is flagged gated (R13). **Risk:** medium (canon sprawl). **Effort:** ~4–6 sessions. **Rollback:** docs only. **Approvals:** any shared-canon change.
+
+### Phase 2 — Reliability, save integrity, technical foundations · `not started`
+- **Objective:** make the floor solid before building on it.
+- **Candidate work (to be confirmed by Phase 0 evidence):** orphan-item triage; unreachable-monster fix; save round-trip and corruption-recovery tests; storage-blocked boot already fixed (`35920cf`), add regression; bundle code-splitting (1.57 MB single chunk); validator wired into a pre-commit/CI step; client/server trust-boundary write-up.
+- **Acceptance:** R3, R5, R10, R11. **Risk:** medium (save code). **Effort:** ~4–6 sessions. **Rollback:** per-commit revert; no `SAVE_VERSION` bump without approval. **Approvals:** any migration; any Supabase change.
+
+### Phase 3 — Art direction and interface foundation · `not started`
+- **Objective:** a written style guide extracted from what already looks right, plus a shared UI component set.
+- **Deliverables:** `ART_GUIDE.md` (tile/sprite sizes, outline, palettes per region, equipment tier silhouettes), UI inventory of every screen, design-system tokens, emoji-to-icon replacement list, before screenshots (68 exist).
+- **Acceptance:** R8, R9, R17, R18. Replace an asset only with a demonstrated improvement. **Risk:** medium (visual regressions; mitigated by screenshot diffs). **Effort:** ~5–7 sessions. **Rollback:** per-commit. **Approvals:** none unless paid assets are proposed (not allowed).
+
+### Phase 4 — Vertical slice · `not started`
+- **Region (proposed, to be confirmed in Phase 0):** Ironvale and the Knuckle Hills, because it is every new player's first hour and contains the densest mix of systems (city, shops, banks, stations, early quests, the first dungeon).
+- **Deliverables:** polished settlement, NPC dialogue pass, gathering, crafting stations with the new station UI, shop UI, equipment progression, quests rewritten to the quality bar, one dungeon refined, consistent art, audio, mobile pass, save/reload test.
+- **Acceptance:** all R1–R21 evidenced for the slice; a first-hour playthrough with measured completion and friction notes; independent review. This sets the benchmark; **no mass content before it passes**.
+- **Risk:** high (sets the bar). **Effort:** ~10–15 sessions. **Rollback:** feature-flagged or per-commit. **Approvals:** owner sign-off on the benchmark.
+
+### Phase 5 — Core gameplay: skills, combat, items, crafting, economy · `not started`
+- **Includes:** random events (WS2.1); per-skill depth pass (alternatives to the single optimal method); combat variety (weapon-family niches, enemy behaviour, boss readability); crafting/workstation UI; shop UI; economy faucet/sink sim; death and gravestone review.
+- **Constraint:** no high-input action combat; mobile can do every essential action.
+- **Acceptance:** R6, R14, R16; no single dominant loadout in the combat sim; economy sim shows no unbounded faucet. **Risk:** high (balance). **Effort:** ~15–25 sessions. **Rollback:** baselines in `sims/baseline.*.json` plus per-commit. **Approvals:** economy changes need independent review.
+
+### Phase 6 — World, lore, narrative, NPCs, factions, quests, dungeons · `not started`
+- **Includes:** faction ranks and rep sinks (WS2.3); quest rewrites before new quests; region identity passes; dungeon distinctiveness; NPC routines extension (deterministic, data-driven).
+- **Acceptance:** R13, R15; every quest completes in a deterministic run; no lost-quest-item soft locks. **Risk:** medium. **Effort:** ~20–30 sessions. **Rollback:** per-commit. **Approvals:** shared-canon changes.
+
+### Phase 7 — Endgame, mastery, personalisation, replayability · `not started`
+- **Includes:** diary tiers and perks (WS2.2); functional housing (WS2.4, no stat bonuses outside marquee sets); collection and mastery extensions; cosmetics; optional challenges.
+- **Rule:** no daily-login mechanics, artificial scarcity or manipulative engagement.
+- **Acceptance:** R3 (housing save shape), R16. **Risk:** medium. **Effort:** ~10–15 sessions. **Rollback:** per-commit. **Approvals:** any save-shape change.
+
+### Phase 8 — Full-game test, balance, consistency, release readiness · `not started`
+- **Includes:** full quest/skill/item sweeps, mobile and accessibility sweeps, performance against targets set from the Phase 0 baseline, independent review, honest multiplayer gap analysis.
+- **Acceptance:** all of the V2 completion criteria in the directive (§34), each with evidence. **Risk:** medium. **Effort:** ~10–15 sessions. **Rollback:** tagged release candidate. **Approvals:** release candidate sign-off.
+
+### Phase 9 — Controlled release and commercial validation · `gated`
+- **Includes:** staged release to the shared studio origin, rollback drill, telemetry-free feedback collection, a *proposal* (not an implementation) for sustainable monetisation.
+- **Risk:** high (production). **Rollback:** tested revert to prior tag. **Approvals:** production release; any monetisation.
+
+## Effort honesty
+
+Total ~95–150 focused sessions across Phases 0–9. That is a multi-month programme for one person plus an AI, not a single push. The brief's scope is credible only because of the vertical-slice gate: if Phase 4 does not clear its bar, Phases 5–7 are re-scoped rather than executed.
