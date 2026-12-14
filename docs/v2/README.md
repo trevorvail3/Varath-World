@@ -8,6 +8,7 @@
 | [ROADMAP.md](ROADMAP.md) | Phases 0–9, status, traceability from older plans | Plan + status |
 | [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
+| [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md) | Every system classed (verified / partial / stub / planned …) with sources and V2 treatment | Living; update when a feature changes class |
 | [generated/](generated/) | `counts.md`, `quests-audit.md`, `skills-audit.md`, `weapons-audit.md` | **Generated**, never hand-edit |
 
 ## Precedence
