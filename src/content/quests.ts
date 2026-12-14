@@ -2176,7 +2176,10 @@ export const quests: QuestDef[] = [
     giver: "lenne",
     // The wolf-killers' way into the Lodge — the road Maret's door closed on them.
     requiresFlags: ["lenne_became_contact"],
-    blockedByFlags: ["guild_lodge_contacted"],
+    // Was ["guild_lodge_contacted"], but q_white_in_the_trees grants that flag to EVERY finisher,
+    // wolf-killers included, so this quest could never be offered (found by sims/quests.ts).
+    // Blocking on rank 2 keeps it exclusive with the Lodge Trial, which also grants rank 2.
+    blockedByFlags: ["guild_lodge_rank_2"],
     intro: [
       "Maret won't have you at her fire — you know why. But the wood doesn't keep grudges the way people do, and neither do I. What you did to the white wolf, you did clean, or you didn't; I'll find out which by watching how you hunt.",
       "Bring down the ridge wolves that have come too near the treeline, and cut me greyoak from the old growth so I can read the season in the rings. Track quiet. Kill only what's asked. Then we'll talk about the Lodge.",

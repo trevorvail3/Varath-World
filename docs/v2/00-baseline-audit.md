@@ -108,3 +108,22 @@ New generators, all deterministic and structural: `npm run audit:quests`, `audit
 - Static stats only. Specials, attack options, enemy weakness mix and real fights are not modelled yet; the combat sims (`sim:styles`, `sim:ttk`) are the next stop.
 
 **Next in Phase 0:** feature inventory with the nine classifications; combat sims split melee/ranged/magic including consumables; quest completion by deterministic run (the real test of dependency and soft-lock risk); economy faucet/sink sim; first-hour playthrough; perf, memory, save reliability; TODO triage; asset/audio and accessibility audits; read-only review of `server/ops.sql`.
+
+---
+
+## Update 2026-12-14 (c): deterministic quest-completion run (`npm run sim:quests`)
+
+A scripted bot drives the real core (same `INTERACT` / `CHOOSE` intents a client sends) through every quest in dependency order, then repeats under two branch policies (first / last non-wrong option) because the graph has mutually exclusive choices. It runs in ~3 s.
+
+**Result: 48 of 49 quests completed (union of both branch policies); 1 unverified; exit 0** after the fix below. Before the fix it was 47/49 with one real failure.
+
+- **Defect found and fixed: `q_lodge_lenne` could never be offered.** It required `lenne_became_contact` (set only by the wolf-killing branch of `q_white_in_the_trees`) but was blocked by `guild_lodge_contacted`, which that same quest grants to **every** finisher. Wolf-killers, the only players meant to get this quest, were locked out forever, so the "repair" quest meant to give them a road into the Lodge did nothing. Fixed in `src/content/quests.ts` by blocking on `guild_lodge_rank_2` instead (also granted by the Lodge Trial, so the two stay mutually exclusive). Verified by the sim: reachable after the change.
+- **Unverified: `q_roof_of_your_own`** has a `build` step the bot does not drive. Not a pass, not a fail.
+- **Two mutually-exclusive lockouts are intended-looking but worth a design review:** killing Maret's white wolf closes `q_lodge_trial`; selling the Skritt shipment closes `q_skritt_partner`.
+- **102 choice options** inspected; no option references a missing item.
+
+Two bugs in my own bot were found and fixed along the way (it ignored creatures wandering off their spawn tile, and filled its own pack). Both are noted because an earlier version of this entry's numbers (20/49, then 32/49) were bot failures, not game failures.
+
+**Limits of this evidence:** gather steps are *granted* to the bot (acquisition is the validator's job, and it flagged items with no source); the bot is level 100 and invincible (level-gate comfort and difficulty are untested); it proves the graph completes, not that any quest is good or that a real player can find the NPCs.
+
+Regression after the quest fix: collection, towns, zones, feats, mastery, routines, storage sims exit 0; validator 0 errors; negative control still catches all planted defects; build passes.
