@@ -52,6 +52,28 @@ Two other stale sources: `The-Vault/.../varath-world/_index.md` says 626 items /
 - Phone portrait: the chat panel and HUD cover a large share of the playfield, and the skill grid shows every skill at level 1 with only icons. These are candidate mobile-UX issues. I have viewed 2 of 68 images, so treat as leads rather than findings.
 - Code smell worth noting: 46 TODO/FIXME/placeholder/stub hits in `src/`; not yet triaged.
 
+## Content validator (new: `tools/validate-content.ts`, `npm run validate`)
+
+Deterministic, read-only, reads the live `content` bundle. Checks: duplicate ids, item/monster/NPC/quest/shop/crop/furniture/thieving references, drop chances, quest `requires` cycles, quest-gather items with no source, spawn bounds, item hygiene, acquisition sources, overworld walk-reachability (flood fill using the core's own `buildWalkability`).
+
+- **Real data: 0 errors, 141 warnings.** Every cross-reference resolves. `tsc` still exit 0.
+- **Negative control (`npm run validate:negative`)**: plants 7 defects (ghost drop, ghost shop item, ghost quest prerequisite, ghost quest giver, ghost recipe input, duplicate object id, orphan item); all 7 CAUGHT, exit 0.
+- Not yet covered: dialogue refs, faction relationship refs, asset/icon files, progression-level reachability (can a player of level N obtain X?), save compatibility, per-recipe cost/profit loops, boss-mechanic validity.
+
+### Findings from the validator (each needs human triage; not yet fixed)
+
+1. **35 non-pet items are referenced nowhere except `items.ts` and `types.ts`**, so nothing grants them: 16 profession outfits (`prosp_*`, `lumber_*`, `angler_*`, `farmer_*`), quest-flavoured items (`maret_key`, `sera_lens`, `berric_notes`, `lodge_badge`, `forge_token`, `seam_marker`, `greyoak_bough`, `orun_shard_large`, `lenne_token`, `pale_record_pass`, `sera_cipher_pendant`) and seven `pot_*_1` potion ids. The potion ids may be dose-ladder variants made by code I have not traced. Treat all as "present as data, not playable" until traced. Do **not** delete: player saves may hold them (§16).
+2. **25 items are granted only by core code** (caskets, clue scrolls, Pale gear, `ascendant_ember`, capes, `agility_mark`). Plausible and intentional, but nothing automated proves they are reachable. Needs a sim.
+3. **Skilling pets (`pet_*`, ~20)** have no data source. They are presumably rolled from a template in core; unverified.
+4. **66 items have no sell value** (mostly pets). Not necessarily wrong.
+5. **1 monster is unreachable on foot** from spawn: `out_cutthroat_hollow_1` at (171,225). Could be a real map hole or an intentional portal-only spot.
+6. **Duplicate display names:** "Venison" (`venison`, `venison_cooked`) and "Knucklestone Ring" (`ring_1`, `craft_ring_1`). Player-facing ambiguity.
+7. **Shop arbitrage is already closed by design:** `marketValue()` caps sale price at the cheapest shop buy price, and a 2% sale tax is destroyed. (My first draft flagged 20 "arbitrage" lines; that was a false positive and I removed the check.) Gold faucet/sink balance beyond shops is not yet simulated.
+
+## Unmerged work found on other branches
+
+`origin/castle/worlddev/2026-11-20-add-2a-scope-phase-2-new-skills-systems-` holds one commit (`b8db806`, +209 lines to `docs/OSRS_PARITY.md`) that scopes Phase 2: random events, diary tiers with perks, faction ranks and rep sinks, housing, new skills. It is **not on main**. Notable claim to verify: faction rep is earned in ~50 quest choices but spent in only 5 places. This is the closest thing to a current V2 plan and must be reconciled, not replaced. The second castle branch has no commits beyond main.
+
 ## Not done yet (Phase Zero remaining)
 
 1. Feature inventory with the nine classifications, per system.
@@ -64,6 +86,6 @@ Two other stale sources: `The-Vault/.../varath-world/_index.md` says 626 items /
 8. External research with cited sources (no web research done yet).
 9. Locating the 21-requirement standard and IVPF governance.
 
-## Open question (blocks nothing yet)
+## Governance documents not found
 
-Your brief was cut off at section 13 ("Do not turn the game…"). Sections 14 onward (probably economy, art, UI, audio, accessibility, testing, deliverables, approvals) are missing, so I have not planned against them.
+Full brief received. Not found in either accessible repo, the vault, or any branch: the **IVPF governance docs**, the **World Bible**, the **Canon Transfer Ledger as a vault document** (only the repo's `docs/CANON_LEDGER.md` exists), **Ivy Foundations**, and the **21-requirement roadmap standard**. They may live in repos outside this session's scope (`Varath-Idle`, `ivstudios`, an IronVail governance repo). Roadmap §29 can't claim to address the 21 requirements until I have them. No owner approvals have been recorded as seen; I treat none as granted.

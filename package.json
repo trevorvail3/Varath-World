@@ -34,6 +34,8 @@
     "sim:ttk": "tsx sims/ttk.ts",
     "sim:world": "tsx sims/world.ts",
     "sim:zones": "tsx sims/zones.ts",
+    "validate": "tsx tools/validate-content.ts",
+    "validate:negative": "tsx tools/validate-content.ts --inject",
     "test:cloud": "npm run build && tsx tools/cloud-test.ts"
   },
   "devDependencies": {
