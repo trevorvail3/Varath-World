@@ -153,3 +153,20 @@ Output: `docs/v2/generated/combat-matrix.md`. Seeded (4 seeds), single-target, b
 6. **Armour is style-agnostic** in this harness (one best set for all). Armour-triangle depth was not tested.
 
 **Not yet done in combat:** consumable/blessing/special use; weakness-matched targets and attack-option switching; enemy behaviour variety; death penalty and gravestone recovery; ranged/magic *progression* across tiers (both families are untiered, ~10 weapons each).
+
+---
+
+## Update 2026-12-14 (e): economy faucets and sinks (`npm run audit:economy`)
+
+Output: `docs/v2/generated/economy-audit.md`. Static expected-value analysis of a **local, client-side economy**. It is not a measurement of player behaviour, and nothing here says the Grand Exchange (a shared, Supabase-backed order book) is secure; see the trust-boundary review still to come.
+
+**How gold works:** no monster drops coins. Gold enters only by selling items to NPCs at `marketValue` (sell value, capped at the cheapest shop price, minus a 2% destroyed tax). That cap already closes the simple buy-low/sell-high shop flip (the first draft of this audit wrongly flagged that; removed earlier).
+
+**Findings**
+
+1. **One shop-fed crafting loop is a standout faucet:** `craft_neck_orun_make` (Crafting 92) buys 3 gold bars + 2 cut gems from `shop_builder` for ~1,632 and the Orunwrought Amulet sells for 5,000 (4,900 after tax): **+3,268 gold per craft, no gathering**. Unlimited it would pay ~905k/hr, but shop stock (30 units, 12-minute restock) caps it at **~245k gold/hr**, comparable to the best L100 gathering (250k–350k/hr) and available with zero gathering and zero risk. It also grants 560 Crafting XP per craft. 17 shop-fed loops are profitable; the rest are small (≤25k/hr stock-capped).
+2. **Boss farming out-earns everything on paper:** expected drop value gives ~1–2.8M gold/hr for L76–L125 bosses vs a median of ~117k/hr across all 80 monsters and 250k–350k/hr for L100 gathering. Several of those bosses killed the bot 100/100 times with food alone, so the rate is only reachable with preparation; this is consistent with a prestige-boss design, but it makes gold income spread 10× between playstyles.
+3. **Sinks are thin.** The explicit gold sinks found: the 2% sale tax, a waypoint tithe, shop purchases, and **4 furniture pieces costing 950,000 gold in total** (the largest single sink, about 4 hours of top gathering). No upkeep, repair or decay system exists. Quest gold is only 16,020 in total. A late-game player earning 250k+/hr has almost nothing to spend it on except Grand Exchange trades, which points to **inflation risk in the shared economy** if gold is a shared currency, and to a design opportunity (cosmetics, housing tiers, rationed consumables) rather than a tax-heavy fix.
+4. Gathering gold/hr at L100 ranges from ~84k (hunter) to ~348k (forestry), a 4× spread between gathering skills at the same level. Not necessarily wrong, but it means some skills are not worth training for gold.
+
+**Limits:** per-minute gather rate is an assumed 15/min, upper bound (ignores banking, depletion, competition); combat income ignores food and potion costs and deaths; Grand Exchange prices are player-set and not modelled; quest and diary XP/item rewards are not valued.
