@@ -36,6 +36,7 @@ import { itemIconSVG } from "./itemIcon.ts";
 import { findPath } from "./pathfinding.ts";
 import { TERRAIN, darken } from "./palette.ts";
 import { humanoidKit, type HumanoidKit } from "./monsterKit.ts";
+import { activeArt, type ObjectDrawReq, type PlayerDrawReq, type TerrainBlitReq } from "./art/provider.ts";
 
 // Ground loot renders as the actual item's icon: rasterise each item's SVG badge
 // to an <img> once (async), cache by id, and draw it on the tile. Until an image
@@ -1552,6 +1553,18 @@ export function stepProgress(startTick: number, durTicks: number, tickCount: num
   return Math.min(1, Math.max(0, (tickCount - startTick + alpha) / dur));
 }
 
+// --- Art seam scratch requests and the legacy thunks (Phase 1). The thunks call the ORIGINAL functions
+// with the original arguments; LegacyArtProvider simply invokes them. Reused every frame: no allocation. ---
+const OBJECT_REQ = {} as ObjectDrawReq;
+const PLAYER_REQ = {} as PlayerDrawReq;
+const TERRAIN_BLIT = {} as TerrainBlitReq;
+function legacyDrawObject(r: ObjectDrawReq): void {
+  drawObject(r.g, r.def, r.available, r.px, r.py, r.now, r.moving, r.attack, r.flip, r.superior, r.facing, r.respawnAt);
+}
+function legacyDrawPlayer(r: PlayerDrawReq): void {
+  drawPlayer(r.g, r.pos, r.cam, r.now, r.look, r.moving, r.action, r.gear, r.facing, r.mount);
+}
+
 export function drawWorld(
   g: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
@@ -1575,6 +1588,9 @@ export function drawWorld(
   // too), so the reference is parked here rather than threaded through.
   biomeMap = state.map;
   labelRects.length = 0;   // names claim their spot afresh each frame
+  // Phase 1 art seam (src/client/art): the provider for this frame. Default is the legacy provider,
+  // which calls the original drawing code unchanged. See docs/v2/PHASE_1_SEAM.md.
+  const art = activeArt();
 
   // When the player is inside a sealed instance (a home or a boss arena), the
   // view is masked to that one region — everything outside it is void, so you
@@ -1628,13 +1644,13 @@ export function drawWorld(
     // its core), so cores tile the view exactly with no overdraw.
     for (let cy2 = c0y; cy2 <= c1y; cy2++) {
       for (let cx2 = c0x; cx2 <= c1x; cx2++) {
-        g.drawImage(
-          terrainChunk(map, cx2, cy2),
-          APRON_PX * chunkScale, APRON_PX * chunkScale,
-          CHUNK_PX * chunkScale, CHUNK_PX * chunkScale,
-          cx2 * CHUNK_PX - cam.x, cy2 * CHUNK_PX - cam.y,
-          CHUNK_PX, CHUNK_PX,
-        );
+        const tb = TERRAIN_BLIT;
+        tb.g = g; tb.chunk = terrainChunk(map, cx2, cy2);
+        tb.sx = APRON_PX * chunkScale; tb.sy = APRON_PX * chunkScale;
+        tb.sw = CHUNK_PX * chunkScale; tb.sh = CHUNK_PX * chunkScale;
+        tb.dx = cx2 * CHUNK_PX - cam.x; tb.dy = cy2 * CHUNK_PX - cam.y;
+        tb.dw = CHUNK_PX; tb.dh = CHUNK_PX;
+        art.blitTerrainChunk(tb); // art seam: legacy = the same g.drawImage as before
       }
     }
     paintWaterBatch(g, map, cam, minX, maxX, minY, maxY, now);
@@ -1883,7 +1899,13 @@ export function drawWorld(
         const b = 1 + 0.016 * Math.sin(now / 620 + ((def.x * 7 + def.y * 13) % 6.28));
         g.save(); g.translate(bcx, bfy); g.scale(1, b); g.translate(-bcx, -bfy);
       }
-      drawObject(g, def, obj.available, px, py, now, !!obj.wanderTarget, monsterAttack(def, obj, state, content, now), flip, superior, facing, obj.respawnAt);
+      {
+        const r = OBJECT_REQ; // art seam: one reused scratch request (no per-object allocation)
+        r.g = g; r.def = def; r.available = obj.available; r.px = px; r.py = py; r.now = now;
+        r.moving = !!obj.wanderTarget; r.attack = monsterAttack(def, obj, state, content, now);
+        r.flip = flip; r.superior = superior; r.facing = facing; r.respawnAt = obj.respawnAt;
+        art.drawObject(r, legacyDrawObject);
+      }
       if (breathing) g.restore();
       if (hp) g.restore();
     }
@@ -2074,19 +2096,21 @@ export function drawWorld(
     const mountId = pl.equipment.mount;
     const ownsCosmetic = (iid: string): boolean =>
       ((pl.bank as Record<string, number>)[iid] ?? 0) > 0 || pl.inventory.some((s) => s?.item === (iid as ItemId));
-    drawPlayer(
-      g, rp, cam, now, pl.appearance,
-      moving, playerAction(pl, content, now),
-      resolveGear(pl.equipment, content), playerFacing,
-      mountId ? {
+    {
+      const r = PLAYER_REQ; // art seam: scratch request, same arguments as the original drawPlayer call
+      r.g = g; r.pos = rp; r.cam = cam; r.now = now; r.look = pl.appearance;
+      r.moving = moving; r.action = playerAction(pl, content, now);
+      r.gear = resolveGear(pl.equipment, content); r.facing = playerFacing;
+      r.mount = mountId ? {
         id: mountId,
         gold: ownsCosmetic("saddle_gold"),
         barding: ownsCosmetic("horse_armor"),
         silver: !ownsCosmetic("saddle_gold") && ownsCosmetic("saddle_silver"),
         blanket: ownsCosmetic("mount_blanket"),
         plume: ownsCosmetic("mount_plume"),
-      } : undefined,
-    );
+      } : undefined;
+      art.drawPlayer(r, legacyDrawPlayer);
+    }
     if (php) g.restore();
     // Strike particles: at the moment a swing lands (the activity clock just
     // rolled), chips and sparks burst off the TARGET — wood chips under a
@@ -6935,7 +6959,7 @@ function limbArm(
 
 /** Route a monster to its sprite (reusing shapes across similar creatures). */
 /** A monster's live attack, while the player is fighting it. */
-interface MonsterAttack {
+export interface MonsterAttack {
   /** Time to its next swing, 1 → 0 across its attack interval. */
   frac: number;
   /** Unit direction from the creature toward the player (for an animal's lunge). */

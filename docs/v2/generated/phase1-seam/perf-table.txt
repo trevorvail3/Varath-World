@@ -1,0 +1,31 @@
+done ironvale-noon x1
+done ironvale-noon x4
+done ironvale-night x1
+done ironvale-night x4
+done knuckle-plateau-noon x1
+done knuckle-plateau-noon x4
+scenario              thr variant  cb mean/p95/p99 (ms)        interval mean/p95/p99 (ms)   fps   cbMean%vsA cbP95%vsA
+ironvale-noon         x1  A      7.19   9.30  11.30     16.92   16.80   33.30    59.1        0        0
+ironvale-noon         x1  A2     6.90   8.50  10.10     16.68   16.80   16.80    59.9    -4.03     -8.6
+ironvale-noon         x1  B      6.77   8.60  10.20     16.70   16.80   16.80    59.9    -5.91    -7.53
+ironvale-noon         x1  C      6.87   8.20   9.80     16.68   16.80   16.80    59.9    -4.52   -11.83
+ironvale-noon         x4  A     40.88  48.80  54.20     85.48  100.00  100.10    11.7        0        0
+ironvale-noon         x4  A2    41.20  48.00  54.60     86.25  100.00  100.10    11.6     0.77    -1.64
+ironvale-noon         x4  B     40.28  48.60  57.40     84.71  100.10  116.60    11.8    -1.48    -0.41
+ironvale-noon         x4  C     41.77  48.90  57.40     87.17  100.10  116.60    11.5     2.18      0.2
+ironvale-night        x1  A      8.09   9.80  12.30     17.26   16.80   33.40    57.9        0        0
+ironvale-night        x1  A2     8.04   9.60  12.10     17.29   16.80   33.40    57.8    -0.57    -2.04
+ironvale-night        x1  B      8.28  10.00  12.20     17.53   33.20   33.40    57.0     2.32     2.04
+ironvale-night        x1  C      8.25  10.00  12.50     17.63   33.30   33.40    56.7     1.97     2.04
+ironvale-night        x4  A     43.06  50.00  63.50     91.10  100.10  116.70    11.0        0        0
+ironvale-night        x4  A2    41.38  48.50  55.90     87.24  100.10  100.10    11.5     -3.9       -3
+ironvale-night        x4  B     41.22  48.50  56.90     87.28  100.10  116.60    11.5    -4.27       -3
+ironvale-night        x4  C     40.99  48.90  55.80     86.89  100.10  116.60    11.5    -4.81     -2.2
+knuckle-plateau-noon  x1  A      6.55   8.00  10.00     16.68   16.80   16.80    59.9        0        0
+knuckle-plateau-noon  x1  A2     6.71   8.30  10.90     16.67   16.70   16.80    60.0     2.54     3.75
+knuckle-plateau-noon  x1  B      7.00   8.40  10.10     16.68   16.70   16.80    59.9     6.92        5
+knuckle-plateau-noon  x1  C      6.86   8.40  10.20     16.67   16.80   16.80    60.0     4.77        5
+knuckle-plateau-noon  x4  A     37.28  45.30  52.70     77.57  100.00  100.10    12.9        0        0
+knuckle-plateau-noon  x4  A2    37.44  44.90  51.10     77.58   99.90  100.00    12.9     0.42    -0.88
+knuckle-plateau-noon  x4  B     38.69  46.00  52.10     80.45  100.00  100.00    12.4     3.79     1.55
+knuckle-plateau-noon  x4  C     39.95  48.00  52.90     83.42  100.00  100.10    12.0     7.15     5.96

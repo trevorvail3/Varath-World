@@ -13,6 +13,7 @@
  * built and the chosen save laid onto it.
  */
 
+import { getArtMode, setArtMode, seamStats } from "./client/art/provider.ts";
 import "./client/compat.ts"; // runtime polyfills — must load first
 import "./style.css";
 import { content, playerStart } from "./content/index.ts";
@@ -536,6 +537,8 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
     (window as unknown as Record<string, unknown>)["__varath"] = {
       game, bridge, audio, content,
       teleport: (x: number, y: number) => game.teleport(x, y),
+      // Phase 1 art seam (test builds only): flip the flag at runtime to prove rollback, and read the call counters.
+      art: { get: getArtMode, set: setArtMode, stats: seamStats },
     };
   }
 

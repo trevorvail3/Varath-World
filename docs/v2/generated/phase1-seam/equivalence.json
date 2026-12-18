@@ -1,0 +1,1084 @@
+{
+ "generated": "2026-12-18T15:39:27.127Z",
+ "baselineDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-baseline",
+ "seamDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-final",
+ "method": "game boots via its ?test=1 offline seam (no login, no Supabase); deterministic page: manual rAF, fake clock, seeded Math.random; canvas readback of #game; diff = pixels where any RGBA channel differs",
+ "framesCompared": 72,
+ "rowsCaptured": 24,
+ "noiseFloorZero": true,
+ "failures": 0,
+ "pageErrors": {
+  "desktop-1280x800@1/noon/A": 0,
+  "desktop-1280x800@1/noon/A2": 0,
+  "desktop-1280x800@1/noon/B": 0,
+  "desktop-1280x800@1/noon/C": 0,
+  "desktop-1280x800@1/night/A": 0,
+  "desktop-1280x800@1/night/A2": 0,
+  "desktop-1280x800@1/night/B": 0,
+  "desktop-1280x800@1/night/C": 0,
+  "phone-390x844@3/noon/A": 0,
+  "phone-390x844@3/noon/A2": 0,
+  "phone-390x844@3/noon/B": 0,
+  "phone-390x844@3/noon/C": 0,
+  "phone-390x844@3/night/A": 0,
+  "phone-390x844@3/night/A2": 0,
+  "phone-390x844@3/night/B": 0,
+  "phone-390x844@3/night/C": 0,
+  "landscape-844x390@2/noon/A": 0,
+  "landscape-844x390@2/noon/A2": 0,
+  "landscape-844x390@2/noon/B": 0,
+  "landscape-844x390@2/noon/C": 0,
+  "landscape-844x390@2/night/A": 0,
+  "landscape-844x390@2/night/A2": 0,
+  "landscape-844x390@2/night/B": 0,
+  "landscape-844x390@2/night/C": 0
+ },
+ "rows": [
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "spawn",
+   "canvas": "1280x800",
+   "sha16": "bfd19c969535e3c3",
+   "seamCallsFlagOn": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2415
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "knuckle-plateau",
+   "canvas": "1280x800",
+   "sha16": "f77dcc5fc87d33ad",
+   "seamCallsFlagOn": {
+    "object": 25152,
+    "player": 540,
+    "terrain": 8850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2471
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "ironvale",
+   "canvas": "1280x800",
+   "sha16": "61bd254bb85cc1ef",
+   "seamCallsFlagOn": {
+    "object": 38106,
+    "player": 690,
+    "terrain": 11850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 3550
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "wild-hills",
+   "canvas": "1280x800",
+   "sha16": "5b5176fffb1ca69d",
+   "seamCallsFlagOn": {
+    "object": 39006,
+    "player": 840,
+    "terrain": 15450
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1978
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "spawn",
+   "canvas": "1280x800",
+   "sha16": "20dd1eb9faf2dac8",
+   "seamCallsFlagOn": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1585
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "knuckle-plateau",
+   "canvas": "1280x800",
+   "sha16": "007a4195feaba34d",
+   "seamCallsFlagOn": {
+    "object": 24870,
+    "player": 540,
+    "terrain": 8850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1648
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "ironvale",
+   "canvas": "1280x800",
+   "sha16": "ae4f241489fef827",
+   "seamCallsFlagOn": {
+    "object": 37920,
+    "player": 690,
+    "terrain": 11850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 3260
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "wild-hills",
+   "canvas": "1280x800",
+   "sha16": "3280236a5d275dbc",
+   "seamCallsFlagOn": {
+    "object": 38820,
+    "player": 840,
+    "terrain": 15450
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1253
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "noon",
+   "spot": "spawn",
+   "canvas": "780x1688",
+   "sha16": "a9970848811fe8bd",
+   "seamCallsFlagOn": {
+    "object": 14040,
+    "player": 390,
+    "terrain": 3120
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2614
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "noon",
+   "spot": "knuckle-plateau",
+   "canvas": "780x1688",
+   "sha16": "a4af1d2cd15845cb",
+   "seamCallsFlagOn": {
+    "object": 18840,
+    "player": 540,
+    "terrain": 4320
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2705
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "noon",
+   "spot": "ironvale",
+   "canvas": "780x1688",
+   "sha16": "f602a47df996d041",
+   "seamCallsFlagOn": {
+    "object": 25438,
+    "player": 690,
+    "terrain": 5520
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 3518
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "noon",
+   "spot": "wild-hills",
+   "canvas": "780x1688",
+   "sha16": "87a64050f1a56d54",
+   "seamCallsFlagOn": {
+    "object": 26038,
+    "player": 840,
+    "terrain": 6720
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1943
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "night",
+   "spot": "spawn",
+   "canvas": "780x1688",
+   "sha16": "0f828742055e7f70",
+   "seamCallsFlagOn": {
+    "object": 14084,
+    "player": 390,
+    "terrain": 3120
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2380
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "night",
+   "spot": "knuckle-plateau",
+   "canvas": "780x1688",
+   "sha16": "a271a16db3e52d2c",
+   "seamCallsFlagOn": {
+    "object": 18884,
+    "player": 540,
+    "terrain": 4320
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2398
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "night",
+   "spot": "ironvale",
+   "canvas": "780x1688",
+   "sha16": "7adbf24b5ea09077",
+   "seamCallsFlagOn": {
+    "object": 25683,
+    "player": 690,
+    "terrain": 5520
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 3343
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "night",
+   "spot": "wild-hills",
+   "canvas": "780x1688",
+   "sha16": "16de506e9510c3b0",
+   "seamCallsFlagOn": {
+    "object": 26345,
+    "player": 840,
+    "terrain": 6720
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1526
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "noon",
+   "spot": "spawn",
+   "canvas": "1688x780",
+   "sha16": "0d0fe3a923b0a6eb",
+   "seamCallsFlagOn": {
+    "object": 11319,
+    "player": 390,
+    "terrain": 4680
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2249
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "noon",
+   "spot": "knuckle-plateau",
+   "canvas": "1688x780",
+   "sha16": "daafb7affa206ac6",
+   "seamCallsFlagOn": {
+    "object": 16269,
+    "player": 540,
+    "terrain": 5880
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2286
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "noon",
+   "spot": "ironvale",
+   "canvas": "1688x780",
+   "sha16": "926aaefd6914580e",
+   "seamCallsFlagOn": {
+    "object": 21951,
+    "player": 690,
+    "terrain": 7080
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 3193
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "noon",
+   "spot": "wild-hills",
+   "canvas": "1688x780",
+   "sha16": "408aad6a75708ffe",
+   "seamCallsFlagOn": {
+    "object": 22251,
+    "player": 840,
+    "terrain": 8280
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1710
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "night",
+   "spot": "spawn",
+   "canvas": "1688x780",
+   "sha16": "3111938e72d5cf66",
+   "seamCallsFlagOn": {
+    "object": 11310,
+    "player": 390,
+    "terrain": 4680
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2203
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "night",
+   "spot": "knuckle-plateau",
+   "canvas": "1688x780",
+   "sha16": "f78a112b932b09a0",
+   "seamCallsFlagOn": {
+    "object": 16260,
+    "player": 540,
+    "terrain": 5880
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2111
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "night",
+   "spot": "ironvale",
+   "canvas": "1688x780",
+   "sha16": "141af707aced090b",
+   "seamCallsFlagOn": {
+    "object": 21660,
+    "player": 690,
+    "terrain": 7080
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 4110
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "night",
+   "spot": "wild-hills",
+   "canvas": "1688x780",
+   "sha16": "6ddce046c0edfb0f",
+   "seamCallsFlagOn": {
+    "object": 21960,
+    "player": 840,
+    "terrain": 8280
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1358
+  }
+ ],
+ "rollbackRuns": [
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "noon",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 14040,
+    "player": 390,
+    "terrain": 3120
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 14040,
+    "player": 390,
+    "terrain": 3120
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "phone-390x844@3",
+   "hour": "night",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 14084,
+    "player": 390,
+    "terrain": 3120
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 14084,
+    "player": 390,
+    "terrain": 3120
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "noon",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 11319,
+    "player": 390,
+    "terrain": 4680
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 11319,
+    "player": 390,
+    "terrain": 4680
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "landscape-844x390@2",
+   "hour": "night",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsAtRollback": {
+    "object": 11310,
+    "player": 390,
+    "terrain": 4680
+   },
+   "seamCallsAfter150MoreFrames": {
+    "object": 11310,
+    "player": 390,
+    "terrain": 4680
+   },
+   "seamCallsStoppedAfterRollback": true,
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1316640,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  }
+ ]
+}

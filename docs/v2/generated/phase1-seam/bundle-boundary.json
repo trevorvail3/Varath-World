@@ -1,0 +1,40 @@
+{
+  "dist": "dist",
+  "mainChunk": "main-DgKBdDtU.js",
+  "labChunk": "lab-DYZV_KWq.js",
+  "graph": [
+    "main-DgKBdDtU.js",
+    "modulepreload-polyfill-B5Qt9EMX.js"
+  ],
+  "sizes": {
+    "main-DgKBdDtU.js": {
+      "bytes": 1576523,
+      "gzip": 460714
+    },
+    "modulepreload-polyfill-B5Qt9EMX.js": {
+      "bytes": 711,
+      "gzip": 399
+    },
+    "lab-DYZV_KWq.js": {
+      "bytes": 883653,
+      "gzip": 305433
+    },
+    "lab-B7Sj61EL.css": {
+      "bytes": 7765,
+      "gzip": 2044
+    },
+    "main-BawoZUYK.css": {
+      "bytes": 121522,
+      "gzip": 22806
+    }
+  },
+  "labMarkersUsed": 128,
+  "sourceImportsLab": [],
+  "mainGraphHits": {
+    "main-DgKBdDtU.js": 0,
+    "modulepreload-polyfill-B5Qt9EMX.js": 0
+  },
+  "negativeControl": "PASS (injected marker detected)",
+  "ok": true,
+  "failures": []
+}

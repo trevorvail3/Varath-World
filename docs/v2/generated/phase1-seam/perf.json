@@ -1,0 +1,755 @@
+{
+ "generated": "2026-12-18T15:32:13.441Z",
+ "baselineDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-baseline",
+ "seamDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-final",
+ "rounds": 3,
+ "framesPerRun": 300,
+ "warmFrames": 90,
+ "caveat": "headless Chromium, software rendering, shared sandbox, CDP CPU throttle is emulation: not a phone. A2 is a second baseline run: |A2 vs A| is the noise floor to compare B and C against.",
+ "rows": [
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 1,
+   "variant": "A",
+   "frames": 928,
+   "frameCallbackMs": {
+    "n": 928,
+    "mean": 7.193,
+    "p50": 6.9,
+    "p95": 9.3,
+    "p99": 11.3,
+    "max": 16.3
+   },
+   "frameIntervalMs": {
+    "n": 925,
+    "mean": 16.918,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.3,
+    "max": 33.4
+   },
+   "fps": 59.11,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    16.827,
+    16.988,
+    16.941
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 1,
+   "variant": "A2",
+   "frames": 915,
+   "frameCallbackMs": {
+    "n": 915,
+    "mean": 6.903,
+    "p50": 6.7,
+    "p95": 8.5,
+    "p99": 10.1,
+    "max": 14.8
+   },
+   "frameIntervalMs": {
+    "n": 912,
+    "mean": 16.684,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.3
+   },
+   "fps": 59.94,
+   "callbackMeanVsA_pct": -4.03,
+   "callbackP95VsA_pct": -8.6,
+   "intervalMeanVsA_pct": -1.38,
+   "roundIntervalMeans": [
+    16.722,
+    16.666,
+    16.666
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 1,
+   "variant": "B",
+   "frames": 914,
+   "frameCallbackMs": {
+    "n": 914,
+    "mean": 6.768,
+    "p50": 6.6,
+    "p95": 8.6,
+    "p99": 10.2,
+    "max": 14.9
+   },
+   "frameIntervalMs": {
+    "n": 911,
+    "mean": 16.703,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.4
+   },
+   "fps": 59.87,
+   "callbackMeanVsA_pct": -5.91,
+   "callbackP95VsA_pct": -7.53,
+   "intervalMeanVsA_pct": -1.27,
+   "roundIntervalMeans": [
+    16.666,
+    16.775,
+    16.666
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 1,
+   "variant": "C",
+   "frames": 917,
+   "frameCallbackMs": {
+    "n": 917,
+    "mean": 6.868,
+    "p50": 6.7,
+    "p95": 8.2,
+    "p99": 9.8,
+    "max": 12.9
+   },
+   "frameIntervalMs": {
+    "n": 914,
+    "mean": 16.684,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.4
+   },
+   "fps": 59.94,
+   "callbackMeanVsA_pct": -4.52,
+   "callbackP95VsA_pct": -11.83,
+   "intervalMeanVsA_pct": -1.38,
+   "roundIntervalMeans": [
+    16.72,
+    16.666,
+    16.666
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 4,
+   "variant": "A",
+   "frames": 909,
+   "frameCallbackMs": {
+    "n": 909,
+    "mean": 40.884,
+    "p50": 40.9,
+    "p95": 48.8,
+    "p99": 54.2,
+    "max": 64.9
+   },
+   "frameIntervalMs": {
+    "n": 906,
+    "mean": 85.482,
+    "p50": 83.3,
+    "p95": 100,
+    "p99": 100.1,
+    "max": 116.7
+   },
+   "fps": 11.7,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    77.756,
+    88.241,
+    90.449
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 4,
+   "variant": "A2",
+   "frames": 909,
+   "frameCallbackMs": {
+    "n": 909,
+    "mean": 41.199,
+    "p50": 40.8,
+    "p95": 48,
+    "p99": 54.6,
+    "max": 79.6
+   },
+   "frameIntervalMs": {
+    "n": 906,
+    "mean": 86.255,
+    "p50": 83.3,
+    "p95": 100,
+    "p99": 100.1,
+    "max": 116.8
+   },
+   "fps": 11.59,
+   "callbackMeanVsA_pct": 0.77,
+   "callbackP95VsA_pct": -1.64,
+   "intervalMeanVsA_pct": 0.9,
+   "roundIntervalMeans": [
+    84.544,
+    85.924,
+    88.297
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 4,
+   "variant": "B",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 40.278,
+    "p50": 40.4,
+    "p95": 48.6,
+    "p99": 57.4,
+    "max": 70.5
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 84.713,
+    "p50": 83.3,
+    "p95": 100.1,
+    "p99": 116.6,
+    "max": 116.7
+   },
+   "fps": 11.8,
+   "callbackMeanVsA_pct": -1.48,
+   "callbackP95VsA_pct": -0.41,
+   "intervalMeanVsA_pct": -0.9,
+   "roundIntervalMeans": [
+    84.268,
+    79.344,
+    90.528
+   ]
+  },
+  {
+   "scenario": "ironvale-noon",
+   "cpuThrottle": 4,
+   "variant": "C",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 41.775,
+    "p50": 41.1,
+    "p95": 48.9,
+    "p99": 57.4,
+    "max": 73.3
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 87.165,
+    "p50": 83.3,
+    "p95": 100.1,
+    "p99": 116.6,
+    "max": 133.3
+   },
+   "fps": 11.47,
+   "callbackMeanVsA_pct": 2.18,
+   "callbackP95VsA_pct": 0.2,
+   "intervalMeanVsA_pct": 1.97,
+   "roundIntervalMeans": [
+    86.163,
+    87.73,
+    87.593
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 1,
+   "variant": "A",
+   "frames": 924,
+   "frameCallbackMs": {
+    "n": 924,
+    "mean": 8.091,
+    "p50": 8,
+    "p95": 9.8,
+    "p99": 12.3,
+    "max": 19.8
+   },
+   "frameIntervalMs": {
+    "n": 921,
+    "mean": 17.263,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 57.93,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    16.992,
+    17.318,
+    17.48
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 1,
+   "variant": "A2",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 8.045,
+    "p50": 8,
+    "p95": 9.6,
+    "p99": 12.1,
+    "max": 15.6
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 17.293,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 57.83,
+   "callbackMeanVsA_pct": -0.57,
+   "callbackP95VsA_pct": -2.04,
+   "intervalMeanVsA_pct": 0.17,
+   "roundIntervalMeans": [
+    17.388,
+    17.052,
+    17.439
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 1,
+   "variant": "B",
+   "frames": 927,
+   "frameCallbackMs": {
+    "n": 927,
+    "mean": 8.279,
+    "p50": 8.1,
+    "p95": 10,
+    "p99": 12.2,
+    "max": 15.1
+   },
+   "frameIntervalMs": {
+    "n": 924,
+    "mean": 17.532,
+    "p50": 16.7,
+    "p95": 33.2,
+    "p99": 33.4,
+    "max": 33.5
+   },
+   "fps": 57.04,
+   "callbackMeanVsA_pct": 2.32,
+   "callbackP95VsA_pct": 2.04,
+   "intervalMeanVsA_pct": 1.56,
+   "roundIntervalMeans": [
+    18.064,
+    17.15,
+    17.379
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 1,
+   "variant": "C",
+   "frames": 916,
+   "frameCallbackMs": {
+    "n": 916,
+    "mean": 8.25,
+    "p50": 8.3,
+    "p95": 10,
+    "p99": 12.5,
+    "max": 18.9
+   },
+   "frameIntervalMs": {
+    "n": 913,
+    "mean": 17.634,
+    "p50": 16.7,
+    "p95": 33.3,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 56.71,
+   "callbackMeanVsA_pct": 1.97,
+   "callbackP95VsA_pct": 2.04,
+   "intervalMeanVsA_pct": 2.15,
+   "roundIntervalMeans": [
+    17.269,
+    17.745,
+    17.888
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 4,
+   "variant": "A",
+   "frames": 906,
+   "frameCallbackMs": {
+    "n": 906,
+    "mean": 43.058,
+    "p50": 42.3,
+    "p95": 50,
+    "p99": 63.5,
+    "max": 71.1
+   },
+   "frameIntervalMs": {
+    "n": 903,
+    "mean": 91.1,
+    "p50": 83.4,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 133.4
+   },
+   "fps": 10.98,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    91.524,
+    92.215,
+    89.552
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 4,
+   "variant": "A2",
+   "frames": 903,
+   "frameCallbackMs": {
+    "n": 903,
+    "mean": 41.379,
+    "p50": 40.8,
+    "p95": 48.5,
+    "p99": 55.9,
+    "max": 67.2
+   },
+   "frameIntervalMs": {
+    "n": 900,
+    "mean": 87.237,
+    "p50": 83.4,
+    "p95": 100.1,
+    "p99": 100.1,
+    "max": 116.8
+   },
+   "fps": 11.46,
+   "callbackMeanVsA_pct": -3.9,
+   "callbackP95VsA_pct": -3,
+   "intervalMeanVsA_pct": -4.24,
+   "roundIntervalMeans": [
+    89.108,
+    87.052,
+    85.552
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 4,
+   "variant": "B",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 41.22,
+    "p50": 40.7,
+    "p95": 48.5,
+    "p99": 56.9,
+    "max": 76.1
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 87.275,
+    "p50": 83.4,
+    "p95": 100.1,
+    "p99": 116.6,
+    "max": 116.7
+   },
+   "fps": 11.46,
+   "callbackMeanVsA_pct": -4.27,
+   "callbackP95VsA_pct": -3,
+   "intervalMeanVsA_pct": -4.2,
+   "roundIntervalMeans": [
+    86.905,
+    90.441,
+    84.492
+   ]
+  },
+  {
+   "scenario": "ironvale-night",
+   "cpuThrottle": 4,
+   "variant": "C",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 40.989,
+    "p50": 41,
+    "p95": 48.9,
+    "p99": 55.8,
+    "max": 80.9
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 86.888,
+    "p50": 83.4,
+    "p95": 100.1,
+    "p99": 116.6,
+    "max": 133.4
+   },
+   "fps": 11.51,
+   "callbackMeanVsA_pct": -4.81,
+   "callbackP95VsA_pct": -2.2,
+   "intervalMeanVsA_pct": -4.62,
+   "roundIntervalMeans": [
+    87.193,
+    93.163,
+    80.35
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 1,
+   "variant": "A",
+   "frames": 917,
+   "frameCallbackMs": {
+    "n": 917,
+    "mean": 6.547,
+    "p50": 6.5,
+    "p95": 8,
+    "p99": 10,
+    "max": 12.3
+   },
+   "frameIntervalMs": {
+    "n": 914,
+    "mean": 16.684,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.3
+   },
+   "fps": 59.94,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    16.666,
+    16.721,
+    16.666
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 1,
+   "variant": "A2",
+   "frames": 923,
+   "frameCallbackMs": {
+    "n": 923,
+    "mean": 6.713,
+    "p50": 6.7,
+    "p95": 8.3,
+    "p99": 10.9,
+    "max": 12.6
+   },
+   "frameIntervalMs": {
+    "n": 920,
+    "mean": 16.666,
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8
+   },
+   "fps": 60,
+   "callbackMeanVsA_pct": 2.54,
+   "callbackP95VsA_pct": 3.75,
+   "intervalMeanVsA_pct": -0.11,
+   "roundIntervalMeans": [
+    16.666,
+    16.666,
+    16.666
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 1,
+   "variant": "B",
+   "frames": 923,
+   "frameCallbackMs": {
+    "n": 923,
+    "mean": 7,
+    "p50": 6.9,
+    "p95": 8.4,
+    "p99": 10.1,
+    "max": 12.6
+   },
+   "frameIntervalMs": {
+    "n": 920,
+    "mean": 16.684,
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 33.3
+   },
+   "fps": 59.94,
+   "callbackMeanVsA_pct": 6.92,
+   "callbackP95VsA_pct": 5,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    16.666,
+    16.666,
+    16.721
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 1,
+   "variant": "C",
+   "frames": 927,
+   "frameCallbackMs": {
+    "n": 927,
+    "mean": 6.859,
+    "p50": 6.7,
+    "p95": 8.4,
+    "p99": 10.2,
+    "max": 12.1
+   },
+   "frameIntervalMs": {
+    "n": 924,
+    "mean": 16.666,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8
+   },
+   "fps": 60,
+   "callbackMeanVsA_pct": 4.77,
+   "callbackP95VsA_pct": 5,
+   "intervalMeanVsA_pct": -0.11,
+   "roundIntervalMeans": [
+    16.666,
+    16.666,
+    16.666
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 4,
+   "variant": "A",
+   "frames": 909,
+   "frameCallbackMs": {
+    "n": 909,
+    "mean": 37.28,
+    "p50": 37.2,
+    "p95": 45.3,
+    "p99": 52.7,
+    "max": 83.2
+   },
+   "frameIntervalMs": {
+    "n": 906,
+    "mean": 77.572,
+    "p50": 83.3,
+    "p95": 100,
+    "p99": 100.1,
+    "max": 150.1
+   },
+   "fps": 12.89,
+   "callbackMeanVsA_pct": 0,
+   "callbackP95VsA_pct": 0,
+   "intervalMeanVsA_pct": 0,
+   "roundIntervalMeans": [
+    79.025,
+    82.34,
+    71.315
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 4,
+   "variant": "A2",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 37.435,
+    "p50": 37.2,
+    "p95": 44.9,
+    "p99": 51.1,
+    "max": 53.6
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 77.578,
+    "p50": 83.3,
+    "p95": 99.9,
+    "p99": 100,
+    "max": 100.1
+   },
+   "fps": 12.89,
+   "callbackMeanVsA_pct": 0.42,
+   "callbackP95VsA_pct": -0.88,
+   "intervalMeanVsA_pct": 0.01,
+   "roundIntervalMeans": [
+    74.114,
+    83.552,
+    75.107
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 4,
+   "variant": "B",
+   "frames": 907,
+   "frameCallbackMs": {
+    "n": 907,
+    "mean": 38.692,
+    "p50": 38.2,
+    "p95": 46,
+    "p99": 52.1,
+    "max": 76
+   },
+   "frameIntervalMs": {
+    "n": 904,
+    "mean": 80.454,
+    "p50": 83.3,
+    "p95": 100,
+    "p99": 100,
+    "max": 133.4
+   },
+   "fps": 12.43,
+   "callbackMeanVsA_pct": 3.79,
+   "callbackP95VsA_pct": 1.55,
+   "intervalMeanVsA_pct": 3.72,
+   "roundIntervalMeans": [
+    79.399,
+    80.847,
+    81.115
+   ]
+  },
+  {
+   "scenario": "knuckle-plateau-noon",
+   "cpuThrottle": 4,
+   "variant": "C",
+   "frames": 908,
+   "frameCallbackMs": {
+    "n": 908,
+    "mean": 39.945,
+    "p50": 39.1,
+    "p95": 48,
+    "p99": 52.9,
+    "max": 67.5
+   },
+   "frameIntervalMs": {
+    "n": 905,
+    "mean": 83.422,
+    "p50": 83.3,
+    "p95": 100,
+    "p99": 100.1,
+    "max": 116.8
+   },
+   "fps": 11.99,
+   "callbackMeanVsA_pct": 7.15,
+   "callbackP95VsA_pct": 5.96,
+   "intervalMeanVsA_pct": 7.54,
+   "roundIntervalMeans": [
+    81.35,
+    80.626,
+    88.33
+   ]
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "generated": "2026-12-18T15:05:43.867Z",
+ "baselineDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-baseline",
+ "seamDist": "/tmp/claude-0/s/060766406691/scratchpad/dist-perturbed",
+ "method": "game boots via its ?test=1 offline seam (no login, no Supabase); deterministic page: manual rAF, fake clock, seeded Math.random; canvas readback of #game; diff = pixels where any RGBA channel differs",
+ "framesCompared": 24,
+ "rowsCaptured": 8,
+ "noiseFloorZero": true,
+ "failures": 8,
+ "pageErrors": {
+  "desktop-1280x800@1/noon/A": 0,
+  "desktop-1280x800@1/noon/A2": 0,
+  "desktop-1280x800@1/noon/B": 0,
+  "desktop-1280x800@1/noon/C": 0,
+  "desktop-1280x800@1/night/A": 0,
+  "desktop-1280x800@1/night/A2": 0,
+  "desktop-1280x800@1/night/B": 0,
+  "desktop-1280x800@1/night/C": 0
+ },
+ "rows": [
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "spawn",
+   "canvas": "1280x800",
+   "sha16": "bfd19c969535e3c3",
+   "seamCallsFlagOn": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 108025,
+    "maxDelta": 22,
+    "sumAbs": 694289
+   },
+   "C_screenshotSameAsA": false,
+   "distinctColoursSampled": 2415
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "knuckle-plateau",
+   "canvas": "1280x800",
+   "sha16": "f77dcc5fc87d33ad",
+   "seamCallsFlagOn": {
+    "object": 25152,
+    "player": 540,
+    "terrain": 8850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 107252,
+    "maxDelta": 22,
+    "sumAbs": 693330
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 2471
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "ironvale",
+   "canvas": "1280x800",
+   "sha16": "61bd254bb85cc1ef",
+   "seamCallsFlagOn": {
+    "object": 38106,
+    "player": 690,
+    "terrain": 11850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 107009,
+    "maxDelta": 44,
+    "sumAbs": 1011807
+   },
+   "C_screenshotSameAsA": false,
+   "distinctColoursSampled": 3550
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "wild-hills",
+   "canvas": "1280x800",
+   "sha16": "5b5176fffb1ca69d",
+   "seamCallsFlagOn": {
+    "object": 39006,
+    "player": 840,
+    "terrain": 15450
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 110227,
+    "maxDelta": 25,
+    "sumAbs": 722126
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1978
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "spawn",
+   "canvas": "1280x800",
+   "sha16": "20dd1eb9faf2dac8",
+   "seamCallsFlagOn": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 100007,
+    "maxDelta": 13,
+    "sumAbs": 387736
+   },
+   "C_screenshotSameAsA": false,
+   "distinctColoursSampled": 1585
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "knuckle-plateau",
+   "canvas": "1280x800",
+   "sha16": "007a4195feaba34d",
+   "seamCallsFlagOn": {
+    "object": 24870,
+    "player": 540,
+    "terrain": 8850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 98131,
+    "maxDelta": 12,
+    "sumAbs": 388019
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1648
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "ironvale",
+   "canvas": "1280x800",
+   "sha16": "ae4f241489fef827",
+   "seamCallsFlagOn": {
+    "object": 37920,
+    "player": 690,
+    "terrain": 11850
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 98265,
+    "maxDelta": 24,
+    "sumAbs": 573121
+   },
+   "C_screenshotSameAsA": false,
+   "distinctColoursSampled": 3260
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "wild-hills",
+   "canvas": "1280x800",
+   "sha16": "3280236a5d275dbc",
+   "seamCallsFlagOn": {
+    "object": 38820,
+    "player": 840,
+    "terrain": 15450
+   },
+   "A2_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "A2_screenshotSameAsA": true,
+   "B_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   },
+   "B_screenshotSameAsA": true,
+   "C_vs_A": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 101108,
+    "maxDelta": 15,
+    "sumAbs": 413946
+   },
+   "C_screenshotSameAsA": true,
+   "distinctColoursSampled": 1253
+  }
+ ],
+ "rollbackRuns": [
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "noon",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsStoppedAfterRollback": "n/a (same page, no frames yet)",
+   "freshPairSeamCallsAfterRollback": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  },
+  {
+   "viewport": "desktop-1280x800@1",
+   "hour": "night",
+   "spot": "ironvale",
+   "modeBeforeSwitch": "seam",
+   "modeAfterSwitch": "legacy",
+   "seamHooksExercisedWhileOn": true,
+   "seamCallsStoppedAfterRollback": "n/a (same page, no frames yet)",
+   "freshPairSeamCallsAfterRollback": {
+    "object": 18720,
+    "player": 390,
+    "terrain": 5850
+   },
+   "rollbackDiffVsBaseline": {
+    "sameSize": true,
+    "pixels": 1024000,
+    "differing": 0,
+    "maxDelta": 0,
+    "sumAbs": 0
+   }
+  }
+ ]
+}
