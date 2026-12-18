@@ -91,3 +91,16 @@ Conditions for converting to a full accept:
 - `tools/phase1-perf2.ts` (new), `tools/phase1-flag-check.ts` (new)
 - `docs/v2/PHASE_1_REVIEW.md` (this file)
 Nothing committed or pushed. Scratch builds, worktrees and logs lived under the session scratchpad; the two temporary git worktrees were removed.
+
+## Controlled paired performance result (lead run, 2026-12-18, quiet machine)
+Harness `tools/phase1-perf2.ts`; baseline = commit 7b17aa5 build, seam = HEAD build; 10 interleaved rounds × 300 frames after 90 warm-up; CPUs 2,3 pinned; load 0.08 at start (raw `generated/phase1-seam/perf2.json`). Chromium headless, software rendering; 4× is CDP emulation, **not a phone**. `LOAD_MAX=1.5` (a first attempt with the default aborted at load 2.04 against a 2.0 mid-run limit, a self-induced excursion from the pinned browser; no data from it was kept).
+
+| Cell | A (baseline) mean ms | B (seam, flag off) vs A | C (seam, flag on) vs A | A2 vs A (noise floor) |
+|---|---|---|---|---|
+| ironvale-noon 1× | 9.15 | −1.6 % [−6.1, +3.5] | −0.3 % [−4.3, +4.2] | −1.3 % |
+| ironvale-noon 4× | 33.07 | −0.6 % [−3.6, +2.7] | −3.3 % [−8.4, +2.3] | −0.1 % |
+| knuckle-plateau-noon 1× | 8.54 | +0.3 % [−2.5, +3.3] | −1.4 % [−3.6, +0.5] | −1.9 % |
+| knuckle-plateau-noon 4× | 28.37 | **+3.8 % [−2.4, +10.6]** inconclusive | +2.4 % [−4.3, +8.7] inconclusive | +0.3 % |
+
+**Reading:** 14 of 16 rows PASS, 2 INCONCLUSIVE, **0 EXCEED** (no CI lower bound above +5 %). The earlier +6.9 % / +7.2 % were within the noise this harness measures (run-to-run sd 3.5–11 %; A2 vs A spans −1.9…+0.3 %). The one cell that stays inconclusive (Knuckle 4×) is also the noisiest (sd 11 %); its absolute difference is +0.84 ms at 28 ms (flag off), fps 13.9 → 13.6. **Practical significance: none demonstrated; a regression ≤ ~10 % in that one emulated cell is not excluded.** Threshold unchanged (5 %).
+**Disposition (lead, agreeing with the independent reviewer): CONDITIONALLY ACCEPT** the seam: keep default-off, do not revert, do not extend. Close fully only when (a) a human principal signs the phase exit, (b) the Knuckle 4× cell is re-measured on a phone-class device or a longer run, and (c) the `?art=seam` flag is gated once a real provider exists. Not claimed: any physical-device performance.
