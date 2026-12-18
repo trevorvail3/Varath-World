@@ -10,7 +10,7 @@ export function makeStub(id: StyleDef["id"]): StyleDef {
   return {
     id, name: "Stub " + id, tagline: "placeholder", description: ["Placeholder style"], limitations: ["Not a real style"], tile: T, preferredTilePx: 40, palette: Object.values(COL),
     frames: { idle: 2, walk: 4, attack: 3, hurt: 1, death: 4 }, frameMs: { idle: 500, walk: 140, attack: 140, hurt: 300, death: 200 }, waterFrames: 2,
-    terrain: (k, v, c) => { const p = new Px(T, T); p.rect(0, 0, T, T, COL[k]); const r = rng(hash(c.x, c.y, v)); p.speckle(0, 0, T, T, [darken(COL[k], .15), lighten(COL[k], .15)], 10, r); return p.c; },
+    terrain: (k, v, c) => { const p = new Px(T, T); p.rect(0, 0, T, T, COL[k as keyof typeof COL]); const r = rng(hash(c.x, c.y, v)); p.speckle(0, 0, T, T, [darken(COL[k as keyof typeof COL], .15), lighten(COL[k as keyof typeof COL], .15)], 10, r); return p.c; },
     prop: (k: PropKind) => { const s = PROP_SHAPES[k]; return sprite(s.w * T, (s.h + s.up) * T, (p) => { p.rect(2, p.h - T + 2, p.w - 4, p.h - 4 > 0 ? Math.min(p.h - 4, T) : 1, mix("#664422", "#228833", k.startsWith("tree") || k.startsWith("bush") ? 1 : 0)); }); },
     building: (k) => { const s = BUILDING_SHAPES[k]; return sprite(s.w * T, (s.h + s.up) * T, (p) => { p.rect(0, 0, p.w, p.h, "#7a5a3a"); p.rect(0, 0, p.w, s.up * T, "#a33"); p.rect(s.door * T + 3, p.h - 12, 10, 12, "#321"); }); },
     character: (sp: CharSpec, a, f) => sprite(16, 24, (p) => { p.rect(4, 6 + (a === "idle" ? f % 2 : 0), 8, 12, sp.role === "player" ? "#38c" : "#c83"); p.rect(5, 0, 6, 6, "#eca"); p.rect(4, 18, 3, 6 - (a === "walk" ? f % 2 : 0), "#432"); p.rect(9, 18, 3, 6, "#432"); }),

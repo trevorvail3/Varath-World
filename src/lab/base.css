@@ -70,3 +70,13 @@ html,body{margin:0;height:100%;background:#0c0c0e;color:#ddd;font-family:system-
 .lab-chipset{display:flex;flex-wrap:wrap;gap:6px;padding:8px;position:absolute;left:0;right:0;top:0;z-index:7;background:rgba(10,10,12,.85)}
 
 .lab-ui .hud{z-index:1}.lab-ui .panel,.lab-ui .dialog{z-index:2}
+.lab-act{flex-wrap:wrap;max-width:calc(100% - 70px)}
+.lab-scene{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(15,15,18,.78);color:#fff;font:600 13px system-ui;padding:0 8px;max-width:150px}
+.lab-compare,.lab-icons{position:absolute;inset:0;overflow:auto;padding:8px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+.lab-cmpbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;position:sticky;top:0;z-index:3;background:#0c0c0e;padding:4px 0}
+.lab-cell{margin-bottom:14px}.lab-cell h4{margin:4px 0;font:700 13px system-ui;color:#e8c66a}
+.lab-cellbox{position:relative;width:100%;aspect-ratio:1/0.78;background:#000;border:1px solid #2a2a31;display:flex;align-items:center;justify-content:center}
+.lab-cellbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lab-cmpcv{width:100%;height:100%;image-rendering:pixelated;display:block}
+.lab-icons .note{font:12px/1.4 system-ui;color:#aaa;margin:0 0 8px}.lab-icons h4{margin:14px 0 6px;font:700 13px system-ui;color:#e8c66a}
+.lab-icons .row{display:flex;flex-wrap:wrap;gap:8px}.lab-icons .card{display:flex;flex-direction:column;align-items:center;gap:3px;font:10px system-ui;color:#bbb;min-width:56px;padding:6px;background:#17171b;border-radius:6px}

@@ -3,8 +3,8 @@
  * tap-to-move (BFS), a small deterministic combat demo, day/dusk/night banded lighting. Not the production renderer; it exists so
  * styles are compared on identical state.
  */
-import { buildScene, PLAYER_START, W, H, type NpcInst, type EnemyInst } from "./scene.ts";
-import { PROP_SHAPES, BUILDING_SHAPES, type Anim, type CharSpec, type Dir, type StyleDef, type Tod, type TerrainKind, type TerrainCtx } from "./types.ts";
+import { SCENES, type NpcInst, type EnemyInst, type SceneData } from "./scene.ts";
+import { PROP_SHAPES, BUILDING_SHAPES, PROP_FALLBACK, BUILDING_FALLBACK, TERRAIN_FALLBACK, ICON_FALLBACK, DECAL_PROPS, ANIMATED_PROPS, type Anim, type CharSpec, type Dir, type StyleDef, type Tod, type TerrainKindX, type TerrainCtx, type PropKindX, type BuildingKindX, type PropCtx, type AnyIcon, type IconId, type LitSprite } from "./types.ts";
 import { flipH, hash, mk, type Canvas, type Sprite } from "./kit.ts";
 
 interface FloatText { x: number; y: number; t0: number; text: string; col: string }
@@ -15,9 +15,9 @@ const TILE_MS = 210;
 export interface Stats { frameMs: number; drawMs: number; fps: number; atlasSprites: number; atlasMB: number; buildMs: number; tilePx: number; devScale: number; colours: number }
 
 export class LabEngine {
-  readonly scene = buildScene();
-  style!: StyleDef; tod: Tod = "day"; zoom = 1; paused = false;
-  player = { x: PLAYER_START.x, y: PLAYER_START.y, face: "d" as Face, path: [] as { x: number; y: number }[], moveT: 0, hp: 20, max: 20, anim: "idle" as Anim, animT: 0, hurtT: 0, atkT: 0, target: "" as string, atkCool: 0,
+  scene!: SceneData; sceneId = "varath";
+  style!: StyleDef; tod: Tod = "day"; zoom = 1; paused = false; hidePlayer = false; fireflies = true;
+  player = { x: 0, y: 0, face: "d" as Face, path: [] as { x: number; y: number }[], moveT: 0, hp: 20, max: 20, anim: "idle" as Anim, animT: 0, hurtT: 0, atkT: 0, target: "" as string, atkCool: 0,
     spec: { sex: "m", skin: 1, hair: 1, hairStyle: 0, outfit: "civil", weapon: "sword", shield: false, role: "player", accent: 0 } as CharSpec };
   enemies: (EnemyInst & { face: Face; dieT: number; hurtT: number; atkT: number; cool: number; home: { x: number; y: number }; fx: number; fy: number })[] = [];
   texts: FloatText[] = []; sparks: Spark[] = []; log: string[] = [];
@@ -30,12 +30,16 @@ export class LabEngine {
   t0 = performance.now();
 
   constructor(readonly canvas: HTMLCanvasElement, style: StyleDef) {
-    this.g = canvas.getContext("2d")!; this.resetEnemies(); this.setStyle(style);
+    this.g = canvas.getContext("2d")!; this.setScene(this.sceneId); this.setStyle(style);
     canvas.addEventListener("pointerdown", (e) => this.tap(e));
   }
+  setScene(id: string): void { const def = SCENES.find((s) => s.id === id) ?? SCENES[0]!; this.sceneId = def.id; this.scene = def.build(); this.resetEnemies(); this.reset(); }
   resetEnemies(): void { this.enemies = this.scene.enemies.map((e) => ({ ...e, hp: e.max, face: "l" as Face, dieT: 0, hurtT: 0, atkT: 0, cool: 0, home: { x: e.x, y: e.y }, fx: e.x, fy: e.y })); }
-  reset(): void { Object.assign(this.player, { x: PLAYER_START.x, y: PLAYER_START.y, path: [], hp: this.player.max, target: "", anim: "idle", hurtT: 0, atkT: 0 }); this.resetEnemies(); this.texts = []; this.log = []; }
+  reset(): void { Object.assign(this.player, { x: this.scene.start.x, y: this.scene.start.y, path: [], hp: this.player.max, target: "", anim: "idle", hurtT: 0, atkT: 0 }); this.resetEnemies(); this.texts = []; this.log = []; }
   setStyle(s: StyleDef): void { this.style = s; if (!this.cache.has(s.id)) this.cache.set(s.id, new Map()); }
+  /** Drop a style's atlas (measures disposal + regeneration). */
+  dispose(id: string = this.style.id): void { this.cache.delete(id); this.buildMs.delete(id); this.shCache.clear(); if (id === this.style.id) this.cache.set(id, new Map()); }
+  private shCache = new Map<string, Canvas>();
   private store(): Map<string, Canvas | Sprite> { return this.cache.get(this.style.id)!; }
   private timed<T>(key: string, f: () => T): T {
     const m = this.store(); const hit = m.get(key); if (hit) return hit as T; const t = performance.now(); const v = f(); m.set(key, v as Canvas | Sprite);
@@ -43,17 +47,31 @@ export class LabEngine {
   }
 
   // ---------- painters via cache ----------
-  private nb(x: number, y: number): TerrainCtx["nb"] {
-    const T = this.scene.terrain; const k = (dx: number, dy: number): TerrainKind => T[Math.min(H - 1, Math.max(0, y + dy))]![Math.min(W - 1, Math.max(0, x + dx))]!;
+  private nb(x: number, y: number, raw = false): TerrainCtx["nbx"] {
+    const T = this.scene.terrain; const W = this.scene.w, H = this.scene.h; const k = (dx: number, dy: number): TerrainKindX => { const t = T[Math.min(H - 1, Math.max(0, y + dy))]![Math.min(W - 1, Math.max(0, x + dx))]!; return raw ? t : TERRAIN_FALLBACK[t] ?? t; };
     return { n: k(0, -1), ne: k(1, -1), e: k(1, 0), se: k(1, 1), s: k(0, 1), sw: k(-1, 1), w: k(-1, 0), nw: k(-1, -1) };
   }
+  /** Effective terrain kind for this style (extended kinds fall back for non-R styles). */
+  private tk(k: TerrainKindX): TerrainKindX { return this.style.ext ? k : (TERRAIN_FALLBACK[k] ?? k); }
   private terrainTile(x: number, y: number, frame: number): Canvas {
-    const kind = this.scene.terrain[y]![x]!; const nb = this.nb(x, y); const v = hash(x, y) % 4;
+    const kind = this.tk(this.scene.terrain[y]![x]!); const nb = this.nb(x, y, !!this.style.ext); const v = this.style.terrainVariant ? this.style.terrainVariant(kind, x, y) : hash(x, y) % 4;
     const same = Object.values(nb).every((k) => k === kind);
     const key = same ? `t|${kind}|${v}|${kind === "water" ? frame : 0}` : `t|${kind}|${v}|${Object.values(nb).join("")}|${kind === "water" ? frame : 0}`;
-    return this.timed(key, () => this.style.terrain(kind, v, { x, y, nb, frame }));
+    return this.timed(key, () => this.style.terrain(kind, v, { x, y, nb: nb as TerrainCtx["nb"], nbx: nb, frame, scene: this.sceneId }));
   }
-  private propSprite(kind: Parameters<StyleDef["prop"]>[0], v: number, frame: number): Sprite { return this.timed(`p|${kind}|${v}|${frame}`, () => this.style.prop(kind, v, frame)); }
+  private propSprite(kind: PropKindX, v: number, frame: number, ctx?: PropCtx): Sprite {
+    const k: PropKindX = this.style.ext ? kind : (PROP_FALLBACK[kind] ?? kind); const conn = ctx?.conn ?? 0;
+    return this.timed(`p|${k}|${v}|${frame}|${conn}`, () => this.style.prop(k, v, frame, ctx ?? { conn: 0, x: 0, y: 0 }));
+  }
+  private buildingSprite(kind: BuildingKindX): Sprite { const k: BuildingKindX = this.style.ext ? kind : (BUILDING_FALLBACK[kind] ?? kind); return this.timed(`b|${k}`, () => this.style.building(k)) as Sprite; }
+  private litSprite(kind: BuildingKindX): LitSprite | null { if (!this.style.buildingLit) return null; const m = this.store(); const key = `bl|${kind}`; if (m.has(key)) return (m.get(key) as unknown as { lit: LitSprite | null }).lit; const lit = this.style.buildingLit(kind); m.set(key, { lit } as unknown as Canvas); return lit; }
+  /** Cast shadow silhouette for a tall sprite: sheared by time of day, cached per sprite. */
+  private castShadow(key: string, spr: Sprite): Canvas | null {
+    if (this.tod === "night") return null; const kx = this.tod === "dusk" ? 1.15 : 0.5, ky = this.tod === "dusk" ? 0.3 : 0.16; const ck = `${this.style.id}|${key}|${this.tod}`; const hit = this.shCache.get(ck); if (hit) return hit;
+    const src = spr.c, w = src.width, h = src.height; const sg = src.getContext("2d")!.getImageData(0, 0, w, h).data; const ow = w + Math.ceil(h * kx) + 2, oh = Math.ceil(h * ky) + 4; const m = mk(ow, oh); const id = m.g.createImageData(ow, oh);
+    for (let j = 0; j < h; j++) { const hgt = spr.ay - j; if (hgt < 2) continue; for (let i = 0; i < w; i++) { if (sg[(j * w + i) * 4 + 3]! < 128) continue; const dx = i + Math.round(hgt * kx), dy = Math.round(hgt * ky); if (dx < 0 || dx >= ow || dy < 0 || dy >= oh) continue; const o = (dy * ow + dx) * 4; id.data[o] = 22; id.data[o + 1] = 18; id.data[o + 2] = 44; id.data[o + 3] = 255; } }
+    m.g.putImageData(id, 0, 0); this.shCache.set(ck, m.c); return m.c;
+  }
   private char(spec: CharSpec, anim: Anim, frame: number, dir: Face): Sprite {
     const d: Dir = dir === "r" ? "l" : dir; const key = `c|${spec.sex}${spec.skin}${spec.hair}${spec.hairStyle}${spec.outfit}${spec.weapon}${spec.shield ? 1 : 0}${spec.role}${spec.accent}|${anim}|${frame}|${d}`;
     const s = this.timed(key, () => this.style.character(spec, anim, frame, d)) as Sprite;
@@ -65,15 +83,22 @@ export class LabEngine {
   }
   characterSprite(spec: CharSpec, anim: Anim, frame: number, dir: Face): Sprite { return this.char(spec, anim, frame, dir); }
   creatureSprite(kind: "hound" | "golem", anim: Anim, frame: number, dir: Face): Sprite { return this.crea(kind, anim, frame, dir); }
-  iconCanvas(id: Parameters<StyleDef["icon"]>[0]): Canvas { return this.timed(`i|${id}`, () => this.style.icon(id)); }
+  iconCanvas(id: AnyIcon): Canvas { const k = this.style.ext ? id : ((ICON_FALLBACK as Record<string, IconId>)[id] ?? id); return this.timed(`i|${k}`, () => this.style.icon(k)); }
   /** Build every sprite the scene can ask for (measures the cost of a full atlas build). */
   warm(): void {
     const s = this.style; const R = this.scene;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { this.terrainTile(x, y, 0); }
+    const W = R.w, H = R.h; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { this.terrainTile(x, y, 0); }
     if (s.waterFrames > 1) for (let f = 1; f < s.waterFrames; f++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (R.terrain[y]![x] === "water") this.terrainTile(x, y, f);
-    for (const p of R.props) for (let f = 0; f < 2; f++) this.propSprite(p.kind, p.v, f);
-    for (const b of R.buildings) this.timed(`b|${b.kind}`, () => s.building(b.kind));
+    for (const p of R.props) for (let f = 0; f < 2; f++) this.propSprite(p.kind, p.v, f, this.pctx(p));
+    for (const b of R.buildings) { this.buildingSprite(b.kind); this.litSprite(b.kind); }
     for (const a of ["idle", "walk", "attack", "hurt", "death"] as Anim[]) for (let f = 0; f < s.frames[a]; f++) for (const d of ["d", "u", "l", "r"] as Face[]) { this.char(this.player.spec, a, f, d); for (const n of R.npcs) this.char(n.spec, a, f, d); this.char(R.enemies[0]!.spec!, a, f, d); this.crea("hound", a, f, d); this.crea("golem", a, f, d); }
+  }
+
+  /** Neighbour-connection context for fences / walls / gates / bridges. */
+  private pctx(p: { kind: PropKindX; x: number; y: number }): PropCtx {
+    const k = p.kind; if (!(k === "fence" || k === "gate" || k === "wall_ruin" || k === "fence_post" || k === "bridge")) return { conn: 0, x: p.x, y: p.y };
+    const has = (x: number, y: number): boolean => this.scene.props.some((q) => q.x === x && q.y === y && (q.kind === "fence" || q.kind === "gate" || q.kind === "fence_post" || q.kind === k));
+    return { conn: (has(p.x, p.y - 1) ? 1 : 0) | (has(p.x + 1, p.y) ? 2 : 0) | (has(p.x, p.y + 1) ? 4 : 0) | (has(p.x - 1, p.y) ? 8 : 0), x: p.x, y: p.y };
   }
 
   // ---------- input ----------
@@ -88,7 +113,7 @@ export class LabEngine {
     this.player.target = ""; this.walkTo(tx, ty);
   }
   private path(sx: number, sy: number, tx: number, ty: number): { x: number; y: number }[] {
-    const B = this.scene.blocked; if (tx < 0 || ty < 0 || tx >= W || ty >= H) return []; const prev = new Map<number, number>(); const q = [sy * W + sx]; prev.set(q[0]!, -1);
+    const W = this.scene.w, H = this.scene.h; const B = this.scene.blocked; if (tx < 0 || ty < 0 || tx >= W || ty >= H) return []; const prev = new Map<number, number>(); const q = [sy * W + sx]; prev.set(q[0]!, -1);
     const goal = ty * W + tx; const ok = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < W && y < H && !B[y]![x];
     if (!ok(tx, ty)) return [];
     for (let i = 0; i < q.length; i++) { const c = q[i]!; if (c === goal) break; const cx = c % W, cy = Math.floor(c / W); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const nx = cx + dx, ny = cy + dy; const k = ny * W + nx; if (ok(nx, ny) && !prev.has(k)) { prev.set(k, c); q.push(k); } } }
@@ -132,8 +157,8 @@ export class LabEngine {
       if (e.hurtT > 0) e.hurtT -= dt; if (e.atkT > 0) e.atkT -= dt; if (e.cool > 0) e.cool -= dt;
       if (e.dieT) { if (now - e.dieT > 6500) { e.dieT = 0; e.hp = e.max; e.fx = e.home.x; e.fy = e.home.y; } continue; }
       if (p.hp <= 0) continue; const dx = p.x - e.fx, dy = p.y - e.fy, d = Math.hypot(dx, dy);
-      if (d < 5.5 && d > 1.4 && (e.kind !== "golem" || d < 3.5) && e.atkT <= 0) { const sp = (e.kind === "hound" ? 0.0055 : e.kind === "golem" ? 0.0018 : 0.0034) * dt; const nx = e.fx + dx / d * sp, ny = e.fy + dy / d * sp; if (!this.scene.blocked[Math.round(ny)]?.[Math.round(nx)]) { e.fx = nx; e.fy = ny; } e.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : dy > 0 ? "d" : "u"; }
-      else if (d <= 1.4 && e.cool <= 0) { e.atkT = S.frameMs.attack * S.frames.attack; e.cool = 1500; const dmg = 1 + (hash(Math.floor(now / 50), 3) % 3); p.hp = Math.max(0, p.hp - dmg); p.hurtT = 320; p.animT = 0; this.text(p.x, p.y - 1.2, String(dmg), "#ff5d5d", now); this.burst(p.x + 0.5, p.y - 0.4, "#ff5d5d", now); this.say(`${e.name} hits you for ${dmg}.`); if (p.hp <= 0) { this.say("You are defeated."); p.animT = 0; setTimeout(() => { p.hp = p.max; p.x = PLAYER_START.x; p.y = PLAYER_START.y; p.target = ""; p.path = []; }, 2800); } }
+      if (d < (e.aggro || 5.5) && d > 1.4 && (e.kind !== "golem" || d < 3.5) && e.atkT <= 0) { const sp = (e.kind === "hound" ? 0.0055 : e.kind === "golem" ? 0.0018 : 0.0034) * dt; const nx = e.fx + dx / d * sp, ny = e.fy + dy / d * sp; if (!this.scene.blocked[Math.round(ny)]?.[Math.round(nx)]) { e.fx = nx; e.fy = ny; } e.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : dy > 0 ? "d" : "u"; }
+      else if (d <= 1.4 && e.cool <= 0) { e.atkT = S.frameMs.attack * S.frames.attack; e.cool = 1500; const dmg = 1 + (hash(Math.floor(now / 50), 3) % 3); p.hp = Math.max(0, p.hp - dmg); p.hurtT = 320; p.animT = 0; this.text(p.x, p.y - 1.2, String(dmg), "#ff5d5d", now); this.burst(p.x + 0.5, p.y - 0.4, "#ff5d5d", now); this.say(`${e.name} hits you for ${dmg}.`); if (p.hp <= 0) { this.say("You are defeated."); p.animT = 0; setTimeout(() => { p.hp = p.max; p.x = this.scene.start.x; p.y = this.scene.start.y; p.target = ""; p.path = []; }, 2800); } }
     }
     this.texts = this.texts.filter((t) => now - t.t0 < 900); this.sparks = this.sparks.filter((s) => now - s.t0 < s.life);
   }
@@ -153,7 +178,7 @@ export class LabEngine {
     this.draw(now); this.drawAvg += (performance.now() - t0 - this.drawAvg) * 0.05;
   }
   private draw(now: number): void {
-    const g = this.g, S = this.style, sc = this.view.scale, T = S.tile; g.imageSmoothingEnabled = false;
+    const g = this.g, S = this.style, sc = this.view.scale, T = S.tile; g.imageSmoothingEnabled = false; const W = this.scene.w, H = this.scene.h; const ext = !!S.ext;
     const vw = this.view.w / sc, vh = this.view.h / sc; const mapW = W * T, mapH = H * T; const p = this.player;
     let cx = p.x * T + T / 2 - vw / 2, cy = p.y * T + T / 2 - vh / 2 - T * 0.5; cx = mapW <= vw ? (mapW - vw) / 2 : Math.max(0, Math.min(mapW - vw, cx)); cy = mapH <= vh ? (mapH - vh) / 2 : Math.max(0, Math.min(mapH - vh, cy));
     this.cam.x = Math.round(cx); this.cam.y = Math.round(cy);
@@ -164,52 +189,95 @@ export class LabEngine {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) D(this.terrainTile(x, y, wf), x * T, y * T);
     // y-sorted drawables
     type Dr = { y: number; draw: () => void };
-    const list: Dr[] = []; const lights: { x: number; y: number; r: number }[] = [];
+    const list: Dr[] = []; const lights: { x: number; y: number; r: number; col?: string }[] = []; const lit: { c: Canvas; x: number; y: number; ph: number }[] = [];
+    const shadows: { c: Canvas; x: number; y: number }[] = [];
+    const FIRE = "#ff9a40", WINDOW = "#ffd27a", LAMP = "#ffe0a0";
     for (const pr of this.scene.props) {
       const sh = PROP_SHAPES[pr.kind]; const px = pr.x * T; if (px > this.cam.x + vw + 3 * T || (pr.x + sh.w) * T < this.cam.x - 3 * T || (pr.y + sh.h) * T < this.cam.y - 4 * T || pr.y * T > this.cam.y + vh + 4 * T) continue;
-      const decal = !sh.blocks && sh.up === 0 && (pr.kind === "tuft" || pr.kind === "flowers" || pr.kind === "pebbles" || pr.kind === "mushrooms" || pr.kind === "bridge");
-      const fr = (pr.kind.startsWith("tree") || pr.kind === "bush" || pr.kind === "bush_berry" || pr.kind === "flowers" || pr.kind === "tuft" || pr.kind === "reeds" || pr.kind === "banner" || pr.kind === "torch" || pr.kind === "campfire" || pr.kind === "cookfire" || pr.kind === "forge" || pr.kind === "fishing_spot" || pr.kind === "lamp_post") ? (Math.floor(now / 520 + hash(pr.x, pr.y) % 7) % 2) : 0;
-      const spr = this.propSprite(pr.kind, pr.v, fr);
-      if (sh.light) lights.push({ x: (pr.x + sh.light.dx) * T, y: (pr.y + sh.light.dy) * T, r: sh.light.r * T });
-      list.push({ y: decal ? -1 : pr.y + sh.h, draw: () => D(spr.c, px + (sh.w * T) / 2 - spr.ax, (pr.y + sh.h) * T - spr.ay) });
+      const decal = DECAL_PROPS.includes(pr.kind);
+      const fr = ANIMATED_PROPS.includes(pr.kind) ? (Math.floor(now / 520 + hash(pr.x, pr.y) % 7) % 2) : 0;
+      const spr = this.propSprite(pr.kind, pr.v, fr, this.pctx(pr));
+      if (sh.light) lights.push({ x: (pr.x + sh.light.dx) * T, y: (pr.y + sh.light.dy) * T, r: sh.light.r * T, col: pr.kind === "lamp_post" || pr.kind === "hanging_lamp" ? LAMP : FIRE });
+      const dx = px + (sh.w * T) / 2 - spr.ax, dy = (pr.y + sh.h) * T - spr.ay;
+      if (ext && !this.scene.indoor && (sh.up >= 2 && pr.kind !== "banner" && pr.kind !== "lamp_post" && pr.kind !== "hanging_lamp" || pr.kind === "kiln" || pr.kind === "cairn")) { const sc2 = this.castShadow(`p|${pr.kind}|${pr.v}|0|${this.pctx(pr).conn}`, spr); if (sc2) shadows.push({ c: sc2, x: px + (sh.w * T) / 2 - spr.ax, y: (pr.y + sh.h) * T }); }
+      list.push({ y: decal ? -1 : pr.y + sh.h, draw: () => D(spr.c, dx, dy) });
     }
-    for (const b of this.scene.buildings) { const sh = BUILDING_SHAPES[b.kind]; const spr = this.timed(`b|${b.kind}`, () => S.building(b.kind)) as Sprite; if (sh.light) lights.push({ x: (b.x + sh.light.dx) * T, y: (b.y + sh.h - sh.light.dy) * T, r: sh.light.r * T }); lights.push({ x: (b.x + sh.door + 0.5) * T, y: (b.y + sh.h - 0.5) * T, r: 3 * T }); list.push({ y: b.y + sh.h, draw: () => D(spr.c, b.x * T, (b.y + sh.h) * T - spr.ay) }); }
+    for (const b of this.scene.buildings) {
+      const sh = BUILDING_SHAPES[b.kind]; const spr = this.buildingSprite(b.kind); const by = (b.y + sh.h) * T - spr.ay;
+      if (sh.light) lights.push({ x: (b.x + sh.light.dx) * T, y: (b.y + sh.h - sh.light.dy) * T, r: sh.light.r * T, col: FIRE }); lights.push({ x: (b.x + sh.door + 0.5) * T, y: (b.y + sh.h - 0.5) * T, r: 3 * T, col: LAMP });
+      const lt = ext ? this.litSprite(b.kind) : null; if (lt) { lit.push({ c: lt.c, x: b.x * T, y: by, ph: hash(b.x, b.y) % 997 }); for (const l of lt.lights) lights.push({ x: b.x * T + l.x, y: by + l.y, r: l.r, col: WINDOW }); }
+      if (ext && !this.scene.indoor) { const c2 = this.castShadow(`b|${b.kind}`, spr); if (c2) shadows.push({ c: c2, x: b.x * T, y: (b.y + sh.h) * T - 0 }); }
+      list.push({ y: b.y + sh.h, draw: () => D(spr.c, b.x * T, by) });
+    }
     const afr = (a: Anim, t: number): number => Math.floor(t / S.frameMs[a]) % S.frames[a];
     if (this.tod !== "day") lights.push({ x: (p.x + 0.5) * T, y: (p.y + 0.4) * T, r: 3.2 * T * 2 });
     for (const n of this.scene.npcs) { const spr = this.char(n.spec, "idle", afr("idle", now + hash(n.x) % 500), n.dir); list.push({ y: n.y + 1, draw: () => { this.shadow(g, n.x, n.y, sc, T); D(spr.c, (n.x + 0.5) * T - spr.ax, (n.y + 1) * T - spr.ay); } }); }
     for (const e of this.enemies) {
-      const anim: Anim = e.dieT ? "death" : e.hurtT > 0 ? "hurt" : e.atkT > 0 ? "attack" : (Math.hypot(e.fx - p.x, e.fy - p.y) < 5.5 ? "walk" : "idle");
+      const anim: Anim = e.dieT ? "death" : e.hurtT > 0 ? "hurt" : e.atkT > 0 ? "attack" : (Math.hypot(e.fx - p.x, e.fy - p.y) < (e.aggro || 5.5) ? "walk" : "idle");
       const fr = e.dieT ? Math.min(S.frames.death - 1, Math.floor((now - e.dieT) / S.frameMs.death)) : afr(anim, now + hash(e.home.x) % 300);
       const spr = e.kind === "footpad" ? this.char(e.spec!, anim, fr, e.face) : this.crea(e.kind, anim, fr, e.face);
       const fade = e.dieT ? Math.max(0, 1 - Math.max(0, now - e.dieT - 3500) / 2500) : 1;
       list.push({ y: e.fy + 1, draw: () => { if (!e.dieT) this.shadow(g, e.fx, e.fy, sc, T); g.globalAlpha = fade; D(spr.c, (e.fx + 0.5) * T - spr.ax, (e.fy + 1) * T - spr.ay); g.globalAlpha = 1; if (!e.dieT) this.bar(g, e.fx + 0.5, e.fy - (e.kind === "golem" ? 1.5 : 0.6), e.hp / e.max, "#c44", sc, T); } });
     }
+    let ghost: { spr: Canvas; x: number; y: number } | null = null;
     { const fr = p.anim === "death" ? Math.min(S.frames.death - 1, Math.floor(p.animT / S.frameMs.death)) : p.anim === "attack" ? Math.min(S.frames.attack - 1, Math.floor(p.animT / S.frameMs.attack)) : p.anim === "hurt" ? Math.min(S.frames.hurt - 1, Math.floor(p.animT / S.frameMs.hurt)) : afr(p.anim, now);
-      const spr = this.char(p.spec, p.anim, fr, p.face); list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); D(spr.c, Math.round((p.x + 0.5) * T) - spr.ax, Math.round((p.y + 1) * T) - spr.ay); } }); }
+      const spr = this.char(p.spec, p.anim, fr, p.face); const pdx = Math.round((p.x + 0.5) * T) - spr.ax, pdy = Math.round((p.y + 1) * T) - spr.ay; this.pbox = { x: pdx, y: pdy, w: spr.c.width, h: spr.c.height };
+      if (!this.hidePlayer) list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); D(spr.c, pdx, pdy); } });
+      ghost = this.hidePlayer ? null : { spr: spr.c, x: pdx, y: pdy }; }
+    // cast shadows (ground layer, under every sprite)
+    for (const sd of shadows) { g.globalAlpha = this.tod === "dusk" ? 0.3 : 0.26; D(sd.c, sd.x, sd.y); } g.globalAlpha = 1;
     list.sort((a, b) => a.y - b.y); for (const d of list) d.draw();
+    // occlusion ghost: when something taller stands in front of the player, a faint silhouette stays readable (no outline, no glow)
+    if (ghost && ext) { const gx = ghost.x, gy = ghost.y, gw = ghost.spr.width, gh = ghost.spr.height; let front = false; for (const pr of this.scene.props) { const sh = PROP_SHAPES[pr.kind]; if (!sh.blocks || sh.up < 1 || pr.y + sh.h <= p.y + 1) continue; const rx = pr.x * T, rw = sh.w * T, top = (pr.y + sh.h - sh.h - sh.up) * T, bot = (pr.y + sh.h) * T; if (gx + gw > rx && gx < rx + rw && gy + gh > top && gy < bot) { front = true; break; } }
+      if (!front) for (const b of this.scene.buildings) { const sh = BUILDING_SHAPES[b.kind]; if (b.y + sh.h <= p.y + 1) continue; if (gx + gw > b.x * T && gx < (b.x + sh.w) * T && gy + gh > (b.y - sh.up) * T && gy < (b.y + sh.h) * T) { front = true; break; } }
+      if (front) { g.globalAlpha = 0.42; D(ghost.spr, ghost.x, ghost.y); g.globalAlpha = 1; } }
     // sparks + chimney smoke / fire embers (tiny squares)
     for (const s of this.sparks) { const a = (now - s.t0); g.fillStyle = s.col; const x = (s.x + s.vx * a) * T, y = (s.y + s.vy * a + 0.000006 * a * a) * T; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
     for (const l of lights) { if (hash(Math.round(l.x), Math.round(l.y)) % 3 === 0) continue; const k = (now / 300 + l.x) % 3; const x = l.x + Math.sin(now / 700 + l.x) * 2, y = l.y - k * 6; g.fillStyle = "rgba(220,200,170,0.55)"; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
     // lighting
     this.light(g, now, lights, sc);
+    // lit windows (above the night multiply so panes stay warm; dusk partial)
+    if (lit.length && this.tod !== "day") { const k = this.tod === "dusk" ? 0.7 : 1; for (const l of lit) { g.globalAlpha = k * (0.9 + 0.1 * Math.sin(now / 900 + l.ph)); D(l.c, l.x, l.y); } g.globalAlpha = 1; }
+    if (ext) this.motes(g, now, sc, T);
     // floating text
     for (const t of this.texts) { const a = (now - t.t0) / 900; g.globalAlpha = 1 - a * a; const px = Math.round((t.x * T - this.cam.x) * sc), py = Math.round((t.y * T - this.cam.y - a * 14) * sc); g.font = `bold ${Math.max(10, S.fx.px) * Math.max(1, sc / 2)}px ${S.fx.font}`; g.textAlign = "center"; g.lineWidth = Math.max(2, sc); g.strokeStyle = "#000"; g.strokeText(t.text, px, py); g.fillStyle = t.col; g.fillText(t.text, px, py); g.globalAlpha = 1; }
     // player hp bar above head only when hurt
     if (p.hp < p.max) this.bar(g, p.x + 0.5, p.y - 1.0, p.hp / p.max, "#5c5", sc, T);
   }
+  /** Sparse ambient life: fireflies on summer nights near water/moss, dust motes in ruins and indoors. Deterministic, ~14 squares. */
+  private motes(g: CanvasRenderingContext2D, now: number, sc: number, T: number): void {
+    if (!this.fireflies) return; const W = this.scene.w, H = this.scene.h; const night = this.tod === "night" || (this.tod === "dusk" && !this.scene.indoor);
+    for (let i = 0; i < 16; i++) {
+      const bx = (hash(i, 11) % (W * T)), by = (hash(i, 17) % (H * T)); const wx = bx + Math.sin(now / (1800 + i * 90) + i) * 14, wy = by + Math.cos(now / (2300 + i * 70) + i * 2) * 8;
+      if (wx < this.cam.x - 8 || wy < this.cam.y - 8 || wx > this.cam.x + this.view.w / sc + 8 || wy > this.cam.y + this.view.h / sc + 8) continue;
+      const tx = Math.floor(wx / T), ty = Math.floor(wy / T); const t = this.scene.terrain[ty]?.[tx]; if (!t) continue;
+      if (this.scene.indoor) { if (this.tod === "night" || i % 2) continue; g.fillStyle = "rgba(255,232,190,0.35)"; }
+      else if (night && (t === "moss" || t === "forest" || t === "grass") && this.nearWater(tx, ty)) { const bl = 0.35 + 0.65 * Math.max(0, Math.sin(now / 420 + i * 3)); g.fillStyle = `rgba(214,255,140,${(0.8 * bl).toFixed(2)})`; }
+      else continue;
+      g.fillRect(Math.round((wx - this.cam.x) * sc), Math.round((wy - this.cam.y) * sc), sc, sc);
+    }
+  }
+  private nearWater(x: number, y: number): boolean { for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (this.scene.terrain[y + j]?.[x + i] === "water") return true; return false; }
+  pbox = { x: 0, y: 0, w: 0, h: 0 };
+  /** Screen-space (device px) bounding box of the player sprite, for the visibility audit. */
+  playerScreenBox(): { x: number; y: number; w: number; h: number } { const sc = this.view.scale; return { x: Math.round((this.pbox.x - this.cam.x) * sc), y: Math.round((this.pbox.y - this.cam.y) * sc), w: this.pbox.w * sc, h: this.pbox.h * sc }; }
   private shadow(g: CanvasRenderingContext2D, x: number, y: number, sc: number, T: number): void {
     g.fillStyle = "rgba(0,0,0,0.24)"; const cx = Math.round(((x + 0.5) * T - this.cam.x) * sc), cy = Math.round(((y + 0.96) * T - this.cam.y) * sc); const rw = Math.round(T * 0.34 * sc), rows = Math.max(2, Math.round(T * 0.1));
     for (let r = -rows; r <= rows; r++) { const hw = Math.round(rw * Math.sqrt(1 - (r * r) / ((rows + 0.5) * (rows + 0.5)))); g.fillRect(cx - hw, cy + r * sc, hw * 2, sc); }
   }
   private bar(g: CanvasRenderingContext2D, x: number, y: number, f: number, col: string, sc: number, T: number): void { const w = Math.round(T * 0.9 * sc), h = Math.max(2, Math.round(sc * 1.5)); const px = Math.round((x * T - this.cam.x) * sc - w / 2), py = Math.round((y * T - this.cam.y) * sc); g.fillStyle = "#000"; g.fillRect(px - 1, py - 1, w + 2, h + 2); g.fillStyle = "#3a1414"; g.fillRect(px, py, w, h); g.fillStyle = col; g.fillRect(px, py, Math.round(w * Math.max(0, f)), h); }
-  private light(g: CanvasRenderingContext2D, now: number, lights: { x: number; y: number; r: number }[], sc: number): void {
-    const L = this.style.light, a = L.ambient[this.tod]; if (a.alpha <= 0) return;
+  private light(g: CanvasRenderingContext2D, now: number, lights: { x: number; y: number; r: number; col?: string }[], sc: number): void {
+    const L = this.style.light; const a = (this.scene.indoor && L.indoor ? L.indoor : L.ambient)[this.tod]; if (a.alpha <= 0) return;
     const w = Math.ceil(this.view.w / sc), h = Math.ceil(this.view.h / sc); const m = mk(w, h); const lg = m.g; lg.fillStyle = a.color; lg.globalAlpha = 1; lg.fillRect(0, 0, w, h);
-    // point lights punch bands into the ambient layer
-    const disc = (cx: number, cy: number, r: number): void => { const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); lg.fillRect(cx - hw, cy + dy, 2 * hw, 1); } };
-    if (L.bands > 0) for (const l of lights) { const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; lg.globalCompositeOperation = "destination-out"; for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * fl * (L.bands - i)) / L.bands); lg.globalAlpha = 1 / L.bands + 0.15; disc(cx, cy, r); } lg.globalAlpha = 1; lg.globalCompositeOperation = "source-over"; }
+    const discOn = (q: CanvasRenderingContext2D, cx: number, cy: number, r: number): void => { const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); q.fillRect(cx - hw, cy + dy, 2 * hw, 1); } };
+    const cull = (l: { x: number; y: number; r: number }): boolean => l.x + l.r < this.cam.x || l.y + l.r < this.cam.y || l.x - l.r > this.cam.x + w || l.y - l.r > this.cam.y + h;
+    if (L.bands > 0) for (const l of lights) { if (cull(l)) continue; const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; lg.globalCompositeOperation = "destination-out"; for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * fl * (L.bands - i)) / L.bands); lg.globalAlpha = 1 / L.bands + 0.15; discOn(lg, cx, cy, r); } lg.globalAlpha = 1; lg.globalCompositeOperation = "source-over"; }
     g.save(); g.globalAlpha = a.alpha; g.globalCompositeOperation = "multiply"; g.drawImage(m.c, 0, 0, w * sc, h * sc); g.restore();
-    if (L.bands > 0 && this.tod !== "day") { const gl = mk(w, h); const q = gl.g; q.fillStyle = L.glow; for (const l of lights) { const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * (L.bands - i)) / L.bands * 0.7); const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); q.fillRect(cx - hw, cy + dy, 2 * hw, 1); } } } g.save(); g.globalAlpha = 0.16; g.globalCompositeOperation = "lighter"; g.drawImage(gl.c, 0, 0, w * sc, h * sc); g.restore(); }
+    if (L.bands > 0 && this.tod !== "day") {
+      const gl = mk(w, h); const q = gl.g;
+      for (const l of lights) { if (cull(l)) continue; q.fillStyle = l.col ?? L.glow; const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * (L.bands - i)) / L.bands * 0.7); q.globalAlpha = 0.5 + 0.5 * (i / L.bands); discOn(q, cx, cy, r); } }
+      g.save(); g.globalAlpha = this.style.ext ? 0.2 : 0.16; g.globalCompositeOperation = "lighter"; g.drawImage(gl.c, 0, 0, w * sc, h * sc); g.restore();
+    }
   }
   stats(): Stats {
     const m = this.store(); let bytes = 0, n = 0; const cols = new Set<string>(); for (const v of m.values()) { const c = (v as Sprite).c ?? (v as Canvas); bytes += c.width * c.height * 4; n++; }
