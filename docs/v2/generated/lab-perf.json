@@ -1,0 +1,76 @@
+{
+ "results": [
+  {
+   "mode": "desktop",
+   "style": "a",
+   "bench": "301 frames, draw cost mean 1.12 ms, p95 1.50 ms, max 5.7 ms (1280×710 CSS px)",
+   "table": "Native tile16pxInteger scalex3 device px (≈48 CSS px per tile)Full atlas build222 ms, 1432 sprites, 3.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 1.0 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "b",
+   "bench": "301 frames, draw cost mean 2.48 ms, p95 3.10 ms, max 6.6 ms (1280×710 CSS px)",
+   "table": "Native tile16pxInteger scalex3 device px (≈48 CSS px per tile)Full atlas build187 ms, 1360 sprites, 2.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 2.4 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "c",
+   "bench": "301 frames, draw cost mean 1.01 ms, p95 1.20 ms, max 4.3 ms (1280×710 CSS px)",
+   "table": "Native tile24pxInteger scalex2 device px (≈48 CSS px per tile)Full atlas build195 ms, 1324 sprites, 7.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.9 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "d",
+   "bench": "301 frames, draw cost mean 1.01 ms, p95 1.30 ms, max 4.7 ms (1280×710 CSS px)",
+   "table": "Native tile24pxInteger scalex2 device px (≈48 CSS px per tile)Full atlas build399 ms, 1468 sprites, 8.6 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 1.1 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "e",
+   "bench": "301 frames, draw cost mean 0.78 ms, p95 1.00 ms, max 4.5 ms (1280×710 CSS px)",
+   "table": "Native tile32pxInteger scalex2 device px (≈64 CSS px per tile)Full atlas build712 ms, 1356 sprites, 12.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.7 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated",
+   "style": "a",
+   "bench": "301 frames, draw cost mean 0.60 ms, p95 0.70 ms, max 6.6 ms (390×754 CSS px)",
+   "table": "Native tile16pxInteger scalex8 device px (≈43 CSS px per tile)Full atlas build192 ms, 1432 sprites, 3.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.6 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated",
+   "style": "b",
+   "bench": "301 frames, draw cost mean 1.40 ms, p95 1.80 ms, max 7.9 ms (390×754 CSS px)",
+   "table": "Native tile16pxInteger scalex8 device px (≈43 CSS px per tile)Full atlas build206 ms, 1360 sprites, 2.9 MB canvas memoryFrame (this device, live)16.6 ms/frame, draw 1.4 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated",
+   "style": "c",
+   "bench": "301 frames, draw cost mean 0.55 ms, p95 0.70 ms, max 6.1 ms (390×754 CSS px)",
+   "table": "Native tile24pxInteger scalex6 device px (≈48 CSS px per tile)Full atlas build211 ms, 1324 sprites, 7.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.5 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated",
+   "style": "d",
+   "bench": "301 frames, draw cost mean 0.64 ms, p95 0.80 ms, max 6.2 ms (390×754 CSS px)",
+   "table": "Native tile24pxInteger scalex5 device px (≈40 CSS px per tile)Full atlas build428 ms, 1468 sprites, 8.6 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.6 ms",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated",
+   "style": "e",
+   "bench": "301 frames, draw cost mean 0.35 ms, p95 0.50 ms, max 5.3 ms (390×754 CSS px)",
+   "table": "Native tile32pxInteger scalex6 device px (≈64 CSS px per tile)Full atlas build650 ms, 1356 sprites, 12.9 MB canvas memoryFrame (this device, live)16.7 ms/frame, draw 0.3 ms",
+   "heapMB": 0
+  }
+ ],
+ "allJsKB": 2047,
+ "allJsGzipKB": 626
+}

@@ -175,6 +175,7 @@ export class LabEngine {
     }
     for (const b of this.scene.buildings) { const sh = BUILDING_SHAPES[b.kind]; const spr = this.timed(`b|${b.kind}`, () => S.building(b.kind)) as Sprite; if (sh.light) lights.push({ x: (b.x + sh.light.dx) * T, y: (b.y + sh.h - sh.light.dy) * T, r: sh.light.r * T }); lights.push({ x: (b.x + sh.door + 0.5) * T, y: (b.y + sh.h - 0.5) * T, r: 3 * T }); list.push({ y: b.y + sh.h, draw: () => D(spr.c, b.x * T, (b.y + sh.h) * T - spr.ay) }); }
     const afr = (a: Anim, t: number): number => Math.floor(t / S.frameMs[a]) % S.frames[a];
+    if (this.tod !== "day") lights.push({ x: (p.x + 0.5) * T, y: (p.y + 0.4) * T, r: 3.2 * T * 2 });
     for (const n of this.scene.npcs) { const spr = this.char(n.spec, "idle", afr("idle", now + hash(n.x) % 500), n.dir); list.push({ y: n.y + 1, draw: () => { this.shadow(g, n.x, n.y, sc, T); D(spr.c, (n.x + 0.5) * T - spr.ax, (n.y + 1) * T - spr.ay); } }); }
     for (const e of this.enemies) {
       const anim: Anim = e.dieT ? "death" : e.hurtT > 0 ? "hurt" : e.atkT > 0 ? "attack" : (Math.hypot(e.fx - p.x, e.fy - p.y) < 5.5 ? "walk" : "idle");
@@ -183,7 +184,7 @@ export class LabEngine {
       const fade = e.dieT ? Math.max(0, 1 - Math.max(0, now - e.dieT - 3500) / 2500) : 1;
       list.push({ y: e.fy + 1, draw: () => { if (!e.dieT) this.shadow(g, e.fx, e.fy, sc, T); g.globalAlpha = fade; D(spr.c, (e.fx + 0.5) * T - spr.ax, (e.fy + 1) * T - spr.ay); g.globalAlpha = 1; if (!e.dieT) this.bar(g, e.fx + 0.5, e.fy - (e.kind === "golem" ? 1.5 : 0.6), e.hp / e.max, "#c44", sc, T); } });
     }
-    { const fr = p.anim === "death" ? Math.min(S.frames.death - 1, Math.floor(p.animT / S.frameMs.death)) : p.anim === "attack" ? Math.min(S.frames.attack - 1, Math.floor(p.animT / S.frameMs.attack)) : p.anim === "hurt" ? 0 : afr(p.anim, now);
+    { const fr = p.anim === "death" ? Math.min(S.frames.death - 1, Math.floor(p.animT / S.frameMs.death)) : p.anim === "attack" ? Math.min(S.frames.attack - 1, Math.floor(p.animT / S.frameMs.attack)) : p.anim === "hurt" ? Math.min(S.frames.hurt - 1, Math.floor(p.animT / S.frameMs.hurt)) : afr(p.anim, now);
       const spr = this.char(p.spec, p.anim, fr, p.face); list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); D(spr.c, Math.round((p.x + 0.5) * T) - spr.ax, Math.round((p.y + 1) * T) - spr.ay); } }); }
     list.sort((a, b) => a.y - b.y); for (const d of list) d.draw();
     // sparks + chimney smoke / fire embers (tiny squares)
@@ -196,15 +197,19 @@ export class LabEngine {
     // player hp bar above head only when hurt
     if (p.hp < p.max) this.bar(g, p.x + 0.5, p.y - 1.0, p.hp / p.max, "#5c5", sc, T);
   }
-  private shadow(g: CanvasRenderingContext2D, x: number, y: number, sc: number, T: number): void { g.fillStyle = "rgba(0,0,0,0.28)"; const w = Math.round(T * 0.7 * sc), h = Math.round(T * 0.22 * sc); g.fillRect(Math.round(((x + 0.5) * T - this.cam.x) * sc - w / 2), Math.round(((y + 0.92) * T - this.cam.y) * sc), w, h); }
+  private shadow(g: CanvasRenderingContext2D, x: number, y: number, sc: number, T: number): void {
+    g.fillStyle = "rgba(0,0,0,0.24)"; const cx = Math.round(((x + 0.5) * T - this.cam.x) * sc), cy = Math.round(((y + 0.96) * T - this.cam.y) * sc); const rw = Math.round(T * 0.34 * sc), rows = Math.max(2, Math.round(T * 0.1));
+    for (let r = -rows; r <= rows; r++) { const hw = Math.round(rw * Math.sqrt(1 - (r * r) / ((rows + 0.5) * (rows + 0.5)))); g.fillRect(cx - hw, cy + r * sc, hw * 2, sc); }
+  }
   private bar(g: CanvasRenderingContext2D, x: number, y: number, f: number, col: string, sc: number, T: number): void { const w = Math.round(T * 0.9 * sc), h = Math.max(2, Math.round(sc * 1.5)); const px = Math.round((x * T - this.cam.x) * sc - w / 2), py = Math.round((y * T - this.cam.y) * sc); g.fillStyle = "#000"; g.fillRect(px - 1, py - 1, w + 2, h + 2); g.fillStyle = "#3a1414"; g.fillRect(px, py, w, h); g.fillStyle = col; g.fillRect(px, py, Math.round(w * Math.max(0, f)), h); }
   private light(g: CanvasRenderingContext2D, now: number, lights: { x: number; y: number; r: number }[], sc: number): void {
     const L = this.style.light, a = L.ambient[this.tod]; if (a.alpha <= 0) return;
     const w = Math.ceil(this.view.w / sc), h = Math.ceil(this.view.h / sc); const m = mk(w, h); const lg = m.g; lg.fillStyle = a.color; lg.globalAlpha = 1; lg.fillRect(0, 0, w, h);
     // point lights punch bands into the ambient layer
-    if (L.bands > 0) for (const l of lights) { const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * fl * (L.bands - i)) / L.bands); lg.globalCompositeOperation = "destination-out"; lg.globalAlpha = 1 / L.bands + 0.15; lg.beginPath(); lg.rect(cx - r, cy - Math.round(r * 0.8), 2 * r, Math.round(r * 1.6)); /* diamond-ish hard band */ lg.fill(); lg.globalAlpha = 1; } lg.globalCompositeOperation = "source-over"; }
+    const disc = (cx: number, cy: number, r: number): void => { const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); lg.fillRect(cx - hw, cy + dy, 2 * hw, 1); } };
+    if (L.bands > 0) for (const l of lights) { const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; lg.globalCompositeOperation = "destination-out"; for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * fl * (L.bands - i)) / L.bands); lg.globalAlpha = 1 / L.bands + 0.15; disc(cx, cy, r); } lg.globalAlpha = 1; lg.globalCompositeOperation = "source-over"; }
     g.save(); g.globalAlpha = a.alpha; g.globalCompositeOperation = "multiply"; g.drawImage(m.c, 0, 0, w * sc, h * sc); g.restore();
-    if (L.bands > 0 && this.tod !== "day") { g.save(); g.globalAlpha = 0.16; g.globalCompositeOperation = "lighter"; g.fillStyle = L.glow; for (const l of lights) { const cx = (l.x - this.cam.x) * sc, cy = (l.y - this.cam.y) * sc; for (let i = 0; i < L.bands; i++) { const r = (l.r * (L.bands - i)) / L.bands * 0.55 * sc; g.fillRect(Math.round(cx - r), Math.round(cy - r * 0.8), Math.round(2 * r), Math.round(1.6 * r)); } } g.restore(); }
+    if (L.bands > 0 && this.tod !== "day") { const gl = mk(w, h); const q = gl.g; q.fillStyle = L.glow; for (const l of lights) { const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * (L.bands - i)) / L.bands * 0.7); const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); q.fillRect(cx - hw, cy + dy, 2 * hw, 1); } } } g.save(); g.globalAlpha = 0.16; g.globalCompositeOperation = "lighter"; g.drawImage(gl.c, 0, 0, w * sc, h * sc); g.restore(); }
   }
   stats(): Stats {
     const m = this.store(); let bytes = 0, n = 0; const cols = new Set<string>(); for (const v of m.values()) { const c = (v as Sprite).c ?? (v as Canvas); bytes += c.width * c.height * 4; n++; }

@@ -38,7 +38,7 @@ function view(): void {
   if (tab === "chars") return chars(s); if (tab === "info") return info(s); return world(s);
 }
 
-function toast(msg: string): void { const t = el("div", "lab-toast"); const i = el("div", "toast", msg); t.append(i); stage.append(t); setTimeout(() => t.remove(), 2200); }
+function toast(msg: string): void { const t = el("div", "lab-toast"); const w = el("div", "lab-ui"); w.dataset["style"] = styleId; w.style.cssText = "position:static;inset:auto;pointer-events:none"; w.style.fontFamily = STYLES.find((x) => x.id === styleId)?.ui.fontStack ?? ""; w.append(el("div", "toast", msg)); t.append(w); stage.append(t); setTimeout(() => t.remove(), 2200); }
 
 function world(s: typeof STYLES[number]): void {
   const e = eng!; const cv = e.canvas; cv.className = "world"; stage.append(cv);
@@ -71,7 +71,7 @@ function chars(s: typeof STYLES[number]): void {
   const e = eng!; const wrap = el("div", "lab-chars"); stage.append(wrap); let anim: Anim = "idle"; let dir: "d" | "u" | "l" | "r" = "d";
   const bar = el("div", "row"); for (const a of ["idle", "walk", "attack", "hurt", "death"] as Anim[]) { const b = el("button", "lab-chip" + (a === anim ? " on" : ""), a); b.onclick = () => { anim = a; draw(); }; bar.append(b); } for (const d of ["d", "u", "l", "r"] as const) { const b = el("button", "lab-chip", "face " + d); b.onclick = () => { dir = d; draw(); }; bar.append(b); } wrap.append(bar);
   const stageEl = el("div"); wrap.append(stageEl); const cards: { c: HTMLCanvasElement; get: () => { c: HTMLCanvasElement } }[] = [];
-  const sc = Math.max(2, Math.min(6, Math.floor(300 / (s.tile * 1.6)))); const row = (title: string): HTMLElement => { stageEl.append(el("h4", "", title)); const r = el("div", "row"); stageEl.append(r); return r; };
+  const row = (title: string): HTMLElement => { stageEl.append(el("h4", "", title)); const r = el("div", "row"); stageEl.append(r); return r; };
   const add = (r: HTMLElement, label: string, get: () => { c: HTMLCanvasElement }): void => { const c = el("div", "card"); const cv = document.createElement("canvas"); c.append(cv, document.createTextNode(label)); r.append(c); cards.push({ c: cv, get }); };
   const P = (o: Partial<CharSpec>): CharSpec => ({ sex: "m", skin: 1, hair: 1, hairStyle: 0, outfit: "civil", weapon: "none", shield: false, role: "player", accent: 0, ...o });
   const r1 = row("Player — male / female, civil · light · heavy · robe");
@@ -81,17 +81,18 @@ function chars(s: typeof STYLES[number]): void {
   const r4 = row("Enemies"); add(r4, "Footpad (human)", () => e.characterSprite(e.scene.enemies[0]!.spec!, anim, frameOf(anim), dir)); add(r4, "Moor Hound (animal)", () => e.creatureSprite("hound", anim, frameOf(anim), dir)); add(r4, "Stone Golem (creature)", () => e.creatureSprite("golem", anim, frameOf(anim), dir));
   const frameOf = (a: Anim): number => Math.floor(performance.now() / s.frameMs[a]) % s.frames[a];
   const draw = (): void => { for (const k of bar.children) k.classList.toggle("on", k.textContent === anim || k.textContent === "face " + dir); };
-  const loop = (): void => { for (const c of cards) { const sp = c.get().c; const w = sp.width * sc, h = sp.height * sc; if (c.c.width !== w) { c.c.width = w; c.c.height = h; } const g = c.c.getContext("2d")!; g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.drawImage(sp, 0, 0, w, h); } raf = requestAnimationFrame(loop); }; draw(); loop();
+  const loop = (): void => { for (const c of cards) { const sp = c.get().c; const k = Math.max(1, Math.min(6, Math.floor(150 / sp.height))); const w = sp.width * k, h = sp.height * k; if (c.c.width !== w) { c.c.width = w; c.c.height = h; } const g = c.c.getContext("2d")!; g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.drawImage(sp, 0, 0, w, h); } raf = requestAnimationFrame(loop); }; draw(); loop();
 }
 
 function info(s: typeof STYLES[number]): void {
+  let benchTxt = "";
   const e = eng!; const w = el("div", "lab-info"); stage.append(w);
   const t0 = performance.now(); e.warm(); const warm = performance.now() - t0;
   const render = (): void => {
-    const st = e.stats(); w.innerHTML = `<h2>${s.id.toUpperCase()} · ${s.name}</h2><p><i>${s.tagline}</i></p>${s.description.map((d) => `<p>${d}</p>`).join("")}<h3>Palette (${s.palette.length} declared)</h3><p>${s.palette.map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</p>
+    e.resize(stage.getBoundingClientRect().width, stage.getBoundingClientRect().height); const st = e.stats(); w.innerHTML = `<h2>${s.id.toUpperCase()} · ${s.name}</h2><p><i>${s.tagline}</i></p>${s.description.map((d) => `<p>${d}</p>`).join("")}<h3>Palette (${s.palette.length} declared)</h3><p>${s.palette.map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</p>
     <h3>Technical</h3><table><tr><th>Native tile</th><td>${s.tile}px</td></tr><tr><th>Integer scale</th><td>x${st.devScale} device px (≈${st.tilePx.toFixed(0)} CSS px per tile)</td></tr><tr><th>Full atlas build</th><td>${warm.toFixed(0)} ms, ${st.atlasSprites} sprites, ${st.atlasMB.toFixed(1)} MB canvas memory</td></tr><tr><th>Frame (this device, live)</th><td>${st.frameMs.toFixed(1)} ms/frame, draw ${st.drawMs.toFixed(1)} ms</td></tr></table>
-    <p><button class="lab-chip" id="bench">Run 5 s benchmark</button> <span id="benchout"></span></p><h3>Known prototype limitations</h3><ul>${s.limitations.map((d) => `<li>${d}</li>`).join("")}</ul><p style="opacity:.6">Lab build ${LAB_VERSION}. Numbers from a phone are device measurements; numbers from a desktop are not phone numbers.</p>`;
-    (w.querySelector("#bench") as HTMLElement).onclick = () => { const out = w.querySelector("#benchout") as HTMLElement; out.textContent = "running…"; bench(e).then((r) => { out.textContent = r; }); };
+    <p><button class="lab-chip" id="bench">Run 5 s benchmark</button> <span id="benchout">${benchTxt}</span></p><h3>Known prototype limitations</h3><ul>${s.limitations.map((d) => `<li>${d}</li>`).join("")}</ul><p style="opacity:.6">Lab build ${LAB_VERSION}. Numbers from a phone are device measurements; numbers from a desktop are not phone numbers.</p>`;
+    (w.querySelector("#bench") as HTMLElement).onclick = () => { const out = w.querySelector("#benchout") as HTMLElement; out.textContent = "running…"; benchTxt = "running…"; bench(e).then((r) => { benchTxt = r; out.textContent = r; }); };
   };
   render(); raf = window.setInterval(render, 4000) as unknown as number;
 }
