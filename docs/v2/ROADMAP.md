@@ -39,6 +39,10 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 - **Acceptance:** each remaining item has an evidence entry in `00-baseline-audit.md` (or a successor audit file). R4, R5, R6, R7, R10, R11, R14, R15, R16.
 - **Risk:** low. **Effort:** ~6–8 sessions. **Rollback:** none needed (read-only plus docs/tools). **Approvals:** none.
 
+### Phase 0.5 — Visual identity reinvention · `prototypes delivered — awaiting owner selection`
+- **Objective:** replace the generic vector look with one deliberately designed identity before the design bible or any content expansion. **Done:** [VISUAL_AUDIT.md](VISUAL_AUDIT.md); five playable styles in `lab.html`; comparison, measurements, recommendation in [PHASE_0_5_VISUAL.md](PHASE_0_5_VISUAL.md). **Remaining:** owner selection -> refinement -> approval -> Visual Design Bible -> conversion plan.
+- **Risk:** medium (art pipeline cost, mobile atlas memory). **Rollback:** the lab is isolated; production untouched. **Approvals:** style selection; any paid asset source (not permitted).
+
 ### Phase 1 — Design bible, canon reconciliation, expansion planning · `not started`
 - **Objective:** one design bible folded into `docs/v2/` (identity, pillars, loops, progression, skills, combat, economy, items, quests, art, UI, audio, accessibility, scope).
 - **Depends on:** Phase 0 inventory. **Deliverables:** `DESIGN_BIBLE.md` with sections indexed, regional expansion plan, lore timeline, shared-canon change list separated from World-only.
