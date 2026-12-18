@@ -13,7 +13,7 @@ This is the one handoff. Roadmap: `ROADMAP.md` plus `CONVERSION_PLAN.md` section
 | Item | Value |
 |---|---|
 | Game repo, working branch | `claude/zealous-maxwell-gmbk4y` (planning/doc commits; HEAD before this handoff `2af6daa`) |
-| Isolated security branch (**private, never pushed to this repo**) | `claude/security-markup-fix-1797625257`, final candidate `a705d93` (frozen for review; rendering correction, regression tests, fail-closed test harness; `fe20ab5` was the commit reviewed by the second model review, the delta after it is not yet independently reviewed). A private recoverable copy and the review package are in the Vault. Do not push it here until the repository is private and previews are protected (a push also triggers a host preview build) |
+| Isolated security branch (**private, never pushed to this repo**) | local branch and tag names, commit ids and the review history are recorded only in the private Vault handoff. The candidate is frozen for review. A private recoverable copy and the review package are in the Vault. Do not push it here until the repository is private and previews are protected (a push also triggers a host preview build) |
 | Vault branch | `claude/zealous-maxwell-gmbk4y` (private notes, runbooks, patch copy) |
 | IVPF | 0 of 23 requirements verified; G14 NOT READY; Varath World not registered; IVPF repo unmodified |
 | Production | not inspected, not changed. No migrations, permission changes, or data changes were made by Claude |
@@ -46,7 +46,7 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 
 ## 8. Exact next objective and task
 **Objective:** actual security remediation, then the remaining IVPF requirements, then the playable vertical slice. The owner's single ordered checklist is private (`OWNER_CHECKLIST_FINAL`).
-**Task 1 (bounded, waits on people):** (a) ChatGPT reviews frozen candidate `a705d93` from the private package; (b) if no blocking issue the candidate is accepted unchanged; if one exists, the exact corrected revision is reviewed; (c) after the repository is private and preview deployments are verified protected, the branch is pushed privately; (d) on the owner's written merge authorization it is merged into the working branch and the checks re-run; (e) deployment needs a separate written authorization. **Do not add refinements to the frozen candidate.** Bridge option C (restrictions on other online surfaces) is prepared and tested in a stand-in only and is not authorised for production.
+**Task 1 (bounded, waits on people):** (a) ChatGPT reviews the frozen candidate from the private package; (b) if no blocking issue the candidate is accepted unchanged; if one exists, the exact corrected revision is reviewed; (c) after the repository is private and preview deployments are verified protected, the branch is pushed privately; (d) on the owner's written merge authorization it is merged into the working branch and the checks re-run; (e) deployment needs a separate written authorization. **Do not add refinements to the frozen candidate.** Temporary restrictions on other online surfaces are prepared and tested in a stand-in only and are not authorised for production (details private).
 **Task 2 (not authorised yet):** DEF-25/26 through the IVPF plan path; DEF-34 and DEF-36 before affected online functionality or the Exchange is restored; DEF-35 after a reproduction. Nothing else before G14.
 
 **Registry:** [TASK_REGISTRY.md](TASK_REGISTRY.md) is the autonomous task list and next-task selector (2026-12-18).
@@ -56,5 +56,5 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 2. Confirm `git branch` in both repos; the isolated branch is local only. Do not rewrite history. Do not touch `/home/user/ivpf`.
 3. Re-run `npx tsc --noEmit` and `npm run build` yourself; never repeat a subagent's claim of a pass.
 4. Never put project refs, keys, emails, exploit detail or owner directives in this repo.
-5. Reviews are private notes `xss/INDEPENDENT_REVIEW.md` (commit `3a1f202`) and `xss/FINAL_REVIEW.md` (commit `fe20ab5`; successor `a705d93` addresses its conditions), both model reviews. Act on Task 1 only on the owner's say-so.
+5. Review notes are private (Vault); both were model reviews. Act on Task 1 only on the owner's say-so.
 6. Never push the security branch to a public repository or create a PR for it.

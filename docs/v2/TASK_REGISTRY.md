@@ -27,7 +27,7 @@ Pick the lowest-numbered row whose status is `ready` and whose dependencies are 
 |---|---|---|---|---|
 | B1 | Independent review of frozen candidate | — | OPEN | partial: 2 model reviews done; external reviewer's review pending (owner relays) |
 | B2 | Correct genuine blocking findings only; review exact new revision | B1 | OPEN | blocked(B1) |
-| B3 | Apply containment / bridge C / S1 in production | B1, backups | GATE:OWNER + GATE:SEC | prepared, tested on stand-in only |
+| B3 | Apply the owner-authorised temporary production restrictions (private runbook) | B1, backups | GATE:OWNER + GATE:SEC | prepared, tested on stand-in only |
 | B4 | Merge candidate to game branch/main | B1, private repo, protected previews | GATE:OWNER | blocked |
 | B5 | DEF-34 / DEF-36 before affected online features return; DEF-35 after reproduction | B4 | GATE:G14 | not started |
 | B6 | Deployment arrangement (private repo → existing host) | B4 | GATE:OWNER | prepared |

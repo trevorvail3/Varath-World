@@ -1,0 +1,8 @@
+# files where the shipped client legitimately carries the public project host
+src/client/supabase.ts
+tools/a11y-audit.ts
+tools/auth-audit-harness.mjs
+tools/cloud-test.ts
+tools/layout-check.ts
+tools/netmeter.ts
+tools/onboarding-smoke.ts
