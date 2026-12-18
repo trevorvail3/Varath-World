@@ -42,6 +42,8 @@ Waived gates are not waived care. Standing safeguards that remain mine to uphold
 
 ## 3. The 21-requirement standard (V2 draft)
 
+> **Superseded 2026-12-18.** The 21 requirements below are superseded by IVPF requirements G1 to G23. The mapping and status of each is in [ivpf/TRACEABILITY.md](ivpf/TRACEABILITY.md). The text below is kept unchanged as the historical Phase 0 standard.
+
 Each requirement has a game-specific acceptance test. A phase is not complete until its applicable requirements have evidence. A requirement judged inapplicable must be justified in the phase's notes.
 
 | # | Requirement | Acceptance test (evidence) |

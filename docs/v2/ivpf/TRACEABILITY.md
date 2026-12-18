@@ -80,3 +80,42 @@ Directive text: `docs/v2/OWNER_DIRECTIVE_2026-12-18C.md`. "Addressed" means a do
 ## 3. Dependency order for what remains (from the track, not invented)
 
 G1 -> G2, G3, G4, G5, G7, G8; G4 -> G6; G4+G9 -> G10; G4+G6 -> G11; G5+G7 -> G12; G13 independent; G1..G13 -> **G14**; G14 -> everything in stages 4 to 6. Because G9 needs G4, G5, G7 and G8, and G10 needs G4 and G9, the critical path to G14 runs through G4 (or its exclusion), G8 (not excludable now) and G7.
+
+## 3. Implementation-readiness classification (2026-12-18; supersedes the status columns above where they differ)
+
+Structural checks (files exist, `standard check` passes, path checks) are **not** verification. **Nothing below is IVPF-verified; 0 of 23 gates are verified; G14 is not ready.** Advisory reviews (ChatGPT, subagents) are not signed principals. 'Blocks' says what the open item stops: **G14** (implementation), **Deployment**, **Release**, **Commercialisation**.
+
+| Req | Title | Evidence now | Autonomous work still open | Authorization or verification still needed | Blocks |
+|---|---|---|---|---|---|
+| G1 | Build and test baseline | evidence/G1_BASELINE_RECORD.md (commit 6dc96a5; 42 commands: 38 pass, 2 timed out in the sandbox, 2 need args) | Investigate the two timeouts (run tools through the guarded harness); freeze at the final commit; record | Principal verification | G14 |
+| G2 | Records match the game | evidence/G2_CONFLICT_LIST.md (3 fixed; 9 open, listed) | Resolve the 9 listed conflicts (README single-player wording, fonts, counts, visual-bible status) | Principal verification | G14 |
+| G3 | Ownership and rights | RIGHTS_AUDIT.md, generated/rights-register.json (draft) | Re-read register; list font/asset conflict (runtime web fonts vs REUSE.md) | **Owner:** trademark search; principal verification | G14 |
+| G4 | Market and comparables | research/G4_MARKET_RESEARCH.md (5 games read live; Tibia reported) | Write 2-3 target player types (ESTIMATE, from G10 persona); merge ChatGPT answer when it arrives; Android/browser rows stay UNKNOWN if unreachable | Principal verification; **ChatGPT answer not yet received** | G14 |
+| G5 | Engine and production practice | evidence/G5_SOURCED_COMPARISON.md (20 rows; 6 UNKNOWN: hosts blocked) | Enter its gaps in the backlog (done in G9 draft); retry UNKNOWN rows via ChatGPT | Principal verification | G14 |
+| G6 | Platform, store, rating rules | research/G6_PLATFORM_RULES_RESEARCH.md (51 rows), research/G6_ACCESSIBILITY_RULES.md (WCAG criteria UNKNOWN: w3.org blocked) | Web/PWA compliance statements; accessibility rows via ChatGPT; store unknowns stay flagged for professional review | Principal verification; professional review for store/legal rows | G14 (web/PWA + accessibility rows); release (store rows) |
+| G7 | Security, privacy, performance audit | research/G7_SECURITY_EVIDENCE_DRAFT.md (audit, tree+history pattern scan, never-ship terms) | Re-run audit at the frozen commit; physical-device gap named | Principal verification; **owner:** Supabase facts for G12/X4 | G14 |
+| G8 | Playtest findings | G8_OWNER_TEST_PACKAGE.md (plan only; first-hour bot assessment is simulated) | None possible without people | **Owner:** five human sessions | G14 |
+| G9 | Evidence-ranked backlog | evidence/G9_BACKLOG.md (31 ranked, 9 unranked for missing evidence) | Revisit ranking after G8 results | Principal verification | G14 |
+| G10 | Pillars and scope | evidence/G10_PILLARS_SCOPE.md (5 pillars, 9 musts, persona ESTIMATE) | Owner-hours sizing needs your weekly hours (Sitting 1) | **Owner:** hours; principal verification | G14 |
+| G11 | Business model and pricing | research/G11_BUSINESS_MODEL_RESEARCH.md, research/G11_HOSTING_TERMS.md; Option A retained (D-058) | Redo break-even with corrected inputs when supplied; plan cells `<owner to fill>` | **Owner:** plan cells; principal verification | G14 |
+| G12 | Technical plan and budgets | evidence/G12_TECHNICAL_PLAN.md (measured main chunk 1.58 MB raw, 458 KB gzip; no load/memory budgets; min hardware UNKNOWN) | Set provisional budgets from measured data; name the hardware gap | **Owner:** Supabase/hosting plan cells; principal verification | G14 |
+| G13 | Requirements mapped to lifecycle | this file | Keep current | Principal verification | G14 |
+| G14 | Master game plan | ROADMAP.md, TASK_REGISTRY.md (acceptance criteria, dependencies), G14_READINESS.md | Final mapping pass once G1-G13 evidence is frozen | Verify after G1-G13; **stage 3 gate accept by owner** | IS the gate |
+| G15 | Build the planned scope | Phase 1 seam only (pre-registration) | The whole build (registry C) | waits for G14 | Implementation (not a gate input) |
+| G16 | Dependency, asset, licence compliance | rights-audit tool; lockfile | Credits file, pinned hashes, automated check (registry) | waits for G14 | Deployment/release |
+| G17 | Accessibility and settings | ACCESSIBILITY_AUDIT.md | Registry C-rows for reduced motion/flash/shake, contrast, screen-reader text | waits for G14 | Release (quality gate during build) |
+| G18 | Store page and marketing | none | none now: no store route (D-057) | waits for G14; consider exclusion by signed revision before roadmap approval | Commercialisation |
+| G19 | Release-candidate proof | none | RC on hardware | **Owner:** physical devices | Release |
+| G20 | Online services reliability | server docs, cloud-test | Auth/sync work C10, C13 | waits for G14; owner security sitting | Deployment of online features |
+| G21 | Release readiness | none | — | waits for G14 | Release |
+| G22 | Go-to-market and community | none | none (no commercial plan, D-058); consider exclusion | waits for G14 | Commercialisation |
+| G23 | Launch gates and review | none | — | **Owner** go/no-go | Release |
+| X1 | Progression architecture package | PROGRESSION_AUDIT.md, PROGRESSION_VALIDATION.md, design-bible | Independent review of the package | Principal verification (roadmap extra) | G14 plan input |
+| X2 | Vertical slice spec and sequencing | VERTICAL_SLICE_VISUAL_SPEC.md, CONVERSION_PLAN.md, registry VS | — | Principal verification | G14 plan input |
+| X3 | Seam disposition (stage 5) | PHASE_1_SEAM.md; independent review pending | Independent reproduction and review | Principal verification | Verify stage |
+| X4 | Exchange containment (stage 4) | private runbooks; stand-in tests | Frozen candidate review | **Owner:** separate written go; independent review | Deployment of online features |
+| X5 | Authentication and accounts (stage 3) | AUTH_ARCHITECTURE.md, AUTH_LOGIN_INVESTIGATION.md | Design is complete; build is registry C10 | Principal verification | G14 plan input; build later |
+| X6 | Animation and living world | design-bible 30-39 | — | Principal verification | G14 plan input |
+| X7 | Rights and repository visibility | RIGHTS_AUDIT.md | Visibility decision documented | **Owner:** privatisation decision | Deployment |
+
+**Reading.** Every G1–G13 item blocks G14, but only G8, G3 (trademark), G10 (hours), G11/G12 (plan cells) and the ChatGPT-dependent rows need you. No requirement has been deferred or relaxed; G18 and G22 are the only candidates for exclusion and only through a signed revision before approval, which I do not propose without your word.

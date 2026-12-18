@@ -1,10 +1,10 @@
 # Varath World V2 — source of truth
 
-**As of 2026-12-14.** This folder is the single authoritative home for V2 planning, governance, decisions and status. If another document disagrees with it, this folder wins, except where a row below says otherwise.
+**As of 2026-12-18** (originally written 2026-12-14). This folder is the single authoritative home for V2 planning, governance, decisions and status. If another document disagrees with it, this folder wins, except where a row below says otherwise.
 
 | Document | Holds | Kind |
 |---|---|---|
-| [GOVERNANCE.md](GOVERNANCE.md) | Operating rules, approval gates, evidence rules, the 21-requirement standard | Rules (new, pending owner ratification) |
+| [GOVERNANCE.md](GOVERNANCE.md) | Operating rules, approval gates, evidence rules, the 21-requirement standard (superseded by IVPF G1 to G23, see [ivpf/TRACEABILITY.md](ivpf/TRACEABILITY.md)) | Rules (ratified by owner decision D-004, 2026-12-14) |
 | [ROADMAP.md](ROADMAP.md) | Phases 0–9, status, traceability from older plans | Plan + status |
 | [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
