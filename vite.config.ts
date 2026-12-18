@@ -12,5 +12,7 @@ export default defineConfig({
   build: {
     target: "es2020",
     outDir: "dist",
+    // The visual lab (Phase 0.5) ships in the same build as a second page at /lab.html; the game's index.html is untouched.
+    rollupOptions: { input: { main: "index.html", lab: "lab.html" } },
   },
 });
