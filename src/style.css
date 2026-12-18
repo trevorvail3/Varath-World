@@ -5226,7 +5226,7 @@ button.inv-slot {
   :root[data-dock="open"] .tutorial-panel { display: none; }
 }
 .tutorial-head-t { white-space: nowrap; }
-.tutorial-panel.compact { width: min(232px, 62vw); }
+.tutorial-panel.compact { width: min(232px, calc(100vw - 148px)); }
 
 /* V2 a11y pass (docs/v2/ACCESSIBILITY_AUDIT.md): WCAG 2.2 SC 2.5.8 wants 24x24 CSS px targets at AA; the audit found
    settings, bank and workstation-tab controls 19-23 px tall. Raise to 28 px everywhere, 36 px on touch screens. */

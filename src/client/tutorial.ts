@@ -85,7 +85,7 @@ const STEPS: Step[] = [
     id: "fight",
     icon: "swords",
     label: "Win a fight",
-    hint: "Tap a moor beast to strike it — and eat food if your Hitpoints run low.",
+    hint: "Tap a Footpad (the outlaws just east of the clearing) to fight — eat cooked fish if your Hitpoints run low; the Cookhouse sells it.",
     done: (s, b) => (s.player.stats?.monstersSlain ?? 0) > b.monstersSlain,
   },
 ];

@@ -33,7 +33,7 @@ Tool: `tools/soak.ts` (7 minutes of scripted play: teleport across six regions, 
 - **No leak signature in 7 minutes.** Heap, DOM nodes and listeners step up when a panel is first opened (lazy UI construction) and then plateau. 7 minutes cannot rule out a slow leak over hours: a 2-hour soak is **outstanding**.
 - **Frame interval of 18-23 ms means ~45-55 fps in this environment**, worse than the 8-12 ms in-game frame cost measured earlier because the soak adds teleports, taps and a software rasteriser with dpr 2 on the phone run. It says the software path is not a 60 fps proof; it says nothing reliable about an iPhone.
 - The 50-67 ms spikes coincide with teleports (new chunks drawn). Plausible but not isolated.
-- Save reliability here is JSON validity and boot after reload only. The reload gold differs between the runs (30 vs 70) because the desktop run's random taps killed or looted differently; I did **not** assert state equality across reload. Core save round-trip equality is covered by `sims/storage.ts` (passes) and `sims/firsthour.ts` (no lossy keys).
+- Save reliability here is JSON validity and boot after reload only. Gold after reload was 30 (phone) and 70 (desktop); I have not explained the 70 (random taps may have looted something) and I did **not** assert state equality across reload. Core save round-trip equality is covered by `sims/storage.ts` (passes) and `sims/firsthour.ts` (no lossy keys).
 - Network during soak: only mocked Supabase calls.
 
 ## Not measured
