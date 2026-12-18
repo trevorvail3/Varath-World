@@ -13,7 +13,7 @@ This is the one handoff. Roadmap: `ROADMAP.md` plus `CONVERSION_PLAN.md` section
 | Item | Value |
 |---|---|
 | Game repo, working branch | `claude/zealous-maxwell-gmbk4y` (planning/doc commits; HEAD before this handoff `2af6daa`) |
-| Isolated security branch (**private, never pushed to this repo**) | `claude/security-markup-fix-1797625257`, final commit `fe20ab5` (rendering correction, regression tests, fail-closed test harness). A private recoverable copy and the review package are in the Vault. Do not push it here until the repository is private and previews are protected (a push also triggers a host preview build) |
+| Isolated security branch (**private, never pushed to this repo**) | `claude/security-markup-fix-1797625257`, final candidate `a705d93` (rendering correction, regression tests, fail-closed test harness; `fe20ab5` was the commit reviewed by the second model review, the delta after it is not yet independently reviewed). A private recoverable copy and the review package are in the Vault. Do not push it here until the repository is private and previews are protected (a push also triggers a host preview build) |
 | Vault branch | `claude/zealous-maxwell-gmbk4y` (private notes, runbooks, patch copy) |
 | IVPF | 0 of 23 requirements verified; G14 NOT READY; Varath World not registered; IVPF repo unmodified |
 | Production | not inspected, not changed. No migrations, permission changes, or data changes were made by Claude |
@@ -45,7 +45,7 @@ Order is `CONVERSION_PLAN.md` section 11: 1 safety and accessibility corrections
 Secure: no unescaped untrusted strings; Exchange either restored under the satisfied trust criteria or absent; session handling per D-038; no production contact from tests. Reliable: no arbitrary logout; saves and ownership preserved; two inconclusive performance cells resolved. Playable: first-hour loop gather, craft, equip, fight `hill_wolf`, earn `apprentice_mark_blade`; zoom 1x/2x/3x; reduced-motion respected; five human sessions logged; phones checked on real devices (outstanding).
 
 ## 8. Exact next implementation task
-**Task 1 (authorised, bounded, waits on people):** (a) the owner gives ChatGPT the private review package (Vault); (b) the owner authorises merge of `fe20ab5` after the final review; (c) merge into the working branch **only after** the repository is private and previews are protected; re-run `npx tsc --noEmit`, `npm run build`, `npx tsx tools/xss-regress.ts`, `tools/escape-regress.ts`, `tools/net-guard-selftest.ts`; (d) do **not** deploy: deployment needs a separate owner authorisation.
+**Task 1 (authorised, bounded, waits on people):** (a) the owner gives ChatGPT the private review package (Vault); (b) the owner authorises merge of the final reviewed commit (`a705d93` unless changed again); (c) merge into the working branch **only after** the repository is private and previews are protected; re-run `npx tsc --noEmit`, `npm run build`, `npx tsx tools/xss-regress.ts`, `tools/escape-regress.ts`, `tools/net-guard-selftest.ts`; (d) do **not** deploy: deployment needs a separate owner authorisation.
 **Task 2 (not authorised yet; first gated item):** DEF-25/26 remediation through the IVPF plan path. Also gated: DEF-34, DEF-35 (follow-ups to the rendering fix), DEF-36 (before the Exchange reopens). Nothing else is started before G14.
 
 ## 9. Fresh-session continuation
@@ -53,5 +53,5 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 2. Confirm `git branch` in both repos; the isolated branch is local only. Do not rewrite history. Do not touch `/home/user/ivpf`.
 3. Re-run `npx tsc --noEmit` and `npm run build` yourself; never repeat a subagent's claim of a pass.
 4. Never put project refs, keys, emails, exploit detail or owner directives in this repo.
-5. Reviews are private notes `xss/INDEPENDENT_REVIEW.md` (commit `3a1f202`) and `xss/FINAL_REVIEW.md` (commit `fe20ab5`), both model reviews. Act on Task 1 only on the owner's say-so.
+5. Reviews are private notes `xss/INDEPENDENT_REVIEW.md` (commit `3a1f202`) and `xss/FINAL_REVIEW.md` (commit `fe20ab5`; successor `a705d93` addresses its conditions), both model reviews. Act on Task 1 only on the owner's say-so.
 6. Never push the security branch to a public repository or create a PR for it.
