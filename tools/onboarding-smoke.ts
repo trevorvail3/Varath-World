@@ -1,5 +1,5 @@
 /**
- * tools/firsthour.ts
+ * tools/onboarding-smoke.ts
  * ------------------
  * The REAL first-run path (sign-in gate, character creator, intro, primer, coach, tutorial)
  * on a phone-sized touch viewport — the path `?test=1` deliberately skips.
@@ -7,7 +7,11 @@
  * touched and nothing leaves the machine. It therefore tests the client's onboarding, not
  * cloud behaviour.
  *
- *   npx tsx tools/firsthour.ts [outDir] [--landscape]
+ * SCOPE: this is an onboarding SMOKE test (does the first-run path reach a playable, unobscured
+ * state?). It is not a progression assessment; that is sims/firsthour.ts plus
+ * docs/v2/FIRST_HOUR_ASSESSMENT.md. (Renamed from firsthour.ts on 2026-12-18 for honesty.)
+ *
+ *   npx tsx tools/onboarding-smoke.ts [outDir] [--landscape]
  */
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -16,7 +20,7 @@ import { chromium } from "playwright";
 const CHROME = process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium";
 const PORT = 4175;
 const BASE = `http://127.0.0.1:${PORT}`;
-const OUT = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "shots/firsthour";
+const OUT = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "shots/onboarding-smoke";
 const LAND = process.argv.includes("--landscape");
 mkdirSync(OUT, { recursive: true });
 

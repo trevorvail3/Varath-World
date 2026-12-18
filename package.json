@@ -46,7 +46,8 @@
     "test:cloud": "npm run build && tsx tools/cloud-test.ts",
     "sim:matrix:kit": "KIT=1 tsx sims/combatMatrix.ts",
     "sim:matrix:dodge": "KIT=1 DODGE=1 tsx sims/combatMatrix.ts",
-    "test:firsthour": "tsx tools/firsthour.ts",
+    "test:onboarding": "tsx tools/onboarding-smoke.ts",
+    "sim:firsthour": "tsx sims/firsthour.ts",
     "test:layout": "npm run build && tsx tools/layout-check.ts dist current shots/layout-current",
     "test:net": "npm run build && tsx tools/netmeter.ts dist current 60"
   },
