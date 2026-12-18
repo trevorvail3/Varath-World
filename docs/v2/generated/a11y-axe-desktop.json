@@ -1,0 +1,759 @@
+{
+ "kind": "desktop",
+ "environment": "headless Chromium 1280x800",
+ "axeVersion": "see axe-core package",
+ "rows": [
+  {
+   "state": "HUD at rest (fresh character)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 8,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 20,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Pack",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 8,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 20,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Skills",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 8,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 41,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Spells",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 9,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 34,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Character",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 25,
+     "sample": "#game"
+    }
+   ],
+   "passes": 27,
+   "checks": {
+    "controls": 22,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Quests",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 7,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 20,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Social",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 8,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 22,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Almanac",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 22,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 26,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Records",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 7,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 27,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dock tab: Settings",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 7,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 42,
+    "under24px": 8,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18",
+     "INPUT 13x16",
+     "INPUT 16x16"
+    ],
+    "unnamedControls": 2,
+    "unnamedSample": [
+     "hud-btn<button:submit>"
+    ],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Dialogue (Aldric quest giver)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 10,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 20,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     ""
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Workstation menu (furnace)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 11,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 29,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     "",
+     "ctx-backdrop"
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Shop (Quartermaster)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 11,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 38,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     "",
+     "shop-backdrop"
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Shop (Cookhouse)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 11,
+     "sample": "#game"
+    }
+   ],
+   "passes": 23,
+   "checks": {
+    "controls": 27,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     "",
+     "shop-backdrop"
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Bank",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 11,
+     "sample": "#game"
+    }
+   ],
+   "passes": 22,
+   "checks": {
+    "controls": 27,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     "",
+     "bank-backdrop"
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Anvil menu",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": "meta[name=\"viewport\"]"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 9,
+     "sample": "#game"
+    }
+   ],
+   "passes": 24,
+   "checks": {
+    "controls": 38,
+    "under24px": 4,
+    "under24Sample": [
+     "log-filter-btn on 37x18",
+     "log-filter-btn 48x18",
+     "log-filter-btn 47x18",
+     "log-min-btn 20x18"
+    ],
+    "unnamedControls": 0,
+    "unnamedSample": [],
+    "minFontPx": 9,
+    "tinyText": [
+     "10px hp-num bar-num",
+     "10px grace-num bar-num",
+     "9px ",
+     "9px "
+    ],
+    "overlays": [
+     "",
+     "",
+     "ctx-backdrop"
+    ],
+    "zoomLocked": true
+   }
+  },
+  {
+   "state": "Character creator (real first-run path)",
+   "violations": [
+    {
+     "id": "meta-viewport",
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "nodes": 1,
+     "sample": ""
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "nodes": 1,
+     "sample": ""
+    }
+   ],
+   "passes": 27,
+   "checks": {
+    "controls": 33,
+    "under24px": 4
+   }
+  }
+ ],
+ "keyboard": {
+  "tabStopsInFirst40Presses": 39,
+  "noFocusRing": 2,
+  "firstStops": [
+   "run-toggle",
+   "qb-btn off",
+   "qb-btn",
+   "qb-btn off",
+   "qb-btn off",
+   "log-filter-btn on",
+   "log-filter-btn",
+   "log-filter-btn"
+  ]
+ },
+ "reducedMotionRules": 1
+}

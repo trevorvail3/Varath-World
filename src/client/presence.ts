@@ -44,9 +44,9 @@ export type Facing = "up" | "down" | "left" | "right";
 export interface PresenceSnapshot { x: number; y: number; name: string; look: Appearance; gear: GearLook }
 
 import { startPoll } from "./pollGovernor.ts";
-const STALE_MS = 15_000; // a presence older than this is treated as gone
+const STALE_MS = 25_000; // a presence older than this is treated as gone
 // Cadence (V2 network pass; was a flat 1.5 s for both, whatever was happening):
-//   push: 2 s while we are moving; a 10 s heartbeat when standing still (the 15 s STALE_MS and the
+//   push: 2 s while we are moving; a 10 s heartbeat when standing still (the 25 s STALE_MS and the
 //         friends list's 60 s "online" window both stay satisfied); 12 s in a background tab.
 //   pull: 2 s while ghosts are around us; 5 s when alone (10 s once the player is idle);
 //         paused in a background tab and refreshed the moment it returns.

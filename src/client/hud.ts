@@ -1008,6 +1008,7 @@ export class Hud {
           const slider = document.createElement("input");
           slider.type = "range";
           slider.className = "settings-slider";
+          slider.setAttribute("aria-label", labelText);
           slider.min = String(min); slider.max = String(max); slider.step = String(step);
           slider.value = String(value);
           const sync = (): void => { readout.textContent = fmt(Number(slider.value)); };

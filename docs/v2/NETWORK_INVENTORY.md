@@ -48,7 +48,7 @@ Time from the server holding a new invitation or chat line until it is on screen
 
 - Invitations are **not** dropped when no session is open; the idle poll keeps running at 4 s. The cost is up to ~4 s extra delay, which I judge acceptable for invitations and for chat when alone; it is **not** acceptable for conversation, so chat returns to 1.5 s as soon as other players are nearby (social scenario).
 - A hidden tab is polled at 15–20 s. A backgrounded phone sees a trade invitation up to ~15 s late. Real push (service worker/web push) would fix this and needs infrastructure; not done (no new cost).
-- Presence heartbeat of 10 s means others see a still player's ghost less freshly; stale-ghost expiry must stay > 3x the heartbeat. Verified in code that expiry is unchanged; a two-client test is **outstanding**.
+- **Margin is thin:** the heartbeat is 10 s and a ghost is treated as gone after `STALE_MS` was 15 s, so one late or failed heartbeat makes a still player flicker out for a moment; a hidden tab (12 s) is shown as gone by design. `STALE_MS` is now 25 s (a vanished player lingers up to 10 s longer); a two-client test is **outstanding**.
 - The measurement flaw found while doing this: the first latency probe timed from the first GET after the flip and understated delay. Fixed to time from the flip (`tools/netmeter.ts`); the numbers above are from the fixed tool.
 
 ## Recommended next steps (not done)
