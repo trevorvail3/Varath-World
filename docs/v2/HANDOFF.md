@@ -13,7 +13,7 @@ This is the one handoff. Roadmap: `ROADMAP.md` plus `CONVERSION_PLAN.md` section
 | Item | Value |
 |---|---|
 | Game repo, working branch | `claude/zealous-maxwell-gmbk4y` (planning/doc commits; HEAD before this handoff `2af6daa`) |
-| Isolated security branch (**local, not pushed**) | `claude/security-markup-fix-1797625257`: `96c1703` fail-closed test network isolation, `3a1f220` rendering correction + regression test. Held back because a public diff would disclose the issue; push after the repository is private |
+| Isolated security branch (**private, never pushed to this repo**) | `claude/security-markup-fix-1797625257`, final commit `fe20ab5` (rendering correction, regression tests, fail-closed test harness). A private recoverable copy and the review package are in the Vault. Do not push it here until the repository is private and previews are protected (a push also triggers a host preview build) |
 | Vault branch | `claude/zealous-maxwell-gmbk4y` (private notes, runbooks, patch copy) |
 | IVPF | 0 of 23 requirements verified; G14 NOT READY; Varath World not registered; IVPF repo unmodified |
 | Production | not inspected, not changed. No migrations, permission changes, or data changes were made by Claude |
@@ -25,11 +25,11 @@ This is the one handoff. Roadmap: `ROADMAP.md` plus `CONVERSION_PLAN.md` section
 **Not authorized:** spend, broad V2 implementation before G14, deployment of anything, database changes, destructive data changes, Exchange restoration, IVPF exceptions (none exist), history rewrite, open-source licence.
 
 ## 3. Security status (sanitised)
-A potential stored-markup weakness class exists in several panels and a related economic-trust weakness exists in the online Exchange; details are private. Status: containment package and owner runbook prepared (private), **not applied by anyone**; client rendering correction prepared on the isolated branch with a 26-case regression test that passes patched and fails unpatched (model-run, mocked backend); independent review of that branch requested from a separate model reviewer (pending; **a model review is not a human or signed IVPF review**); test harness now fails closed (self-test 10/10, zero unmocked external requests in runs listed in the private notes). Containment is not complete remediation. Account-session exposure assessment and the permanent economic recommendation are private. Production state is unverified.
+A potential stored-markup weakness class exists in several panels and a related economic-trust weakness exists in the online Exchange; details are private. Status: containment package and owner runbook prepared (private), **not applied by anyone**; client rendering correction prepared on the isolated branch with a 26-case regression test that passes patched and fails unpatched (model-run, mocked backend); two separate model reviews (the second against the exact final commit); **model reviews are not human assurance or signed IVPF review**; ChatGPT is the designated advisory reviewer and receives a private package. Under `GOVERNANCE.md` section 2 a second, non-author reviewer is required for security changes and need not be human; no rule found requires a human, which is a recommendation only (owner authorization is still required before merge and deployment); test harness now fails closed (self-test 10/10, zero unmocked external requests in runs listed in the private notes). Containment is not complete remediation. Account-session exposure assessment and the permanent economic recommendation are private. Production state is unverified.
 
 ## 4. Remaining owner-only actions (order)
 1. Run the private security runbook: identify the project, verify backup and recovery, run the read-only inspection, send back the redacted results. Then, only on your explicit go, containment and the Exchange suspension.
-2. Confirm hosting plan terms for private-repository deployment (GitHub Pages and the studio host), then make the repository private (private action note). Visibility change does not recall copies already made.
+2. Verify the hosting arrangement and then make the repository private (private action note `hosting-and-privatisation-readiness-2026-12-18`): Vercel plan and owner scope, preview protection, commit-author deployment rule (most commits are authored by the assistant identity), and the Pages workflow. No purchase. Visibility change does not recall copies already made.
 3. Decide REUSE.md disposition using the dated draft (private); withdrawal does not revoke rights already granted.
 4. Give ChatGPT the research brief; return its answer for evidence work (advisory only).
 5. IVPF: `ivpf/IVPF_OWNER_RUNBOOK.md`. Recruit and run G8 sessions: `ivpf/G8_OWNER_TEST_PACKAGE.md`.
@@ -45,12 +45,13 @@ Order is `CONVERSION_PLAN.md` section 11: 1 safety and accessibility corrections
 Secure: no unescaped untrusted strings; Exchange either restored under the satisfied trust criteria or absent; session handling per D-038; no production contact from tests. Reliable: no arbitrary logout; saves and ownership preserved; two inconclusive performance cells resolved. Playable: first-hour loop gather, craft, equip, fight `hill_wolf`, earn `apprentice_mark_blade`; zoom 1x/2x/3x; reduced-motion respected; five human sessions logged; phones checked on real devices (outstanding).
 
 ## 8. Exact next implementation task
-**Task 1 (authorised, bounded):** after the independent review of branch `claude/security-markup-fix-1797625257` returns, address required changes there only; then, once the repository is private and the owner confirms, merge that branch (fix, regression test, fail-closed harness) into the working branch, re-run `npx tsc --noEmit`, `npm run build`, `node tools/xss-regress` (via `npx tsx`), `tools/net-guard-selftest.ts`; do not deploy.
-**Task 2 (not yet authorised; first gated item):** DEF-25/26 remediation through the IVPF plan path. Nothing else is started before G14.
+**Task 1 (authorised, bounded, waits on people):** (a) the owner gives ChatGPT the private review package (Vault); (b) the owner authorises merge of `fe20ab5` after the final review; (c) merge into the working branch **only after** the repository is private and previews are protected; re-run `npx tsc --noEmit`, `npm run build`, `npx tsx tools/xss-regress.ts`, `tools/escape-regress.ts`, `tools/net-guard-selftest.ts`; (d) do **not** deploy: deployment needs a separate owner authorisation.
+**Task 2 (not authorised yet; first gated item):** DEF-25/26 remediation through the IVPF plan path. Also gated: DEF-34, DEF-35 (follow-ups to the rendering fix), DEF-36 (before the Exchange reopens). Nothing else is started before G14.
 
 ## 9. Fresh-session continuation
 1. Read the root `CLAUDE.md` of the Vault, then `v2-source-of-truth.md`, then this file.
 2. Confirm `git branch` in both repos; the isolated branch is local only. Do not rewrite history. Do not touch `/home/user/ivpf`.
 3. Re-run `npx tsc --noEmit` and `npm run build` yourself; never repeat a subagent's claim of a pass.
 4. Never put project refs, keys, emails, exploit detail or owner directives in this repo.
-5. Re-check that the independent review has landed (private note `xss/INDEPENDENT_REVIEW.md`) before acting on Task 1.
+5. Reviews are private notes `xss/INDEPENDENT_REVIEW.md` (commit `3a1f202`) and `xss/FINAL_REVIEW.md` (commit `fe20ab5`), both model reviews. Act on Task 1 only on the owner's say-so.
+6. Never push the security branch to a public repository or create a PR for it.
