@@ -1,0 +1,302 @@
+{
+  "schema": 2,
+  "kind": "roadmap",
+  "id": "varath-world-v2",
+  "revision": 1,
+  "supersedes": null,
+  "business": {
+    "id": "ironvail-game-studios",
+    "name": "IronVail Game Studios"
+  },
+  "projects": [
+    {
+      "project_id": "varath-world",
+      "root": "/home/user/Varath-World",
+      "writable": [
+        "docs/v2/**"
+      ],
+      "suites": [
+        "sims/*.ts",
+        "tools/*.ts"
+      ]
+    }
+  ],
+  "references": [],
+  "excluded": [],
+  "objectives": [
+    "Register Varath World V2 (original IronVail Game Studios IP in the Verothic universe; improve mode) under the authoritative IVPF game track ivpf-game v1, G1 to G23, plan gate G14, with no competing governance framework and no compliance claim from documentation alone.",
+    "Reach a verified G14 master game plan for V2 from evidence: the Phase 0 findings, the Visual Design Bible, the progression architecture package (X1), the vertical slice and conversion sequencing (X2) and the reconciled records, so that build, verify and launch work starts only after G14 is verified by a signed principal who authored none of its evidence.",
+    "Keep the record honest: as of 2026-12-18 no requirement of this roadmap is verified; live state is `ivpf standard status varath-world-v2` and docs/v2/ivpf/TRACEABILITY.md in the project repository. This document carries no mutable status on purpose.",
+    "Record the one-time Conversion Phase 1 exception (owner, 2026-12-18) through an owner governance approval without backdating, and disposition the seam (X3)."
+  ],
+  "scope": {
+    "in": [
+      "Baseline, research and plan work (stages 1 to 3): audits, evidence, design documents, simulations, planning, independent review packages, in docs/v2 and read-only tools.",
+      "Verification of the existing Conversion Phase 1 seam (stage 5, X3) under the recorded one-time exception, outside the engine until G14 unless a new revision says otherwise.",
+      "Preparation (not implementation) of terrain, buildings, resource presentation, NPC roles, reusable creature foundations and interface frames, only as design where it does not conflict with the G14 boundary."
+    ],
+    "out": [
+      "Any build, verify or launch work (stages 4 to 6) before G14 is verified, except the one-time Phase 1 exception recorded separately.",
+      "Subsequent visual conversion phases, production rollout of R3, new gameplay systems, progression implementation, mass asset conversion.",
+      "Production database or Supabase changes; destructive save changes; any spending; any change to repository visibility or licence; granting any reuse right or open-source licence.",
+      "Publishing, contacting anyone, signing and spending, which stay with the owner."
+    ]
+  },
+  "mode": "improve",
+  "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "requirements": [
+    {
+      "id": "G1",
+      "text": "Build and test baseline",
+      "acceptance": "Dated build and test output at a named commit: engine and package versions, the exact build and test commands, which platforms were built, every failure, error and skip listed, and every step that could not run where it was attempted (for example editor-only or target-hardware-only steps) named with who can run it.",
+      "stage": 1
+    },
+    {
+      "id": "G2",
+      "text": "Records match the game",
+      "acceptance": "Every conflict found between the records and the build is corrected in a reviewed change or listed as open; no feature, platform, price or release date is stated that has not been decided.",
+      "stage": 1
+    },
+    {
+      "id": "G3",
+      "text": "Ownership and rights",
+      "acceptance": "A dated register of the owners of the code, art, audio, writing and title (including co-founders and contributors, with any agreement or the lack of one), and of every third-party engine, package, asset, font, sound and music track with its licence and whether it allows commercial release; a trademark search for the title; every item marked verified or reported, and every open item listed for the Owner.",
+      "stage": 1
+    },
+    {
+      "id": "G4",
+      "text": "Market and comparable games",
+      "acceptance": "A sourced report naming 2 to 3 target player types and 6 to 10 comparable games with price, platforms, release date, review count and score, and any public sales or follower signals, checked on live store pages; every figure labelled verified or estimated; a statement on demand with its evidence.",
+      "stage": 2
+    },
+    {
+      "id": "G5",
+      "text": "Engine and production best practice",
+      "acceptance": "A sourced report on the practices the project lacks or does differently: architecture, separation of rules from presentation, automated tests, build pipeline, save data, networking where it applies, performance profiling and content pipeline; each gap entered in the backlog.",
+      "stage": 2
+    },
+    {
+      "id": "G6",
+      "text": "Platform, store and rating rules",
+      "acceptance": "A sourced list for each target platform and store of what applies and how the game will comply: store submission and content rules, age-rating process, AI-generated content disclosure, monetisation and random-reward rules, refund policy, privacy and children's data rules, and any accessibility rules; anything unclear is marked for professional review.",
+      "stage": 2
+    },
+    {
+      "id": "G7",
+      "text": "Security, privacy and performance audit",
+      "acceptance": "A history secret scan, a package and dependency vulnerability audit, a scan of a built game against a never-ship list (debug commands, cheats, test content, internal names, private data), and measured frame time, memory, disk size and load time on the stated minimum hardware or the nearest machine available, with the gap named.",
+      "stage": 2
+    },
+    {
+      "id": "G8",
+      "text": "Playtest findings",
+      "acceptance": "A log of recorded play sessions on a named build (the Owner sets how many; default 5, including people outside the team once a build can go to them): date, build, player type, what they did, where they got stuck, what they enjoyed and their words; each defect entered in the backlog with a severity. May be excluded, with the reason recorded, while nothing is playable.",
+      "stage": 2
+    },
+    {
+      "id": "G9",
+      "text": "Evidence-ranked backlog",
+      "acceptance": "A ranked backlog in which each item cites research, audit or playtest evidence (G4, G5, G7 or G8) and an effort estimate; the top items are carried into the plan.",
+      "stage": 2
+    },
+    {
+      "id": "G10",
+      "text": "Design pillars and scope",
+      "acceptance": "3 to 5 design pillars, the target player, the core loop in one paragraph, and a feature list for the first release ranked must, should and will-not, each must traced to a pillar and to G4 or G8 evidence; the scope is sized against the Owner's weekly hours with the estimate labelled.",
+      "stage": 3
+    },
+    {
+      "id": "G11",
+      "text": "Business model and pricing",
+      "acceptance": "2 to 3 options (for example premium, early access, demo plus premium, free with purchases) with price, store fee, expected refund rate, cost to serve (servers, services, support), break-even in units and the hours behind it; every estimate labelled; no price committed.",
+      "stage": 3
+    },
+    {
+      "id": "G12",
+      "text": "Technical plan and performance budgets",
+      "acceptance": "A written plan naming the engine version, target platforms and minimum hardware, frame-time, memory, load-time and install-size budgets, the save format and how it is versioned, the multiplayer or backend design and its monthly running cost where there is one, and the build and release pipeline; each choice traced to G5 or G7.",
+      "stage": 3
+    },
+    {
+      "id": "G13",
+      "text": "Requirements mapped to the IVPF lifecycle",
+      "acceptance": "A table mapping G1 to G23 to an IVPF stage and its exit criteria, citing IVPF's own stage text, with every gap listed.",
+      "stage": 3
+    },
+    {
+      "id": "G14",
+      "text": "Master game plan",
+      "acceptance": "Every applicable requirement and material finding is mapped to a task, an existing verified capability, a justified deferral or a documented exclusion; the plan names milestones (for example first playable, vertical slice, release) with measurable exit criteria, dependency order, estimates of agent and Owner hours, risks and recovery, and the Owner's open decisions. Build, verify and launch work waits until this requirement is verified.",
+      "stage": 3
+    },
+    {
+      "id": "G15",
+      "text": "Build the planned scope",
+      "acceptance": "Each selected backlog item has a passing automated test or a recorded play-test check, and reviewed-change evidence, or is listed as deferred with a justification the Owner approved; a build completes for each target platform and passes the never-ship scan.",
+      "stage": 4
+    },
+    {
+      "id": "G16",
+      "text": "Dependency, asset and licence compliance",
+      "acceptance": "Engine and package versions are pinned (with hashes where the tooling allows); a credits and notices file lists every third-party package, asset, font, sound and music track with its licence; an automated check fails when a shipped item is missing from it.",
+      "stage": 4
+    },
+    {
+      "id": "G17",
+      "text": "Accessibility and settings",
+      "acceptance": "Remappable controls, subtitles or captions, readable text size, cues that do not rely on colour alone, and graphics and difficulty settings, each checked against a named guideline (for example the basic level of the Game Accessibility Guidelines) with the result recorded.",
+      "stage": 4
+    },
+    {
+      "id": "G18",
+      "text": "Store page and marketing materials",
+      "acceptance": "Drafts of the store description, tags, capsule art, screenshots and trailer taken from the real build, system requirements matching G12 and G7 measurements, and the store's content and AI-disclosure answers; nothing claims a feature the build lacks; nothing is published without the Owner.",
+      "stage": 4
+    },
+    {
+      "id": "G19",
+      "text": "Release-candidate proof",
+      "acceptance": "A dated run record of a release-candidate build on the minimum target hardware: clean install, first session through the full core loop, save kept across restart and across an update from the previous build, performance against the G12 budgets, a crash-free session count, and clean uninstall, with every defect listed.",
+      "stage": 5
+    },
+    {
+      "id": "G20",
+      "text": "Online services and multiplayer reliability",
+      "acceptance": "For a game with online play or a backend: a load test at the planned player count, disconnect and reconnect, authoritative rules refusing invalid or cheating input, backup and restore of player data, and the measured monthly running cost; may be excluded, with the reason recorded, for a game that has none.",
+      "stage": 5
+    },
+    {
+      "id": "G21",
+      "text": "Release readiness: rating, support and updates",
+      "acceptance": "The store's review checklist met or its gaps listed, the age-rating questionnaire prepared (submission is the Owner's), crash reporting, a support contact with a response time, a patch and update process tried once, a refund and complaint process, and community rules; nothing submitted without the Owner.",
+      "stage": 6
+    },
+    {
+      "id": "G22",
+      "text": "Go-to-market and community plan",
+      "acceptance": "A written plan covering wishlist or follower targets, demo and festival plans, press and creator lists, community channels, launch timing and budget options, with unsent drafts; no one contacted, nothing posted, nothing spent.",
+      "stage": 6
+    },
+    {
+      "id": "G23",
+      "text": "Launch gates and post-launch review",
+      "acceptance": "Numbered launch thresholds (for example wishlists, playtest retention, crash rate, review score), each tied to the evidence that shows whether it is met, and a post-launch review plan with a ranked update backlog; the go/no-go decision is the Owner's.",
+      "stage": 6
+    },
+    {
+      "id": "X1",
+      "text": "Progression architecture package",
+      "acceptance": "Inside the authoritative V2 Game Design Bible and generated evidence: the owner directive 2026-12-18C sections 7 to 19 and 22 are answered from the content registry with generated, reproducible evidence: validated current-state progression audit, complete equipment inventory and standard ladder, horizontal progression and best-in-slot matrices, boss ladder and boss-to-boss reward dependency graph, loot and acquisition-time analysis, life-skill framework and profession equipment ladder, economy integration, long-term player journey, endgame framework, power-creep standards, existing-content gap analysis, prioritised changes, simulation evidence and the consolidated owner decisions. Design only: no equipment, boss, economy or combat value is changed. Feeds G9, G10 and G14; it does not replace them.",
+      "stage": 3
+    },
+    {
+      "id": "X2",
+      "text": "Vertical slice specification and conversion sequencing",
+      "acceptance": "One integrated V2 roadmap holds the Knuckle Hills and Ironvale vertical slice specification (directive section 20) and the conversion sequencing (section 21): the approved R3 direction, the ten-phase conversion plan with its rollbacks, and an explicit list of what may be prepared before G14 and what waits for it. Preparation is not authorisation of production implementation. Feeds G10, G12 and G14.",
+      "stage": 3
+    },
+    {
+      "id": "X3",
+      "text": "Conversion Phase 1 rendering seam disposition",
+      "acceptance": "Under the one-time owner exception of 2026-12-18 (scope: verify, correct or revert the already implemented seam only), the seam is dispositioned as conditionally accepted, corrected or reverted on recorded evidence: independent review by a reviewer who authored none of it; independent reproduction of pixel equivalence; feature-flag and rollback validation; paired performance measurements in a quiet repeatable environment reporting absolute frame times, relative differences, variability and practical significance against the unchanged 5 percent criterion; existing regression tests; and the production bundle boundary check. An inconclusive result is reported as inconclusive. The exception does not cover later conversion phases, production rollout of R3, new gameplay systems, progression implementation, mass asset conversion or production database changes. Physical-device acceptance stays mandatory before the relevant production rollout.",
+      "stage": 5
+    }
+  ],
+  "principals": [
+    {
+      "id": "trevor",
+      "roles": [
+        "lead",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "claude-varath",
+      "roles": [
+        "planner",
+        "implementer",
+        "tester"
+      ]
+    },
+    {
+      "id": "independent-reviewer",
+      "roles": [
+        "reviewer"
+      ]
+    }
+  ],
+  "actions": [
+    "research",
+    "analyze",
+    "plan",
+    "document",
+    "test",
+    "review"
+  ],
+  "commands": [
+    [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    [
+      "npm",
+      "run",
+      "validate"
+    ],
+    [
+      "npm",
+      "run",
+      "validate:negative"
+    ],
+    [
+      "npm",
+      "run",
+      "sim:artseam"
+    ]
+  ],
+  "limits": {
+    "milestones": 6,
+    "tasks": 60,
+    "runs": 200,
+    "run_seconds_each": 1800,
+    "run_seconds_total": 90000,
+    "disk_mb": 2000,
+    "attempts_per_requirement": 3,
+    "runs_per_day": 20
+  },
+  "money": {
+    "limit_minor": 0,
+    "currency": "USD"
+  },
+  "external": [],
+  "reserved": [],
+  "verification": {
+    "min_tests": 1,
+    "injections_required": true,
+    "review": "other-model"
+  },
+  "gates": [
+    {
+      "stage": 3,
+      "decision": "accept"
+    },
+    {
+      "stage": 6,
+      "decision": "release"
+    }
+  ],
+  "expires_at": "2027-06-30T00:00:00Z",
+  "standard": {
+    "id": "ivpf-game",
+    "version": 1,
+    "exclusions": []
+  }
+}

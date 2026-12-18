@@ -32,6 +32,12 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 | D-023 | 2026-12-18 | Phase 0 conditions retained: Supabase hosting and zero-spend retained, plan/backup to be verified; **trust-fix SQL authorised for preparation, review and isolated validation only, NOT production**; physical-device checks consolidated into milestones | Trevor |
 | D-024 | 2026-12-18 | **D-007 resolved in part:** authoritative IVPF found (`trevorvail3/IVPF`, game track G1–G23, gate G14). `GOVERNANCE.md` remains interim; **no IVPF compliance is claimed**; Varath World is not registered in IVPF (owner action) | Claude (finding), per owner direction to locate originals |
 
+| D-025 | 2026-12-18 | **IVPF registration approved** under the game track (G1–G23, gate G14); no competing framework; no compliance claimed from documentation alone. Text of the owner directive: `OWNER_DIRECTIVE_2026-12-18C.md` | Trevor |
+| D-026 | 2026-12-18 | **Phase 1 seam: one-time exception** to the pre-G14 boundary (verify/correct/revert only); does not extend to later conversion phases, R3 production rollout, gameplay, progression implementation, mass conversion, production DB changes. Phase 1 stays **unsigned** until its acceptance requirements are met; must be recorded through IVPF without backdating | Trevor |
+| D-027 | 2026-12-18 | **IP:** Varath World is proprietary IronVail Game Studios IP; no open-source licence or reuse grant; audit rights from repo evidence first; **repo visibility unchanged** pending an implications assessment | Trevor |
+| D-028 | 2026-12-18 | **Progression directive (full text) is authoritative** and supersedes the eight bullets in D-020; goes into the Game Design Bible and the IVPF roadmap. Preliminary audit findings are claims to be validated; no blind buffs or combat-formula changes; confirmed exploits escalated at once | Trevor |
+| D-029 | 2026-12-18 | Physical-device testing deferred to the playable slice milestone; remains an explicit outstanding requirement; trust-fix SQL: prepare/validate in isolation only | Trevor |
+
 ## Open owner questions
 
 0. ~~Visual acceptance~~ — **answered 2026-12-18** (D-015..D-019).
@@ -41,7 +47,7 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 3. **Physical phone acceptance** (`PHYSICAL_DEVICE_CHECKLIST.md`): needs you or a tester, ~15 minutes.
 4. **Trust-fix package (D-008 follow-up):** authorised for preparation + isolated validation only (D-023); production application needs a new explicit go.
 5. **IVPF registration + rights (G3):** see `IVPF_RECONCILIATION.md` §4.
-6. **Progression directive text:** the separate progression/equipment directive was not included in this session; the D-020 bullets were used. Re-send if it has more detail.
+6. ~~Progression directive text~~ — received 2026-12-18 (`OWNER_DIRECTIVE_2026-12-18C.md`).
 
 ## Not authorised
 

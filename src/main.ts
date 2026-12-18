@@ -13,8 +13,8 @@
  * built and the chosen save laid onto it.
  */
 
-import { getArtMode, setArtMode, seamStats } from "./client/art/provider.ts";
 import "./client/compat.ts"; // runtime polyfills — must load first
+import { getArtMode, setArtMode, seamStats } from "./client/art/provider.ts";
 import "./style.css";
 import { content, playerStart } from "./content/index.ts";
 import type { Ctx, Intent } from "./core/types.ts";
