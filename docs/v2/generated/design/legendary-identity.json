@@ -1,0 +1,7431 @@
+{
+ "meta": {
+  "generator": "tools/design-legendary.ts",
+  "evidence": "verified (content/inventory) + sim (bis-matrix, acquisition-times); NOT human play",
+  "scope": "rarity rare/legendary or acquisition class in boss_drop, world_once, rare_roll, quest, code_grant, superior_unique"
+ },
+ "summary": {
+  "items": 140,
+  "loreRef": 48,
+  "descriptionOnly": 92,
+  "noLore": 0,
+  "bespokeVisual": 40,
+  "noDistinctVisualWearable": 89,
+  "identityOnly": 63,
+  "everNearBest": 33
+ },
+ "proposedEffectDefinitions": [
+  {
+   "id": "fx.slam_reduction",
+   "params": {
+    "mult": "0.85-0.95"
+   },
+   "existingPrecedent": "pale_greaves x0.9 (hardcoded by id)",
+   "wearerEffect": "reduces boss slam/cleave only",
+   "cap": "x0.9 (doc 14 S-10)"
+  },
+  {
+   "id": "fx.style_affinity",
+   "params": {
+    "style": "stab|slash|crush|ranged|magic",
+    "accPct": "<=+5"
+   },
+   "existingPrecedent": "none (specialists are stat-only today)",
+   "wearerEffect": "accuracy bonus against one damage type",
+   "cap": "inside the doc 14 specialist band"
+  },
+  {
+   "id": "fx.family_bane",
+   "params": {
+    "monsterFamily": "id",
+    "dmgPct": "<=+10"
+   },
+   "existingPrecedent": "boss weaknesses in monsters.ts",
+   "wearerEffect": "damage bonus vs one family, none elsewhere",
+   "cap": "tradeoff: no bonus elsewhere"
+  },
+  {
+   "id": "fx.grace_economy",
+   "params": {
+    "costMult": "0.9-1.0",
+    "regen": "<=+10%"
+   },
+   "existingPrecedent": "Grace pool grows with Faith (verified)",
+   "wearerEffect": "cheaper autocast, no extra damage",
+   "cap": "doc 14 S-8 single lever"
+  },
+  {
+   "id": "fx.gather_yield",
+   "params": {
+    "skill": "id",
+    "pct": "0.02-0.08"
+   },
+   "existingPrecedent": "meta.skillBonus / meta.gatherBonus / meta.xpPct (outfits)",
+   "wearerEffect": "profession bonus",
+   "cap": "existing 0.5%-8% range"
+  },
+  {
+   "id": "fx.cosmetic_trail",
+   "params": {
+    "layer": "cosmetic",
+    "palette": "approved ramp id"
+   },
+   "existingPrecedent": "R3 layer 3 (visual bible 04)",
+   "wearerEffect": "none (appearance only)",
+   "cap": "never required for readability"
+  }
+ ],
+ "items": [
+  {
+   "id": "sword_4",
+   "name": "Ribstone Sword",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "identity": {
+    "rarity": "none",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Heavy and punishing. Demands a strong arm."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft",
+     "shop",
+     "quest",
+     "monster_drop"
+    ],
+    "sources": [
+     "craft:arms_sword_4",
+     "monster_drop:cutthroat@0.05",
+     "monster_drop:ironvale_guard@0.05",
+     "shop:shop_armoury",
+     "quest_reward:q_sq_roost"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 20,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "wield edge 20"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "armor_9",
+   "name": "Voidstone Plate",
+   "slot": "armor",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Cold and dark. Absorbs blows with unsettling stillness."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:marrow_keeper@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 40,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 22 (best slash 42)",
+    "wield ward 40"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_mining",
+   "name": "Rockling",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🪨"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small stone creature that formed around your pick one morning. You did not notice until it blinked. +2% chance of double ore."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:417",
+     "src/client/render.ts:5271"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:mining@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_smithing",
+   "name": "Cinder",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A coal-black creature that lives in the forge heat. It keeps your fire even. +3% Smithing XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:423",
+     "src/client/render.ts:5284"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:smithing@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_forestry",
+   "name": "Barkback",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🌿"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small creature made of bark and moss that rides your shoulder. The trees do not seem to mind. +3% Forestry speed."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:429",
+     "src/client/render.ts:5297"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:forestry@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_woodcraft",
+   "name": "Splinter",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🪵"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small creature assembled from offcuts. It organises your workspace without being asked. +3% Woodcraft XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:436",
+     "src/client/render.ts:5310"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:woodcraft@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_fishing",
+   "name": "Bobber",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐟"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A fish that does not leave. It circles your line and seems to attract the others. +3% Fishing speed."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:451",
+     "src/client/render.ts:5338"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:fishing@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_cooking",
+   "name": "Ashling",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🍖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small creature that lives near the fire and watches the pot. Food burns less with it around. +3% Cooking XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:459",
+     "src/client/render.ts:5351"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:cooking@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_farming",
+   "name": "Seedling",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🌱"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A green creature that walks the patch rows and seems to encourage things to grow. +5% crop survival."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:467",
+     "src/client/render.ts:5365"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:farming@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_survivalist",
+   "name": "Duskwing",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦋"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A moth with ember-coloured wings. It leads you to things. +5% forage yield chance."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:475",
+     "src/client/render.ts:5379"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:survivalist@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_herblore",
+   "name": "Sprig",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🌾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A creature that smells like every herb at once. It sits on the bench and the potions come out cleaner. +3% Herblore XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:482",
+     "src/client/render.ts:5392"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:herblore@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_bounty",
+   "name": "Tracker",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A silent creature that appears only on the hunt. You have never seen it eat. +5% Bounty XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:503",
+     "src/client/render.ts:5434"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:bounty@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_construction",
+   "name": "Mortar",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🧱"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small creature made entirely of set stone. It fits in the palm and weighs more than it should. +3% Construction XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:489",
+     "src/client/render.ts:5405"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:construction@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_crafting",
+   "name": "Thimble",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "✂️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A tiny creature that sorts thread, polishes tools, and tidies the bench. It asks for nothing. +3% Crafting XP."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:496",
+     "src/client/render.ts:5420"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:crafting@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_hunter",
+   "name": "Quicksnare",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐇"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A hare that escaped its own snare. It now rides your pack and guides quarry into range. +5% chance of double meat yield."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:443",
+     "src/client/render.ts:5323"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "skill_pet:skill:hunter@0.000006666666666666667"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "prestige",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_hollow_warden",
+   "name": "Barrowkin",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦴"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A small hollow thing that followed you out of the barrow. It does not disagree with you. Yet."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:553"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.002",
+     "boss_pet:hollow_warden"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_bog_warden",
+   "name": "Mirewisp",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "💧"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "It rose out of the bog water when the Warden fell and has not gone back down."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:558"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:bog_warden@0.002",
+     "boss_pet:bog_warden"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 42,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_greyback",
+   "name": "Greycub",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐻"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A grey-furred cub that padded out of the wilds the season the old beast fell. It answers to no one — but it walks where you walk now."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:greyback@0.004",
+     "boss_pet:greyback"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 88,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_spine_warlord",
+   "name": "Cairn",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "⛰️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A knot of stone and old bone from the vault. It has been waiting longer than you have been alive."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:563"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.002",
+     "boss_pet:spine_warlord"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_marrow_keeper",
+   "name": "Keepsake",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "💀"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "It stayed when everything else was carried out. It seems to think you are the last instruction."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:570"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:marrow_keeper@0.002",
+     "boss_pet:marrow_keeper"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 72,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_ashen_wyrm",
+   "name": "Emberling",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐉"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A hatchling wyrm no bigger than a cat, scales still forge-warm. It imprinted on whoever felled its parent — you."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:577"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.001",
+     "boss_pet:ashen_wyrm"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 90,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_boneman",
+   "name": "Little Marrow",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "💀"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A knee-high figure of stitched bone that took up the Boneman's habits — and his shadow. It follows you now, saw and all."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:530"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.002",
+     "boss_pet:boneman"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 69,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_green_baron",
+   "name": "The Little Hood",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "A knee-high outlaw in miniature greens, a toy bow slung on its back. It swears it robs from the rich. It does not."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:536"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.002",
+     "boss_pet:green_baron"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 58,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": []
+  },
+  {
+   "id": "pet_hollow_prophet",
+   "name": "Little Hollow",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔮"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "A tiny robed figure with a pinprick of pale light where its face should be. It murmurs sermons at your ankles, to a god only it can hear."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:542"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.002",
+     "boss_pet:hollow_prophet"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 62,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": []
+  },
+  {
+   "id": "reckoners_charm",
+   "name": "Reckoner's Charm",
+   "slot": "necklace",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "📿"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A blackened coin on a cord, one face worn smooth by a hunter's thumb. Kaeda strikes only a handful, and only a Superior kill ever gives one up. It sharpens every blow you land."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "superior_unique:superior_kill@0.041666666666666664"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 2 (best range 2)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_superior",
+   "name": "The Superior",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐾"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A palm-sized creature that came up snarling out of a Superior kill and simply… decided to follow you. It thinks it's much bigger than it is. So did the one it came from."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:511",
+     "src/client/render.ts:5448"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "superior_unique:superior_kill@0.041666666666666664"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": []
+  },
+  {
+   "id": "pet_founder_wisp",
+   "name": "The First Ember",
+   "slot": "companion",
+   "cat": "Founder",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A warm mote of lantern-light that keeps to your shoulder. It was lit for those who walked the Knuckle Hills before the roads were made — and it remembers. Purely a companion; it asks nothing and grants nothing but its light. A Founder's mark, and never sold, dropped, or given again."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:516",
+     "src/client/render.ts:5464"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "code_grant"
+    ],
+    "sources": [
+     "code_grant:founder-entitlement"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "bloodore_arrow",
+   "name": "Bloodore Arrow",
+   "slot": "ammo",
+   "cat": "Arrows",
+   "identity": {
+    "rarity": "none",
+    "icon": "➶"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Red-tipped. Unsettling to face."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft",
+     "shop",
+     "boss_drop",
+     "rare_roll"
+    ],
+    "sources": [
+     "craft:arr_bloodore",
+     "boss_drop:quartermaster_brann@0.35",
+     "container:bounty_crate@0.18999999999999995",
+     "container:casket_medium@0.33309578655780714",
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 23,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "guards_signet",
+   "name": "Guard's Signet",
+   "slot": "ring",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "💍"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Captain Morn's own signet, given to the one who found the truth the watch-book missed. Weighty for a ring — most thanks are."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_reward:q_ninth_bell"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 2 (best range 2)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "widow_staff",
+   "name": "The Widow's Besom",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🧹"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_widow",
+    "description": "The Ashen Widow's own staff — a besom of bound birch and bog-iron, its head a knot of black candle-wax that never quite goes cold. It channels Grace like a wick draws flame."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_widow@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 35,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 46.4,
+    "stages": [
+     40
+    ]
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "wield faith 35",
+    "attack interval 2600 ms"
+   ],
+   "relevantEncounters": [
+    "L40 marauder (magic)",
+    "L40 cult_zealot (magic)",
+    "L40 spine_wraith (magic)",
+    "L40 outlaw_captain (magic)",
+    "L40 hollow_warden (magic)",
+    "L40 bog_warden (magic)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ashen_witch_hat",
+   "name": "Ashen Witch-Hat",
+   "slot": "helmet",
+   "cat": "Ashen Regalia",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🧙"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_widow",
+    "description": "The Widow's tall, ash-grey hat, its brim gone soft with bog-damp and its point a little bent. Lighter than it looks, and it keeps the hex-cold off a caster's ears."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest",
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_widow@0.05",
+     "quest_reward:q_ashen_widow"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 35,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 5 (best magic 12)",
+    "wield faith 35"
+   ],
+   "relevantEncounters": [
+    "L40 marauder (helmet)",
+    "L40 spine_wraith (helmet)",
+    "L40 outlaw_captain (helmet)",
+    "L40 hollow_warden (helmet)",
+    "L60 deep_golem (helmet)",
+    "L60 cult_magus (helmet)",
+    "L60 spine_warlord (helmet)",
+    "L60 hollow_prophet (helmet)"
+   ],
+   "relevantEncounterCount": 8,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "watchmans_buckler",
+   "name": "Watchman's Buckler",
+   "slot": "offhand",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A guard-issue buckler from the garrison stores Brann bled dry — the arms he sold are how the hired blades got theirs. Solid early protection, and a story to tell."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:quartermaster_brann@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 10,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 7 (best slash 14)",
+    "wield ward 10"
+   ],
+   "relevantEncounters": [
+    "L10 bandit (offhand)",
+    "L10 wild_boar (offhand)",
+    "L10 poacher (offhand)",
+    "L10 cult_acolyte (offhand)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "watchmans_sallet",
+   "name": "Watchman's Sallet",
+   "slot": "helmet",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🪖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A garrison-issue sallet from the same stores Brann bled dry. With the buckler it makes half a watchman — the honest half."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:quartermaster_brann@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 10,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 33.3,
+    "stages": [
+     10
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 8 (best slash 16)",
+    "wield ward 10"
+   ],
+   "relevantEncounters": [
+    "L10 bandit (helmet)",
+    "L10 wild_boar (helmet)",
+    "L10 poacher (helmet)",
+    "L10 cult_acolyte (helmet)",
+    "L20 forest_bear (helmet)",
+    "L20 cult_acolyte (helmet)",
+    "L20 quartermaster_brann (helmet)"
+   ],
+   "relevantEncounterCount": 7,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "pet_brann",
+   "name": "The Little Quartermaster",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A knee-high figure in tarnished guard plate that counts everything you pick up and disapproves of most of it. It followed you home from the Coldstep Shack, ledger and all."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:521"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:quartermaster_brann@0.003",
+     "boss_pet:quartermaster_brann"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 23,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "bounty_helm_g",
+   "name": "Greater Bounty Helm",
+   "slot": "helmet",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🪖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The Bounty Helm remade around a Superior's skull-plate. +18% damage against the creature your active bounty names. The mark of a hunter the guides talk about."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "shop"
+    ],
+    "sources": [
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 35,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 17 (best slash 32)",
+    "wield ward 35"
+   ],
+   "relevantEncounters": [
+    "L40 marauder (helmet)",
+    "L40 cult_zealot (helmet)",
+    "L40 spine_wraith (helmet)",
+    "L40 outlaw_captain (helmet)",
+    "L40 hollow_warden (helmet)",
+    "L40 bog_warden (helmet)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "hunters_cloak",
+   "name": "Hunter's Cloak",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Oiled hide lined with the pelts of a hundred contracts. Worn only by hunters who earned it at the board — it cannot be bought with coin."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "shop"
+    ],
+    "sources": [
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 9 (best range 9)"
+   ],
+   "relevantEncounters": [
+    "L10 cult_acolyte (cape)",
+    "L20 highwayman (cape)",
+    "L20 outlaw_archer (cape)",
+    "L40 marauder (cape)",
+    "L40 spine_wraith (cape)"
+   ],
+   "relevantEncounterCount": 5,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "creeper_eye",
+   "name": "Creeper's Eye",
+   "slot": "necklace",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "rare",
+    "icon": "📿"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A Warren Creeper's clouded eye, set in a copper band. It sees the gaps in a guard the way its owner saw pulses through stone. Dropped only in the Burrows of the Hunt Warrens."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:warren_creeper@0.008"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 30,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 1 (best range 1)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "stalker_fangs",
+   "name": "Stalker Fangs",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A Dusk Stalker's twin fangs hafted into a whistling twin-blade. Faster than any smithed sword of its weight. Dropped only in the Dens of the Hunt Warrens."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:dusk_stalker@0.007"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 40,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "wield edge 40",
+    "attack interval 2000 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L40, L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "houndhide_cloak",
+   "name": "Houndhide Cloak",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "The impossible hide of a Hollow Hound, tanned whole. Blades slide from it the way they slid from the hound. Dropped only in the Kennels of the Hunt Warrens."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:hollow_hound@0.006"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 68,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 11 (best range 11)"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (cape)",
+    "L60 cult_magus (cape)",
+    "L60 vault_sentinel (cape)",
+    "L60 spine_warlord (cape)",
+    "L80 marrow_keeper (cape)",
+    "L80 drowned_magistrate (cape)",
+    "L80 storm_herald (cape)",
+    "L80 pale_gatekeeper (cape)",
+    "L80 ashen_wyrm (cape)",
+    "L100 iron_maw (cape)",
+    "L100 pale_warden (cape)",
+    "L100 delve_horror (cape)"
+   ],
+   "relevantEncounterCount": 15,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "wraithbone_staff",
+   "name": "Wraithbone Staff",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔮"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A casting staff of fused wraithbone, cold in the hand and hungry for Grace. The finest channel in Varath — surrendered only by the Shades of the Warren Crypt."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:warren_shade@0.005"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "wield faith 60",
+    "attack interval 2600 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "mawplate",
+   "name": "Mawplate",
+   "slot": "armor",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bounty",
+    "description": "A breastplate beaten from the Iron Maw's own shed plates. It has already survived everything once. Dropped only at the bottom of the Hunt Warrens."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:iron_maw@0.004"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 70,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 28 (best slash 53)",
+    "wield ward 70"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "boot_9",
+   "name": "Voidstone Boots",
+   "slot": "boots",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Dark and cold underfoot."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:marrow_keeper@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 40,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 11 (best slash 21)",
+    "wield ward 40"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (boots)",
+    "L60 cult_magus (boots)",
+    "L60 river_serpent (boots)",
+    "L60 vault_sentinel (boots)",
+    "L60 spine_warlord (boots)",
+    "L60 hollow_prophet (boots)",
+    "L80 ashen_wyrm (boots)"
+   ],
+   "relevantEncounterCount": 7,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "ring_3",
+   "name": "Ashiron Ring",
+   "slot": "ring",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "💍"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A well-forged ring of ashiron."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest",
+     "monster_drop"
+    ],
+    "sources": [
+     "monster_drop:spine_wraith@0.04",
+     "monster_drop:outlaw_captain@0.04",
+     "monster_drop:ironvale_guard@0.05",
+     "quest_reward:q_hm_devotion"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "ring_8",
+   "name": "Hearthite Ring",
+   "slot": "ring",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "💍"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Warm to the touch. The finest ring a smith can produce."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:dread_ferryman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 98,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "mount_pony",
+   "name": "Knuckle Pony",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐴"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A stocky moorland pony — calm in a collapsing shaft. Cuts Descent hazard by 25%."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_reward:q_worn_coin"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_destrier",
+   "name": "War Destrier",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐎"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A battle-bred charger that keeps the advance. −40% respawn pause between kills."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_reward:q_the_last_choice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_runemarked",
+   "name": "The Runemarked",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "✨"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A creature from old stories. Varath musters to it — +1 expedition member slot."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:vorlag@0.004"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 125,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_deepstrider",
+   "name": "Deepstone Strider",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🗿"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A walking fragment of the Marrow's making. The deep does not threaten what the deep built. −70% Descent hazard."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:marrow_keeper@0.006"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 72,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_ironboar",
+   "name": "Ironside Boar",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐗"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A boar bred for the charge, plated at the shoulder. −35% respawn pause."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "shop",
+     "quest"
+    ],
+    "sources": [
+     "shop:shop_stable",
+     "quest_reward:q_forge_apprentice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_silverwolf",
+   "name": "Silver Wolf",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐺"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The pale rare of the Knuckle Hills. It hunts beside you and never tires of it. −55% respawn pause."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_reward:q_lodge_trial"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_courier",
+   "name": "Courier Pony",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐴"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The Ironvale Courier's own breed. Born to run the roads. −10% expedition time."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_reward:q_pale_record_open"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_ferryman",
+   "name": "Ferryman's Steed",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "🐴"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "It crosses what others can't, and asks the same toll. −30% expedition time."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:dread_ferryman@0.006"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 98,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "mount_hollowsteed",
+   "name": "Hollow Steed",
+   "slot": "mount",
+   "cat": "Mounts",
+   "identity": {
+    "rarity": "none",
+    "icon": "💀"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "It musters the unaccounted to ride with you. +1 expedition member slot."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.005"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "prosp_helmet",
+   "name": "Prospector Helmet",
+   "slot": "helmet",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "⛏️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Mining XP. Part of the Prospector's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:mining@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prosp_jacket",
+   "name": "Prospector Jacket",
+   "slot": "armor",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🦺"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Mining XP. Part of the Prospector's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:mining@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prosp_trousers",
+   "name": "Prospector Trousers",
+   "slot": "legs",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "👖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Mining XP. Part of the Prospector's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:mining@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prosp_boots",
+   "name": "Prospector Boots",
+   "slot": "boots",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Mining XP. Part of the Prospector's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:mining@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "lumber_hat",
+   "name": "Lumberjack Hat",
+   "slot": "helmet",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🪖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Forestry XP. Part of the Lumberjack's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:forestry@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "lumber_top",
+   "name": "Lumberjack Top",
+   "slot": "armor",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Forestry XP. Part of the Lumberjack's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:forestry@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "lumber_legs",
+   "name": "Lumberjack Legs",
+   "slot": "legs",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "👖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Forestry XP. Part of the Lumberjack's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:forestry@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "lumber_boots",
+   "name": "Lumberjack Boots",
+   "slot": "boots",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Forestry XP. Part of the Lumberjack's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:forestry@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "angler_hat",
+   "name": "Angler Hat",
+   "slot": "helmet",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🎩"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Fishing XP. Part of the Angler's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:fishing@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "angler_top",
+   "name": "Angler Top",
+   "slot": "armor",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Fishing XP. Part of the Angler's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:fishing@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "angler_waders",
+   "name": "Angler Waders",
+   "slot": "legs",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "👖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Fishing XP. Part of the Angler's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:fishing@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "angler_boots",
+   "name": "Angler Boots",
+   "slot": "boots",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Fishing XP. Part of the Angler's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:fishing@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "farmer_hat",
+   "name": "Farmer Hat",
+   "slot": "helmet",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "👒"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Farming XP. Part of the Farmer's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:farming@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "farmer_jacket",
+   "name": "Farmer Jacket",
+   "slot": "armor",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🦺"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Farming XP. Part of the Farmer's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:farming@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "farmer_legs",
+   "name": "Farmer Legs",
+   "slot": "legs",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "👖"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Farming XP. Part of the Farmer's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:farming@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "farmer_boots",
+   "name": "Farmer Boots",
+   "slot": "boots",
+   "cat": "Gathering Gear",
+   "identity": {
+    "rarity": "none",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "+0.5% Farming XP. Part of the Farmer's Set (5% total when complete)."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "outfit_drop:skill:farming@0.000125"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_pier_crab",
+   "name": "Pier Crab",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦀"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A stout red shore-crab that took up under Jacob's racks and never left. Fifty chits' worth of loyalty — it sidles after you now, claws up, defending a pier it will never see again."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:584",
+     "src/client/render.ts:5244"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "shop"
+    ],
+    "sources": [
+     "shop_barter:shop_pier"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "cape_founder",
+   "name": "Founder's Mantle",
+   "slot": "cape",
+   "cat": "Founder",
+   "identity": {
+    "rarity": "none",
+    "icon": "🔥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A deep ember-and-black cape worn by those who backed Varath in its first days. It carries no power at all — it never will — only the standing of having been here at the start. Never sold, dropped, or given again."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:184"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "code_grant"
+    ],
+    "sources": [
+     "code_grant:founder-entitlement"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "arrow_ashiron",
+   "name": "Ashiron Arrow",
+   "slot": "ammo",
+   "cat": "Arrows",
+   "identity": {
+    "rarity": "none",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A proper war arrow. Reliable in the field."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft",
+     "shop",
+     "quest",
+     "monster_drop",
+     "rare_roll"
+    ],
+    "sources": [
+     "craft:arr_ashiron",
+     "craft:craft_fang_arrows",
+     "monster_drop:highwayman@0.25",
+     "monster_drop:outlaw_archer@0.5",
+     "monster_drop:cutthroat@0.3",
+     "monster_drop:outlaw_captain@0.5",
+     "monster_drop:aerie_harpy@0.6",
+     "monster_drop:storm_herald@1",
+     "shop:shop_lodgehold",
+     "quest_reward:q_sq_courier",
+     "quest_reward:q_skritt_runner",
+     "container:bounty_crate@0.3275999999999999",
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 20,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "arrow_hearthite",
+   "name": "Hearthite Arrow",
+   "slot": "ammo",
+   "cat": "Arrows",
+   "identity": {
+    "rarity": "none",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The finest arrow in Varath. Warm even in flight."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft",
+     "shop",
+     "quest",
+     "boss_drop",
+     "monster_drop",
+     "rare_roll"
+    ],
+    "sources": [
+     "craft:arr_hearthite",
+     "monster_drop:deep_bat@0.25",
+     "monster_drop:redrun_brigand@0.3",
+     "boss_drop:green_baron@0.5",
+     "quest_reward:q_lodge_lenne",
+     "container:casket_hard@0.3779109415127465",
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 58,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "wayfarers_hat",
+   "name": "Wayfarer's Hat",
+   "slot": "helmet",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "rare",
+    "icon": "👒"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A traveller's hat with a jaunty brim, found only at the end of a trail. Proof you can read a riddle and walk a road."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "container:casket_easy@0.06216066481994453",
+     "container:casket_medium@0.1777588569762355"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 2 (best range 3)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "pale_mask",
+   "name": "Pale Mask",
+   "slot": "helmet",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🎭"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A smooth mask of pale stone in the old north style, found only at the end of the hardest trails. Wearing a nameless face is an Underloft courtesy; on the living it simply unsettles everyone. The head-piece of the Pale Regalia."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop",
+     "rare_roll"
+    ],
+    "sources": [
+     "boss_drop:pale_warden@0.04",
+     "container_rare:casket_hard@0.020833333333333332"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 92,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 4 (best range 6)"
+   ],
+   "relevantEncounters": [
+    "L100 iron_maw (helmet)",
+    "L100 pale_warden (helmet)",
+    "L100 delve_horror (helmet)",
+    "L100 dread_ferryman (helmet)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pale_cuirass",
+   "name": "Pale Cuirass",
+   "slot": "armor",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🥋"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A breastplate of the same pale northern stone as the mask, chased with a dead king's tally-marks. Light as bone and cold to the touch. Won only from the hardest trails — the body of the Pale Regalia."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "container_rare:casket_hard@0.020833333333333332"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 5 (best range 8)"
+   ],
+   "relevantEncounters": [
+    "L10 wild_boar (armor)",
+    "L10 poacher (armor)",
+    "L10 cult_acolyte (armor)"
+   ],
+   "relevantEncounterCount": 3,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pale_legwraps",
+   "name": "Pale Legwraps",
+   "slot": "legs",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦵"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Leg-wraps of pale Underloft cloth and stone, worn smooth at the knee as if by centuries of kneeling. The legs of the Pale Regalia, found only at a hard trail's end."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "container_rare:casket_hard@0.019230769230769232"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 5 (best range 7)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pale_treads",
+   "name": "Pale Treads",
+   "slot": "boots",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Silent boots of soft pale hide and stone, made for walking a barrow without waking it. The feet of the Pale Regalia, drawn only from the hardest caskets."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "container_rare:casket_hard@0.019230769230769232"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 3 (best range 4)"
+   ],
+   "relevantEncounters": [
+    "L10 bandit (boots)",
+    "L10 wild_boar (boots)",
+    "L10 poacher (boots)",
+    "L10 cult_acolyte (boots)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "mantle_underking",
+   "name": "The Underking's Mantle",
+   "slot": "cape",
+   "cat": "Trails",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "👑"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A mantle of pale feathers and old gold that no living hand stitched, clasped at the throat with a coin that predates coins. The rarest thing any trail has ever given up — the crown-jewel of the whole chase. Wearing it, you understand exactly why the moor rats keep digging."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "rare_roll"
+    ],
+    "sources": [
+     "container_rare:casket_hard@0.0025"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 3 (best range 5)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_bloodhound",
+   "name": "Old Bay",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐕"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A grizzled bloodhound retired from the guides' service, sold for Marks alone to a hunter with a hundred contracts behind them. He knows every trail in Varath and follows yours now."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:400",
+     "src/client/render.ts:5209"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "shop"
+    ],
+    "sources": [
+     "bounty_shop:hunt_marks"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "pet_trail_wren",
+   "name": "Trailwing Wren",
+   "slot": "companion",
+   "cat": "Skilling Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🐦"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A quick brown wren that paces the Varathian Trail's runners for the joy of it. Sold by the trailkeeper for marks alone — proof of a hundred laps."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:408",
+     "src/client/render.ts:5224"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "shop"
+    ],
+    "sources": [
+     "shop_barter:shop_trailkeeper"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "blade_of_graves",
+   "name": "Blade of Graves",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "none",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "barrows",
+    "description": "Forged beneath the Knuckle Hills in a time before smelting was a trade. It has never been fully clean."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "marrow_flail",
+   "name": "Marrow Flail",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "none",
+    "icon": "⚔️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "barrows",
+    "description": "Heavy, brutal, effective. The chain is older than the head. The head is very old."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 41.1,
+    "stages": [
+     40,
+     60
+    ]
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [
+    "L40 cult_zealot (melee)",
+    "L40 outlaw_captain (melee)",
+    "L40 hollow_warden (melee)",
+    "L40 bog_warden (melee)",
+    "L60 deep_golem (melee)"
+   ],
+   "relevantEncounterCount": 5,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ashward_shield",
+   "name": "Ashward Shield",
+   "slot": "offhand",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "barrows",
+    "description": "Obsidian-edged ashiron. Blocks things that should not be blockable."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 12.4,
+    "stages": [
+     40
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 15 (best slash 29)"
+   ],
+   "relevantEncounters": [
+    "L40 marauder (offhand)",
+    "L40 cult_zealot (offhand)",
+    "L40 spine_wraith (offhand)",
+    "L40 outlaw_captain (offhand)",
+    "L40 hollow_warden (offhand)",
+    "L40 bog_warden (offhand)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "greymail_plate",
+   "name": "Greymail Plate",
+   "slot": "armor",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "barrows",
+    "description": "Hammered from a single iron bloom. No two rings are alike. It has never rusted."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 37,
+    "stages": [
+     40
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 19 (best slash 37)"
+   ],
+   "relevantEncounters": [
+    "L40 marauder (armor)",
+    "L40 cult_zealot (armor)",
+    "L40 spine_wraith (armor)",
+    "L40 outlaw_captain (armor)",
+    "L40 hollow_warden (armor)",
+    "L40 bog_warden (armor)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "barrow_helm",
+   "name": "Barrow Helm",
+   "slot": "helmet",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "⛑️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "barrows",
+    "description": "The visor is permanently lowered. No one has seen the face of whoever wore it last."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_warden@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 38,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 12 (best slash 23)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L40, L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "orun_reaver",
+   "name": "Orun's Reaver",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "none",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "spine",
+    "description": "A weapon from the age when believers fought openly. It still carries that argument."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "coldbone_bow",
+   "name": "Coldbone Bow",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "none",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "spine",
+    "description": "Carved from a tree that grew through a tomb. The string hums at a pitch only animals react to."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "wield draw 60"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "stoneguard_plate",
+   "name": "Stoneguard Plate",
+   "slot": "armor",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "spine",
+    "description": "Recovered from the Spine summit. Heavy as consequence."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 21.2,
+    "stages": [
+     60
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 29 (best slash 55)"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (armor)",
+    "L60 cult_magus (armor)",
+    "L60 river_serpent (armor)",
+    "L60 vault_sentinel (armor)",
+    "L60 spine_warlord (armor)",
+    "L60 hollow_prophet (armor)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ironveil_legs",
+   "name": "Ironveil Legs",
+   "slot": "legs",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🦿"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "spine",
+    "description": "Interlocked spinite rings over an ashiron core. Nothing gets through."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 21 (best slash 40)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "warden_ring",
+   "name": "Warden Ring",
+   "slot": "ring",
+   "cat": "Legendary Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "💍"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "spine",
+    "description": "Warm. Always warm. The stone at its centre is the same black as a Shard of Orun."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:spine_warlord@0.05"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "bog_ward_helm",
+   "name": "Bog Warden Helm",
+   "slot": "helmet",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🪖"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "bogbarrow",
+    "description": "The helm of whatever the Bog Warden was before the mire took it. Heavy and cold. Does not rust."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop",
+     "world_once"
+    ],
+    "sources": [
+     "boss_drop:bog_warden@0.05",
+     "world_find:lm_peat"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 42,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 11 (best slash 21)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "marrow_keep_plate",
+   "name": "Marrow Keeper Plate",
+   "slot": "armor",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "marrowvault",
+    "description": "Plate armour from the Marrow Vault. Pale as the stone around it. Heavier than it looks."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest",
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:marrow_keeper@0.05",
+     "quest_reward:q_the_shard_returns"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 72,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 29 (best slash 55)"
+   ],
+   "relevantEncounters": [
+    "L100 iron_maw (armor)",
+    "L100 pale_warden (armor)",
+    "L100 delve_horror (armor)"
+   ],
+   "relevantEncounterCount": 3,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "wyrm_helm",
+   "name": "Wyrmscale Helm",
+   "slot": "helmet",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "⛑️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_wyrm",
+    "description": "A crested helm forged from the Ashen Wyrm's own plating. The scales still hold a furnace warmth."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: DRAGON)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 75,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 27,
+    "stages": [
+     100
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 29 (best slash 55)",
+    "wield ward 75"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (helmet)",
+    "L80 storm_herald (helmet)",
+    "L80 pale_gatekeeper (helmet)",
+    "L80 greyback (helmet)",
+    "L80 ashen_wyrm (helmet)",
+    "L100 iron_maw (helmet)",
+    "L100 pale_warden (helmet)",
+    "L100 delve_horror (helmet)",
+    "L100 dread_ferryman (helmet)",
+    "L100 gaunt_below (helmet)",
+    "L100 vorlag (helmet)"
+   ],
+   "relevantEncounterCount": 11,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "wyrm_body",
+   "name": "Wyrmscale Cuirass",
+   "slot": "armor",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_wyrm",
+    "description": "Overlapping dragon scales over blackened steel. Turns a blade — and most of a flame."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: DRAGON)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 75,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 64.4,
+    "stages": [
+     100
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 45 (best slash 74)",
+    "wield ward 75"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (armor)",
+    "L80 storm_herald (armor)",
+    "L80 pale_gatekeeper (armor)",
+    "L80 greyback (armor)",
+    "L80 ashen_wyrm (armor)",
+    "L100 iron_maw (armor)",
+    "L100 pale_warden (armor)",
+    "L100 delve_horror (armor)",
+    "L100 dread_ferryman (armor)",
+    "L100 gaunt_below (armor)",
+    "L100 vorlag (armor)"
+   ],
+   "relevantEncounterCount": 11,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "wyrm_legs",
+   "name": "Wyrmscale Greaves",
+   "slot": "legs",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦿"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_wyrm",
+    "description": "Scaled tassets that glow at the seams. The finest leg armour ever drawn from Varath."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: DRAGON)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 75,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 64.4,
+    "stages": [
+     100
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 50 (best slash 88)",
+    "wield ward 75"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (legs)",
+    "L80 storm_herald (legs)",
+    "L80 pale_gatekeeper (legs)",
+    "L80 ashen_wyrm (legs)",
+    "L100 iron_maw (legs)",
+    "L100 pale_warden (legs)",
+    "L100 delve_horror (legs)",
+    "L100 dread_ferryman (legs)",
+    "L100 gaunt_below (legs)",
+    "L100 vorlag (legs)"
+   ],
+   "relevantEncounterCount": 10,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "wyrm_shield",
+   "name": "Wyrmscale Bulwark",
+   "slot": "offhand",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_wyrm",
+    "description": "A shield of fused dragon plate. Heat rolls off its face. Few will ever carry one."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: DRAGON)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 75,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 29 (best slash 55)",
+    "wield ward 75"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (offhand)",
+    "L80 storm_herald (offhand)",
+    "L80 pale_gatekeeper (offhand)",
+    "L80 greyback (offhand)",
+    "L80 ashen_wyrm (offhand)"
+   ],
+   "relevantEncounterCount": 5,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "hunger_fang",
+   "name": "Hunger's Fang",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "vorlag",
+    "description": "A tooth of Vorlag ground to a point that never dulls, because it remembers being hungry. The finest stabbing blade in Varath."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:vorlag@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 85,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "wield edge 85",
+    "attack interval 2000 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "sealbreaker_bulwark",
+   "name": "Sealbreaker Bulwark",
+   "slot": "offhand",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "vorlag",
+    "description": "A shield cut whole from a plate of Vorlag's hide. It held five seals' worth of patience; it will hold a blow or two of yours."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:vorlag@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 85,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 32 (best slash 61)",
+    "wield ward 85"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "mantle_of_the_below",
+   "name": "Mantle of the Below",
+   "slot": "cape",
+   "cat": "Legendary Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "vorlag",
+    "description": "A cape woven from the dark that lives under the mountain. It weighs nothing and remembers everything. The strongest back in Varath wears this."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:vorlag@0.025"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 125,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 5 (best range 9)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_vorlag",
+   "name": "The Little Hunger",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🕳️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A fist-sized bud of the Hunger Below that imprinted on whoever felled its parent. It eats one pebble a day and looks at you like you hung the moon it has never seen."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/itemIcon.ts:547"
+    ],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:vorlag@0.001",
+     "boss_pet:vorlag"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 125,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "gaunt_maul",
+   "name": "The Gaunt Maul",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔨"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "gaunt_below",
+    "description": "A head of black seal-stone lashed to a climber's broken haft, torn from the thing that clawed up the Hollow's throat ahead of Vorlag. It is too heavy to swing quickly and hits like the roof coming down. The endgame's on-ramp — a step short of Vorlag's own leavings."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:gaunt_below@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "wield edge 100",
+    "attack interval 3000 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "pet_gaunt",
+   "name": "The Lesser Hunger",
+   "slot": "companion",
+   "cat": "Boss Pets",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦴"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A knuckle of the Gaunt Below that followed you up out of the dark, mistaking the one who ended it for the one who made it. Smaller than the Little Hunger, and endlessly, quietly jealous of it."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "pet/mount sprite or n/a"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:gaunt_below@0.002",
+     "boss_pet:gaunt_below"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 110,
+   "primaryAdvantage": {
+    "class": "chase",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "wyrm_blade",
+   "name": "Wyrmfang",
+   "slot": "mainhand",
+   "cat": "Legendary Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "ashen_wyrm",
+    "description": "A sword forged from a fang of the Ashen Wyrm, edged in living ember. The most coveted blade in all Varath."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: DRAGON)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:ashen_wyrm@0.03"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 75,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 11.7,
+    "stages": [
+     80
+    ]
+   },
+   "tradeoffs": [
+    "wield edge 75",
+    "attack interval 2200 ms"
+   ],
+   "relevantEncounters": [
+    "L80 drowned_magistrate (melee)"
+   ],
+   "relevantEncounterCount": 1,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "bone_helm",
+   "name": "Bonewrought Helm",
+   "slot": "helmet",
+   "cat": "Bone Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "💀"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "boneman",
+    "description": "A skull-cap of fused human bone, lacquered pale. It was someone, once — the Boneman doesn't waste a thing."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: BONE)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 41.7,
+    "stages": [
+     60
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 18 (best slash 35)",
+    "wield ward 60"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (helmet)",
+    "L60 cult_magus (helmet)",
+    "L60 river_serpent (helmet)",
+    "L60 vault_sentinel (helmet)",
+    "L60 spine_warlord (helmet)",
+    "L60 hollow_prophet (helmet)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "bone_body",
+   "name": "Ribcage Cuirass",
+   "slot": "armor",
+   "cat": "Bone Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🦴"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "boneman",
+    "description": "A breastplate laced from rib and spine. Cold against the chest, and unsettlingly light. The grisliest armour in Varath — and among the toughest."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: BONE)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 25 (best slash 48)",
+    "wield ward 60"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "bone_legs",
+   "name": "Marrowbone Greaves",
+   "slot": "legs",
+   "cat": "Bone Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🦴"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "boneman",
+    "description": "Tassets of split femur bound in pale sinew. They rattle faintly when you walk — a killer's calling card."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: BONE)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 21.2,
+    "stages": [
+     60
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: magic 22 (best slash 42)",
+    "wield ward 60"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (legs)",
+    "L60 cult_magus (legs)",
+    "L60 river_serpent (legs)",
+    "L60 vault_sentinel (legs)",
+    "L60 spine_warlord (legs)",
+    "L60 hollow_prophet (legs)"
+   ],
+   "relevantEncounterCount": 6,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": []
+  },
+  {
+   "id": "bone_shield",
+   "name": "Ossuary Ward",
+   "slot": "offhand",
+   "cat": "Bone Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "boneman",
+    "description": "A round shield of plated skullbone, faces still half-recognisable in the grain. Few can stand to carry it."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:66-67 (id-prefix metal: BONE)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 18 (best slash 35)",
+    "wield ward 60"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "bonesaw",
+   "name": "The Bonesaw",
+   "slot": "mainhand",
+   "cat": "Bone Weapons",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🪚"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "boneman",
+    "description": "The Boneman's own tool — a long, toothed saw, the handle wrapped in cured hide. It does its grim work as well on the living as the dead."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/gearLook.ts:67",
+     "src/client/gearLook.ts:254",
+     "src/client/itemIcon.ts:121",
+     "src/client/itemIcon.ts:253",
+     "src/client/render.ts:8655",
+     "src/client/gearLook.ts:66-67 (id-prefix metal: BONE)"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:boneman@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 60,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "wield edge 60",
+    "attack interval 2600 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L80, L100"
+   },
+   "flags": [
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "greenhood_hood",
+   "name": "Greenhood Cowl",
+   "slot": "helmet",
+   "cat": "Greenhood Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🪖"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "The Baron's own cowl, dark forest green and cut to vanish in leaf-shadow. It smells of woodsmoke and old blood."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 12)",
+    "wield draw 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (helmet)",
+    "L60 cult_magus (helmet)",
+    "L60 spine_warlord (helmet)",
+    "L60 hollow_prophet (helmet)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "greenhood_cloak",
+   "name": "Greenhood Cloak",
+   "slot": "armor",
+   "cat": "Greenhood Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🥋"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "A layered leather cloak, quiet as moss and quicker than it looks. The finest ranger armour in Varath — taken off a man who called himself a hero."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 11 (best range 17)",
+    "wield draw 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (armor)",
+    "L60 cult_magus (armor)",
+    "L60 spine_warlord (armor)",
+    "L60 hollow_prophet (armor)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "greenhood_chaps",
+   "name": "Greenhood Chaps",
+   "slot": "legs",
+   "cat": "Greenhood Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🩲"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "Supple green chaps that never snag a drawn string. Built for a man who spent his life running the wood."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 13)",
+    "wield draw 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (legs)",
+    "L60 cult_magus (legs)",
+    "L60 spine_warlord (legs)",
+    "L60 hollow_prophet (legs)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "greenhood_boots",
+   "name": "Greenhood Boots",
+   "slot": "boots",
+   "cat": "Greenhood Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "Soft-soled boots that leave no track worth following. The Baron was never caught in these."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 5 (best range 8)",
+    "wield draw 55"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "baron_longbow",
+   "name": "The Baron's Yew",
+   "slot": "mainhand",
+   "cat": "Greenhood Weapons",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "green_baron",
+    "description": "A tall black-yew longbow, the grip worn pale by one hand over many years. It puts a black-fletched arrow through anything the Baron decided didn't deserve to keep breathing."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:green_baron@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "optional upgrade (general)",
+    "maxGainPct": 39.8,
+    "stages": [
+     60,
+     80,
+     100
+    ]
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "wield draw 55",
+    "attack interval 2400 ms"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (ranged)",
+    "L60 cult_magus (ranged)",
+    "L60 river_serpent (ranged)",
+    "L60 vault_sentinel (ranged)",
+    "L60 spine_warlord (ranged)",
+    "L60 hollow_prophet (ranged)",
+    "L80 marrow_keeper (ranged)",
+    "L80 drowned_magistrate (ranged)",
+    "L80 storm_herald (ranged)",
+    "L80 pale_gatekeeper (ranged)",
+    "L80 greyback (ranged)",
+    "L80 ashen_wyrm (ranged)"
+   ],
+   "relevantEncounterCount": 18,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "prophet_hood",
+   "name": "Hollow Prophet's Hood",
+   "slot": "helmet",
+   "cat": "Prophet's Regalia",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🎓"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "A deep hood of hex-woven cloth, the inside stained pale where the light leaked out of him. It hums against your scalp."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 3 (best magic 8)",
+    "wield faith 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (helmet)",
+    "L60 cult_magus (helmet)",
+    "L60 spine_warlord (helmet)",
+    "L60 hollow_prophet (helmet)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prophet_robe",
+   "name": "Hollow Prophet's Robe",
+   "slot": "armor",
+   "cat": "Prophet's Regalia",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🥋"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "The Prophet's own robe, threaded through with hex cloth and something finer that catches no light. The strongest caster's vestment in Varath."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 5 (best magic 12)",
+    "wield faith 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (armor)",
+    "L60 cult_magus (armor)",
+    "L60 spine_warlord (armor)",
+    "L60 hollow_prophet (armor)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prophet_skirt",
+   "name": "Hollow Prophet's Skirt",
+   "slot": "legs",
+   "cat": "Prophet's Regalia",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🩲"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "Lower robes heavy with woven hex-thread. They drag faintly, as if the seam beneath still reaches for them."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 3 (best magic 8)",
+    "wield faith 55"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (legs)",
+    "L60 cult_magus (legs)",
+    "L60 spine_warlord (legs)",
+    "L60 hollow_prophet (legs)"
+   ],
+   "relevantEncounterCount": 4,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prophet_sandals",
+   "name": "Hollow Prophet's Sandals",
+   "slot": "boots",
+   "cat": "Prophet's Regalia",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🥿"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "Plain bound sandals, worn thin walking the same moor circle ten thousand times in prayer to a god that stopped listening."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 2 (best magic 5)",
+    "wield faith 55"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L60, L80, L100"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "prophet_staff",
+   "name": "The Hollow Staff",
+   "slot": "mainhand",
+   "cat": "Prophet's Weapons",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🔮"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "hollow_prophet",
+    "description": "A staff of burnt bone capped with a shard of Orun's seam. It pulls Grace straight out of the world's wound — the finest, and the worst, staff a faithful hand can hold."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:hollow_prophet@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 55,
+   "primaryAdvantage": {
+    "class": "optional upgrade (general)",
+    "maxGainPct": 18.5,
+    "stages": [
+     60,
+     80,
+     100
+    ]
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "wield faith 55",
+    "attack interval 2600 ms"
+   ],
+   "relevantEncounters": [
+    "L60 deep_golem (magic)",
+    "L60 cult_magus (magic)",
+    "L60 river_serpent (magic)",
+    "L60 vault_sentinel (magic)",
+    "L60 spine_warlord (magic)",
+    "L60 hollow_prophet (magic)",
+    "L80 marrow_keeper (magic)",
+    "L80 drowned_magistrate (magic)",
+    "L80 storm_herald (magic)",
+    "L80 pale_gatekeeper (magic)",
+    "L80 greyback (magic)",
+    "L80 ashen_wyrm (magic)"
+   ],
+   "relevantEncounterCount": 18,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "horror_lantern",
+   "name": "Horror's Lantern",
+   "slot": "offhand",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🏮"
+   },
+   "lore": {
+    "status": "lore-ref",
+    "ref": "delve",
+    "description": "Cut from the Delve Horror's crown — it burns without fuel and without warmth. Proof you walked down all four waves and back out."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:delve_horror@0.04"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 95,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: magic 4 (best range 8)"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (offhand)",
+    "L80 pale_gatekeeper (offhand)",
+    "L80 greyback (offhand)",
+    "L80 ashen_wyrm (offhand)",
+    "L100 iron_maw (offhand)",
+    "L100 pale_warden (offhand)",
+    "L100 delve_horror (offhand)",
+    "L100 dread_ferryman (offhand)"
+   ],
+   "relevantEncounterCount": 8,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "cloak_greyback",
+   "name": "Greyback Mantle",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🧥"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A mantle cut from the wandering beast's grey hide. Warm as a hearth and heavy as a debt — you don't buy one, you catch one."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop"
+    ],
+    "sources": [
+     "boss_drop:greyback@0.025"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 88,
+   "primaryAdvantage": {
+    "class": "identity-only (no sim power role)",
+    "maxGainPct": null,
+    "stages": []
+   },
+   "tradeoffs": [
+    "weakest defence: stab 9 (best range 9)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)",
+    "identity-only: no sim power role, needs a non-stat reason to be worn"
+   ]
+  },
+  {
+   "id": "cape_ending_flame",
+   "name": "Cape of the Unlit Flame",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🖤"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Black cloth, ash-hemmed. For the one who broke the Shard rather than let anyone hold it. The moor is colder now, and freer."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_choice:q_the_last_choice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 8)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "cape_ending_vault",
+   "name": "Cape of the Sealed Vault",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🗝️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Record-grey, clasped with a vault-key sigil. For the one who locked the warmth away where no faith or forge could spend it."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_choice:q_the_last_choice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 8)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "cape_ending_dawn",
+   "name": "Cape of the Answered Dawn",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🌅"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Ember-orange, warm to the touch, always. For the one who used the Shard and heard the warmth answer back."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_choice:q_the_last_choice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 8)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "cape_ending_road",
+   "name": "Cape of the Long Road",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🛤️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Travel-worn wool, no sigil at all. For the one who set the Shard down and walked away with the only thing worth keeping — the question."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "quest"
+    ],
+    "sources": [
+     "quest_choice:q_the_last_choice"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 8)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "barrow_king_signet",
+   "name": "Barrow-King's Signet",
+   "slot": "ring",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "💍"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "UNIQUE. The Barrow-King's stubborn vigour lives in the band: every foe you fell knits your wounds a little. Taken from the chest in his resting hall."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "world_once"
+    ],
+    "sources": [
+     "world_chest:chest_barrow"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "none stated in data"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "delvers_lantern",
+   "name": "Delver's Lantern",
+   "slot": "offhand",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "none",
+    "icon": "🏮"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "UNIQUE. A wick that burns without oil, cased in vault-glass. Night and the deep places brighten around whoever bears it."
+   },
+   "visual": {
+    "bespokeHooks": [
+     "src/client/render.ts:2157"
+    ],
+    "silhouetteClass": "bespoke (by-id)"
+   },
+   "acquisition": {
+    "classes": [
+     "world_once"
+    ],
+    "sources": [
+     "world_chest:chest_vault"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 10,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 1 (best range 2)",
+    "wield ward 10"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)"
+   ]
+  },
+  {
+   "id": "drowned_seal",
+   "name": "The Drowned Seal",
+   "slot": "necklace",
+   "cat": "Jewellery",
+   "identity": {
+    "rarity": "none",
+    "icon": "📿"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "UNIQUE. The Magistrate's seal of office on a chain of river-silver. Bread broken under its authority goes further: everything you eat heals half again as much."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "world_once"
+    ],
+    "sources": [
+     "world_chest:chest_court"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 1 (best range 1)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "storm_mantle",
+   "name": "Herald's Storm-Mantle",
+   "slot": "cape",
+   "cat": "Capes",
+   "identity": {
+    "rarity": "none",
+    "icon": "🌀"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "UNIQUE. The Storm-Herald's own mantle, woven of high wind. It carries some of your weight as you run — your legs tire far slower."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "world_once"
+    ],
+    "sources": [
+     "world_chest:chest_sky"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 1,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best range 8)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [
+     10,
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "everNearBest": false,
+    "summary": "dominated at L10, L20, L40, L60, L80, L100"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "pale_greaves",
+   "name": "Warden's Pale Greaves",
+   "slot": "boots",
+   "cat": "Armour",
+   "identity": {
+    "rarity": "rare",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "UNIQUE. The Pale Warden stood on the last seal for a thousand years, and the standing is in the steel: while you wear them, every blow that lands on you lands a tenth softer."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "boss_drop",
+     "world_once"
+    ],
+    "sources": [
+     "boss_drop:pale_warden@0.04",
+     "world_chest:chest_under"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 70,
+   "primaryAdvantage": {
+    "class": "specialist",
+    "maxGainPct": 12,
+    "stages": [
+     80,
+     100
+    ]
+   },
+   "tradeoffs": [
+    "weakest defence: stab 8 (best magic 40)",
+    "wield ward 70"
+   ],
+   "relevantEncounters": [
+    "L80 marrow_keeper (boots)",
+    "L80 storm_herald (boots)",
+    "L80 pale_gatekeeper (boots)",
+    "L80 greyback (boots)",
+    "L80 ashen_wyrm (boots)",
+    "L100 iron_maw (boots)",
+    "L100 pale_warden (boots)",
+    "L100 delve_horror (boots)",
+    "L100 vorlag (boots)"
+   ],
+   "relevantEncounterCount": 9,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": true,
+    "summary": "near-best somewhere in the sampled matrix"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_helm",
+   "name": "Ascendant Helm",
+   "slot": "helmet",
+   "cat": "Ascendant Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "⛑️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Hearthite worked around a living ember. The heat never reaches the wearer."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_helm"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 34 (best slash 65)",
+    "needs mastery (3)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_body",
+   "name": "Ascendant Cuirass",
+   "slot": "armor",
+   "cat": "Ascendant Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Plate that glows faintly along every seam, and stays cool to the touch."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_body"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 46 (best slash 88)",
+    "needs mastery (5)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_legs",
+   "name": "Ascendant Greaves",
+   "slot": "legs",
+   "cat": "Ascendant Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🦿"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The finest leg armour ever drawn from Varath, and the last — there is nothing above it to make."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_legs"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 55 (best slash 105)",
+    "needs mastery (5)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_boots",
+   "name": "Ascendant Sabatons",
+   "slot": "boots",
+   "cat": "Ascendant Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🥾"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "They leave no mark on stone, and no heat behind them."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_boots"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 17 (best slash 32)",
+    "needs mastery (2)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_shield",
+   "name": "Ascendant Bulwark",
+   "slot": "offhand",
+   "cat": "Ascendant Armour",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🛡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "An ember set in hearthite, faced outward. Whatever strikes it arrives late."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_shield"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "weakest defence: magic 42 (best slash 80)",
+    "needs mastery (4)"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_claymore",
+   "name": "Ascendant Greatsword",
+   "slot": "mainhand",
+   "cat": "Ascendant Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "⚔️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "A blade with an ember folded into the spine. It has never needed sharpening."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_claymore"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "needs mastery (6)",
+    "attack interval 3600 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_spear",
+   "name": "Ascendant Spear",
+   "slot": "mainhand",
+   "cat": "Ascendant Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🗡️"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Perfectly balanced, and warm along its whole length. It goes exactly where it is sent."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_spear"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "needs mastery (6)",
+    "attack interval 1800 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_maul",
+   "name": "Ascendant Maul",
+   "slot": "mainhand",
+   "cat": "Ascendant Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔨"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "The head holds an ember the size of a fist. What it lands on does not get up."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_maul"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "needs mastery (6)",
+    "attack interval 3800 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_bow",
+   "name": "Ascendant Longbow",
+   "slot": "mainhand",
+   "cat": "Ascendant Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🏹"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "Deeproot around an ember core. The string hums after the arrow has already arrived."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_bow"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "needs mastery (6)",
+    "attack interval 2400 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  },
+  {
+   "id": "ascendant_staff",
+   "name": "Ascendant Staff",
+   "slot": "mainhand",
+   "cat": "Ascendant Weapons",
+   "identity": {
+    "rarity": "legendary",
+    "icon": "🔮"
+   },
+   "lore": {
+    "status": "description-only",
+    "ref": null,
+    "description": "An ember caged at the head, burning on nothing. Grace pours through it without being asked."
+   },
+   "visual": {
+    "bespokeHooks": [],
+    "silhouetteClass": "inferred"
+   },
+   "acquisition": {
+    "classes": [
+     "craft"
+    ],
+    "sources": [
+     "craft:asc_staff"
+    ]
+   },
+   "intendedStage": "derived",
+   "intendedLevel": 100,
+   "primaryAdvantage": {
+    "class": "unclassified",
+    "note": "no acquisition-times row"
+   },
+   "tradeoffs": [
+    "two-handed (no offhand)",
+    "needs mastery (6)",
+    "attack interval 2600 ms"
+   ],
+   "relevantEncounters": [],
+   "relevantEncounterCount": 0,
+   "longTermUsefulness": {
+    "dominatedAtStages": [],
+    "everNearBest": false,
+    "summary": "no sim role found"
+   },
+   "flags": [
+    "no lore reference (description only)",
+    "no distinct visual (look inferred from material/tier ladder)"
+   ]
+  }
+ ]
+}
