@@ -227,10 +227,10 @@ font:400 14px/1.35 ${SANS};color:var(--ink);-webkit-font-smoothing:none}`;
 /* toast + settings + tooltips demo */
 ^ .toast-demo{gap:8px}
 ^ .set-row{font:700 15px var(--serif);border-bottom:2px dotted var(--w2);color:var(--ink);min-height:50px;gap:12px}
-^ input.switch{appearance:none;-webkit-appearance:none;width:56px;height:30px;flex:none;border:2px solid var(--ink);background:var(--paper-lo);position:relative;margin:0;box-shadow:inset 0 3px 0 rgba(0,0,0,.22);cursor:pointer}
-^ input.switch::after{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;background:linear-gradient(var(--b4) 0 3px,var(--b3) 3px 16px,var(--b2) 16px);box-shadow:0 0 0 2px var(--ink);transition:left .1s steps(3)}
+^ input.switch{appearance:none;-webkit-appearance:none;width:64px;height:44px;flex:none;border:2px solid var(--ink);background:var(--paper-lo);position:relative;margin:0;box-shadow:inset 0 3px 0 rgba(0,0,0,.22);cursor:pointer}
+^ input.switch::after{content:"";position:absolute;left:2px;top:2px;width:26px;height:36px;background:linear-gradient(var(--b4) 0 3px,var(--b3) 3px 22px,var(--b2) 22px);box-shadow:0 0 0 2px var(--ink);transition:left .1s steps(3)}
 ^ input.switch:checked{background:var(--ok)}
-^ input.switch:checked::after{left:28px}
+^ input.switch:checked::after{left:30px}
 ^ input.slider{appearance:none;-webkit-appearance:none;height:44px;width:min(55%,200px);background:transparent;margin:0}
 ^ input.slider::-webkit-slider-runnable-track{height:12px;background:var(--w0);border:2px solid var(--ink);box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
 ^ input.slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;margin-top:-11px;background:linear-gradient(var(--b4) 0 4px,var(--b3) 4px 24px,var(--b2) 24px);border:2px solid var(--ink)}
@@ -304,6 +304,15 @@ font:400 14px/1.35 ${SANS};color:var(--ink);-webkit-font-smoothing:none}`;
 ^ .merchant-card,^ .station-banner{row-gap:0}
 ^ .merchant-card{padding-top:14px}
 ^ .rows{max-height:min(170px,34vh)}
+}
+/* small portrait phones (e.g. 360x640): compact trade header so the selected item's tooltip and the Buy/Make button fit without scrolling the list */
+@media (max-height:700px) and (min-height:481px){
+^ .merchant-portrait,^ .keeper-portrait{width:72px;height:48px;margin:0 2px}
+^ .merchant-name,^ .station-name{font-size:15px}
+^ .merchant-card>.gold{margin:0;min-height:24px}
+^ .tabs{margin-bottom:4px}
+^ .rows,^ .recipes{max-height:min(100px,16vh);overflow:auto}
+^ .detail .stock,^ .detail h4.sub:nth-of-type(2){display:none}
 }
 /* ================= short / landscape screens ================= */
 @media (max-height:480px){

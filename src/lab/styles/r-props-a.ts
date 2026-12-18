@@ -129,12 +129,12 @@ export const anvil: Painter = (c) => {
   // anvil iron
   const I = P.iron, S = P.steel;
   b.rect(8, 11, 8, 4, I[2]!); b.rect(7, 14, 10, 1, I[1]!); b.rect(8, 13, 7, 1, I[2]!);
-  b.rect(7, 6, 15, 4, S[2]!); b.hline(7, 6, 15, S[4]!); b.hline(8, 7, 12, S[3]!); b.vline(7, 6, 4, S[4]!); b.hline(7, 9, 15, I[1]!); // flat face + bevel
-  b.rect(3, 7, 4, 2, S[2]!); b.hline(2, 8, 2, S[1]!); b.set(1, 8, I[1]!); b.hline(3, 7, 4, S[3]!); // horn
-  b.rect(19, 9, 3, 2, I[1]!); b.set(22, 8, I[0]!);
+  b.rect(6, 4, 17, 5, S[2]!); b.hline(6, 4, 17, S[4]!); b.hline(7, 5, 14, S[3]!); b.vline(6, 4, 5, S[4]!); b.hline(6, 8, 17, I[1]!); b.hline(8, 9, 12, I[0]!); // taller flat face + bevel (anvil is a gameplay station: read it at 1x)
+  b.rect(2, 5, 4, 3, S[2]!); b.hline(1, 7, 2, S[1]!); b.set(0, 7, I[1]!); b.hline(2, 5, 4, S[3]!); b.hline(3, 4, 3, S[4]!); // horn
+  b.rect(19, 9, 3, 2, I[1]!); b.set(22, 9, I[0]!);
   b.rect(10, 10, 5, 3, I[2]!); b.vline(10, 10, 3, I[3]!); b.vline(14, 10, 3, I[0]!);
   b.hline(8, 15, 8, I[0]!); b.set(9, 11, I[3]!);
-  if (v % 2 === 1) { b.rect(11, 4, 6, 2, P.ember[3]!); b.hline(12, 4, 3, P.ember[4]!); b.set(10, 5, P.ember[2]!); b.set(17, 5, P.ember[1]!); }
+  if (v % 2 === 1) { b.rect(11, 2, 6, 2, P.ember[3]!); b.hline(12, 2, 3, P.ember[4]!); b.set(10, 3, P.ember[2]!); b.set(17, 3, P.ember[1]!); }
   if (v === 2) { b.line(20, 21, 22, 15, I[2]!); b.rect(19, 13, 5, 3, I[2]!); b.hline(19, 13, 5, I[4]!); b.vline(22, 16, 4, P.wood[3]!); }
   else { item(b, "hammer", 4, 16 - 0, P, c.pal); }
   if (v === 3) item(b, "tongs", 17, 14, P, c.pal);
@@ -251,10 +251,12 @@ export const cookfire: Painter = (c) => {
   const { b, P, f, v } = c; b.shadow(14, 21, 10, 3, 0.42); const I = P.iron;
   for (let y = 16; y < 22; y++) for (let x = 5; x < 20; x++) { const d = ((x - 12) / 7.5) ** 2 + ((y - 19) / 3) ** 2; if (d < 1) b.set(x, y, d < 0.4 ? P.mud[0]! : P.mud[1]!); }
   stoneRing(c, 12, 19, 7, 2.7, 7); logAt(b, 8, 20, 15, 18, P); logAt(b, 16, 20, 9, 18, P);
-  // tripod and hanging pot
-  b.line(2, 21, 12, 5, I[3]!); b.line(22, 21, 12, 5, I[1]!); b.line(3, 21, 12, 6, I[2]!); b.hline(10, 4, 5, I[3]!); b.set(12, 3, I[4]!);
-  b.vline(12, 5, 3, I[2]!);
-  ball(b, 12, 12, 5, 3.4, I, { hard: true }); b.hline(8, 9, 9, I[4]!); b.hline(9, 10, 7, v % 2 ? P.moss[3]! : P.ember[3]!); b.set(10, 10, v % 2 ? P.moss[4]! : P.ember[4]!); b.set(14, 10, v % 2 ? P.moss[2]! : P.ember[2]!); if (f) b.set(12, 9, P.fire[4]!);
-  flame(b, 12, 19, 6 + (f ? 1 : 0), f, v, P.fire, 0.4); b.set(12, 14, P.fire[4]!); b.set(11, 16, P.fire[4]!);
+  // forked posts either side, a spit bar across the top and the pot hung from a short chain (reads as a cook-spit, not a hat)
+  const Wd = P.wood; for (const [px, lit] of [[4, true], [20, false]] as [number, boolean][]) { for (let y = 9; y < 22; y++) { b.set(px, y, lit ? Wd[4]! : Wd[3]!); b.set(px + 1, y, lit ? Wd[3]! : Wd[1]!); } b.set(px - 1, 8, Wd[4]!); b.set(px + 2, 8, Wd[2]!); b.set(px, 8, Wd[4]!); b.set(px + 1, 8, Wd[2]!); b.set(px, 21, Wd[0]!); b.set(px + 1, 21, Wd[0]!); }
+  b.hline(3, 9, 19, Wd[3]!); b.hline(3, 10, 19, Wd[1]!); b.hline(3, 8, 19, Wd[4]!); b.set(22, 9, Wd[2]!);
+  for (let y = 11; y < 14; y++) b.set(12, y, y % 2 ? I[4]! : I[2]!);
+  ball(b, 12, 15, 5.4, 3.6, I, { hard: true }); b.hline(7, 12, 11, I[4]!); b.hline(8, 13, 9, v % 2 ? P.moss[3]! : P.ember[3]!); b.set(9, 13, v % 2 ? P.moss[4]! : P.ember[4]!); b.set(14, 13, v % 2 ? P.moss[2]! : P.ember[2]!); if (f) b.set(12, 12, P.fire[4]!);
+  b.set(6, 14, I[4]!); b.set(17, 16, I[0]!); b.hline(8, 18, 9, I[0]!);
+  flame(b, 12, 20, 5 + (f ? 1 : 0), f, v, P.fire, 0.4); b.set(12, 17, P.fire[4]!); b.set(11, 18, P.fire[4]!);
 };
 export { fadeTop, rc, mossClump, stoneRect };

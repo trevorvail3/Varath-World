@@ -131,7 +131,7 @@ function roof(c: Ctx, o: RoofO): void {
         const tw = st === "tile" ? 7 : st === "slate" ? 5 : 4 + (h2(row, 0, seed) > 0.5 ? 1 : 0); const off = st === "shingle" ? Math.floor(h2(row, 7, seed) * tw) : (row & 1) * (tw >> 1) + 1; const xr = x - x0 + off, colI = Math.floor(xr / tw), rx = ((xr % tw) + tw) % tw;
         t2 = 2.05 + q(h2(colI, row, seed) - 0.5, 0.25) * (st === "slate" ? 1.1 : 1.7); if (ry === ch - 1) t2 -= 1.1; else if (ry === ch - 2) t2 += 0.55; else if (ry === 0 && st !== "tile") t2 += 0.25; if (rx === tw - 1) t2 -= 0.55; if (st === "slate" && ry === ch - 1 && (rx === 0 || rx === tw - 1)) t2 += 0.9;
         if (h2(colI, row, seed + 11) < miss * 0.022 && ry < ch) { special = true; col = ry === 0 ? P.R.weathered[3]! : ry === ch - 1 ? P.R.weathered[0]! : P.R.weathered[1]!; }
-        if (!special && moss > 0.08 && ry >= ch - 2 && vn(x / 12, y / 9, seed + 5) > 0.84 - moss * 0.27 - t * 0.05 && h2(colI, row, seed + 6) > 0.25) { special = true; col = pick(P.R.moss, 0.9 + (ry === ch - 2 ? 0.9 : 0) + (rx & 1) * 0.4, x, y, 0.3); }
+        if (!special && moss > 0.08 && ry >= 1 && vn(x / 7, y / 5, seed + 5) > 0.86 - moss * 0.24 - t * 0.04 && h2(colI, row, seed + 6) > (ry >= ch - 2 ? 0.2 : 0.55)) { special = true; col = pick(P.R.moss, 0.9 + (ry === ch - 2 ? 0.9 : 0) + (rx & 1) * 0.4, x, y, 0.3); } // clumped patches that cross courses, not one stripe per course
       }
       if (!special) { t2 += 0.55 - 1.0 * u + (1 - t) * 0.12; if (x === inL) t2 += 1.0; if (x === inR - 1) t2 -= 1.2; col = pick(R, t2, x, y, 0.22); }
       if (st === "thatch" && moss > 0.35 && vn(x / 13, y / 9, seed + 9) > 0.9 - moss * 0.16 && y > top + 6) col = pick(P.R.moss, 1.3 + (h2(x, y, 2) > 0.7 ? 0.8 : 0), x, y, 0.3);
@@ -271,7 +271,7 @@ function paintShop(c: Ctx): void {
   win(c, 92, 96, 12, 14, { shut: "open", sc: P.CLOTH[3]!, box: true });
   doorway(c, 53, 114, 14, 24, { lintel: Iv.trim });
   roof(c, { x0: 2, x1: W - 2, top: 28, bot: 80, hipL: 22, hipR: 22, R: P.R.roof, st: "tile", seed: c.seed });
-  dormer(c, 40, 64, 16, 12, P.R.roof, "tile", P.R.plaster, c.seed + 3, Iv.trim);
+  dormer(c, 40, 64, 20, 15, P.R.roof, "tile", P.R.plaster, c.seed + 3, Iv.trim);
   chimney(c, 82, 14, 54, 12, Iv.wall, { seed: c.seed });
   awning(c, 7, 37, 87, P.CLOTH[3]!, P.LINEN);
   hangSign(c, 70, 88, 12, "bag", P.R.plaster);
@@ -303,7 +303,7 @@ function paintAshforge(c: Ctx): void {
   footing(c, 3, W - 3, base - 20, base, Iv.wall, c.seed, wea * 0.6); for (let x = 4; x < W - 4; x++) b.set(x, base - 21, Iv.trim[3]!);
   timberFrame(c, 4, W - 4, wt, base - 20, [40, 74, 112], [], [[0, wt + 4, true]]);
   roof(c, { x0: 1, x1: W - 1, top: 22, bot: 80, R: P.R.slate, st: "slate", seed: c.seed });
-  dormer(c, 22, 64, 14, 12, P.R.slate, "slate", P.R.plaster, c.seed + 5, Iv.trim);
+  dormer(c, 22, 64, 18, 15, P.R.slate, "slate", P.R.plaster, c.seed + 5, Iv.trim);
   chimney(c, 92, 6, 50, 12, Iv.wall, { seed: c.seed + 2 }); smoke(c, 97, 2, 2);
   crossGable(c, 60, 16, 26, 80, P.R.slate, plasterFn(c, P.R.plaster, 26, 40, 80, c.seed + 6, -0.1), plas, { win: { w: 8, h: 10, y: 50 } });
   win(c, 15, 94, 10, 12, { shut: "open", sc: P.CLOTH[5]!, box: true });
@@ -355,8 +355,8 @@ function paintInn(c: Ctx): void {
   timberFrame(c, 2, W - 2, wt, jy, [24, 48, 72, 96, 120], [wt + 12], [[0, wt, false], [1, wt, true], [3, wt, false], [4, wt, true]]);
   beamH(c, 0, W, jy, woodRamp(c, 5), 4, false); for (let x = 0; x < W; x++) { b.set(x, jy + 4, P.R.wood[0]!); if (bayer(x, jy) < 0.9) b.blend(x, jy + 5, SHADOW, 0.5); if (bayer(x, jy + 1) < 0.5) b.blend(x, jy + 6, SHADOW, 0.35); }
   for (const bx of [14, 42, 70, 98, 124]) { b.set(bx, jy + 4, P.R.wood[2]!); b.set(bx + 1, jy + 5, P.R.wood[2]!); b.set(bx, jy + 5, P.R.wood[3]!); b.set(bx + 2, jy + 6, P.R.wood[1]!); }
-  for (const [wx, o] of [[10, "open"], [34, "none"], [60, "open"], [92, "none"], [112, "open"]] as [number, "open" | "none"][]) win(c, wx, 84, 9, 12, { shut: o, sc: P.CLOTH[o === "open" ? 1 : 0]!, box: wx === 112 || wx === 10 });
-  win(c, 16, 112, 12, 10, { shut: "open", sc: P.CLOTH[1]!, lintel: Iv.trim }); win(c, 112, 112, 12, 10, { shut: "open", sc: P.CLOTH[1]!, lintel: Iv.trim });
+  for (const [wx, o] of [[10, "open"], [34, "none"], [60, "open"], [92, "none"], [112, "open"]] as [number, "open" | "none"][]) win(c, wx, 84, 9, 12, { shut: o, sc: P.CLOTH[o === "open" ? 2 : 0]!, box: wx === 112 || wx === 10 });
+  win(c, 16, 112, 12, 10, { shut: "open", sc: P.CLOTH[2]!, lintel: Iv.trim }); win(c, 112, 112, 12, 10, { shut: "open", sc: P.CLOTH[2]!, lintel: Iv.trim });
   doorway(c, 77, 110, 14, 28, { lintel: Iv.trim });
   roof(c, { x0: 0, x1: W, top: 20, bot: wt + 2, R: Dr.roof, st: "tile", seed: c.seed });
   for (const [gx, sd] of [[26, 11], [118, 12]] as [number, number][]) crossGable(c, gx, 17, 32, wt + 2, Dr.roof, plasterFn(c, Dr.wall, 32, gx - 17, gx + 17, c.seed + sd, 0), upper, { win: { w: 8, h: 9, y: 56 } });
@@ -377,11 +377,11 @@ function paintRuin(c: Ctx): void {
   // 2. front wall: tall broken gable end at the left, door section, collapsing stump at the right
   const front = stoneFn(c, M, 90, 6, 14, 0.05, mo, sd, 4, W - 4);
   const topF = (x: number): number => {
-    if (x < 22) return 30 + Math.round((22 - x) * 2.0); if (x < 34) return 30 + Math.round((x - 22) * 2.9);
+    if (x < 34) return 42 + Math.round(Math.abs(x - 19) * 1.7) + Math.round(h2(x >> 1, 9, sd) * 4); // broken, stepped gable end instead of a thin spike
     if (x < 76) return 84 + Math.round(h2(x >> 2, 1, sd) * 9) + (x > 60 ? Math.round((x - 60) * 0.5) : 0);
     if (x < 96) return 100 + Math.round(h2(x >> 2, 6, sd) * 4); return Math.min(base - 18, 98 + Math.round((x - 96) * 0.85) + Math.round(h2(x >> 2, 4, sd) * 7));
   };
-  for (let x = 4; x < W - 4; x++) { const t = topF(x); for (let y = t; y < base; y++) b.set(x, y, front(x, y)); b.set(x, t, M[4]!); b.set(x, t + 1, M[3]!); }
+  for (let x = 4; x < W - 4; x++) { const t = topF(x); for (let y = t; y < base; y++) b.set(x, y, front(x, y)); b.set(x, t, M[4]!); b.set(x, t + 1, M[3]!); if (x < 34 && x > 6) for (let y = t + 2; y < 84; y++) if (bayer(x, y) < 0.35 + (x - 6) * 0.01) b.set(x, y, mixC(front(x, y), M[0]!, 0.35)); }
   // 3. roof remnants: a sagging slate patch over the left bay, bare rafters reaching to the back wall
   roof(c, { x0: 30, x1: 84, top: 62, bot: 90, hipL: 0, hipR: 46, R: P.R.slate, st: "slate", seed: sd + 3, miss: 1, moss: mo });
   for (let y = 60; y < 96; y++) for (let x = 30; x < 86; x++) { if (y >= 92 || !b.has(x, y)) continue; const n = vn(x / 6, y / 4.5, sd + 12); if (n > 0.66 - wea * 0.08 && y > 64) b.set(x, y, n > 0.8 ? P.R.stone[0]! : pick(P.R.stone, 0.5 + h2(x, y, 2) * 0.6, x, y, 0.3)); }

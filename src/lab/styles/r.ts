@@ -5,6 +5,7 @@
 import type { StyleDef, TerrainKindX } from "../types.ts";
 import { CFG, TV_N, TV_TONES, type RCfg } from "./r-cfg.ts";
 import { makeTerrain } from "./r-terrain.ts";
+import { terrainDerivedHex } from "./r-terrain-util.ts";
 import { makeNature, NATURE_KINDS } from "./r-nature.ts";
 import { makeProps } from "./r-props.ts";
 import { makeBuilding, makeLit } from "./r-build.ts";
@@ -24,13 +25,15 @@ export function terrainVariant(kind: TerrainKindX, x: number, y: number): number
   // never repeat the left or upper neighbour's shape: aperiodic, no visible lattice
   if (shape === sl || shape === su) { const step = 1 + (ih(x, y, s + 99) % (N - 1)); for (let i = 0; i < N; i++) { shape = (shape + step + i) % N; if (shape !== sl && shape !== su) break; } }
   const m = vn(x / 6.5 + s * 3.1, y / 6.5 - s * 1.7, 40 + s); const tone = Math.min(TV_TONES - 1, Math.floor(m * TV_TONES * 0.999)); void h2;
-  return tone * TV_N + shape;
+  // columns/rows share a kind-independent hash so a water tile and the land tile across its edge agree where a bank headland sits (see r-terrain shoreBump)
+  const ex = (ih(x, 0, 5) & 7) + 8 * (ih(0, y, 6) & 7);
+  return ex * TV_N * TV_TONES + tone * TV_N + shape;
 }
 
 function make(cfg: RCfg): StyleDef {
   const terrain = makeTerrain(cfg), nature = makeNature(cfg), props = makeProps(cfg), building = makeBuilding(cfg), lit = makeLit(cfg), character = makeCharacter(cfg), creature = makeCreature(cfg), icon = makeIcon(cfg), ui = makeUi(cfg);
   const natureSet = new Set<string>(NATURE_KINDS);
-  const cols = cfg.pal.all();
+  const cols = [...new Set([...cfg.pal.all(), ...terrainDerivedHex(cfg)])];
   return {
     id: cfg.id, ext: true, name: cfg.name, tagline: cfg.tagline,
     description: [

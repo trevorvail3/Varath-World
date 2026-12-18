@@ -1,0 +1,96 @@
+{
+ "note": "Forced GC before every sample. Headless Chromium. canvas MB assumes 4 B/px (an upper bound for GPU/backing store).",
+ "cycles": "6",
+ "disposeEachStyle": "1",
+ "query": "style=r3&tod=night",
+ "rows": [
+  {
+   "label": "start",
+   "heapMB": 6.5,
+   "nodes": 3576,
+   "listeners": 43,
+   "liveCanvases": 2992,
+   "liveMPix": 6.77,
+   "canvasMBat4Bpp": 25.8,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 3134
+  },
+  {
+   "label": "cycle1",
+   "heapMB": 11.8,
+   "nodes": 12815,
+   "listeners": 43,
+   "liveCanvases": 2992,
+   "liveMPix": 6.77,
+   "canvasMBat4Bpp": 25.8,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 6126
+  },
+  {
+   "label": "cycle2",
+   "heapMB": 15.8,
+   "nodes": 13747,
+   "listeners": 43,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 9118
+  },
+  {
+   "label": "cycle3",
+   "heapMB": 10.7,
+   "nodes": 14260,
+   "listeners": 47,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 11186
+  },
+  {
+   "label": "cycle4",
+   "heapMB": 15.8,
+   "nodes": 11849,
+   "listeners": 47,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 13254
+  },
+  {
+   "label": "cycle5",
+   "heapMB": 14,
+   "nodes": 12806,
+   "listeners": 47,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 15322
+  },
+  {
+   "label": "cycle6",
+   "heapMB": 26.3,
+   "nodes": 11826,
+   "listeners": 47,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 17390
+  },
+  {
+   "label": "after-final-forced-GC",
+   "heapMB": 10.9,
+   "nodes": 11826,
+   "listeners": 47,
+   "liveCanvases": 2068,
+   "liveMPix": 3.91,
+   "canvasMBat4Bpp": 14.9,
+   "canvasesOver100kpx": 1,
+   "everCreatedSinceStart": 19458
+  }
+ ]
+}

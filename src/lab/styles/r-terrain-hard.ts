@@ -78,45 +78,51 @@ export function paintPlanks(b: Buf, cfg: RCfg, shape: number, tone: number): voi
 }
 
 /** Hill outcrop. Plateau: flat slabs with lit chamfers and cracks. With `cliff`, the lower 9 rows are a shaded south-facing stratified face. */
-export const CLIFF_Y = 15;
+export const CLIFF_Y = 9; // face height = T - CLIFF_Y = 15 rows (was 9): a cliff reads as a wall of stone, not a ledge
 export function paintRock(b: Buf, cfg: RCfg, shape: number, tone: number, cliff: boolean): void {
   const H = cfg.pal.R.hillrock!, M = cfg.pal.R.mossStone!, G = cfg.pal.R.moss!, r = rng(17011 + shape * 3541), weather = cfg.mood.weather;
   b.rect(0, 0, T, T, H[2]!);
   const hl = mixC(H[2]!, H[3]!, 0.4), hd = mixC(H[1]!, H[2]!, 0.6);
   if (tone !== 1) { const m = blobMask(r, 1, 5, 8, 17 + shape); island(b, m, tone === 2 ? hl : hd, tone === 2 ? hl : hd, tone === 2 ? hl : hd, 8 + shape, 0, 0); }
   // strata: dashed east-west joints on fixed rows (so they continue across tiles), a dark joint over a lit lower lip
-  const rowsY = [4, 11, 18]; rowsY.forEach((ry, k) => {
-    if (cliff && ry > 12) return; if ((shape + k) % 3 === 2) return; let x = Math.floor(r() * 6);
+  const rowsY = [4, 11, 18].map((ry, k) => clamp(ry + ((shape * 3 + k * 5 + tone * 2) % 7) - 3, 2, 20)); rowsY.forEach((ry, k) => { // per-variant row offsets: the plateau no longer reads as ruled lines every 24 px
+    if (cliff && ry > 6) return; if ((shape + k) % 3 === 2) return; let x = Math.floor(r() * 6);
     while (x < T) { const len = 4 + Math.floor(r() * 8); for (let i = 0; i < len && x + i < T; i++) { b.set(x + i, ry, H[1]!); b.set(x + i, ry + 1, H[3]!); } x += len + 3 + Math.floor(r() * 7); }
   });
   // fracture lines: a dark crack with its lit lower lip, drifting east-west with the strata, one with a side branch
   const nCr = [0, 1, 1, 2, 0, 1, 1, 0][shape]!;
   for (let c = 0; c < nCr; c++) {
-    let x = 2 + Math.floor(r() * 6), y = 3 + Math.floor(r() * (cliff ? 8 : 16)); const len = 9 + Math.floor(r() * 8); const dirY = r() < 0.5 ? 1 : -1;
-    for (let i = 0; i < len && x < T - 2; i++) { b.set(x, y, H[0]!); b.set(x, y + 1, H[3]!); if (i === Math.floor(len / 2) && c === 0) { b.set(x, y - 1, H[0]!); b.set(x + 1, y - 2, H[0]!); } x++; if (r() < 0.38) y = clamp(y + dirY, 2, cliff ? 11 : 20); }
+    let x = 2 + Math.floor(r() * 6), y = 3 + Math.floor(r() * (cliff ? 3 : 16)); const len = 9 + Math.floor(r() * 8); const dirY = r() < 0.5 ? 1 : -1;
+    for (let i = 0; i < len && x < T - 2; i++) { b.set(x, y, H[0]!); b.set(x, y + 1, H[3]!); if (i === Math.floor(len / 2) && c === 0) { b.set(x, y - 1, H[0]!); b.set(x + 1, y - 2, H[0]!); } x++; if (r() < 0.38) y = clamp(y + dirY, 2, cliff ? CLIFF_Y - 3 : 20); }
   }
-  if (shape === 6) { const y = 4 + Math.floor(r() * (cliff ? 6 : 14)), x0 = 3 + Math.floor(r() * 6); for (let i = 0; i < 12; i++) { b.set(x0 + i, y, H[1]!); b.set(x0 + i + 1, y + 1, H[3]!); } }
-  if (shape === 7 || shape === 4) { const cx = 6 + Math.floor(r() * 10), cy = 5 + Math.floor(r() * (cliff ? 5 : 11)); for (let i = 0; i < 4; i++) { const px = cx + Math.floor((r() - 0.5) * 8), py = cy + Math.floor((r() - 0.5) * 5); b.set(px, py, H[4]!); b.set(px + 1, py, H[2]!); b.set(px, py + 1, H[1]!); b.set(px + 1, py + 1, SHADOW); } }
+  if (shape === 6) { const y = 4 + Math.floor(r() * (cliff ? 3 : 14)), x0 = 3 + Math.floor(r() * 6); for (let i = 0; i < 12; i++) { b.set(x0 + i, y, H[1]!); b.set(x0 + i + 1, y + 1, H[3]!); } }
+  if (shape === 7 || shape === 4) { const cx = 6 + Math.floor(r() * 10), cy = 4 + Math.floor(r() * (cliff ? 3 : 11)); for (let i = 0; i < 4; i++) { const px = cx + Math.floor((r() - 0.5) * 8), py = cy + Math.floor((r() - 0.5) * 5); b.set(px, py, H[4]!); b.set(px + 1, py, H[2]!); b.set(px, py + 1, H[1]!); b.set(px + 1, py + 1, SHADOW); } }
   // embedded boulders: domed, lit top-left, with contact shade
-  const nB = shape === 2 ? 1 : shape === 5 ? 1 : 0; for (let i = 0; i < nB; i++) {
+  const nB = cliff ? 0 : shape === 2 ? 1 : shape === 5 ? 1 : 0; for (let i = 0; i < nB; i++) {
     const bx = 5 + Math.floor(r() * 12), by = 4 + Math.floor(r() * (cliff ? 6 : 13));
     const rows = [[-1, 3], [0, 5], [1, 5], [2, 4]]; rows.forEach(([dy, w], k) => { for (let dx = 0; dx < w!; dx++) b.set(bx + dx - (k === 0 ? -1 : 0), by + dy!, k === 0 ? H[4]! : k === 3 ? H[1]! : dx === 0 ? H[3]! : dx >= w! - 1 ? H[1]! : H[2]!); });
     b.set(bx + 5, by + 2, SHADOW); b.set(bx + 4, by + 3, SHADOW); b.set(bx + 3, by + 3, SHADOW); b.set(bx + 1, by + 1, H[4]!);
   }
   // lichen / moss on the weathered top, clustered along cracks
-  const nM = Math.round(weather * 1.4 + (shape % 4 === 1 ? 1 : 0)); for (let i = 0; i < nM; i++) { const x = 3 + Math.floor(r() * 17), y = 3 + Math.floor(r() * (cliff ? 9 : 16)); mossClump(b, x, y, M, 4 + Math.floor(r() * 3)); }
-  if (shape === 5) { const x = 5 + Math.floor(r() * 12), y = 4 + Math.floor(r() * (cliff ? 8 : 12)); b.set(x, y, G[3]!); b.set(x - 1, y + 1, G[2]!); b.set(x + 1, y + 1, G[3]!); b.set(x, y + 1, G[1]!); }
+  const nM = Math.round(weather * 1.4 + (shape % 4 === 1 ? 1 : 0)); for (let i = 0; i < nM; i++) { const x = 3 + Math.floor(r() * 17), y = 3 + Math.floor(r() * (cliff ? 4 : 16)); mossClump(b, x, y, M, 4 + Math.floor(r() * 3)); }
+  if (shape === 5) { const x = 5 + Math.floor(r() * 12), y = 4 + Math.floor(r() * (cliff ? 3 : 12)); b.set(x, y, G[3]!); b.set(x - 1, y + 1, G[2]!); b.set(x + 1, y + 1, G[3]!); b.set(x, y + 1, G[1]!); }
   if (!cliff) return;
   // ---- cliff face (south-facing, in half shade): lit lip, two stratified bands staggered like ledgestone, dark foot ----
-  const hb = mixC(H[1]!, H[2]!, 0.4);
+  const hb = mixC(H[1]!, H[2]!, 0.4), hl2 = mixC(H[2]!, H[3]!, 0.5);
   for (let x = 0; x < T; x++) { b.set(x, CLIFF_Y, H[4]!); b.set(x, CLIFF_Y + 1, H[3]!); }
   for (let i = 0; i < 4; i++) { const x = 3 + Math.floor(r() * 18); b.set(x, CLIFF_Y, H[3]!); if (r() < 0.5) b.set(x + 1, CLIFF_Y, H[3]!); }
-  const rowsA = [CLIFF_Y + 2, CLIFF_Y + 3, CLIFF_Y + 4, CLIFF_Y + 5];
-  for (const y of rowsA) for (let x = 0; x < T; x++) b.set(x, y, y === CLIFF_Y + 2 ? H[2]! : hb);
-  for (let x = 0; x < T; x++) { b.set(x, CLIFF_Y + 6, H[0]!); b.set(x, CLIFF_Y + 7, H[1]!); b.set(x, CLIFF_Y + 8, bayer(x, 7) < 0.6 ? H[0]! : H[1]!); }
-  const nA = 2 + (shape % 2); for (let k = 0; k < nA; k++) { const x = 4 + Math.floor(((k + 0.2 + r() * 0.5) * 16) / nA); for (const y of rowsA) { b.set(x, y, H[0]!); b.set(x + 1, y, y === CLIFF_Y + 2 ? H[3]! : H[2]!); } }
-  for (let k = 0; k < 2; k++) { const x = 5 + Math.floor(((k + 0.2 + r() * 0.5) * 14) / 2); b.set(x, CLIFF_Y + 7, H[0]!); b.set(x + 1, CLIFF_Y + 7, H[2]!); }
-  for (let k = 0; k < 4; k++) { const x = 2 + Math.floor(r() * 20), y = rowsA[1 + Math.floor(r() * 3)]!; if (b.get(x, y) === hb) { b.set(x, y, H[2]!); if (r() < 0.5) b.set(x + 1, y, H[2]!); } }
+  // stacked ledge bands (4 rows each, a dark joint over a lit lower lip), staggered block breaks per band, darker toward the foot
+  const footY = T - 3; let y = CLIFF_Y + 2, band = 0;
+  while (y < footY) {
+    const hh = Math.min(4, footY - y), depth = y > CLIFF_Y + 9 ? 1 : 0; const tone = (band % 2 ? hb : H[2]!) as number;
+    for (let j = 0; j < hh; j++) for (let x = 0; x < T; x++) b.set(x, y + j, j === 0 && !depth ? (band % 2 ? H[2]! : hl2) : depth ? mixC(tone, H[1]!, 0.5) : tone);
+    if (y + hh < footY) { for (let x = 0; x < T; x++) b.set(x, y + hh, H[0]!); }
+    const nA = 2 + ((shape + band) % 2); for (let k = 0; k < nA; k++) { const x = 3 + Math.floor(((k + 0.15 + r() * 0.6) * 18) / nA); for (let j = 0; j < hh; j++) { b.set(x, y + j, H[0]!); b.set(x + 1, y + j, j === 0 ? H[3]! : depth ? H[1]! : H[2]!); } }
+    for (let k = 0; k < 2; k++) { const x = 2 + Math.floor(r() * 19), j = 1 + Math.floor(r() * (hh - 1)); b.set(x, y + j, H[3]!); if (r() < 0.5) b.set(x + 1, y + j, H[2]!); }
+    y += hh + 1; band++;
+  }
+  for (let x = 0; x < T; x++) { b.set(x, footY, H[0]!); b.set(x, footY + 1, H[1]!); b.set(x, footY + 2, bayer(x, 7) < 0.6 ? H[0]! : H[1]!); }
+  for (let k = 0; k < 2; k++) { const x = 5 + Math.floor(((k + 0.2 + r() * 0.5) * 14) / 2); b.set(x, footY + 1, H[0]!); b.set(x + 1, footY + 1, H[2]!); }
   // moss dribbling over the lip, hanging roots / drips
   if (weather > 0.25) { const n = 1 + Math.round(weather * 2); for (let i = 0; i < n; i++) { const x = 3 + Math.floor(r() * 17); b.set(x, CLIFF_Y, G[3]!); b.set(x + 1, CLIFF_Y, G[2]!); b.set(x, CLIFF_Y + 1, G[2]!); if (r() < 0.6) b.set(x, CLIFF_Y + 2, G[1]!); } }
 }

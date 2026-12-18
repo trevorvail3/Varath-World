@@ -1,0 +1,296 @@
+{
+ "note": "A=baseline build, B=candidate; frozen time (frame(7777)), paused, same scene state. Mean abs diff over RGB, 0-255.",
+ "A": "/tmp/claude-0/s/060766406691/scratchpad/taskab/dist-base2",
+ "B": "/tmp/claude-0/s/060766406691/scratchpad/taskab/dist-new2",
+ "style": "r3",
+ "rows": [
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "day",
+   "meanAbsDiff": 0.022,
+   "pctPixelsOver8": 0.034
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "dusk",
+   "meanAbsDiff": 0.027,
+   "pctPixelsOver8": 0.111
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "night",
+   "meanAbsDiff": 0.054,
+   "pctPixelsOver8": 0.111
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "day",
+   "meanAbsDiff": 0.021,
+   "pctPixelsOver8": 0.032
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "dusk",
+   "meanAbsDiff": 0.027,
+   "pctPixelsOver8": 0.078
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "night",
+   "meanAbsDiff": 0.049,
+   "pctPixelsOver8": 0.078
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "day",
+   "meanAbsDiff": 0.003,
+   "pctPixelsOver8": 0.003
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "dusk",
+   "meanAbsDiff": 0.004,
+   "pctPixelsOver8": 0.019
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "night",
+   "meanAbsDiff": 0.011,
+   "pctPixelsOver8": 0.019
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "day",
+   "meanAbsDiff": 0.021,
+   "pctPixelsOver8": 0.032
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "dusk",
+   "meanAbsDiff": 0.027,
+   "pctPixelsOver8": 0.078
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "night",
+   "meanAbsDiff": 0.049,
+   "pctPixelsOver8": 0.078
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "court",
+   "spot": "-",
+   "tod": "day",
+   "meanAbsDiff": 0.024,
+   "pctPixelsOver8": 0.015
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "court",
+   "spot": "-",
+   "tod": "dusk",
+   "meanAbsDiff": 0.021,
+   "pctPixelsOver8": 0.016
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "court",
+   "spot": "-",
+   "tod": "night",
+   "meanAbsDiff": 0.01,
+   "pctPixelsOver8": 0.016
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "day",
+   "meanAbsDiff": 0.002,
+   "pctPixelsOver8": 0.007
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "dusk",
+   "meanAbsDiff": 0.002,
+   "pctPixelsOver8": 0.007
+  },
+  {
+   "vp": "phone390x844@3",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "night",
+   "meanAbsDiff": 0.001,
+   "pctPixelsOver8": 0.005
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "day",
+   "meanAbsDiff": 0.029,
+   "pctPixelsOver8": 0.043
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "dusk",
+   "meanAbsDiff": 0.031,
+   "pctPixelsOver8": 0.092
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "gallows",
+   "tod": "night",
+   "meanAbsDiff": 0.048,
+   "pctPixelsOver8": 0.092
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "day",
+   "meanAbsDiff": 0.027,
+   "pctPixelsOver8": 0.032
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "dusk",
+   "meanAbsDiff": 0.028,
+   "pctPixelsOver8": 0.076
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "spawn",
+   "tod": "night",
+   "meanAbsDiff": 0.044,
+   "pctPixelsOver8": 0.076
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "day",
+   "meanAbsDiff": 0.005,
+   "pctPixelsOver8": 0.001
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "dusk",
+   "meanAbsDiff": 0.004,
+   "pctPixelsOver8": 0.002
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "pool",
+   "tod": "night",
+   "meanAbsDiff": 0.001,
+   "pctPixelsOver8": 0.002
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "day",
+   "meanAbsDiff": 0.027,
+   "pctPixelsOver8": 0.032
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "dusk",
+   "meanAbsDiff": 0.028,
+   "pctPixelsOver8": 0.076
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "varath",
+   "spot": "smithy",
+   "tod": "night",
+   "meanAbsDiff": 0.044,
+   "pctPixelsOver8": 0.076
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "court",
+   "spot": "-",
+   "tod": "day",
+   "meanAbsDiff": 0.03,
+   "pctPixelsOver8": 0.014
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "court",
+   "spot": "-",
+   "tod": "dusk",
+   "meanAbsDiff": 0.026,
+   "pctPixelsOver8": 0.015
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "court",
+   "spot": "-",
+   "tod": "night",
+   "meanAbsDiff": 0.011,
+   "pctPixelsOver8": 0.014
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "day",
+   "meanAbsDiff": 0.003,
+   "pctPixelsOver8": 0.007
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "dusk",
+   "meanAbsDiff": 0.003,
+   "pctPixelsOver8": 0.007
+  },
+  {
+   "vp": "desktop1280x800@1",
+   "scene": "interiors",
+   "spot": "-",
+   "tod": "night",
+   "meanAbsDiff": 0.001,
+   "pctPixelsOver8": 0.005
+  }
+ ]
+}

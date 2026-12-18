@@ -77,18 +77,25 @@ export function makeTrees(cfg: RCfg): { oak(v: number, f: number): Sprite; pine(
         for (const [x, y] of [[6, 48], [18, 54], [8, 58]] as [number, number][]) { b.set(x, y, P.bloomBlue[2]!); b.set(x + 1, y, P.bloomBlue[1]!); } // juniper berries
       } else {
         const tiers: [number, number, number, number][] = [[50, 67, 3, 10.5], [42, 58, 2.5, 9.5], [33, 49, 2, 8.5], [25, 40, 2, 7.5], [17, 32, 1.5, 6.5], [9, 24, 1, 5], [1, 16, 0.4, 3.6]];
-        tiers.forEach(([y0, y1, w0, w1], i) => {
-          const sw = i >= 3 && f ? 1 : 0; const cx = 12 + (i >= 5 ? sw : 0) + (i === 3 || i === 4 ? sw * 0 : 0); const wob = i >= 3 && f ? 0.6 : 0;
+        tiers.forEach(([y0a, y1a, w0, w1a], i) => {
+          // authored irregularity: every tier gets its own lean, left/right reach, vertical overlap and a drooping spur, seeded by variant
+          const y0 = y0a + (i > 0 && i < 6 ? Math.round((h2(i, v, 41) - 0.5) * 2.4) : 0), y1 = y1a + (i < 6 ? Math.round(h2(i, v, 42) * 2) : 0), w1 = w1a * (0.82 + h2(i, v, 43) * 0.36);
+          const asym = (h2(i, v, 21) - 0.5) * 4.2, lean = i === 0 ? 0 : Math.round((h2(i, v, 22) - 0.5) * 2.6);
+          const sw = i >= 3 && f ? 1 : 0; const cx = 12 + lean + (i >= 5 ? sw : 0); const wob = i >= 3 && f ? 0.6 : 0;
           for (let y = y0; y <= y1; y++) {
             const t = (y - y0) / (y1 - y0); const last = y1 - y; const hw = w0 + (w1 - w0) * t; const jag = h2(y, i, v + 3); const e = hw + (jag > 0.55 ? 1 : 0) + (jag > 0.9 ? 1 : 0) - (last === 0 ? 1.5 : 0) + (last <= 1 ? 0.8 : 0) + wob * (jag > 0.5 ? 1 : 0);
-            for (let x = Math.floor(cx - e); x <= Math.ceil(cx + e); x++) {
+            const eL = Math.max(1, e + asym * 0.5), eR = Math.max(1, e - asym * 0.5);
+            for (let x = Math.floor(cx - eL); x <= Math.ceil(cx + eR); x++) {
               if (last === 0 && (x + i) % 3 === 0) continue; // scalloped needle fringe
-              const nx = (x + 0.5 - cx) / (e + 0.5); let tone = nx < -0.4 ? 3.2 : nx < 0.1 ? 2.3 : nx < 0.5 ? 1.5 : 0.9;
+              const nx = (x + 0.5 - cx) / ((x < cx ? eL : eR) + 0.5); let tone = nx < -0.4 ? 3.2 : nx < 0.1 ? 2.3 : nx < 0.5 ? 1.5 : 0.9;
               if ((y - y0) % 5 === 3 && nx > -0.35) tone -= 1.1; if ((y - y0) % 5 === 1 && nx < 0.2) tone += 0.8; if (last <= 1) tone = Math.min(tone, 0.5); if (y - y0 < 2 && i > 0) tone = Math.min(tone, 1);
-              let c = pick(L, clampN(tone + cb, 0, 4), x, y, 0.2); if (x === Math.floor(cx - e) && last > 1 && t > 0.05) c = L[4]!; b.set(x, y, c);
+              let c = pick(L, clampN(tone + cb, 0, 4), x, y, 0.2); if (x === Math.floor(cx - eL) && last > 1 && t > 0.05) c = L[4]!; b.set(x, y, c);
             }
           }
         });
+        for (let i = 1; i < 6; i++) { // drooping boughs: a short lit spur with a dark tip under one side of a tier
+          const [, yy1, , ww1] = tiers[i]!; const side = h2(i, v, 51) > 0.5 ? 1 : -1; const bx = 12 + side * Math.round(ww1 * 0.9 + 1), by = yy1 + 1; if (h2(i, v, 52) < 0.3) continue;
+          for (let k = 0; k < 3; k++) { b.set(bx + side * k, by + (k > 0 ? 1 : 0), k === 0 ? L[3]! : L[2]!); b.set(bx + side * k, by + 2 + (k > 1 ? 1 : 0), L[0]!); } }
         for (let i = 0; i < 12; i++) { const x = 5 + Math.floor(h2(i, 4, 4) * 14), y = 8 + Math.floor(h2(4, i, 4) * 52); if (b.has(x, y) && b.has(x - 1, y) && b.has(x, y - 1)) { b.set(x, y, L[4]!); b.set(x + 1, y, L[3]!); b.set(x, y + 1, L[0]!); } }
       }
       b.selout(L[0]!, 0.15, 0.5);

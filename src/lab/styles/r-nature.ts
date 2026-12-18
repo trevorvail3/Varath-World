@@ -8,14 +8,16 @@ import type { RCfg } from "./r-cfg.ts";
 import { Buf, ball, capsule, h2, vn, mixC, type RL } from "./d-kit.ts";
 import { sprite, clump, limb, mossPatch, boulder, stoneBlock, mixR, clampN, natRamps } from "./r-nature-kit.ts";
 import { makeTrees } from "./r-nature-trees.ts";
+import { makeResources } from "./r-resources.ts";
 
-export const NATURE_KINDS: PropKindX[] = ["tree_oak", "tree_pine", "tree_dead", "gallows_oak", "stump", "log", "bush", "bush_berry", "flowers", "tuft", "pebbles", "mushrooms", "reeds", "rock", "ore_node", "fishing_spot", "bridge", "fence", "fence_post", "gate", "hay",
+const bayer0 = (u: number): boolean => (u & 1) === 0;
+export const NATURE_KINDS: PropKindX[] = ["tree_oak", "tree_pine", "tree_dead", "gallows_oak", "stump", "log", "bush", "bush_berry", "flowers", "tuft", "pebbles", "mushrooms", "reeds", "rock", "ore_node", "fishing_spot", "forage_spot", "bridge", "fence", "fence_post", "gate", "hay",
   "cairn", "standing_stone", "stepping_stones", "scramble_log", "scramble_net", "scramble_rope", "scramble_wall"];
 
 export function makeNature(cfg: RCfg): (kind: PropKindX, v: number, frame: number, ctx: PropCtx) => Sprite {
-  const P = natRamps(cfg.pal.R), mood = cfg.mood; const tr = makeTrees(cfg);
+  const P = natRamps(cfg.pal.R), mood = cfg.mood; const tr = makeTrees(cfg); const res = makeResources(cfg);
   const wood = P.wood, bark = P.bark, hay = P.thatch;
-  const shrub = mixR(P.leaf, P.meadow, 0.35), grey = mixR(P.stone, P.hillrock, 0.45), kn = mixR(P.knuckle, P.hillrock, 0.3), hill = mixR(P.hillrock, P.stone, 0.12);
+  const shrub = mixR(P.leaf, P.meadow, 0.35), kn = mixR(P.knuckle, P.hillrock, 0.3), hill = mixR(P.hillrock, P.stone, 0.12);
   const BLOOM: RL[] = [P.bloomRed, P.bloomGold, P.bloomBlue, P.bloomWhite];
   const hgrain = (seed: number) => (x: number, y: number): number => (h2(x >> 2, y, seed) > 0.8 ? -0.9 : 0) + (h2(x, y >> 1, seed + 2) > 0.94 ? 0.5 : 0);
   const rect = (b: Buf, x: number, y: number, w: number, h: number, c: number): void => b.rect(x, y, w, h, c);
@@ -30,7 +32,7 @@ export function makeNature(cfg: RCfg): (kind: PropKindX, v: number, frame: numbe
   };
 
   const painters: Partial<Record<PropKindX, (v: number, f: number, ctx: PropCtx) => Sprite>> = {
-    tree_oak: (v, f) => tr.oak(v, f), tree_pine: (v, f) => tr.pine(v, f), tree_dead: (v, f) => tr.dead(v, f), gallows_oak: (v, f) => tr.gallows(v, f),
+    tree_oak: (v, f) => res.tree("tree_oak", v, f, tr.oak), tree_pine: (v, f) => res.tree("tree_pine", v, f, tr.pine), tree_dead: (v, f) => res.tree("tree_dead", v, f, tr.dead), gallows_oak: (v, f) => tr.gallows(v, f),
 
     stump: (v) => sprite(24, 24, (b) => {
       b.shadow(14, 21, 10, 3, 0.4); const cx = 12 + (v % 2 ? 0 : 0);
@@ -78,6 +80,7 @@ export function makeNature(cfg: RCfg): (kind: PropKindX, v: number, frame: numbe
     pebbles: (v) => sprite(24, 24, (b) => {
       const lays: number[][][] = [[[8, 15, 3.4, 2.4], [15, 13, 2.6, 1.9], [16, 18, 3, 2.1], [11, 19, 1.6, 1.2], [5, 19, 1.4, 1]], [[12, 13, 3.4, 2.4], [6, 16, 2.4, 1.8], [18, 17, 2.4, 1.8], [14, 19, 1.8, 1.2]], [[7, 13, 2.6, 2], [13, 16, 3.6, 2.5], [19, 14, 1.8, 1.4], [8, 19, 1.8, 1.2], [18, 19, 1.5, 1]], [[10, 14, 3, 2.3], [17, 16, 3.2, 2.2], [5, 18, 2, 1.5], [13, 19, 1.5, 1], [20, 12, 1.4, 1]]];
       for (const [x, y, rx, ry] of lays[v & 3]!) { b.shadow(x! + 1.5, y! + 1.5, rx! + 1, ry!, 0.3); ball(b, x!, y!, rx!, ry!, P.cobble, { hard: true, bias: (h2(x!, y!, v) - 0.5) * 0.8 }); }
+      b.selout(P.cobble[0]!, 0.4, 0.85);
     }),
 
     mushrooms: (v) => sprite(24, 24, (b) => {
@@ -105,34 +108,28 @@ export function makeNature(cfg: RCfg): (kind: PropKindX, v: number, frame: numbe
       for (let i = set.length - 1; i >= 0; i--) { const [x, y, rx, ry] = set[i]!; boulder(b, x!, y!, rx!, ry!, L, v * 9 + i * 3 + 1, { ridge: 0.6, topY: 0.34 }); }
       b.line(11, 12, 13, 16, L[0]!); b.line(13, 16, 12, 18, L[0]!); b.set(10, 12, L[3]!);
       mossPatch(b, 4, 8, 18, 6, P.moss, v + 14, 0.78 - mood.weather * 0.35);
-      b.ao(3, 21, 19, 2, 0.35);
+      b.selout(P.hillrock[0]!, 0.38, 0.78); b.ao(3, 21, 19, 3, 0.5);
     }),
 
-    ore_node: (_v, f) => sprite(24, 24, (b) => {
-      b.shadow(14, 20, 11, 3, 0.46); const G = mixR(grey, P.slate, 0.42);
-      boulder(b, 5, 18.5, 4, 3, G, 5, { ridge: 0.6 }); boulder(b, 19, 18.5, 4.2, 3.2, G, 8, { ridge: 0.6 }); boulder(b, 12, 12, 10.6, 9.4, G, 2, { ridge: 0.6, topY: 0.3 });
-      const V = P.clay; // rust veins: jagged strokes with a lit edge
-      const veins: number[][] = [[6, 8, 9, 10, 8, 13, 10, 16], [14, 5, 15, 9, 18, 10, 17, 14, 19, 17], [10, 14, 6, 16, 7, 19]];
-      for (const vn_ of veins) for (let i = 0; i + 3 < vn_.length; i += 2) { b.line(vn_[i]!, vn_[i + 1]!, vn_[i + 2]!, vn_[i + 3]!, V[2]!); b.line(vn_[i]! + 1, vn_[i + 1]!, vn_[i + 2]! + 1, vn_[i + 3]!, V[1]!); }
-      for (const [x, y] of [[8, 11], [10, 13], [15, 10], [17, 12], [8, 17], [11, 15]] as number[][]) { b.set(x!, y!, V[3]!); b.set(x! - 1, y!, V[2]!); }
-      const gl: number[][] = [[9, 9], [16, 8], [12, 15], [19, 13]]; const on = f ? [1, 3] : [0, 2];
-      gl.forEach(([x, y], i) => { b.set(x!, y!, P.brass[3]!); if (on.includes(i)) { b.set(x!, y!, P.fire[4]!); b.set(x! - 1, y!, P.brass[4]!); b.set(x! + 1, y!, P.brass[4]!); b.set(x!, y! - 1, P.brass[4]!); b.set(x!, y! + 1, P.brass[3]!); } });
-    }),
+    ore_node: (v, f) => res.ore(v, f),
 
-    fishing_spot: (_v, f) => sprite(24, 24, (b) => {
-      const cx = 12, cy = 12; const rings: [number, number][] = f ? [[4.6, 2.8], [8.2, 4.7], [11.2, 6.2]] : [[3.4, 2], [6.8, 3.8], [10.2, 5.5]];
-      rings.forEach(([rx, ry], k) => { for (let a = 0; a < 160; a++) { const t = (a / 160) * 6.283; const ca = Math.cos(t), sa = Math.sin(t); if (k === 2 && ca + sa > 0.5) continue; const x = cx + Math.round(ca * rx), y = cy + Math.round(sa * ry); const lit = ca + sa < 0.1; b.set(x, y, k === 2 ? P.water[4]! : lit ? P.water[5]! : P.water[3]!); } });
-      b.rect(cx - 1, cy - 1, 2, 2, P.water[5]!); b.set(cx + 1, cy, P.water[4]!);
-      for (const [x, y, d] of [[3, 18, 1], [19, 6, -1]] as [number, number, number][]) { const o = f ? d : 0; const D = P.deepwater; b.hline(Math.min(x + o, x + o + 3 * d), y, 4, D[1]!); b.hline(Math.min(x + o + d, x + o + 2 * d), y - 1, 2, D[1]!); b.hline(Math.min(x + o + d, x + o + 2 * d), y + 1, 2, D[2]!); b.set(x + o + 4 * d, y - (f ? 1 : 0), D[2]!); b.set(x + o + 5 * d, y - 1 + (f ? 1 : 0), D[2]!); b.set(x + o + 5 * d, y + 1 - (f ? 1 : 0), D[2]!); }
-    }),
+    fishing_spot: (v, f) => res.fishing(v, f), forage_spot: (v, f) => res.forage(v, f),
 
-    bridge: (v) => sprite(24, 24, (b) => {
-      
-      for (let k = 0; k < 4; k++) { const y = k * 6, off = (k + v) % 2; const x0 = 2 - off, x1 = 22 + (off ? 0 : 1);
-        for (let j = 0; j < 5; j++) for (let x = x0; x < x1; x++) { let c = j === 0 ? wood[3]! : j === 4 ? wood[1]! : wood[2]!; if (j > 0 && j < 4 && h2(x >> 2, y + j, v + k) > 0.86 && (x & 3) !== 0) c = wood[1]!; if (x === x0) c = wood[4]!; if (x === x1 - 1) c = wood[1]!; b.set(x, y + j, c); }
-        b.set(x0 + 3, y + 2, wood[0]!); b.set(x1 - 4, y + 2, wood[0]!); b.hline(0, y + 5, 24, P.deepwater[2]!); }
-      for (let y = 0; y < 24; y++) { b.set(0, y, wood[3]!); b.set(1, y, wood[2]!); b.set(22, y, wood[1]!); b.set(23, y, wood[0]!); }
-      
+    bridge: (v, _f, c) => sprite(24, 24, (b) => {
+      // a deck of separate boards laid across the travel axis, a lit side-beam each side with posts, shadow on the water beside it. E-W run when e/w connect, else N-S.
+      const horiz = !!(c.conn & 10) && !(c.conn & 5); const n = !!(c.conn & 1), e = !!(c.conn & 2), s2 = !!(c.conn & 4), w = !!(c.conn & 8);
+      const WD = P.water, plank = (k: number): number => (k % 3 === 0 ? wood[3]! : k % 3 === 1 ? wood[2]! : mixC(wood[2]!, wood[3]!, 0.5));
+      const put = (u: number, t: number, col: number): void => (horiz ? b.set(u, t, col) : b.set(t, u, col)); // u runs along travel, t across it
+      const UL = 24;
+      for (let t = 5; t < 19; t++) for (let u = 0; u < UL; u++) { const k = Math.floor((u + (v % 2) * 2) / 4); const lx = (u + (v % 2) * 2) % 4; const col = lx === 3 ? WD[0]! : lx === 0 ? wood[4]! : plank(k + (v >> 1)); put(u, t, t === 5 ? wood[4]! : t === 18 ? wood[1]! : col); }
+      for (let k = 0; k < 7; k++) { const u = k * 4 + 1 + (v % 2) * 2; if (u > 2 && u < 22) { put(u, 7, wood[0]!); put(u, 16, wood[0]!); } if (h2(k, v, 61) > 0.6) put(u + 1, 11 + (k % 3), wood[1]!); }
+      // side beams (full tile length so runs join) and posts every 12 px
+      for (let u = 0; u < UL; u++) { put(u, 2, wood[4]!); put(u, 3, wood[3]!); put(u, 4, wood[1]!); put(u, 19, wood[3]!); put(u, 20, wood[2]!); put(u, 21, wood[0]!); }
+      for (const u of [3, 15]) for (const [t0, t1] of [[0, 4], [17, 22]] as number[][]) { for (let t = t0!; t <= t1!; t++) { put(u, t, t === t0 ? wood[4]! : wood[2]!); put(u + 1, t, wood[1]!); } put(u - 1, t0!, wood[4]!); }
+      const capEnd = (u: number, f2: number): void => { for (const [t0, t1] of [[0, 4], [17, 22]] as number[][]) for (let t = t0!; t <= t1!; t++) { put(u, t, t === t0 ? wood[4]! : wood[3]!); put(u + f2, t, wood[1]!); } };
+      if (horiz ? !w : !n) capEnd(0, 1); if (horiz ? !e : !s2) capEnd(22, 1);
+      // water shadow beside the deck
+      for (let u = 0; u < UL; u++) { put(u, 22, WD[0]!); put(u, 23, WD[1]!); put(u, 1, WD[1]!); put(u, 0, bayer0(u) ? WD[1]! : WD[2]!); }
     }),
 
     fence: (_v, _f, c) => fenceP(c.conn, 0), fence_post: () => sprite(24, 24, (b) => { b.shadow(14, 21, 6, 2, 0.35); post(b, 12, 4, 20, 2, true, 3); b.ao(7, 20, 12, 3, 0.4); }), gate: (_v, _f, c) => fenceP(c.conn, 1),
@@ -241,8 +238,11 @@ export function makeNature(cfg: RCfg): (kind: PropKindX, v: number, frame: numbe
         for (let y = y0; y <= y1; y++) { if (y < 0 || y > 23) continue; const cy = y; for (let x = cx; x <= cx + 2; x++) if (cy >= 7 && ((n && cy <= 13) || (s && cy >= 12))) b.set(x, cy, x === cx ? wood[2]! : x === cx + 1 ? wood[1]! : wood[0]!); }
       };
       const beams = (): void => {
-        if (n) { for (let y = 0; y <= 13; y++) for (let x = cx; x <= cx + 2; x++) b.set(x, y, x === cx ? wood[2]! : x === cx + 1 ? wood[1]! : wood[0]!); for (let y = 0; y <= 7; y++) for (let x = cx - 2; x <= cx; x++) b.set(x, y, x === cx - 2 ? wood[4]! : x === cx - 1 ? wood[3]! : wood[2]!); }
-        if (s) { for (let y = 12; y <= 23; y++) for (let x = cx; x <= cx + 2; x++) b.set(x, y, x === cx ? wood[2]! : x === cx + 1 ? wood[1]! : wood[0]!); for (let y = 6; y <= 23; y++) for (let x = cx - 2; x <= cx; x++) b.set(x, y, x === cx - 2 ? wood[4]! : x === cx - 1 ? wood[3]! : wood[2]!); }
+        // N-S run: two separate rails seen end-on-ish, each a 2 px lit/shaded stick with cut ends at 4 px breaks, tied across the post by dark brackets so it reads as a fence, not a beam
+        const rail = (x0: number, y0: number, y1: number, hi: boolean): void => { for (let y = y0; y <= y1; y++) { const seg = (y + 2) % 11 === 0; b.set(x0, y, seg ? wood[1]! : hi ? wood[4]! : wood[3]!); b.set(x0 + 1, y, seg ? wood[0]! : hi ? wood[2]! : wood[1]!); } };
+        if (n) { rail(5, 0, 13, true); rail(17, 0, 13, false); }
+        if (s) { rail(5, 12, 23, true); rail(17, 12, 23, false); }
+        if (n || s) for (const y of [9, 15]) { b.hline(7, y, 10, wood[2]!); b.hline(7, y + 1, 10, wood[0]!); }
       };
       void vrail;
       if (gate) {

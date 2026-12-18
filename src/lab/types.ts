@@ -18,7 +18,7 @@ export type PropKind =
 /** Extended props (R-family): real Varath landmarks and interior furnishings. Other styles draw PROP_FALLBACK instead. */
 export type PropKindX = PropKind
   | "standing_stone" | "gallows_oak" | "kiln" | "chest" | "scramble_log" | "scramble_net" | "scramble_rope" | "scramble_wall" | "stepping_stones" | "cairn" | "shrine_altar"
-  | "fireplace" | "table" | "chair" | "shelf" | "bed" | "rug" | "counter" | "hanging_lamp" | "workbench" | "weapon_rack" | "cauldron";
+  | "forage_spot" | "fireplace" | "table" | "chair" | "shelf" | "bed" | "rug" | "counter" | "hanging_lamp" | "workbench" | "weapon_rack" | "cauldron";
 export type BuildingKind = "shop" | "smithy" | "cookhouse" | "house" | "inn" | "ruin_hall";
 export type BuildingKindX = BuildingKind | "ashforge" | "vault";
 export const EXT_BUILDINGS: BuildingKindX[] = ["ashforge", "vault"];
@@ -30,7 +30,7 @@ export const PROP_SHAPES: Record<PropKindX, Shape> = {
   tree_oak: { w: 2, h: 1, up: 2, blocks: true }, tree_pine: { w: 1, h: 1, up: 2, blocks: true }, tree_dead: { w: 1, h: 1, up: 2, blocks: true },
   stump: { w: 1, h: 1, up: 0, blocks: true }, log: { w: 2, h: 1, up: 0, blocks: false }, bush: { w: 1, h: 1, up: 0, blocks: true }, bush_berry: { w: 1, h: 1, up: 0, blocks: true },
   flowers: { w: 1, h: 1, up: 0, blocks: false }, tuft: { w: 1, h: 1, up: 0, blocks: false }, pebbles: { w: 1, h: 1, up: 0, blocks: false }, mushrooms: { w: 1, h: 1, up: 0, blocks: false }, reeds: { w: 1, h: 1, up: 1, blocks: false },
-  rock: { w: 1, h: 1, up: 0, blocks: true }, ore_node: { w: 1, h: 1, up: 0, blocks: true }, fishing_spot: { w: 1, h: 1, up: 0, blocks: false },
+  rock: { w: 1, h: 1, up: 0, blocks: true }, ore_node: { w: 1, h: 1, up: 0, blocks: true, light: { dx: 0.5, dy: 0.35, r: 1.7 } }, fishing_spot: { w: 1, h: 1, up: 0, blocks: false },
   fence: { w: 1, h: 1, up: 0, blocks: true }, fence_post: { w: 1, h: 1, up: 0, blocks: true }, gate: { w: 1, h: 1, up: 0, blocks: false },
   crate: { w: 1, h: 1, up: 0, blocks: true }, barrel: { w: 1, h: 1, up: 0, blocks: true }, sack: { w: 1, h: 1, up: 0, blocks: false }, hay: { w: 1, h: 1, up: 0, blocks: true },
   sign: { w: 1, h: 1, up: 1, blocks: true }, well: { w: 2, h: 2, up: 1, blocks: true }, bench: { w: 2, h: 1, up: 0, blocks: true },
@@ -41,7 +41,7 @@ export const PROP_SHAPES: Record<PropKindX, Shape> = {
   pillar: { w: 1, h: 1, up: 2, blocks: true }, pillar_broken: { w: 1, h: 1, up: 1, blocks: true }, arch: { w: 3, h: 1, up: 3, blocks: false }, wall_ruin: { w: 2, h: 1, up: 1, blocks: true },
   statue: { w: 1, h: 1, up: 2, blocks: true }, gravestone: { w: 1, h: 1, up: 1, blocks: true }, cart: { w: 2, h: 1, up: 1, blocks: true }, bridge: { w: 1, h: 1, up: 0, blocks: false },
   standing_stone: { w: 1, h: 1, up: 2, blocks: true }, gallows_oak: { w: 2, h: 1, up: 3, blocks: true }, kiln: { w: 2, h: 1, up: 1, blocks: true, light: { dx: 1, dy: 0.35, r: 4 } },
-  chest: { w: 1, h: 1, up: 0, blocks: true }, scramble_log: { w: 3, h: 1, up: 0, blocks: false }, scramble_net: { w: 2, h: 1, up: 2, blocks: false }, scramble_rope: { w: 1, h: 1, up: 2, blocks: false },
+  chest: { w: 1, h: 1, up: 0, blocks: true }, forage_spot: { w: 1, h: 1, up: 0, blocks: false }, scramble_log: { w: 3, h: 1, up: 0, blocks: false }, scramble_net: { w: 2, h: 1, up: 2, blocks: false }, scramble_rope: { w: 1, h: 1, up: 2, blocks: false },
   scramble_wall: { w: 2, h: 1, up: 1, blocks: false }, stepping_stones: { w: 3, h: 1, up: 0, blocks: false }, cairn: { w: 1, h: 1, up: 1, blocks: true }, shrine_altar: { w: 2, h: 1, up: 1, blocks: true, light: { dx: 1, dy: 0.2, r: 3 } },
   fireplace: { w: 2, h: 1, up: 2, blocks: true, light: { dx: 1, dy: 0.2, r: 6 } }, table: { w: 2, h: 1, up: 0, blocks: true }, chair: { w: 1, h: 1, up: 0, blocks: false }, shelf: { w: 2, h: 1, up: 2, blocks: true },
   bed: { w: 2, h: 1, up: 1, blocks: true }, rug: { w: 2, h: 2, up: 0, blocks: false }, counter: { w: 3, h: 1, up: 1, blocks: true }, hanging_lamp: { w: 1, h: 1, up: 2, blocks: false, light: { dx: 0.5, dy: -1.2, r: 5 } },
@@ -49,12 +49,12 @@ export const PROP_SHAPES: Record<PropKindX, Shape> = {
 };
 /** What non-extended styles draw in place of an extended prop (footprint/blocking still come from PROP_SHAPES of the REAL kind). */
 export const PROP_FALLBACK: Partial<Record<PropKindX, PropKind>> = {
-  standing_stone: "statue", gallows_oak: "tree_dead", kiln: "forge", chest: "crate", scramble_log: "log", scramble_net: "fence", scramble_rope: "sign", scramble_wall: "wall_ruin", stepping_stones: "pebbles", cairn: "rock", shrine_altar: "statue",
+  standing_stone: "statue", gallows_oak: "tree_dead", kiln: "forge", chest: "crate", scramble_log: "log", scramble_net: "fence", scramble_rope: "sign", scramble_wall: "wall_ruin", stepping_stones: "pebbles", cairn: "rock", shrine_altar: "statue", forage_spot: "tuft",
   fireplace: "forge", table: "bench", chair: "bench", shelf: "crate", bed: "hay", rug: "tuft", counter: "stall_goods", hanging_lamp: "lamp_post", workbench: "anvil", weapon_rack: "fence", cauldron: "cookfire",
 };
 /** Props drawn flat on the ground (under everything) and props with 2 animation frames. */
 export const DECAL_PROPS: PropKindX[] = ["tuft", "flowers", "pebbles", "mushrooms", "bridge", "rug", "stepping_stones"];
-export const ANIMATED_PROPS: PropKindX[] = ["tree_oak", "tree_pine", "bush", "bush_berry", "flowers", "tuft", "reeds", "banner", "torch", "campfire", "cookfire", "forge", "fishing_spot", "kiln", "fireplace", "hanging_lamp", "cauldron", "shrine_altar", "gallows_oak", "lamp_post"];
+export const ANIMATED_PROPS: PropKindX[] = ["tree_oak", "tree_pine", "bush", "bush_berry", "flowers", "tuft", "reeds", "banner", "torch", "campfire", "cookfire", "forge", "fishing_spot", "ore_node", "forage_spot", "kiln", "fireplace", "hanging_lamp", "cauldron", "shrine_altar", "gallows_oak", "lamp_post"];
 /** Passed to prop() so fences, walls and gates can join their neighbours: conn bits n=1 e=2 s=4 w=8 (neighbour of the same kind). */
 export interface PropCtx { conn: number; x: number; y: number }
 /** Buildings: `door` = tile offset (from footprint left) of the door on the bottom row. Lit windows glow at night (`lights`). */
@@ -139,3 +139,12 @@ export interface StyleDef {
   /** UI: CSS injected under `.lab-ui[data-style="x"]` plus optional generated image variables (data URLs). */
   ui: { css: string; vars?: () => Record<string, string>; fontStack: string };
 }
+
+/**
+ * Gathering-resource variant encoding (Phase 0.5C, painters in styles/r-resources.ts). No engine change: state and tier ride in the prop variant `v`.
+ *   ore_node / fishing_spot / forage_spot :  v = tier (0..7) + 8 * depleted      (resV)  — v 0 = tier 0, active: the legacy ore_node.
+ *   tree_oak / tree_pine / tree_dead      :  v = species (0..15) + 16 * felled + 32 * harvestable  (treeV) — plain species v (no flags) = decorative scenery.
+ */
+export const RES = { TIER_MASK: 7, DEPLETED: 8, TREE_SPECIES_MASK: 15, TREE_FELLED: 16, TREE_HARVEST: 32 } as const;
+export const resV = (tier: number, depleted = false): number => (tier & RES.TIER_MASK) | (depleted ? RES.DEPLETED : 0);
+export const treeV = (species: number, felled = false, harvestable = true): number => (species & RES.TREE_SPECIES_MASK) | (felled ? RES.TREE_FELLED : 0) | (harvestable ? RES.TREE_HARVEST : 0);

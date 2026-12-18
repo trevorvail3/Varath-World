@@ -3,7 +3,7 @@
  * Silhouette variety comes from build (shoulders / torso / limb / height), role kit, headwear, hair, facial hair and posture.
  */
 import type { Anim, CharSpec } from "../types.ts";
-import { h2 } from "./d-kit.ts";
+import { h2, mixC } from "./d-kit.ts";
 import type { Kit, Look, Pose, V3, View } from "./r-char-core.ts";
 import { add, mul, nrm } from "./r-char-core.ts";
 
@@ -13,6 +13,13 @@ export const hv = (s: CharSpec, k: number): number => h2(s.accent + s.skin * 7 +
 const pickN = <T>(a: T[], x: number): T => a[Math.min(a.length - 1, Math.floor(x * a.length))]!;
 export function bowAimOf(view: View): V3 { return view === "l" ? [0, 0, 1] : nrm([-0.55, 0, 0.84]); }
 
+/** NPC hair: the vivid ramps (violet, flame orange) swallow faces at 1x, so non-player roles remap them to natural tones and pull blond/auburn toward bark. The player keeps the full range. */
+function npcHair(K: Kit, spec: CharSpec): RLx {
+  const i = spec.hair % 8; if (spec.role === "player" && i !== 5) return K.HAIR[i]!;
+  const idx = i === 5 ? 2 : i === 6 ? 2 : i; const R = K.HAIR[idx]!; if (idx !== 2 && idx !== 3) return R;
+  return R.map((c, k) => mixC(c, K.BARK[Math.min(k, K.BARK.length - 1)]!, 0.3));
+}
+type RLx = number[];
 export function lookOf(spec: CharSpec, K: Kit, weather: number): Look {
   const f = spec.sex === "f"; const role = spec.role; const outfit = spec.outfit;
   const dye = K.cloth[spec.accent % K.cloth.length]!; const dye2 = K.cloth[(spec.accent + 3) % K.cloth.length]!; const wool = K.wool[(spec.accent + spec.hair) % K.wool.length]!;
@@ -20,11 +27,11 @@ export function lookOf(spec: CharSpec, K: Kit, weather: number): Look {
   const bd = role === "smith" ? 2 : role === "footpad" ? 0 : role === "guard" ? (hv(spec, 1) < 0.55 ? 2 : 1) : role === "player" ? 1 : role === "cook" ? (hv(spec, 1) < 0.5 ? 2 : 1) : pickN([0, 1, 1, 2], hv(spec, 1));
   const build = spec.build ?? Math.max(0, Math.min(2, f && role !== "guard" && spec.build === undefined ? Math.min(bd, 1) : bd));
   const dh = Math.max(-2, Math.min(2.5, [1.3, 0, -0.9][build]! + (hv(spec, 5) - 0.5) * 1.8 + (f ? -0.7 : 0) + (role === "guard" ? 0.5 : 0)));
-  const beard = f ? (spec.beard ?? 0) : spec.beard ?? (role === "smith" ? (hv(spec, 2) < 0.55 ? 2 : 3) : role === "merchant" ? pickN([0, 1, 2, 0], hv(spec, 2)) : role === "guard" ? pickN([0, 1, 0, 1, 2], hv(spec, 2)) : role === "villager" ? pickN([1, 3, 2, 0, 1], hv(spec, 2)) : role === "cook" ? pickN([0, 2, 0], hv(spec, 2)) : role === "footpad" ? 1 : 0);
+  const beard = f ? 0 : spec.beard ?? (role === "smith" ? (hv(spec, 2) < 0.55 ? 2 : 3) : role === "merchant" ? pickN([0, 1, 2, 0], hv(spec, 2)) : role === "guard" ? pickN([0, 1, 0, 1, 2], hv(spec, 2)) : role === "villager" ? pickN([1, 3, 2, 0, 1], hv(spec, 2)) : role === "cook" ? pickN([0, 2, 0], hv(spec, 2)) : role === "footpad" ? 1 : 0);
   const elder = role === "villager" && (beard === 3 || spec.hair === 4 || spec.hair === 7);
   const L: Look = {
     torso: "tunic", top: dye, sleeve: dye, forearm: null, trou: K.trou[spec.accent % K.trou.length]!, boot: K.BOOT, belt: K.LEATHER, skirt: f ? "long" : "none", skirtR: dye,
-    apron: null, tabard: null, tabardTrim: null, sash: null, trim: null, scarf: null, mask: null, cloak: null, hat: "none", hatR: dye2, plume: null, beard, hairStyle: spec.hairStyle % 8, hairR: K.HAIR[spec.hair % 8]!, skin: K.SKIN[spec.skin % 6]!, female: f,
+    apron: null, tabard: null, tabardTrim: null, sash: null, trim: null, scarf: null, mask: null, cloak: null, hat: "none", hatR: dye2, plume: null, beard, hairStyle: spec.hairStyle % 8, hairR: npcHair(K, spec), skin: K.SKIN[spec.skin % 6]!, female: f,
     rolled: false, mail: false, heavy: false, pauldron: false, pouch: false, satchel: false, tool: "none", soot: false, patch: weather > 0.3 ? (hv(spec, 3) < 0.5 ? 1 : 2) : 0, weather,
     stoop: elder ? 1.5 : 0, build, dh, armK: [0.88, 1, 1.2][build]!, legK: [0.9, 1, 1.12][build]!, shW: [3.7, 4.4, 5.3][build]! - (f ? 0.7 : 0), torsoK: [0.86, 1, 1.22][build]! * (f ? 0.93 : 1), hipX: [2.0, 2.3, 2.7][build]! + (f ? 0.2 : 0),
     spear: false, dagger: false, guardMark: false, player: role === "player",
@@ -47,7 +54,7 @@ export function lookOf(spec: CharSpec, K: Kit, weather: number): Look {
     }
     case "merchant": {
       L.pouch = true; L.satchel = true; L.hat = pickN(["coif", "flatcap", "feather"] as const, hv(spec, 4)); L.hatR = outfit === "robe" ? dye : (hv(spec, 4) < 0.34 ? K.LINEN : dye2);
-      if (outfit === "civil") { L.torso = "coat"; L.top = dye; L.sleeve = dye; L.skirtR = dye; L.skirt = "long"; L.forearm = K.LINEN; L.trim = K.LINEN; L.trou = K.DARK; L.belt = K.LEATHER; }
+      if (outfit === "civil") { L.torso = "coat"; L.top = dye; L.sleeve = dye; L.skirtR = dye; L.skirt = "long"; L.forearm = K.LINEN; L.trim = K.LINEN; L.trou = K.DARK; L.belt = K.LEATHER; L.apron = dye2; L.sash = K.LEATHER; if (!f) L.skirt = "tunic"; }
       if (f && hv(spec, 6) > 0.6) { L.hat = "circlet"; }
       break;
     }
@@ -72,7 +79,9 @@ export function lookOf(spec: CharSpec, K: Kit, weather: number): Look {
       break;
     }
     case "footpad": {
-      L.torso = "jerkin"; L.top = K.DARK; L.sleeve = K.DARK; L.trou = K.DARK; L.boot = K.BARK; L.hat = "hood"; L.hatR = K.DARK; L.mask = hv(spec, 4) < 0.6 ? dye2 : K.DARK; L.cloak = K.DARK; L.scarf = null; L.skirt = f ? "short" : "tunic"; L.forearm = K.LEATHER; L.pouch = true;
+      // near-black stays menacing in shadow, but the top of the ramp is lifted to a cool slate so the lit edge reads against grass and at night
+      const FP = K.DARK.map((c, k) => mixC(c, K.STEEL[3]!, [0.1, 0.24, 0.4, 0.58][k] ?? 0.5)); const FPC = K.DARK.map((c, k) => mixC(c, K.STEEL[3]!, [0.06, 0.16, 0.28, 0.42][k] ?? 0.4));
+      L.torso = "jerkin"; L.top = FP; L.sleeve = FP; L.trou = FPC; L.boot = K.BARK; L.hat = "hood"; L.hatR = FP; L.mask = hv(spec, 4) < 0.6 ? dye2 : FPC; L.cloak = FPC; L.scarf = null; L.skirt = f ? "short" : "tunic"; L.forearm = K.LEATHER; L.pouch = true;
       L.dagger = true; L.tool = spec.weapon === "none" ? "purse" : "none"; L.beard = 0; break;
     }
   }
@@ -146,7 +155,7 @@ export function poseOf(spec: CharSpec, L: Look, anim: Anim, f: number, view: Vie
       P.shL = [aim[0] * shw, cy, cz + aim[2] * shw]; P.shR = [-aim[0] * shw, cy, cz - aim[2] * shw];
       const reach = [8.6, 10.4, 10.2, 8.2][k]!; const up = [0, -0.4, -0.2, 1.5][k]!;
       P.hl = [P.shL[0] + aim[0] * reach, cy + up, P.shL[2] + aim[2] * reach];
-      const cheek: V3 = [P.head[0] - aim[0] * 2.4, P.head[1] + 2.9, P.head[2] + 2.0 - aim[2] * 0.3]; const rest: V3 = [P.hl[0] - aim[0] * 3, P.hl[1] + 0.5, P.hl[2] - aim[2] * 3];
+      const cheek: V3 = view === "l" ? [P.head[0] - aim[0] * 2.4, P.head[1] + 2.9, P.head[2] + 2.0 - aim[2] * 0.3] : [P.head[0] + 4.3, P.head[1] + 0.8, P.head[2] + 0.2]; /* front/back: draw hand to the ear, not across the chin */ const rest: V3 = [P.hl[0] - aim[0] * 3, P.hl[1] + 0.5, P.hl[2] - aim[2] * 3];
       const t = [0.45, 1, 1.12, 0.3][k]!; P.hr = [rest[0] + (cheek[0] - rest[0]) * t, rest[1] + (cheek[1] - rest[1]) * t, rest[2] + (cheek[2] - rest[2]) * t];
       if (k === 2) { P.hr = [cheek[0] - aim[0] * 1.8, cheek[1] + 0.3, cheek[2] - aim[2] * 1.8]; }
       P.draw = [0.45, 1, -0.4, 0][k]!; P.arrow = k < 2; P.eyes = k === 3 ? "open" : "angry"; P.head[0] += aim[0] * 0.4;

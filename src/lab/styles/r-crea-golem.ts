@@ -8,6 +8,7 @@ import type { Sprite } from "../kit.ts";
 import { Buf, h2, mixC } from "./d-kit.ts";
 import type { RCfg } from "./r-cfg.ts";
 
+/** Real opaque height measured in the sprite sheet (idle, excluding ground shadow): ~41 px (was 47); 40 was the target, +1 is the brow/moss. A golem is deliberately a little over the 36 px person. */
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 interface Part { x: number; y: number; w: number; h: number; bev: number; seed: number; rubble?: boolean; dark?: boolean }
 
@@ -22,27 +23,27 @@ export function drawGolem(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
   else if (anim === "walk") { const ph = (f / 6) * Math.PI * 2; lift0 = Math.max(0, Math.sin(ph)) * 4; lift1 = Math.max(0, Math.sin(ph + Math.PI)) * 4; bob = -Math.abs(Math.sin(ph)) * 1.6 + 0.6; sway = Math.sin(ph) * 1; a0 = { x: 0, y: Math.sin(ph) * 2.5 }; a1 = { x: 0, y: -Math.sin(ph) * 2.5 }; glow = 0.55 + 0.35 * Math.abs(Math.cos(ph)); dust = f === 0 ? 1 : f === 3 ? 2 : 0; }
   else if (anim === "attack") {
     // 0 wind-up (crouch, fists rising), 1 overhead (stretched, fists above head), 2 SLAM, 3 recover
-    const up = [{ x: 3, y: -16 }, { x: 4, y: -40 }, { x: -2, y: 10 }, { x: 0, y: 2 }][f]!; a0 = { x: -up.x, y: up.y }; a1 = { x: up.x, y: up.y }; squat = [3, -2, 5, 1][f]!; bob = [2, -3, 3, 1][f]!; lean = [-1, -2, 3, 1][f]!; glow = [0.8, 1, 1, 0.7][f]!; dust = f === 2 ? 3 : 0;
-  } else if (anim === "hurt") { flash = f === 0 ? 0.5 : 0; sway = f === 0 ? 2 : 1; bob = f === 0 ? -1 : 0; glow = f === 0 ? 0.1 : 0.4; chips = f === 0 ? 1 : 2; a0 = { x: 0, y: -1 }; a1 = { x: 0, y: 1 }; }
-  else { col = [0.08, 0.35, 0.65, 0.92, 1][f]!; flash = f === 0 ? 0.4 : 0; glow = [0.3, 0.3, 0.2, 0.12, 0][f]!; eyeOn = f < 2; chips = f; }
+    const up = [{ x: 3, y: -16 }, { x: 4, y: -33 }, { x: -2, y: 10 }, { x: 0, y: 2 }][f]!; a0 = { x: -up.x, y: up.y }; a1 = { x: up.x, y: up.y }; squat = [3, -2, 5, 1][f]!; bob = [2, -3, 3, 1][f]!; lean = [-1, -2, 3, 1][f]!; glow = [0.8, 1, 1, 0.7][f]!; dust = f === 2 ? 3 : 0;
+  } else if (anim === "hurt") { flash = f === 0 ? 0.26 : 0; sway = f === 0 ? 2 : 1; bob = f === 0 ? -1 : 0; glow = f === 0 ? 0.1 : 0.4; chips = f === 0 ? 1 : 2; a0 = { x: 0, y: -1 }; a1 = { x: 0, y: 1 }; }
+  else { col = [0.08, 0.35, 0.65, 0.92, 1][f]!; flash = f === 0 ? 0.22 : 0; glow = [0.3, 0.3, 0.2, 0.12, 0][f]!; eyeOn = f < 2; chips = f; }
   const ox = sway; const dy = bob + squat * 0.5; // whole upper body shift
   const parts: Part[] = []; const add = (x: number, y: number, w: number, h: number, bev: number, seed: number, dark = false): void => { parts.push({ x: Math.round(x), y: Math.round(y), w, h, bev, seed, dark }); };
   const legUp = (l: number): number => Math.round(l);
-  const hipY = gy - 21 + squat * 0.4;
+  const hipY = gy - 18 + squat * 0.4;
 
   // ---- layout
   b.shadow(cx + 3, gy + 0.5, 21, 3.8, 0.4);
   if (!side) {
     // legs: foot block, gap, shin block (a dark seam shows between them)
     for (const [s, lf] of [[-1, lift0], [1, lift1]] as [number, number][]) {
-      const lx = cx + s * 8.5 + ox * 0.3; add(lx - 7, gy - 6 - legUp(lf), 14, 6, 2, 3 + s); add(lx - 5.5, gy - 16 - legUp(lf) * 0.8 + squat * 0.3, 11, 9, 1, 5 + s);
+      const lx = cx + s * 8.5 + ox * 0.3; add(lx - 7, gy - 6 - legUp(lf), 14, 6, 2, 3 + s); add(lx - 5.5, gy - 13 - legUp(lf) * 0.8 + squat * 0.3, 11, 7, 1, 5 + s);
     }
     add(cx - 10 + ox * 0.5, hipY - 1 + bob * 0.5, 20, 7, 2, 9);
     // torso
-    const ty = gy - 37 + dy + bob * 0.3; add(cx - 12 + ox + lean * 0.4, ty, 24, 17, 3, 11);
+    const ty = gy - 33 + dy + bob * 0.3; add(cx - 12 + ox + lean * 0.4, ty, 24, 17, 3, 11);
     // arms (behind-shoulder chain: shoulder boulder, elbow block, fist)
     for (const [s, a] of [[-1, a0], [1, a1]] as [number, { x: number; y: number }][]) {
-      const shx = cx + s * 15.5 + ox, shy = ty + 6; const fx = shx + (a.y < -10 || a.y > 5 ? -s * 5 : s * 1.5), fy = Math.min(shy + 21 + a.y, gy - 12);
+      const shx = cx + s * 15.5 + ox, shy = ty + 6; const fx = shx + (a.y < -10 ? -s * 2 : a.y > 5 ? -s * 5 : s * 1.5), fy = Math.min(shy + 21 + a.y, gy - 12);
       const ex = lerp(shx, fx, 0.5), ey = lerp(shy, fy, 0.5);
       add(ex - 4.5, ey - 3, 9, 9, 1, 20 + s); add(fx - 7, fy - 3, 14, 13, 3, 30 + s);
       add(shx - 7, shy - 7, 14, 12, 3, 40 + s);
@@ -52,10 +53,10 @@ export function drawGolem(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
   } else {
     // side view (facing left): far limbs first (dark), then near
     for (const [near, lf] of [[0, lift1], [1, lift0]] as [number, number][]) {
-      const lx = cx + (near ? -2 : 4) + ox * 0.3; add(lx - 7, gy - 6 - legUp(lf), 14, 6, 2, 60 + near, !near); add(lx - 5.5, gy - 16 - legUp(lf) * 0.8, 11, 9, 1, 62 + near, !near);
+      const lx = cx + (near ? -2 : 4) + ox * 0.3; add(lx - 7, gy - 6 - legUp(lf), 14, 6, 2, 60 + near, !near); add(lx - 5.5, gy - 13 - legUp(lf) * 0.8, 11, 7, 1, 62 + near, !near);
     }
     add(cx - 8, hipY - 1, 16, 7, 2, 70);
-    const ty = gy - 37 + dy + bob * 0.3; add(cx - 9 + ox + lean * 0.4, ty, 19, 17, 3, 71);
+    const ty = gy - 33 + dy + bob * 0.3; add(cx - 9 + ox + lean * 0.4, ty, 19, 17, 3, 71);
     // far arm
     add(cx + 3 + ox, ty + 8 + a1.y * 0.4, 8, 9, 1, 72, true); add(cx + 2 + ox + a1.x, Math.min(ty + 17 + a1.y * 0.6, gy - 11), 10, 10, 2, 73, true);
     add(cx - 12 + ox + lean * 0.6, ty - 8, 12, 10, 2, 74);
@@ -66,7 +67,7 @@ export function drawGolem(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
 
   // ---- draw parts (collapse lerps to a rubble mound)
   const N = parts.length; const order = parts.map((_p, i) => i);
-  const rub = parts.map((p, i) => { const k = (i * 7 + 3) % N; const rw = Math.max(6, Math.round(p.w * 0.75)), rh = Math.max(5, Math.round(p.h * 0.65)); const rx = cx - 15 + (k / Math.max(1, N - 1)) * 28 - rw / 2; const prof = Math.max(0, 1 - Math.abs(rx + rw / 2 - cx) / 17) * 13; const ry = gy - rh - prof * (0.3 + h2(i, 4) * 0.6) + (h2(i, 9) > 0.5 ? 1 : 0); return { x: rx, y: ry, w: rw, h: rh }; });
+  const rub = parts.map((p, i) => { const k = (i * 7 + 3) % N; const rw = Math.max(6, Math.round(p.w * 0.75)), rh = Math.max(5, Math.round(p.h * 0.65)); const rx = cx - 15 + (k / Math.max(1, N - 1)) * 28 - rw / 2; const prof = Math.max(0, 1 - Math.abs(rx + rw / 2 - cx) / 17) * 19; const ry = gy - rh - prof * (0.3 + h2(i, 4) * 0.6) + (h2(i, 9) > 0.5 ? 1 : 0); return { x: rx, y: ry, w: rw, h: rh }; });
   if (col > 0.3) order.sort((a, c) => rub[a]!.y - rub[c]!.y);
   const drawn: { x: number; y: number; w: number; h: number; i: number }[] = [];
   for (const i of order) {
@@ -95,7 +96,7 @@ export function drawGolem(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
   if (col >= 0.9 && glow > 0.05) b.set(cx - 2, gy - 6, FIRE[1]!);
   // ---- effects: dust on footfalls and the slam, chips on hits
   if (dust) { const dd = [0, 0, 0, 0]; void dd; const pts = dust === 3 ? [[-22, 0], [-19, -1], [-16, -2], [16, -2], [19, -1], [22, 0], [-24, -1], [24, -1], [-12, -3], [12, -3]] : dust === 1 ? [[-13, 0], [-15, -1], [-17, 0], [-14, -2]] : [[13, 0], [15, -1], [17, 0], [14, -2]]; for (const [px, py] of pts as [number, number][]) { b.set(cx + px, gy + py, S[3]!); b.set(cx + px + 1, gy + py, S[2]!); } }
-  if (chips) for (let k = 0; k < 7; k++) { const a = h2(k, 1) * 6.28; const r = chips === 1 ? 7 + h2(k, 2) * 6 : 5 + h2(k, 2) * 12; const px = Math.round(cx + Math.cos(a) * r * 1.2), py = Math.round(chips === 1 ? gy - 30 - Math.abs(Math.sin(a)) * r : gy - 6 + h2(k, 3) * 3 - (chips === 2 ? 0 : 0)); b.set(px, py, S[k % 2 ? 4 : 2]!); if (k % 3 === 0) b.set(px + 1, py, S[1]!); }
+  if (chips) for (let k = 0; k < 7; k++) { const a = h2(k, 1) * 6.28; const r = chips === 1 ? 7 + h2(k, 2) * 6 : 5 + h2(k, 2) * 12; const px = Math.round(cx + Math.cos(a) * r * 1.2), py = Math.round(chips === 1 ? gy - 26 - Math.abs(Math.sin(a)) * r : gy - 6 + h2(k, 3) * 3 - (chips === 2 ? 0 : 0)); b.set(px, py, S[k % 2 ? 4 : 2]!); if (k % 3 === 0) b.set(px + 1, py, S[1]!); }
   if (flash) b.flash(pal.bone[4]!, flash);
   return { c: b.toCanvas(), ax: AX, ay: AY };
 }

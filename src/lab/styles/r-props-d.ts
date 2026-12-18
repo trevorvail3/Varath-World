@@ -52,7 +52,13 @@ export const table: Painter = (c) => {
 
 export const chair: Painter = (c) => {
   const { b, P, v, pal } = c; const Wd = P.wood; contact(b, 12, 21, 8, 2.4, 0.38);
-  const back = v !== 2;
+  if (v === 2) { // three-legged stool: round lit seat with a thick rim, splayed legs, a stretcher ring
+    for (const [x0, x1, lit] of [[7, 5, true], [17, 19, false], [12, 12, true]] as [number, number, boolean][]) { b.line(x0, 16, x1, 22, lit ? Wd[3]! : Wd[1]!); b.line(x0 + 1, 16, x1 + 1, 22, lit ? Wd[2]! : Wd[0]!); b.set(x1, 22, Wd[0]!); }
+    b.hline(7, 19, 11, Wd[1]!);
+    for (let y = 9; y <= 17; y++) for (let x = 3; x <= 21; x++) { const dx = (x - 12) / 9, dyT = (y - 12) / 3.4, dyB = (y - 14.5) / 3.4; const top = dx * dx + dyT * dyT <= 1, side = dx * dx + dyB * dyB <= 1 && y > 12; if (!top && !side) continue; b.set(x, y, top ? ((dx + dyT < -0.35) ? Wd[4]! : (dx * dx + dyT * dyT > 0.7 ? Wd[3]! : Wd[3]!)) : (x < 9 ? Wd[2]! : x > 16 ? Wd[0]! : Wd[1]!)); }
+    for (let a = 0; a < 20; a++) { const t = a / 20 * 6.283; b.set(12 + Math.round(Math.cos(t) * 4.5), 12 + Math.round(Math.sin(t) * 1.6), Wd[2]!); } b.set(10, 11, Wd[4]!); b.set(14, 13, Wd[1]!); return;
+  }
+  const back = true;
   for (const lx of [6, 16]) { b.rect(lx, 17, 2, 5, Wd[2]!); b.vline(lx, 17, 5, Wd[3]!); b.hline(lx - 1, 21, 4, Wd[0]!); }
   if (back) {
     for (const px of [6, 16]) { b.rect(px, v === 3 ? 1 : 3, 2, v === 3 ? 13 : 11, Wd[2]!); b.vline(px, v === 3 ? 1 : 3, v === 3 ? 13 : 11, Wd[3]!); b.vline(px + 1, 4, 10, Wd[1]!); b.set(px, v === 3 ? 0 : 2, Wd[4]!); b.set(px + 1, v === 3 ? 0 : 2, Wd[3]!); }
@@ -101,7 +107,9 @@ export const bed: Painter = (c) => {
   b.rect(8, 33, 33, 8, Wd[3]!); b.hline(8, 33, 33, Wd[4]!); b.hline(8, 40, 33, Wd[0]!); for (let x = 10; x < 40; x += 6) b.set(x, 36, Wd[2]!);
   // mattress plane + pillow
   b.rect(8, 23, 33, 11, pal.LINEN[3]!); b.hline(8, 23, 33, pal.LINEN[4]!);
-  b.rect(9, 24, 11, 9, pal.LINEN[4]!); b.hline(10, 24, 9, pal.LINEN[4]!); b.hline(9, 32, 11, pal.LINEN[2]!); b.vline(19, 25, 8, pal.LINEN[2]!); b.hline(11, 27, 6, pal.LINEN[3]!); b.set(10, 25, P.fire[4]!); b.hline(10, 31, 9, pal.LINEN[1]!);
+  { const LN = pal.LINEN; // plump pillow: corners cut, lit dome top-left, shaded underside, a crease and a head-dent
+    for (let y = 24; y <= 32; y++) for (let x = 9; x <= 20; x++) { const cut = (y === 24 || y === 32) && (x < 11 || x > 18); const cut2 = (y === 25 || y === 31) && (x === 9 || x === 20); if (cut || cut2) continue; const d = (x - 14.5) / 6 + (y - 28) / 4.6 * 0.9; b.set(x, y, d < -0.55 ? LN[4]! : d < 0.2 ? LN[3]! : d < 0.62 ? LN[2]! : LN[1]!); }
+    b.hline(11, 24, 8, LN[4]!); for (let i = 0; i < 6; i++) b.set(11 + i, 26 + (i >> 1), LN[2]!); b.hline(12, 28, 4, LN[1]!); b.hline(12, 29, 3, LN[3]!); b.set(10, 25, LN[4]!); b.vline(20, 26, 5, LN[1]!); b.hline(11, 32, 8, LN[0]!); }
   // blanket, folded back at the top edge, falling over the near rail
   b.rect(21, 25, 20, 11, bl[2]!); b.rect(21, 25, 20, 2, pal.LINEN[3]!); b.hline(21, 24, 20, pal.LINEN[4]!); b.hline(21, 27, 20, bl[3]!); b.vline(21, 27, 9, bl[3]!); b.vline(40, 27, 9, bl[1]!);
   for (let x = 23; x < 40; x += 3) { b.vline(x, 29, 5, bl[1]!); b.set(x - 1, 30 + (x & 1), bl[3]!); }

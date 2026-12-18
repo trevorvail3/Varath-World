@@ -6,10 +6,10 @@
  */
 import type { StyleDef, TerrainCtx, TerrainKindX } from "../types.ts";
 import { Buf, bayer, h2, mixC, SHADOW, type RL } from "./d-kit.ts";
-import type { RCfg } from "./r-cfg.ts";
+import { TV_N, TV_TONES, type RCfg } from "./r-cfg.ts";
 import { paintCobble, paintFlag, paintPlanks, paintRock, paintWall, paintWater, WALL_FACE, WALL_INT, WALL_L, WALL_R } from "./r-terrain-hard.ts";
 import { paintDirt, paintField, paintForest, paintGrass, paintMoss, paintSand } from "./r-terrain-soft.ts";
-import { T, shapeOf, toneOf } from "./r-terrain-util.ts";
+import { T, bumpOf, shapeOf, toneOf } from "./r-terrain-util.ts";
 
 type Side = "n" | "s" | "w" | "e";
 const SIDES: Side[] = ["n", "s", "w", "e"];
@@ -19,7 +19,7 @@ const KI: Record<string, number> = {}; KINDS.forEach((k, i) => (KI[k] = i));
 const PRIO: Record<TerrainKindX, number> = { grass: 0, moss: 1, forest: 2, field: 3, dirt: 4, road: 5, sand: 6, water: 7, rock: 8, flag: 9, cobble: 10, planks: 11, wall: 12 };
 const PROF: Record<string, { base: number; amp: number; jit: number }> = {
   moss: { base: 3, amp: 2.4, jit: 1.2 }, forest: { base: 3.4, amp: 2.8, jit: 1.4 }, field: { base: 1.6, amp: 0.6, jit: 0.5 }, dirt: { base: 3, amp: 2.6, jit: 1.2 }, road: { base: 2.6, amp: 1.5, jit: 0.8 },
-  sand: { base: 3, amp: 2.4, jit: 1.1 }, water: { base: 3.2, amp: 3.0, jit: 1.6 }, rock: { base: 3, amp: 2.2, jit: 1.5 }, flag: { base: 1.3, amp: 0.5, jit: 0.7 }, cobble: { base: 1.5, amp: 0.8, jit: 0.9 }, planks: { base: 1, amp: 0, jit: 0 },
+  sand: { base: 3, amp: 2.4, jit: 1.1 }, water: { base: 3.2, amp: 4.6, jit: 1.9 }, rock: { base: 3, amp: 2.2, jit: 1.5 }, flag: { base: 1.3, amp: 0.5, jit: 0.7 }, cobble: { base: 1.5, amp: 0.8, jit: 0.9 }, planks: { base: 1, amp: 0, jit: 0 },
 };
 const PRIN: number[] = KINDS.map((k) => PRIO[k]);
 const HARD = new Set<string>(["flag", "cobble", "planks"]);
@@ -78,9 +78,20 @@ function shade(out: Buf, x: number, y: number, a: number, col = SHADOW): void { 
 
 export function makeTerrain(cfg: RCfg): StyleDef["terrain"] {
   const P = cfg.pal.R as Record<string, RL>;
-  return compose;
+  /** Canonical-output cache: many (neighbour-signature) keys from the engine paint identical pixels (a diagonal neighbour that cannot intrude changes nothing), so key by what the output really depends on and hand back the same canvas. Cuts canvas creation (the dominant cost) without changing a pixel. */
+  const outCache = new Map<string, HTMLCanvasElement>();
+  return (kind, v, ctx) => {
+    const nb = ctx.nbx; const f = ctx.frame & 3; const water = kind === "water";
+    const rel = (k: TerrainKindX): string => (k === kind ? "=" : k);
+    const dg = (k: TerrainKindX): string => (k === kind || k === "wall" ? "=" : water ? (LAND.has(k) || k === "rock" ? k : "=") : PRIO[k] > PRIO[kind] ? k : "=");
+    const VN = TV_N * TV_TONES; const wet = (k: TerrainKindX): boolean => k === "water"; const shoreTile = water ? (LAND.has(nb.n) || LAND.has(nb.s) || LAND.has(nb.e) || LAND.has(nb.w)) : (wet(nb.n) || wet(nb.s) || wet(nb.e) || wet(nb.w));
+    const vv = shoreTile ? v : v % VN;
+    const key = `${kind}|${vv}|${water ? f : 0}|${ctx.scene === "interiors" ? 1 : 0}|${rel(nb.n)}${rel(nb.s)}${rel(nb.e)}${rel(nb.w)}|${dg(nb.ne)}${dg(nb.nw)}${dg(nb.se)}${dg(nb.sw)}`;
+    let hit = outCache.get(key); if (!hit) { hit = compose(kind, v, ctx); outCache.set(key, hit); } return hit;
+  };
   function compose(kind: TerrainKindX, v: number, ctx: TerrainCtx): HTMLCanvasElement {
     const nb = ctx.nbx; const f = ctx.frame & 3; const interior = ctx.scene === "interiors";
+    const ex = Math.floor(v / (TV_N * TV_TONES)); v = v % (TV_N * TV_TONES); const hx = ex & 7, hy = ex >> 3;
     let flags = 0;
     if (kind === "rock") flags = nb.s !== "rock" ? 1 : 0;
     if (kind === "wall") flags = (nb.s !== "wall" ? WALL_FACE : 0) | (interior ? WALL_INT : 0) | (nb.w !== "wall" ? WALL_L : 0) | (nb.e !== "wall" ? WALL_R : 0);
@@ -108,7 +119,8 @@ export function makeTerrain(cfg: RCfg): StyleDef["terrain"] {
     let any = false; const sideKind: (number | -1)[] = [-1, -1, -1, -1];
     for (let si = 0; si < 4; si++) {
       const side = SIDES[si]!; const k = nb[side]; if (!intrudes(k, kind, side)) continue; any = true; const ki = KI[k]!; sideKind[si] = ki; const sm = sideMask(k, ki, v, si); dd[si]!.set(sm.dd);
-      for (let i = 0; i < T * T; i++) { const d = sm.ins[i]!; if (d > 0) putIn(i, ki, d, si); else if (sm.outd[i]! < 3.4) putOut(i, ki, sm.outd[i]!, si); }
+      const bp = k === "water" ? bumpOf(si < 2 ? hx : hy) : null; // a bank headland pokes into the water here: no water over it on this side
+      for (let i = 0; i < T * T; i++) { if (bp) { const u = si < 2 ? i % T : (i / T) | 0; if (Math.abs(u - bp.u0) <= bp.hw + 1) continue; } const d = sm.ins[i]!; if (d > 0) putIn(i, ki, d, si); else if (sm.outd[i]! < 3.4) putOut(i, ki, sm.outd[i]!, si); }
     }
     // rounded convex corners where two perpendicular bands of the same intruder meet
     const RR = 2.8;
@@ -156,7 +168,8 @@ export function makeTerrain(cfg: RCfg): StyleDef["terrain"] {
       const side = SIDES[si]!; const k = nb[side]; if (!GREEN.has(k) || PRIO[k] >= PRIO[kind] || (kind === "water")) continue; const G = k === "forest" ? P.forest! : P.grass!;
       for (let u = 1; u < T - 1; u++) { const hh = h2(u, si + 11, v); if (hh > 0.3) continue; const len = hh < 0.1 ? 2 : 1; for (let d = 0; d < len; d++) { const [x, y] = si === 0 ? [u, d] : si === 1 ? [u, T - 1 - d] : si === 2 ? [d, u] : [T - 1 - d, u]; out.set(x, y, d === 0 ? G[2]! : G[3]!); } }
     }
-    if (kind === "water") shore(cfg, out, nb, shape, f);
+    if (kind === "water") shore(cfg, out, nb, shape, f, hx, hy);
+    else if (LAND.has(kind)) for (let si = 0; si < 4; si++) if (sideKind[si] === KI.water) shoreDress(cfg, out, si, dd[si]!, v, kind, bumpOf(si < 2 ? hx : hy));
     return out.toCanvas();
   }
 }
@@ -204,7 +217,7 @@ function contact(cfg: RCfg, out: Buf, kind: TerrainKindX, nb: TerrainCtx["nbx"],
 }
 
 /** Shallows, foam and bank reflections inside a water tile (animated on the 4-frame loop). */
-function shore(cfg: RCfg, out: Buf, nb: TerrainCtx["nbx"], shape: number, f: number): void {
+function shore(cfg: RCfg, out: Buf, nb: TerrainCtx["nbx"], shape: number, f: number, hx: number, hy: number): void {
   const W = cfg.pal.R.water!, ph = (f * PI) / 2; const sh = mixC(W[2]!, W[3]!, 0.55); const land = (k: TerrainKindX): boolean => LAND.has(k);
   const band = (e: number, u: number, a: number, x: number, y: number): void => {
     const th = 0.2 + 1.0 * (0.5 + 0.5 * SIN(ph + u * 0.7 + a * 2)); // lapping foam edge, loops over 4 frames
@@ -227,4 +240,38 @@ function shore(cfg: RCfg, out: Buf, nb: TerrainCtx["nbx"], shape: number, f: num
     const k = nb[key]; if (!land(k)) continue; const s1 = key[0] === "n" ? "n" : "s", s2 = key[1] === "w" ? "w" : "e"; if (land(nb[s1 as "n"]) || land(nb[s2 as "w"])) continue;
     for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) { const d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)); if (d < 4.6) out.set(x, y, d < 1.8 + 0.8 * (0.5 + 0.5 * SIN(ph + shape)) ? W[5]! : d < 3 ? W[4]! : W[3]!); }
   }
+  // bank headlands: where the land across an edge has a shared-hash spit, the bank pokes into this water tile (the land tile suppresses its own water there), breaking the ruled outline
+  const D = cfg.pal.R.dirt!, Mo = cfg.pal.R.moss!, Hh = cfg.pal.R.hillrock!, Wd = cfg.pal.R.wood!;
+  const sides: [boolean, number, number][] = [[land(nb.n), 0, hx], [land(nb.s), 1, hx], [land(nb.w), 2, hy], [land(nb.e), 3, hy]];
+  for (const [on, si, hh] of sides) {
+    const bp = on ? bumpOf(hh) : null; if (!bp) continue; const pos = (u: number, e: number): [number, number] => (si === 0 ? [u, e] : si === 1 ? [u, T - 1 - e] : si === 2 ? [e, u] : [T - 1 - e, u]);
+    for (let u = bp.u0 - bp.hw; u <= bp.u0 + bp.hw; u++) { const dx = (u - bp.u0) / (bp.hw + 0.5); const lim = bp.ht * Math.sqrt(Math.max(0, 1 - dx * dx)) + 0.6;
+      for (let e = 0; e < lim; e++) { const [x, y] = pos(u, e); const rim = e >= lim - 1; out.set(x, y, rim ? D[1]! : (u + e) % 4 === 0 ? D[3]! : (si === 0 || si === 2) && e < 1 ? D[3]! : D[2]!); }
+      const [wx, wy] = pos(u, Math.ceil(lim)); if (dx > -0.4) out.blend(wx, wy, SHADOW, 0.4); }
+    const [cx, cy] = pos(bp.u0, Math.max(0, bp.ht - 1));
+    if (bp.kind === 0 && si !== 0) { for (let k = -1; k <= 1; k++) { const len = 4 + ((k + 2 + hh) % 3); for (let j = 0; j < len; j++) out.set(cx + k * 2, cy - 1 - j, j > len - 3 ? Mo[4]! : j > 1 ? Mo[3]! : Mo[2]!); if (k !== 0) { out.set(cx + k * 2, cy - 1 - len, Wd[3]!); out.set(cx + k * 2, cy - 2 - len, Wd[2]!); } } }
+    else if (bp.kind === 1) { for (const [dx2, dy2, w] of [[-1, 0, 3], [2, 1, 2]] as number[][]) { for (let j = 0; j < 2; j++) for (let i2 = 0; i2 < w!; i2++) out.set(cx + dx2! + i2, cy + dy2! - 1 + j, j === 0 ? (i2 === 0 ? Hh[4]! : Hh[3]!) : i2 === w! - 1 ? Hh[1]! : Hh[2]!); out.set(cx + dx2! + w! - 1, cy + dy2! + 1, Hh[0]!); } }
+  }
+}
+
+/** Authored shore dressing on the land side of a water edge: reed clumps and stone clusters set at the waterline's real (wobbling) depth, so the bank reads as a bank, not a ruled rectangle. Deterministic by (variant, side, u). */
+function shoreDress(cfg: RCfg, out: Buf, si: number, dd: Float32Array, v: number, host: TerrainKindX, skip: { u0: number; hw: number } | null): void {
+  const P = cfg.pal.R as Record<string, RL>; const M = P.moss!, H = P.hillrock!, Wd = P.wood!, D = P.dirt!, Wa = P.water!;
+  const spot = (u: number): [number, number] => { const e = Math.round(dd[u]!); return si === 0 ? [u, e] : si === 1 ? [u, T - 1 - e] : si === 2 ? [e, u] : [T - 1 - e, u]; };
+  const dir = si === 0 || si === 2 ? 1 : -1; // direction from the waterline into the land along the edge's inward axis
+  const along = si < 2 ? [0, dir] : [dir, 0];
+  for (const slot of [0, 1, 2]) {
+    const hs = h2(v, si * 3 + slot, 401); if (hs > 0.46) continue; const u = 4 + Math.floor(h2(v, si * 3 + slot, 402) * 16); if (skip && Math.abs(u - skip.u0) <= skip.hw + 3) continue; const kindSel = h2(v, si * 3 + slot, 403);
+    const [bx, by] = spot(u); const lx = bx + along[0]!, ly = by + along[1]!;
+    if (kindSel < 0.5) { // reed clump: 3-4 stems rising from the bank, lit left, seed heads
+      const n = 3 + (h2(v, u, 404) > 0.5 ? 1 : 0);
+      for (let k = 0; k < n; k++) { const sx = lx + (k - 1) + (si >= 2 ? 0 : 0), len = 4 + Math.floor(h2(v, u + k, 405) * 3); for (let j = 0; j < len; j++) out.set(sx, ly - j, j > len - 3 ? M[4]! : j > 1 ? M[3]! : M[2]!); if (k % 2 === 0) { out.set(sx, ly - len, Wd[3]!); out.set(sx, ly - len - 1, Wd[2]!); } }
+      out.set(lx - 2, ly, M[2]!); out.set(lx + 2, ly, M[1]!); out.set(lx, ly + 1, D[0]!);
+    } else { // stone cluster: two or three wet stones, lit top-left, dark base, a shadow trailing into the water
+      const pts: [number, number, number][] = [[0, 0, 3], [3, 1, 2], [-3, 1, 2]]; const nS = 2 + (h2(v, u, 406) > 0.5 ? 1 : 0);
+      for (let k = 0; k < nS; k++) { const [dx, dy, w] = pts[k]!; const x = lx + dx, y = ly + dy - 1; for (let j = 0; j < 2; j++) for (let i = 0; i < w; i++) out.set(x + i, y + j, j === 0 ? (i === 0 ? H[4]! : H[3]!) : i === w - 1 ? H[1]! : H[2]!); out.set(x + w - 1, y + 2, H[0]!); out.set(x, y + 1, H[3]!); }
+      out.blend(lx + 3, ly + 2, Wa[0]!, 0.5);
+    }
+  }
+  void host;
 }

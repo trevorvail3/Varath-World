@@ -191,14 +191,20 @@ export const forge: Painter = (c) => {
   // a heated billet and the glow lipped onto the hearth floor
   b.rect(14, 41, 8, 1, F[4]!); b.hline(15, 40, 6, F[3]!);
   for (let x = 14; x < 34; x += 2) b.set(x, 44, E[2]!); for (let x = 16; x < 32; x += 3) b.set(x, 45, mixC(S[1]!, C(cfg.mood.glowWarm), 0.45));
-  // bellows (leather accordion, wooden boards, iron nozzle) at the right
-  const bx = 36; for (let y = 31; y < 42; y++) { const t = (y - 31) / 10; for (let x = bx + Math.round(t * 1); x < 46; x++) { let i = (y - 31) % 3 === 2 ? 0 : (y - 31) % 3 === 0 ? 3 : 2; if (x === bx) i = 4; b.set(x, y, P.leather[i]!); } }
-  b.rect(bx - 1, 29, 11, 2, P.wood[3]!); b.hline(bx - 1, 29, 11, P.wood[4]!); b.rect(bx, 41, 11, 2, P.wood[1]!); b.hline(bx, 42, 11, P.wood[0]!);
-  b.line(45, 29, 47, 21, P.wood[2]!); b.line(44, 29, 46, 21, P.wood[3]!); b.rect(46, 19, 2, 3, P.wood[4]!);
-  b.hline(33, 36, 4, P.iron[3]!); b.hline(33, 37, 3, P.iron[1]!);
+  // bellows: a wedge of two boards hinged at an iron nozzle, pleated leather between them (chevron folds, brass tacks), a pump handle behind
+  { const top = (x: number): number => Math.round(36 - (x - 37) * 0.78);
+    for (let x = 37; x < 47; x++) { const y0 = top(x) + 2; for (let y = y0; y < 41; y++) { const fold = (x - 37) % 3; const k = (y + (fold === 1 ? 1 : 0)) % 4; b.set(x, y, fold === 0 ? P.leather[4]! : fold === 1 ? P.leather[1]! : k === 0 ? P.leather[3]! : P.leather[2]!); } }
+    for (let x = 37; x < 47; x++) { const y0 = top(x); b.set(x, y0, P.wood[4]!); b.set(x, y0 + 1, P.wood[3]!); b.set(x, y0 + 2, P.wood[1]!); if ((x - 37) % 3 === 1) b.set(x, y0 + 3, P.brass[4]!); }
+    b.rect(36, 41, 11, 2, P.wood[2]!); b.hline(36, 41, 11, P.wood[4]!); b.hline(36, 43, 11, P.wood[0]!); b.vline(46, 31, 11, P.wood[0]!);
+    b.rect(32, 37, 5, 3, P.iron[3]!); b.hline(32, 37, 5, P.iron[4]!); b.hline(32, 39, 5, P.iron[1]!); b.set(31, 38, P.iron[2]!); b.set(31, 37, P.iron[1]!);
+    b.line(46, 29, 47, 21, P.wood[3]!); b.line(45, 29, 46, 21, P.wood[4]!); b.rect(45, 19, 3, 3, P.wood[4]!); b.hline(45, 21, 3, P.wood[1]!); }
   // tools hung on the left cheek
   b.hline(4, 27, 7, P.iron[1]!); b.set(5, 27, P.iron[4]!); b.line(5, 28, 5, 36, P.wood[3]!); b.rect(3, 36, 5, 2, P.iron[3]!); b.set(3, 36, P.iron[4]!); b.line(9, 28, 9, 38, P.iron[3]!); b.line(10, 28, 10, 38, P.iron[1]!); b.set(8, 38, P.iron[2]!);
   if (v === 2) b.rect(5, 39, 4, 4, P.steel[2]!);
+  // hood stonework: mortar courses with staggered joints so it reads as a corbelled stone hood, not a flat wedge
+  for (let y = 13; y < 23; y += 3) for (let x = 6; x < 42; x++) { if (!b.has(x, y)) continue; b.set(x, y, S[0]!); if (b.has(x, y + 1) && (x + y) % 7 < 3) b.set(x, y + 1, S[4]!); }
+  for (let y = 13; y < 23; y += 3) for (let x = 7 + ((y / 3) % 2) * 3; x < 41; x += 7) { if (b.has(x, y + 1)) b.vline(x, y + 1, 2, S[0]!); }
+  b.hline(5, 23, 38, S[4]!); b.hline(5, 24, 38, S[0]!);
   // the hood's lit underside / mantel
   b.hline(6, 24, 36, S[1]!); for (let x = 6; x < 42; x++) if ((x & 3) === 0) b.set(x, 25, S[0]!);
 };

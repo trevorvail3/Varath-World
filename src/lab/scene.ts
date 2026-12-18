@@ -1,7 +1,8 @@
 /** The shared scenario: one composed 44x30 map used by every style. Pure data + deterministic generation. */
 import type { BuildingKindX, CharSpec, CreatureKind, PropKindX, TerrainKindX } from "./types.ts";
 import region from "./region-varath.json";
-import { PROP_SHAPES, BUILDING_SHAPES } from "./types.ts";
+import { PROP_SHAPES, BUILDING_SHAPES, resV, treeV } from "./types.ts";
+import { MINING_TIERS, FISH_TIERS, FORAGE_TIERS, TREE_LADDER } from "./styles/r-resources.ts";
 import { rng, hash } from "./kit.ts";
 
 export const W = 44, H = 30; // showcase court size (other scenes carry their own w/h)
@@ -10,6 +11,7 @@ export interface BuildingInst { kind: BuildingKindX; x: number; y: number }
 export interface NpcInst { id: string; name: string; x: number; y: number; spec: CharSpec; dir: "d" | "u" | "l" | "r"; line: string }
 export interface EnemyInst { id: string; name: string; x: number; y: number; hp: number; max: number; kind: "footpad" | CreatureKind; spec?: CharSpec; aggro: number }
 export interface SceneData { id: string; label: string; blurb: string; w: number; h: number; start: { x: number; y: number }; indoor: boolean; terrain: TerrainKindX[][]; props: PropInst[]; buildings: BuildingInst[]; npcs: NpcInst[]; enemies: EnemyInst[]; blocked: boolean[][]; names: Record<string, string>;
+  /** Optional in-world text labels (tile coordinates of the text centre; drawn by the engine over the lighting). Used by the Resource yard. */ labels?: { x: number; y: number; text: string; big?: boolean }[]
   /** Named camera spots for the compare view / screenshots (tile coords of the player). */ spots: Record<string, { x: number; y: number; label: string }> }
 
 const spec = (o: Partial<CharSpec>): CharSpec => ({ sex: "m", skin: 1, hair: 1, hairStyle: 0, outfit: "civil", weapon: "none", shield: false, role: "villager", accent: 0, ...o });
@@ -81,7 +83,7 @@ export function buildDemo(): SceneData {
   const names: Record<string, string> = { shop: "Hespa's General Store", smithy: "Ironvale Smithy", cookhouse: "Brenna's Cookhouse", house: "Cottage", inn: "The Kettle & Anvil", ruin_hall: "The Fallen Hall" };
   const npcs: NpcInst[] = [
     { id: "merchant", name: "Hespa, Quartermaster", x: 18, y: 8, dir: "d", spec: spec({ sex: "f", role: "merchant", outfit: "civil", skin: 2, hair: 3, hairStyle: 2, accent: 2 }), line: "Tools, seeds and sundries. Sell me your odds and ends, too." },
-    { id: "smith", name: "Aldric the Smith", x: 11, y: 9, dir: "r", spec: spec({ sex: "m", role: "smith", outfit: "civil", weapon: "none", skin: 3, hair: 0, hairStyle: 1, accent: 4 }), line: "Knucklestone takes a patient hand. Bring me bars and I'll show you." },
+    { id: "smith", name: "Orrin the Smith", x: 11, y: 9, dir: "r", spec: spec({ sex: "m", role: "smith", outfit: "civil", weapon: "none", skin: 3, hair: 0, hairStyle: 1, accent: 4 }), line: "Knucklestone takes a patient hand. Bring me bars and I'll show you." },
     { id: "guard", name: "Gate Guard", x: 18, y: 23, dir: "d", spec: spec({ sex: "m", role: "guard", outfit: "heavy", weapon: "sword", shield: true, skin: 1, hair: 4, hairStyle: 0, accent: 1 }), line: "Keep to the road. Footpads work the Gallows Oak after dark." },
     { id: "cook", name: "Brenna", x: 26, y: 8, dir: "l", spec: spec({ sex: "f", role: "cook", outfit: "civil", skin: 0, hair: 5, hairStyle: 3, accent: 5 }), line: "Cooked fish is ten coins. Don't fight hungry." },
     { id: "villager", name: "Old Wick", x: 16, y: 15, dir: "l", spec: spec({ sex: "m", role: "villager", outfit: "robe", skin: 2, hair: 7, hairStyle: 1, accent: 3 }), line: "An old man waves from the clearing. He has work for you." },
@@ -101,7 +103,7 @@ export function buildDemo(): SceneData {
   clear(16, 9, 8, 8); clear(18, 17, 3, 7); clear(33, 18, 8, 7);
   // move any prop that was dropped on a cleared tile? (dressing may overlap; the engine draws it anyway, but it won't block)
   return { id: "court", label: "Showcase court", blurb: "Invented composition: market, smithy, ruin court and combat clearing — used for ruin / torchlight / mood tests.", w: W, h: H, start: PLAYER_START, indoor: false, terrain: T, props, buildings, npcs, enemies, blocked, names,
-    spots: { market: { x: 18, y: 13, label: "Market" }, ruin: { x: 36, y: 11, label: "Ruin court" }, fight: { x: 35, y: 19, label: "Fight" }, pond: { x: 10, y: 17, label: "Pond" } } };
+    spots: { market: { x: 18, y: 13, label: "Market" }, ruin: { x: 37, y: 13, label: "Ruin court" }, fight: { x: 35, y: 19, label: "Fight" }, pond: { x: 10, y: 17, label: "Pond" } } };
 }
 
 // ======================================================================================================
@@ -115,6 +117,15 @@ const RG = region as unknown as { w: number; h: number; spawn: { x: number; y: n
 const TCH: Record<string, TerrainKindX> = { g: "grass", m: "moss", d: "dirt", p: "road", s: "rock", w: "water", "#": "wall", a: "sand" };
 const SPECIES: Record<string, number> = { fell_ashwood: 0, fell_coldpine: 1, fell_stonewood: 2, fell_greyoak: 3, fell_ironbark_old: 4, fell_ironbark: 5, fell_ruewood: 6, fell_heartoak: 7, fell_deeproot: 8 };
 
+
+/** Real resource id -> lab tier (ladders in styles/r-resources.ts). The production data only has tier-0 knucklestone near the spawn; the table covers the whole game for later regions. */
+const MINE_TIER: Record<string, number> = { mine_knucklestone: 0, mine_silica: 1, mine_embercite: 1, mine_ashiron: 2, mine_ribstone: 3, mine_spinite: 3, mine_rough_gem: 4, mine_gold: 4, mine_embercite_deep: 4, mine_bloodore: 5, mine_bloodore_rich: 5, mine_voidstone: 6, mine_hearthite: 7, mine_gemvein: 7 };
+const FISH_TIER: Record<string, number> = { fish_ashfin: 0, fish_silverdart: 1, fish_bramblecarp: 1, fish_greyfin: 1, fish_copperling: 2, fish_ribperch: 2, fish_bristlepike: 3, fish_marsh_eel: 3, fish_gloomshad: 4, fish_redgill: 4, fish_runestout: 5, fish_deepscale: 5, fish_frostgill: 6, fish_eyeless_pike: 7 };
+const miningTier = (res: string): number => MINE_TIER[res] ?? 0;
+const fishTier = (res: string): number => FISH_TIER[res] ?? 0;
+/** LAB DEMO ONLY: the production map is all-active at load; one resource in six is shown depleted/felled (deterministic by tile) so the state grammar is visible in the real scene. Positions and kinds stay real data. */
+const demoFelled = (x: number, y: number): boolean => hash(x, y, 77) % 6 === 0;
+
 export function buildVarath(): SceneData {
   const w = RG.w, h = RG.h; const T: TerrainKindX[][] = RG.rows.map((r) => [...r].map((c) => TCH[c] ?? "grass"));
   const props: PropInst[] = []; const buildings: BuildingInst[] = []; const npcs: NpcInst[] = []; const enemies: EnemyInst[] = [];
@@ -125,9 +136,10 @@ export function buildVarath(): SceneData {
   for (const o of RG.objs) {
     const { x, y } = o;
     switch (o.k) {
-      case "tree": { const v = SPECIES[o.res] ?? 0; P(v === 1 || v === 2 ? "tree_pine" : v === 8 ? "tree_dead" : "tree_oak", x, y, v); occ(x, y); break; }
-      case "rock": P("ore_node", x, y, 0); occ(x, y); break;
-      case "fishing_spot": P("fishing_spot", x, y); occ(x, y); break;
+      case "tree": { const v = SPECIES[o.res] ?? 0; P(v === 1 || v === 2 ? "tree_pine" : v === 8 ? "tree_dead" : "tree_oak", x, y, treeV(v, demoFelled(x, y), true)); occ(x, y); break; }
+      case "rock": P("ore_node", x, y, resV(miningTier(o.res), demoFelled(x, y))); occ(x, y); break;
+      case "fishing_spot": P("fishing_spot", x, y, resV(fishTier(o.res), demoFelled(x, y))); occ(x, y); break;
+      case "forage_spot": P("forage_spot", x, y, resV(1, demoFelled(x, y))); occ(x, y); break;
       case "reeds": P("reeds", x, y, 1); occ(x, y); break;
       case "furnace": P("kiln", x, y); occ(x, y, 1); break;
       case "bank": P("chest", x, y); occ(x, y, 1); break;
@@ -209,7 +221,7 @@ export function buildInteriors(): SceneData {
   const blocked: boolean[][] = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => T[y]![x] === "wall"));
   for (const p of props) { const s = PROP_SHAPES[p.kind]; if (!s.blocks) continue; for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { const bx = p.x + i, by = p.y + j; if (bx >= 0 && by >= 0 && bx < w && by < h) blocked[by]![bx] = true; } }
   const npcs: NpcInst[] = [
-    { id: "smith", name: "Aldric the Smith", x: 7, y: 6, dir: "d", spec: spec({ sex: "m", role: "smith", skin: 3, hair: 4, hairStyle: 1, accent: 4 }), line: "Bring me bars and I'll show you." },
+    { id: "smith", name: "Orrin the Smith", x: 7, y: 6, dir: "d", spec: spec({ sex: "m", role: "smith", skin: 3, hair: 4, hairStyle: 1, accent: 4 }), line: "Bring me bars and I'll show you." },
     { id: "merchant", name: "Hespa, Quartermaster", x: 18, y: 10, dir: "r", spec: spec({ sex: "f", role: "merchant", skin: 2, hair: 3, hairStyle: 2, accent: 2 }), line: "Tools, seeds and sundries." },
     { id: "cook", name: "Brenna", x: 23, y: 3, dir: "d", spec: spec({ sex: "f", role: "cook", skin: 0, hair: 5, hairStyle: 3, accent: 5 }), line: "Don't fight hungry." },
   ];
@@ -217,6 +229,46 @@ export function buildInteriors(): SceneData {
     spots: { smithy: { x: 8, y: 7, label: "Workshop" }, hall: { x: 22, y: 8, label: "Hearth hall" } } };
 }
 
+
+// ======================================================================================================
+// Resource yard: every gathering family x tier x active/depleted in one labelled grid, plus decorative lookalikes.
+// Variant encoding is documented at the top of styles/r-resources.ts (resV / treeV in types.ts).
+// ======================================================================================================
+export function buildYard(): SceneData {
+  const w = 30, h = 50; const T: TerrainKindX[][] = Array.from({ length: h }, () => Array.from({ length: w }, () => "grass" as TerrainKindX));
+  const props: PropInst[] = []; const labels: NonNullable<SceneData["labels"]> = [];
+  const P = (kind: PropKindX, x: number, y: number, v = 0): void => { props.push({ kind, x, y, v }); };
+  const L = (x: number, y: number, text: string, big = false): void => { labels.push(big ? { x, y, text, big } : { x, y, text }); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (x === 0 || x === w - 1) T[y]![x] = "moss"; }
+  // a pond for the fishing rows
+  for (let y = 23; y <= 31; y++) for (let x = 1; x < w - 1; x++) T[y]![x] = (y === 23 || y === 31 || x === 1 || x === w - 2) ? "sand" : "water";
+  for (let x = 1; x < w - 1; x++) { T[0]![x] = "dirt"; }
+  const X0 = 3, DX = 3;
+  // mining
+  L(15, 1.2, "MINING: crystal count, shape and accent = tier", true);
+  MINING_TIERS.forEach((t, i) => { const x = X0 + i * DX; L(x + 0.5, 3.0, `T${i}`); L(x + 0.5, 3.8, t.label.split(" ")[0]!); P("ore_node", x, 5, resV(i)); P("ore_node", x, 8, resV(i, true)); });
+  L(1.6, 5.6, "ACTIVE"); L(1.6, 8.6, "DEPLETED");
+  // trees
+  L(15, 11.0, "FORESTRY: species silhouette + blaze (marked) | stump when felled", true);
+  TREE_LADDER.forEach((t, i) => { const x = X0 + i * 3; const k: PropKindX = t.species === 1 || t.species === 2 ? "tree_pine" : t.species === 8 ? "tree_dead" : "tree_oak"; L(x + (k === "tree_oak" ? 1 : 0.5), 12.4, t.label.split(" ")[0]!);
+    P(k, x, 17, treeV(t.species)); P(k, x, 21, treeV(t.species, true)); });
+  L(1.4, 17.0, "ACTIVE"); L(1.4, 21.0, "FELLED");
+  // fishing
+  L(15, 22.2, "FISHING: fins + sparkle = tier | calm = depleted", true);
+  FISH_TIERS.forEach((t, i) => { const x = X0 + i * DX; L(x + 0.5, 24.0, `T${i}`); L(x + 0.5, 24.7, t.label.split(" ")[0]!); P("fishing_spot", x, 26, resV(i)); P("fishing_spot", x, 29, resV(i, true)); });
+  // forage
+  L(15, 33.0, "FORAGE: pod count = tier | stubble = picked", true);
+  FORAGE_TIERS.forEach((n, i) => { const x = X0 + i * DX; L(x + 0.5, 34.4, n); P("forage_spot", x, 36, resV(i)); P("forage_spot", x, 38, resV(i, true)); });
+  // decorative lookalikes
+  L(15, 41.0, "DECORATIVE LOOKALIKES: NOT harvestable (no pad, no blaze, no glint)", true);
+  const deco: [PropKindX, number, string][] = [["rock", 0, "rock"], ["rock", 1, "rock"], ["rock", 3, "rock"], ["tree_oak", 0, "tree"], ["tree_pine", 1, "pine"], ["tree_dead", 8, "dead"], ["bush", 0, "bush"], ["stump", 0, "stump"], ["pebbles", 1, "pebbles"], ["mushrooms", 0, "fungi"]];
+  deco.forEach(([k, v, n], i) => { const x = 2 + i * 2.7; P(k, Math.round(x), 46, v); L(Math.round(x) + (k === "tree_oak" ? 1 : 0.5), 42.6, n); });
+  const blocked: boolean[][] = Array.from({ length: h }, () => Array.from({ length: w }, () => false)); // the yard is free-roaming: nothing blocks, so every node can be inspected up close
+  return { id: "yard", label: "Resource yard", blurb: "Every gathering resource family x tier x active/depleted in one labelled grid (ore, trees, fishing, forage) plus decorative lookalikes, for the readability review. Not game data.",
+    w, h, start: { x: 14, y: 10 }, indoor: false, terrain: T, props, buildings: [], npcs: [], enemies: [], blocked, names: {}, labels,
+    spots: { ore: { x: 14, y: 6, label: "Ore tiers" }, trees: { x: 14, y: 15, label: "Trees" }, fish: { x: 14, y: 26, label: "Fishing" }, forage: { x: 14, y: 35, label: "Forage" }, decor: { x: 14, y: 44, label: "Lookalikes" } } };
+}
+
 export const SCENES: { id: string; label: string; build: () => SceneData }[] = [
-  { id: "varath", label: "Varath: Knuckle Hills", build: buildVarath }, { id: "court", label: "Showcase court", build: buildDemo }, { id: "interiors", label: "Interiors", build: buildInteriors },
+  { id: "varath", label: "Varath: Knuckle Hills", build: buildVarath }, { id: "court", label: "Showcase court", build: buildDemo }, { id: "interiors", label: "Interiors", build: buildInteriors }, { id: "yard", label: "Resource yard", build: buildYard },
 ];

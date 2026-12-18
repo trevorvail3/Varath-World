@@ -1,0 +1,145 @@
+{
+ "note": "Headless Chromium on a shared cloud CPU. Desktop and CPU-throttled emulation only — NOT physical-device numbers.",
+ "results": [
+  {
+   "mode": "desktop",
+   "style": "d",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 672,
+   "wallMs": 7969,
+   "out": "301 frames over 5 s · draw ms mean 0.70 / p95 1.20 / p99 2.60 / max 8.7 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 16.9 ms · JS heap 19→22 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "d",
+   "tod": "dusk",
+   "kind": "5s",
+   "loadMs": 647,
+   "wallMs": 7973,
+   "out": "301 frames over 5 s · draw ms mean 2.71 / p95 3.80 / p99 5.10 / max 13.1 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 17.0 ms · JS heap 19→23 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "d",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 701,
+   "wallMs": 7964,
+   "out": "301 frames over 5 s · draw ms mean 2.68 / p95 3.40 / p99 4.80 / max 13.6 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 16.9 ms · JS heap 20→20 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 685,
+   "wallMs": 7980,
+   "out": "301 frames over 5 s · draw ms mean 2.08 / p95 2.90 / p99 4.30 / max 17.8 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 17.1 ms · JS heap 27→14 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "dusk",
+   "kind": "5s",
+   "loadMs": 707,
+   "wallMs": 7965,
+   "out": "301 frames over 5 s · draw ms mean 2.90 / p95 4.40 / p99 5.40 / max 17.4 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 17.6 ms · JS heap 26→13 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 637,
+   "wallMs": 7979,
+   "out": "301 frames over 5 s · draw ms mean 2.55 / p95 3.80 / p99 4.70 / max 14.9 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.8 / p99 16.9 ms · JS heap 27→11 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 624,
+   "wallMs": 63992,
+   "out": "3601 frames over 60 s · draw ms mean 2.54 / p95 3.30 / p99 4.60 / max 17.5 · frames >34 ms apart: 0 (0.0%) · fps 60.0 · quality auto→high (0 switches) · terrain rebuilds 134 · frame interval p50 16.7 / p95 16.8 / p99 16.9 ms · JS heap 26→14 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "d",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2422,
+   "wallMs": 7904,
+   "out": "299 frames over 5 s · draw ms mean 2.01 / p95 4.30 / p99 7.10 / max 42.5 · frames >34 ms apart: 1 (0.3%) · fps 59.8 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 17.2 / p99 18.7 ms · JS heap 20→21 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "d",
+   "tod": "dusk",
+   "kind": "5s",
+   "loadMs": 2507,
+   "wallMs": 7905,
+   "out": "289 frames over 5 s · draw ms mean 8.62 / p95 12.20 / p99 14.60 / max 57.8 · frames >34 ms apart: 1 (0.3%) · fps 57.8 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.8 / p95 21.1 / p99 27.8 ms · JS heap 20→22 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "d",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2474,
+   "wallMs": 7905,
+   "out": "282 frames over 5 s · draw ms mean 8.96 / p95 12.10 / p99 16.80 / max 58.2 · frames >34 ms apart: 1 (0.4%) · fps 56.4 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 17.4 / p95 22.0 / p99 28.3 ms · JS heap 19→22 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2821,
+   "wallMs": 7865,
+   "out": "293 frames over 5 s · draw ms mean 7.12 / p95 11.80 / p99 14.10 / max 69.8 · frames >34 ms apart: 1 (0.3%) · fps 58.6 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 21.1 / p99 29.1 ms · JS heap 27→12 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "dusk",
+   "kind": "5s",
+   "loadMs": 2692,
+   "wallMs": 7898,
+   "out": "236 frames over 5 s · draw ms mean 10.77 / p95 15.00 / p99 19.20 / max 79.5 · frames >34 ms apart: 2 (0.8%) · fps 47.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 20.5 / p95 26.2 / p99 33.8 ms · JS heap 27→14 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2688,
+   "wallMs": 7885,
+   "out": "241 frames over 5 s · draw ms mean 10.38 / p95 14.90 / p99 20.40 / max 66.6 · frames >34 ms apart: 2 (0.8%) · fps 48.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 19.8 / p95 26.6 / p99 33.5 ms · JS heap 30→13 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 2734,
+   "wallMs": 63882,
+   "out": "3130 frames over 60 s · draw ms mean 9.47 / p95 12.40 / p99 15.90 / max 73.5 · frames >34 ms apart: 13 (0.4%) · fps 52.2 · quality auto→high (0 switches) · terrain rebuilds 134 · frame interval p50 19.5 / p95 23.5 / p99 28.0 ms · JS heap 27→15 MB · 390×754 CSS px",
+   "heapMB": 0
+  }
+ ]
+}

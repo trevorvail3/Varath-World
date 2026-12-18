@@ -1,10 +1,15 @@
 /** Shared helpers for the R-family terrain painters: periodic noise, blob masks, periodic Voronoi slabs, tiny shape stamps. */
-import { Buf, bayer, h2, mixC, SHADOW, type RL } from "./d-kit.ts";
+import { Buf, bayer, h2, mixC, SHADOW, toHex, type RL } from "./d-kit.ts";
 import { TV_N, TV_TONES, type RCfg } from "./r-cfg.ts";
 
 export const T = 24;
-export const shapeOf = (v: number): number => ((v % TV_N) + TV_N) % TV_N;
-export const toneOf = (v: number): number => Math.min(TV_TONES - 1, Math.max(0, Math.floor(v / TV_N)));
+const VN = TV_N * TV_TONES; // v = ex * VN + tone * TV_N + shape; `ex` carries the shared column/row shore hash (r.ts)
+export const shapeOf = (v: number): number => ((v % VN) % TV_N + TV_N) % TV_N;
+export const toneOf = (v: number): number => Math.min(TV_TONES - 1, Math.max(0, Math.floor(((v % VN) + VN) % VN / TV_N)));
+/** Shore headland (a spit of bank that pokes into the water) for one shared column/row hash 0..7; null = a plain straight bank there. Both the water tile and the land tile across the edge call this with the same hash. */
+export function bumpOf(h: number): { u0: number; hw: number; ht: number; kind: number } | null {
+  if (h > 4) return null; return { u0: 5 + Math.floor(h2(h, 1, 811) * 14), hw: 3 + Math.floor(h2(h, 2, 811) * 4), ht: 3 + Math.floor(h2(h, 3, 811) * 3), kind: Math.floor(h2(h, 4, 811) * 3) };
+}
 export const clamp = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v);
 
 /** Periodic value noise: tiles seamlessly at T px. */
@@ -87,3 +92,16 @@ export function mossClump(b: Buf, x: number, y: number, M: RL, n: number): void 
 }
 export { Buf, bayer, h2, mixC, SHADOW };
 export type { RCfg };
+
+/** Every intermediate colour the terrain painters derive with mixC/dim from palette ramps, as hex, so the palette report (`StyleDef.palette`) lists what the atlas really uses. Mirrors the mix sites in r-terrain*.ts. */
+export function terrainDerivedHex(cfg: RCfg): string[] {
+  const R = cfg.pal.R as Record<string, RL>; const out = new Set<number>(); const add = (a: number, b: number, t: number): void => { out.add(mixC(a, b, t)); };
+  const G = R.grass!, M = R.moss!, F = R.forest!, D = R.dirt!, S = R.sand!, W = R.wood!, H = R.hillrock!, P = R.plaster!, Wa = R.water!;
+  add(G[2]!, G[3]!, 0.55); add(G[1]!, G[2]!, 0.55); add(M[2]!, M[3]!, 0.55); add(M[1]!, M[2]!, 0.55); add(F[1]!, F[2]!, 0.5);
+  for (const base of [2, 3]) { add(D[base - 1]!, D[base]!, 0.5); add(D[base]!, D[base + 1]!, 0.55); }
+  add(S[2]!, S[3]!, 0.5); add(S[3]!, S[4]!, 0.5); add(W[2]!, W[3]!, 0.45); add(W[1]!, W[2]!, 0.55);
+  add(H[2]!, H[3]!, 0.4); add(H[1]!, H[2]!, 0.6); add(H[2]!, H[3]!, 0.5); const hb = mixC(H[1]!, H[2]!, 0.4); out.add(hb); add(H[2]!, H[1]!, 0.5); add(hb, H[1]!, 0.5);
+  add(P[1]!, P[2]!, 0.55); add(P[2]!, P[3]!, 0.3); add(Wa[2]!, Wa[3]!, 0.55);
+  for (const c of dim(M, cfg.mood.canopy * 0.22, cfg.id + "moss")) out.add(c); for (const c of dim(F, cfg.mood.canopy * 0.18, cfg.id + "for")) out.add(c);
+  return [...out].map(toHex);
+}

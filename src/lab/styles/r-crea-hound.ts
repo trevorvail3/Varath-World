@@ -56,12 +56,12 @@ function pose(anim: Anim, f: number): Pose {
     const reach = [{ x: 3, lift: 0 }, { x: -6, lift: 5 }, { x: -7, lift: 2 }, { x: -2, lift: 0 }][f]!, reach2 = [{ x: 2, lift: 0 }, { x: -7, lift: 6 }, { x: -9, lift: 3.5 }, { x: -1, lift: 0 }][f]!, push = [{ x: 3, lift: 0 }, { x: 6, lift: 1.5 }, { x: 5, lift: 3 }, { x: 1, lift: 0 }][f]!, push2 = [{ x: 1.5, lift: 0 }, { x: 4, lift: 1 }, { x: 3.5, lift: 2.5 }, { x: 0, lift: 0 }][f]!;
     P.legs = [reach, reach2, push, push2];
   } else if (anim === "hurt") {
-    const k = f; P.flash = k === 0 ? 0.55 : 0.12; P.sx = k === 0 ? 3 : 1.2; P.hdx = k === 0 ? 3 : 1; P.hdy = k === 0 ? -2.5 : -0.8; P.pitch = k === 0 ? -1.5 : -0.5; P.jaw = k === 0 ? 0.7 : 0.15; P.eye = k === 0 ? 1 : 0; P.tailUp = -1; P.earBack = 1; P.bob = k === 0 ? 0.5 : 0.2;
+    const k = f; P.flash = k === 0 ? 0.15 : 0.04; P.sx = k === 0 ? 3 : 1.2; P.hdx = k === 0 ? 3 : 1; P.hdy = k === 0 ? -2.5 : -0.8; P.pitch = k === 0 ? -1.5 : -0.5; P.jaw = k === 0 ? 0.7 : 0.15; P.eye = k === 0 ? 1 : 0; P.tailUp = -1; P.earBack = 1; P.bob = k === 0 ? 0.5 : 0.2;
     P.legs = [{ x: 2, lift: 0 }, { x: 3, lift: 0 }, { x: -1, lift: 0 }, { x: 1, lift: 0 }];
   } else {
-    P.flash = f === 0 ? 0.5 : 0; P.eye = f === 0 ? 1 : (f >= 3 ? 2 : 1); P.earBack = 1; P.tailUp = -1; P.tongue = f >= 2; P.jaw = f === 0 ? 0.7 : 0.35;
+    P.flash = f === 0 ? 0.14 : 0; P.eye = f === 0 ? 1 : (f >= 3 ? 2 : 1); P.earBack = 1; P.tailUp = -1; P.tongue = f >= 2; P.jaw = f === 0 ? 0.7 : 0.35;
     if (f === 0) { P.sx = 2.5; P.hdx = 2.5; P.hdy = -2; P.legs = [{ x: 2, lift: 0 }, { x: 3, lift: 0 }, { x: 0, lift: 0 }, { x: 1, lift: 0 }]; }
-    if (f === 1) { P.sag = 5; P.bob = 3; P.pitch = 3; P.hdx = 2; P.hdy = 2.5; P.legs = [{ x: 4, lift: 0 }, { x: -3, lift: 0 }, { x: -4, lift: 0 }, { x: 4, lift: 0 }]; }
+    if (f === 1) { P.sag = 4; P.bob = 2; P.pitch = 1.5; P.hdx = 2; P.hdy = 0.5; P.legs = [{ x: 4, lift: 0 }, { x: -3, lift: 0 }, { x: -4, lift: 0 }, { x: 4, lift: 0 }]; }
     if (f >= 2) P.lie = f - 1; // 1 tipping, 2 and 3 lying
   }
   return P;
@@ -80,6 +80,28 @@ export function drawHound(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
   const rot = (v: number): number => Math.round(v);
 
   // ----------------------------------------------------------- lying on the flank (death f>=2), same for every facing
+  if (P.lie > 0 && dir !== "l") {
+    // lying on the flank seen end-on: front = head toward the viewer (face foreshortened, closed eyes, tongue), back = rump + low tail; legs stick out stiffly to the side
+    const t = P.lie; const fr = dir === "d"; const y0 = gy - 5 + (t === 1 ? -1.5 : 0); const up = t === 1 ? 2.5 : 0; b.shadow(cx + 1, gy, 15, 3.4, 0.36);
+    // far legs (darker, behind the body)
+    cap(b, cx + 5, y0 - 3, cx + 12, y0 - 6 - up, 1.7, 1.2, fur(FAR)); cap(b, cx + 3, y0 - 1, cx + 11, y0 - 3 - up, 1.8, 1.3, fur(FAR));
+    ell(b, cx, y0 - 1.5, 8, 5.6, body(y0 + 0.8, y0 - 3)); ell(b, cx - 3, y0 - 0.5, 6, 4.6, body(y0 + 1.5, y0 - 2.4));
+    for (let i = 0; i < 4; i++) b.set(cx - 5 + i * 3, y0 + 2 + (i & 1), FUR[1]!);
+    if (fr) {
+      // head resting in front of the chest, pale muzzle toward the viewer
+      const hx = cx - 4.5, hy = y0 + 1.4; ell(b, hx, hy, 5.2, 4, fur(FUR)); ell(b, hx - 0.6, hy + 2, 3.2, 2.4, fur(BIB, 0));
+      tri(b, [[hx - 5, hy - 1.5], [hx - 2, hy - 3], [hx - 6.2, hy - 7.5]], (x) => FUR[x < hx - 4.5 ? 3 : 1]!); tri(b, [[hx + 2, hy - 3], [hx + 5, hy - 1.5], [hx + 6.5, hy - 6.5]], () => FUR[0]!);
+      b.rect(Math.round(hx - 1), Math.round(hy + 1.6), 3, 2, ink); b.hline(Math.round(hx - 3), Math.round(hy - 0.2), 2, ink); b.hline(Math.round(hx + 2), Math.round(hy - 0.2), 2, ink);
+      if (P.tongue) { b.rect(Math.round(hx + 1), Math.round(hy + 3.6), 2, 2, tongueC); b.set(Math.round(hx + 1), Math.round(hy + 3.6), gum); }
+    } else {
+      // rump toward the viewer: tail curled low, hock soles visible, ear tip peeking
+      cap(b, cx - 1, y0 + 0.5, cx - 6, y0 + 3, 2.2, 2.8, fur(SAD)); cap(b, cx - 6, y0 + 3, cx - 9, y0 + 3.4, 2.8, 1.5, fur(SAD)); b.set(cx - 2, y0 - 1, FUR[4]!);
+      tri(b, [[cx + 4, y0 - 5], [cx + 7, y0 - 4], [cx + 7, y0 - 9]], () => FUR[1]!);
+    }
+    cap(b, cx + 5, y0 + 1, cx + 14, y0 - 1 - up, 2.4, 1.5, fur(FUR)); ell(b, cx + 15, y0 - 1.4 - up, 1.8, 1.3, fur(BIB, 0));
+    cap(b, cx + 3, y0 + 2.8, cx + 12, y0 + 2.2 - up, 2.1, 1.4, fur(FUR)); ell(b, cx + 13, y0 + 2 - up, 1.8, 1.3, fur(BIB, 0));
+    b.selout(deep, 0.2, 0.5); if (P.flash) b.flash(pal.bone[4]!, P.flash); return { c: b.toCanvas(), ax: AX, ay: AY };
+  }
   if (P.lie > 0) {
     const t = P.lie; const y0 = gy - 4 + (t === 1 ? -1.5 : 0); b.shadow(cx + 1, gy, 18, 3.2, 0.34);
     cap(b, cx + 13, y0 + 0.5, cx + 20, y0 + 1.5 + (t === 1 ? -1 : 1), 2.1, 2.8, body(99, y0 - 99)); b.rect(cx + 19, y0 + 1, 2, 2, ink);
@@ -208,13 +230,16 @@ export function drawHound(cfg: RCfg, anim: Anim, f: number, dir: Dir): Sprite {
     tri(b, [[hx + 1.4, hy - 3], [hx + 5, hy - 1.2], [hx + 5.2 + ew + eT, hy - 10.8 + P.earBack * 2.6]], (x) => (x > hx + 4.4 ? FUR[0]! : FUR[1]!));
     // torso: shoulders then a wider rump, saddle only as a narrow stripe on the spine
     ell(b, cx, by - 2.8, 5.8, 5.2, (l, d, nx, ny, x, _y) => (Math.abs(x - cx) < 1.6 ? SAD : FUR)[idx(l, d, nx, ny, 0)]!);
-    ell(b, cx, by + 1.2, 7.4, 5.2, (l, d, nx, ny, x, y) => (Math.abs(x - cx) < 2 + (y - by) * 0.1 && y < by + 2 ? SAD : FUR)[idx(l, d, nx, ny, 0)]!);
+    // rump: two rounded haunches split by a dark crease so the back reads as a hound, not a column
+    for (const s of [-1, 1]) ell(b, cx + s * 3.9, by + 1.6, 4.6, 5.4, (l, d, nx, ny, x, y) => (y < by - 0.5 && Math.abs(x - cx) < 4.5 ? SAD : FUR)[idx(l, d, nx, ny, s < 0 ? 0 : -1)]!);
+    ell(b, cx, by - 0.5, 4.6, 4.4, (l, d, nx, ny) => SAD[idx(l, d, nx, ny, 0)]!);
+    b.vline(cx, Math.round(by + 1), 5, FUR[0]!); b.set(cx - 4, Math.round(by - 0.5), FUR[4]!); b.set(cx - 5, Math.round(by + 0.5), FUR[3]!);
     for (const [i, s] of [[3, -1], [2, 1]] as [number, number][]) {
       const px = cx + s * 5, py = gy - 1 - lf(i) + stepY(i) * 0.3, hkY = py - 4.2; cap(b, cx + s * 4.4, by + 2.4, px + s * 1.8, hkY, 3.2, 1.9, fur(FUR)); cap(b, px + s * 1.8, hkY, px, py - 1, 1.5, 1.15, fur(FUR)); ell(b, px, py, 2.2, 1.2, fur(BIB)); b.set(Math.round(px - 1), Math.round(py + 1), deep); b.set(Math.round(px + 1), Math.round(py + 1), deep);
       b.set(Math.round(px + s * 3), Math.round(hkY - 0.5), FUR[3]!); b.set(Math.round(px + s * 3), Math.round(hkY + 0.5), FUR[3]!);
     }
     { const sw2 = P.tailSw * 1.6, up = P.tailUp; const tx = cx, ty = by + 1; const mx = tx + sw2 * 0.5, my = ty + 4 - up * 4; const ex = tx + sw2, ey = my + 6.5 - up * 1.5;
-      cap(b, tx, ty, mx, my, 2.0, 2.9, fur(SAD)); cap(b, mx, my, ex, ey, 2.9, 1.5, (l, d, nx, ny, _x, _y, u) => (u > 0.55 ? SAD[idx(l, d, nx, ny, -2)]! : SAD[idx(l, d, nx, ny, 0)]!)); b.set(Math.round(mx - 1), Math.round(my - 1), FUR[4]!); }
+      cap(b, tx, ty, mx, my, 2.4, 3.6, fur(FUR)); cap(b, mx, my, ex, ey, 3.6, 1.8, (l, d, nx, ny, _x, _y, u) => (u > 0.6 ? SAD[idx(l, d, nx, ny, -1)]! : FUR[idx(l, d, nx, ny, 0)]!)); b.set(Math.round(mx - 1), Math.round(my - 1), FUR[4]!); }
   }
   b.selout(deep, 0.2, 0.55);
   if (P.flash) b.flash(pal.bone[4]!, P.flash);

@@ -62,7 +62,7 @@ function skills(ctx: Ctx): HTMLElement { const g = el("div", "skill-grid"); for 
 const SPEC = (o: Partial<CharSpec>): CharSpec => ({ sex: "m", skin: 1, hair: 1, hairStyle: 0, outfit: "civil", weapon: "none", shield: false, role: "villager", accent: 0, ...o });
 const PORTRAIT: Record<string, { name: string; title: string; spec: CharSpec; line: string }> = {
   merchant: { name: "Hespa", title: "Quartermaster", spec: SPEC({ sex: "f", role: "merchant", skin: 2, hair: 3, hairStyle: 2, accent: 2, build: 1 }), line: "Tools, seeds and sundries. Sell me your odds and ends, too." },
-  smith: { name: "Aldric", title: "Smith of the Knuckle", spec: SPEC({ sex: "m", role: "smith", skin: 3, hair: 4, hairStyle: 1, accent: 4, beard: 2, build: 2 }), line: "Knucklestone takes a patient hand. Bring me bars and I'll show you." },
+  smith: { name: "Aldric", title: "Of the Knuckle", spec: SPEC({ sex: "m", role: "smith", skin: 3, hair: 4, hairStyle: 1, accent: 4, beard: 2, build: 2 }), line: "Knucklestone takes a patient hand. Bring me bars and I'll show you." },
   cook: { name: "Brenna", title: "Cookhouse keeper", spec: SPEC({ sex: "f", role: "cook", skin: 0, hair: 5, hairStyle: 3, accent: 5, build: 2 }), line: "Cooked fish is ten coins. Don't fight hungry." },
 };
 function portraitCanvas(ctx: Ctx, spec: CharSpec, cls = "portrait"): HTMLCanvasElement { const c = document.createElement("canvas"); const s = ctx.eng.characterSprite(spec, "idle", 0, "d"); c.width = s.c.width; c.height = s.c.height; c.className = cls; c.getContext("2d")!.drawImage(s.c, 0, 0); return c; }

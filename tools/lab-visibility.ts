@@ -25,8 +25,8 @@ const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"]
 
 interface Scn { scene: string; spot: string; tod: "day" | "dusk" | "night"; zoom: number; label: string; subjects: string[] }
 const BASE: Omit<Scn, "zoom">[] = [
-  { scene: "varath", spot: "spawn", tod: "day", label: "spawn · day", subjects: ["player-sprite", "ore_node"] }, { scene: "varath", spot: "spawn", tod: "night", label: "spawn · night", subjects: ["player-sprite", "ore_node"] },
-  { scene: "varath", spot: "knuckle", tod: "day", label: "knuckle outcrop · day", subjects: ["player-sprite", "ore_node"] }, { scene: "varath", spot: "knuckle", tod: "dusk", label: "knuckle outcrop · dusk", subjects: ["player-sprite", "ore_node"] },
+  { scene: "varath", spot: "spawn", tod: "day", label: "spawn · day", subjects: ["player-sprite", "ore_node:active"] }, { scene: "varath", spot: "spawn", tod: "night", label: "spawn · night", subjects: ["player-sprite", "ore_node:active"] },
+  { scene: "varath", spot: "knuckle", tod: "day", label: "knuckle outcrop · day", subjects: ["player-sprite", "ore_node:active"] }, { scene: "varath", spot: "knuckle", tod: "dusk", label: "knuckle outcrop · dusk", subjects: ["player-sprite", "ore_node:active"] },
   { scene: "varath", spot: "gallows", tod: "day", label: "gallows oak (enemies) · day", subjects: ["player-sprite", "enemies"] }, { scene: "varath", spot: "gallows", tod: "dusk", label: "gallows oak (enemies) · dusk", subjects: ["player-sprite", "enemies"] }, { scene: "varath", spot: "gallows", tod: "night", label: "gallows oak (enemies) · night", subjects: ["player-sprite", "enemies"] },
   { scene: "varath", spot: "pool", tod: "night", label: "head-stream pool · night (fireflies)", subjects: ["player-sprite"] }, { scene: "varath", spot: "oldwood", tod: "day", label: "old wood (forest) · day", subjects: ["player-sprite"] }, { scene: "varath", spot: "oldwood", tod: "dusk", label: "old wood (forest) · dusk", subjects: ["player-sprite"] }, { scene: "varath", spot: "oldwood", tod: "night", label: "old wood (forest) · night", subjects: ["player-sprite"] },
   { scene: "varath", spot: "gate", tod: "night", label: "Ironvale wall · night", subjects: ["player-sprite"] }, { scene: "court", spot: "market", tod: "day", label: "market (crowded) · day", subjects: ["player-sprite"] }, { scene: "court", spot: "market", tod: "dusk", label: "market (crowded) · dusk", subjects: ["player-sprite"] }, { scene: "court", spot: "market", tod: "night", label: "market (crowded) · night", subjects: ["player-sprite"] },
@@ -72,7 +72,7 @@ for (const style of STYLES.split(",")) for (const vp of VPS) {
       L.paused = true; L.hide.clear(); if (L.sceneId !== s.scene) L.setScene(s.scene); L.paused = true; L.tod = s.tod; L.zoom = s.zoom; const sp = L.scene.spots[s.spot]; L.teleport(sp.x, sp.y); const st = L.canvas.parentElement!.getBoundingClientRect(); L.resize(st.width, st.height);
       const cv = L.canvas as HTMLCanvasElement; const g = cv.getContext("2d")!; const T = 123456; const out: Record<string, unknown> = {};
       L.frame(T); const A = g.getImageData(0, 0, cv.width, cv.height).data.slice(); const box = L.playerScreenBox(); const sc = L.stats().devScale;
-      for (const sub of s.subjects) { L.hide.clear(); L.hide.add(sub); L.frame(T); const B = g.getImageData(0, 0, cv.width, cv.height).data; out[sub === "player-sprite" ? "player" : sub] = analyse(A, B, cv.width, cv.height, sc, sub === "player-sprite" ? box : null); }
+      for (const sub of s.subjects) { L.hide.clear(); L.hide.add(sub); L.frame(T); const B = g.getImageData(0, 0, cv.width, cv.height).data; out[sub === "player-sprite" ? "player" : sub === "ore_node:active" ? "ore_node" : sub] = analyse(A, B, cv.width, cv.height, sc, sub === "player-sprite" ? box : null); }
       L.hide.clear(); return out;
     }, { s, an: analyse });
     for (const [subject, m] of Object.entries(r as Record<string, Record<string, number | string>>)) {

@@ -37,8 +37,8 @@ export function paintHead(b: Buf, cx: number, cy: number, view: View, _spec: unk
     // long loose curtains / braid / ponytail behind the neck (front and side views); back view draws them last
     if (!back) {
       if (style === 2 && !plateHelm) { if (side) ribbon(b, [hx + 2.6, cy], [hx + 3.2 + wob, cy + 11], (t) => 2.3 - t * 0.7, hair, { tex: (_x, _y, s) => Math.sin(s * 2) * 0.35 }); else { ribbon(b, [hx - rx - 0.2, cy - 0.5], [hx - rx - 0.4 + wob * 0.3, cy + 9.5], (t) => 1.9 - t * 0.5, hair, { tex: (_x, _y, s) => Math.sin(s * 2) * 0.3 }); ribbon(b, [hx + rx + 0.2, cy - 0.5], [hx + rx + 0.4 + wob * 0.3, cy + 9.5], (t) => 1.9 - t * 0.5, hair, { tex: (_x, _y, s) => Math.sin(s * 2) * 0.3 }); } }
-      if (style === 5) { if (side) { capsule(b, hx + 3, cy - 1, hx + 5.2 + wob * 1.2, cy + 1.5, 1.6, hair, { r1: 1.2 }); capsule(b, hx + 5.2 + wob * 1.2, cy + 1.5, hx + 5.6 + wob * 2, cy + 7.2, 1.3, hair, { r1: 0.7, edge: false }); b.set(hx + 3.4, cy - 0.6, K.BRASS[3]!); } else { capsule(b, hx + 3.2, cy + 1.6, hx + 4.4 + wob, cy + 6.8, 1.2, hair, { r1: 0.6, edge: false }); } }
-      if (style === 3 && !side && !plateHelm) braid(b, hx + rx - 0.2, cy + 2.4, hx + rx + 0.6 + wob * 0.3, cy + 13.5, 1, hair, K.BRASS);
+      if (style === 5) { if (side) { capsule(b, hx + 3, cy - 1, hx + 5.2 + wob * 1.2, cy + 1.5, 1.6, hair, { r1: 1.2 }); capsule(b, hx + 5.2 + wob * 1.2, cy + 1.5, hx + 5.6 + wob * 2, cy + 7.2, 1.3, hair, { r1: 0.7, edge: false }); b.set(hx + 3.4, cy - 0.6, K.BRASS[3]!); } else { capsule(b, hx + rx + 0.5, cy + 1.6, hx + rx + 1.4 + wob, cy + 6.8, 1.2, hair, { r1: 0.6, edge: false }); } }
+      if (style === 3 && !side && !plateHelm) braid(b, hx + rx + 0.5, cy + 2.4, hx + rx + 1.2 + wob * 0.3, cy + 13.5, 1, hair, K.BRASS);
       if (style === 3 && side) braid(b, hx + 3.2, cy + 0.5, hx + 3.8 + wob, cy + 12.5, 1, hair, K.BRASS);
     }
   }
@@ -47,7 +47,7 @@ export function paintHead(b: Buf, cx: number, cy: number, view: View, _spec: unk
   if (coif) ball(b, hx + (side ? 0.5 : 0), cy + 0.2, rx + 0.7, ry + 0.5, L.hatR, {});
   // ---------- 2. skull / face
   if (!back) {
-    const fxr = side ? 3.1 : rx - 0.35, fyr = ry - 0.55; const fcx = side ? cx - 0.5 : cx, fcy = cy + 0.5;
+    const fxr = side ? 3.1 : rx - 0.35 + (fem ? 0.3 : 0), fyr = ry - 0.55; const fcx = side ? cx - 0.5 : cx, fcy = cy + 0.5;
     for (let y = Math.floor(fcy - fyr - 1); y <= Math.ceil(fcy + fyr + 1); y++) for (let x = Math.floor(fcx - fxr - 1); x <= Math.ceil(fcx + fxr + 1); x++) {
       const nx = (x - fcx) / fxr, ny = (y - fcy) / fyr; if (nx * nx + ny * ny > 1) continue; const hy = y - cy, dx = x - cx;
       let isHair = false; let hc: RL = hairR;
@@ -75,7 +75,7 @@ export function paintHead(b: Buf, cx: number, cy: number, view: View, _spec: unk
     for (const x of ex) {
       if (P.eyes === "closed") { b.set(x, ey + 1, ink); if (!side) b.set(x + (x < cx ? 1 : -1), ey + 1, mixC(ink, skin[1]!, 0.5)); }
       else if (P.eyes === "hurt") { b.set(x - 1, ey, ink); b.set(x + 1, ey, ink); b.set(x, ey + 1, ink); b.set(x - 1, ey + 2, ink); b.set(x + 1, ey + 2, ink); }
-      else { b.set(x, ey, ink); b.set(x, ey + 1, ink); if (side) b.set(x + 1, ey, skin[3]!); else b.set(x + (x < cx ? 1 : -1), ey, mixC(skin[3]!, C("#ffffff"), 0.25)); if (hood) b.set(x, ey, C("#f8e8b0")); if (fem && !hood) b.set(x + (x < cx ? -1 : 1), ey, ink); }
+      else { b.set(x, ey, ink); b.set(x, ey + 1, ink); if (side) b.set(x + 1, ey, skin[3]!); else b.set(x + (x < cx ? 1 : -1), ey, mixC(skin[3]!, C("#ffffff"), 0.25)); if (hood) b.set(x, ey, C("#f8e8b0")); if (fem && !hood && side) b.set(x - 1, ey - 1, ink); }
       const bh = (hat === "kettle" || coif) ? L.hairR : hair;
       if (P.eyes === "angry" || P.eyes === "hurt") { b.set(x, ey - 1, bh[0]!); b.set(x + (x < cx ? 1 : -1) * (P.eyes === "angry" ? 1 : -1), ey - (P.eyes === "angry" ? 0 : 1) - 1, bh[0]!); }
       else if (!hood && !plateHelm && !(style === 6 && !side)) { b.set(x, ey - 2, bh[1]!); if (!bald || true) b.set(x + (x < cx ? -1 : 1), ey - 2, bh[1]!); }

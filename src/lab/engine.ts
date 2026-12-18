@@ -27,6 +27,30 @@ export class LabEngine {
   private cache = new Map<string, Map<string, Canvas | Sprite>>();
   private buildMs = new Map<string, number>();
   private last = 0; private frameAvg = 16; private drawAvg = 4;
+  /** Perf diagnostics (debug query flags `off=terrain,props,...` and `prof=1`). JS-side command-recording time per pass; raster/GPU time shows up as frame interval, not here. */
+  off = new Set<string>(); prof = false; passMs: Record<string, number> = {}; passN = 0;
+  /** Persistent offscreen buffers (resized only when the size changes; never allocated per frame). */
+  private bufs = new Map<string, { c: HTMLCanvasElement; g: CanvasRenderingContext2D }>();
+  private buf(k: string, w: number, h: number): { c: HTMLCanvasElement; g: CanvasRenderingContext2D } {
+    let b = this.bufs.get(k); if (!b) { const c = document.createElement("canvas"); const g = c.getContext("2d")!; b = { c, g }; this.bufs.set(k, b); }
+    if (b.c.width !== w || b.c.height !== h) { b.c.width = w; b.c.height = h; } b.g.imageSmoothingEnabled = false; return b;
+  }
+  /** Release offscreen buffers (width=0 frees the backing store immediately instead of waiting for GC). */
+  private releaseBufs(): void { for (const b of this.bufs.values()) { b.c.width = 0; b.c.height = 0; } this.bufs.clear(); }
+  /** Quality tier: "auto" starts High and drops to Low (no additive glow pass, no ambient motes) when draw time stays over budget; retries High after a dwell. */
+  quality: "auto" | "high" | "low" = "auto"; qEff: "high" | "low" = "high"; private qOver = 0; private qUnder = 0; private qSince = 0; private qFails = 0; qSwitches = 0;
+  private ivEma = 16.7; private ivSlow = 16.7; private vsync = 16.7;
+  /** Uses the real frame interval (rAF cadence), not JS draw time: raster/GPU cost is invisible to JS timers. vsync = fastest sustained cadence seen. */
+  private adapt(now: number, dtRaw: number): void {
+    if (this.quality !== "auto") { this.qEff = this.quality; return; }
+    if (dtRaw > 250) return; this.ivEma += (dtRaw - this.ivEma) * 0.25; this.ivSlow += (dtRaw - this.ivSlow) * 0.04; if (this.ivEma < this.vsync && this.ivEma > 7) this.vsync = this.ivEma;
+    const over = this.ivSlow > Math.max(this.vsync * 1.45, this.vsync + 9);
+    if (this.qEff === "high") { this.qOver = over ? this.qOver + 1 : 0; if (this.qOver > 45) { this.qEff = "low"; this.qSince = now; this.qOver = 0; this.qSwitches++; if (now - this.qHighSince < 5000) this.qFails++; } }
+    else { this.qUnder = this.ivSlow < this.vsync * 1.2 ? this.qUnder + 1 : 0; if (this.qUnder > 180 && now - this.qSince > 8000 * (1 + this.qFails * 4)) { this.qEff = "high"; this.qHighSince = now; this.qUnder = 0; this.qSwitches++; } }
+  }
+  private qHighSince = -1e9;
+  private tp(): number { return this.prof ? performance.now() : 0; }
+  private te(k: string, t: number): void { if (this.prof) this.passMs[k] = (this.passMs[k] ?? 0) + performance.now() - t; }
   private cam = { x: 0, y: 0 }; private view = { w: 0, h: 0, dev: 1, scale: 1 };
   private g: CanvasRenderingContext2D;
   t0 = performance.now();
@@ -35,12 +59,12 @@ export class LabEngine {
     this.g = canvas.getContext("2d")!; this.setScene(this.sceneId); this.setStyle(style);
     canvas.addEventListener("pointerdown", (e) => this.tap(e));
   }
-  setScene(id: string): void { const def = SCENES.find((s) => s.id === id) ?? SCENES[0]!; this.sceneId = def.id; this.scene = def.build(); this.resetEnemies(); this.reset(); }
+  setScene(id: string): void { this.ver++; const def = SCENES.find((s) => s.id === id) ?? SCENES[0]!; this.sceneId = def.id; this.scene = def.build(); this.resetEnemies(); this.reset(); }
   resetEnemies(): void { this.enemies = this.scene.enemies.map((e) => ({ ...e, hp: e.max, face: "l" as Face, dieT: 0, hurtT: 0, atkT: 0, cool: 0, home: { x: e.x, y: e.y }, fx: e.x, fy: e.y })); }
   reset(): void { Object.assign(this.player, { x: this.scene.start.x, y: this.scene.start.y, path: [], hp: this.player.max, target: "", anim: "idle", hurtT: 0, atkT: 0 }); this.resetEnemies(); this.texts = []; this.log = []; }
   setStyle(s: StyleDef): void { this.style = s; if (!this.cache.has(s.id)) this.cache.set(s.id, new Map()); }
   /** Drop a style's atlas (measures disposal + regeneration). */
-  dispose(id: string = this.style.id): void { this.cache.delete(id); this.buildMs.delete(id); this.shCache.clear(); if (id === this.style.id) this.cache.set(id, new Map()); }
+  dispose(id: string = this.style.id): void { this.ver++; this.terrKey = this.maskSig = this.glowSig = ""; this.releaseBufs(); this.cache.delete(id); this.buildMs.delete(id); this.shCache.clear(); if (id === this.style.id) this.cache.set(id, new Map()); }
   private shCache = new Map<string, Canvas>();
   private store(): Map<string, Canvas | Sprite> { return this.cache.get(this.style.id)!; }
   private timed<T>(key: string, f: () => T): T {
@@ -177,18 +201,28 @@ export class LabEngine {
   frame(now: number): void {
     const dtRaw = this.last ? now - this.last : 16; this.last = now; this.frameAvg += (dtRaw - this.frameAvg) * 0.05;
     const t0 = performance.now(); const dt = Math.min(64, dtRaw); if (!this.paused) this.step(dt, now);
-    this.draw(now); this.drawAvg += (performance.now() - t0 - this.drawAvg) * 0.05;
+    this.adapt(now, dtRaw); this.draw(now); this.drawAvg += (performance.now() - t0 - this.drawAvg) * 0.05;
   }
   private draw(now: number): void {
-    const g = this.g, S = this.style, sc = this.view.scale, T = S.tile; g.imageSmoothingEnabled = false; const W = this.scene.w, H = this.scene.h; const ext = !!S.ext;
-    const vw = this.view.w / sc, vh = this.view.h / sc; const mapW = W * T, mapH = H * T; const p = this.player;
+    const S = this.style, SC = this.view.scale, T = S.tile; const lw = Math.ceil(this.view.w / SC), lh = Math.ceil(this.view.h / SC);
+    // The whole world incl. lighting is composed at NATIVE pixel-art resolution (1 px = 1 art px) in a persistent offscreen, then integer-upscaled once.
+    // Pixel-identical to drawing every sprite at device scale (all positions are integer multiples of the scale) but ~SC^2 fewer pixels for the full-screen lighting blends.
+    const lo = this.buf("lo", lw, lh); const g = lo.g, sc = 1; g.imageSmoothingEnabled = false; const post: (() => void)[] = []; const W = this.scene.w, H = this.scene.h; const ext = !!S.ext;
+    const vw = this.view.w / SC, vh = this.view.h / SC; const mapW = W * T, mapH = H * T; const p = this.player;
     let cx = p.x * T + T / 2 - vw / 2, cy = p.y * T + T / 2 - vh / 2 - T * 0.5; cx = mapW <= vw ? (mapW - vw) / 2 : Math.max(0, Math.min(mapW - vw, cx)); cy = mapH <= vh ? (mapH - vh) / 2 : Math.max(0, Math.min(mapH - vh, cy));
     this.cam.x = Math.round(cx); this.cam.y = Math.round(cy);
-    g.fillStyle = "#000"; g.fillRect(0, 0, this.view.w, this.view.h);
+    g.fillStyle = "#000"; g.fillRect(0, 0, lw, lh);
     const D = (c: Canvas, x: number, y: number): void => { g.drawImage(c, Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), c.width * sc, c.height * sc); };
     const wf = Math.floor(now / 450) % Math.max(1, S.waterFrames);
     const x0 = Math.max(0, Math.floor(this.cam.x / T)), y0 = Math.max(0, Math.floor(this.cam.y / T)), x1 = Math.min(W - 1, Math.ceil((this.cam.x + vw) / T)), y1 = Math.min(H - 1, Math.ceil((this.cam.y + vh) / T));
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) D(this.terrainTile(x, y, wf), x * T, y * T);
+    let _t = this.tp();
+    // Static background layer: terrain is only repainted when the camera, water frame, style or scene changes (idle / paused camera = one blit).
+    if (!this.off.has("terrain")) {
+      const tl = this.buf("terr", lw, lh); const tkey = `${S.id}|${this.sceneId}|${this.ver}|${this.cam.x},${this.cam.y}|${wf}|${lw}x${lh}`;
+      if (tkey !== this.terrKey || this.off.has("nocache")) { this.terrKey = tkey; const q = tl.g; q.fillStyle = "#000"; q.fillRect(0, 0, lw, lh); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const c = this.terrainTile(x, y, wf); q.drawImage(c, x * T - this.cam.x, y * T - this.cam.y); } this.terrRebuilds++; }
+      g.drawImage(tl.c, 0, 0);
+    }
+    this.te("terrain", _t); _t = this.tp();
     // y-sorted drawables
     type Dr = { y: number; draw: () => void };
     const list: Dr[] = []; const lights: { x: number; y: number; r: number; col?: string }[] = []; const lit: { c: Canvas; x: number; y: number; ph: number }[] = [];
@@ -196,10 +230,10 @@ export class LabEngine {
     const FIRE = "#ff9a40", WINDOW = "#ffd27a", LAMP = "#ffe0a0";
     for (const pr of this.scene.props) {
       const sh = PROP_SHAPES[pr.kind]; const px = pr.x * T; if (px > this.cam.x + vw + 3 * T || (pr.x + sh.w) * T < this.cam.x - 3 * T || (pr.y + sh.h) * T < this.cam.y - 4 * T || pr.y * T > this.cam.y + vh + 4 * T) continue;
-      if (this.hide.has(pr.kind)) continue; const decal = DECAL_PROPS.includes(pr.kind);
+      if (this.hide.has(pr.kind) || (pr.kind === "ore_node" && this.hide.has((pr.v & 8) ? "ore_node:depleted" : "ore_node:active"))) continue; const decal = DECAL_PROPS.includes(pr.kind);
       const fr = ANIMATED_PROPS.includes(pr.kind) ? (Math.floor(now / 520 + hash(pr.x, pr.y) % 7) % 2) : 0;
       const spr = this.propSprite(pr.kind, pr.v, fr, this.pctx(pr));
-      if (sh.light) lights.push({ x: (pr.x + sh.light.dx) * T, y: (pr.y + sh.light.dy) * T, r: sh.light.r * T, col: pr.kind === "lamp_post" || pr.kind === "hanging_lamp" ? LAMP : FIRE });
+      if (sh.light && !(pr.kind === "ore_node" && (pr.v & 8))) lights.push({ x: (pr.x + sh.light.dx) * T, y: (pr.y + sh.light.dy) * T, r: sh.light.r * T, col: pr.kind === "lamp_post" || pr.kind === "hanging_lamp" ? LAMP : FIRE });
       const dx = px + (sh.w * T) / 2 - spr.ax, dy = (pr.y + sh.h) * T - spr.ay;
       if (ext && !this.scene.indoor && (sh.up >= 2 && pr.kind !== "banner" && pr.kind !== "lamp_post" && pr.kind !== "hanging_lamp" || pr.kind === "kiln" || pr.kind === "cairn")) { const sc2 = this.castShadow(`p|${pr.kind}|${pr.v}|0|${this.pctx(pr).conn}`, spr); if (sc2) shadows.push({ c: sc2, x: px + (sh.w * T) / 2 - spr.ax, y: (pr.y + sh.h) * T }); }
       list.push({ y: decal ? -1 : pr.y + sh.h, draw: () => D(spr.c, dx, dy) });
@@ -219,39 +253,51 @@ export class LabEngine {
       const fr = e.dieT ? Math.min(S.frames.death - 1, Math.floor((now - e.dieT) / S.frameMs.death)) : afr(anim, now + hash(e.home.x) % 300);
       const spr = e.kind === "footpad" ? this.char(e.spec!, anim, fr, e.face) : this.crea(e.kind, anim, fr, e.face);
       const fade = e.dieT ? Math.max(0, 1 - Math.max(0, now - e.dieT - 3500) / 2500) : 1;
-      list.push({ y: e.fy + 1, draw: () => { if (!e.dieT) this.shadow(g, e.fx, e.fy, sc, T); g.globalAlpha = fade; D(spr.c, (e.fx + 0.5) * T - spr.ax, (e.fy + 1) * T - spr.ay); g.globalAlpha = 1; if (!e.dieT) this.bar(g, e.fx + 0.5, e.fy - (e.kind === "golem" ? 1.5 : 0.6), e.hp / e.max, "#c44", sc, T); } });
+      list.push({ y: e.fy + 1, draw: () => { if (!e.dieT) this.shadow(g, e.fx, e.fy, sc, T); g.globalAlpha = fade; D(spr.c, (e.fx + 0.5) * T - spr.ax, (e.fy + 1) * T - spr.ay); g.globalAlpha = 1; if (!e.dieT) post.push(() => this.bar(this.g, e.fx + 0.5, e.fy - (e.kind === "golem" ? 1.5 : 0.6), e.hp / e.max, "#c44", SC, T)); } });
     }
     let ghost: { spr: Canvas; x: number; y: number } | null = null;
     { const fr = p.anim === "death" ? Math.min(S.frames.death - 1, Math.floor(p.animT / S.frameMs.death)) : p.anim === "attack" ? Math.min(S.frames.attack - 1, Math.floor(p.animT / S.frameMs.attack)) : p.anim === "hurt" ? Math.min(S.frames.hurt - 1, Math.floor(p.animT / S.frameMs.hurt)) : afr(p.anim, now);
       const spr = this.char(p.spec, p.anim, fr, p.face); const pdx = Math.round((p.x + 0.5) * T) - spr.ax, pdy = Math.round((p.y + 1) * T) - spr.ay; this.pbox = { x: pdx, y: pdy, w: spr.c.width, h: spr.c.height };
       const noSpr = this.hide.has("player-sprite"); if (!this.hidePlayer) list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); if (!noSpr) D(spr.c, pdx, pdy); } });
       ghost = this.hidePlayer || noSpr ? null : { spr: spr.c, x: pdx, y: pdy }; }
+    this.te("collect", _t); _t = this.tp();
     // cast shadows (ground layer, under every sprite)
-    for (const sd of shadows) { g.globalAlpha = this.tod === "dusk" ? 0.3 : 0.26; D(sd.c, sd.x, sd.y); } g.globalAlpha = 1;
-    list.sort((a, b) => a.y - b.y); for (const d of list) d.draw();
+    if (!this.off.has("shadows")) for (const sd of shadows) { g.globalAlpha = this.tod === "dusk" ? 0.3 : 0.26; D(sd.c, sd.x, sd.y); } g.globalAlpha = 1; this.te("shadows", _t); _t = this.tp();
+    list.sort((a, b) => a.y - b.y); if (!this.off.has("sprites")) for (const d of list) d.draw(); this.te("sprites", _t); _t = this.tp();
     // occlusion ghost: when something taller stands in front of the player, a faint silhouette stays readable (no outline, no glow)
-    if (ghost && ext) { const gx = ghost.x, gy = ghost.y, gw = ghost.spr.width, gh = ghost.spr.height; let front = false; for (const pr of this.scene.props) { const sh = PROP_SHAPES[pr.kind]; if (!sh.blocks || sh.up < 1 || pr.y + sh.h <= p.y + 1) continue; const rx = pr.x * T, rw = sh.w * T, top = (pr.y + sh.h - sh.h - sh.up) * T, bot = (pr.y + sh.h) * T; if (gx + gw > rx && gx < rx + rw && gy + gh > top && gy < bot) { front = true; break; } }
+    if (ghost && ext && !this.off.has("ghost")) { const gx = ghost.x, gy = ghost.y, gw = ghost.spr.width, gh = ghost.spr.height; let front = false; for (const pr of this.scene.props) { const sh = PROP_SHAPES[pr.kind]; if (!sh.blocks || sh.up < 1 || pr.y + sh.h <= p.y + 1) continue; const rx = pr.x * T, rw = sh.w * T, top = (pr.y + sh.h - sh.h - sh.up) * T, bot = (pr.y + sh.h) * T; if (gx + gw > rx && gx < rx + rw && gy + gh > top && gy < bot) { front = true; break; } }
       if (!front) for (const b of this.scene.buildings) { const sh = BUILDING_SHAPES[b.kind]; if (b.y + sh.h <= p.y + 1) continue; if (gx + gw > b.x * T && gx < (b.x + sh.w) * T && gy + gh > (b.y - sh.up) * T && gy < (b.y + sh.h) * T) { front = true; break; } }
       if (front) { g.globalAlpha = 0.42; D(ghost.spr, ghost.x, ghost.y); g.globalAlpha = 1; } }
+    this.te("ghost", _t); _t = this.tp();
     // sparks + chimney smoke / fire embers (tiny squares)
-    for (const s of this.sparks) { const a = (now - s.t0); g.fillStyle = s.col; const x = (s.x + s.vx * a) * T, y = (s.y + s.vy * a + 0.000006 * a * a) * T; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
-    for (const l of lights) { if (hash(Math.round(l.x), Math.round(l.y)) % 3 === 0) continue; const k = (now / 300 + l.x) % 3; const x = l.x + Math.sin(now / 700 + l.x) * 2, y = l.y - k * 6; g.fillStyle = "rgba(220,200,170,0.55)"; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
+    if (!this.off.has("sparks")) for (const s of this.sparks) { const a = (now - s.t0); g.fillStyle = s.col; const x = (s.x + s.vx * a) * T, y = (s.y + s.vy * a + 0.000006 * a * a) * T; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
+    if (!this.off.has("sparks")) for (const l of lights) { if (hash(Math.round(l.x), Math.round(l.y)) % 3 === 0) continue; const k = (now / 300 + l.x) % 3; const x = l.x + Math.sin(now / 700 + l.x) * 2, y = l.y - k * 6; g.fillStyle = "rgba(220,200,170,0.55)"; g.fillRect(Math.round((x - this.cam.x) * sc), Math.round((y - this.cam.y) * sc), sc, sc); }
+    this.te("sparks", _t); _t = this.tp();
     // lighting
-    this.light(g, now, lights, sc);
+    if (!this.off.has("light")) this.light(g, now, lights, lw, lh); this.te("light", _t); _t = this.tp();
     // lit windows (above the night multiply so panes stay warm; dusk partial)
-    if (lit.length && this.tod !== "day") { const k = this.tod === "dusk" ? 0.7 : 1; for (const l of lit) { g.globalAlpha = k * (0.9 + 0.1 * Math.sin(now / 900 + l.ph)); D(l.c, l.x, l.y); } g.globalAlpha = 1; }
-    if (ext) this.motes(g, now, sc, T);
+    if (lit.length && this.tod !== "day" && !this.off.has("windows")) { const k = this.tod === "dusk" ? 0.7 : 1; for (const l of lit) { g.globalAlpha = k * (0.9 + 0.1 * Math.sin(now / 900 + l.ph)); D(l.c, l.x, l.y); } g.globalAlpha = 1; }
+    this.te("windows", _t); _t = this.tp();
+    if (ext && !this.off.has("motes") && this.qEff !== "low") this.motes(g, now, sc, T); this.te("motes", _t);
+    this.passN++;
+    this.g.imageSmoothingEnabled = false; this.g.drawImage(lo.c, 0, 0, lw * SC, lh * SC);
+    // device-resolution overlays (crisp at device scale, not dimmed by the night grade): enemy/player bars, floating text
+    for (const f of post) f();
+    { const g = this.g, sc = SC;
+    // in-world scene labels (Resource yard): drawn over the lighting so they stay legible
+    if (this.scene.labels) { g.textAlign = "center"; g.textBaseline = "middle"; for (const lb of this.scene.labels) { if (!lb.text) continue; const lx = Math.round((lb.x * T - this.cam.x) * sc), ly = Math.round((lb.y * T - this.cam.y) * sc); if (lx < -200 || ly < -20 || lx > this.view.w + 200 || ly > this.view.h + 20) continue; g.font = `bold ${Math.round((lb.big ? 7 : 5) * sc)}px ${S.fx.font}`; g.lineWidth = Math.max(2, Math.round(sc * 0.9)); g.strokeStyle = "#1c1228"; g.strokeText(lb.text, lx, ly); g.fillStyle = lb.big ? "#ffe9a8" : "#fff4d0"; g.fillText(lb.text, lx, ly); } g.textBaseline = "alphabetic"; }
     // floating text
     for (const t of this.texts) { const a = (now - t.t0) / 900; g.globalAlpha = 1 - a * a; const px = Math.round((t.x * T - this.cam.x) * sc), py = Math.round((t.y * T - this.cam.y - a * 14) * sc); g.font = `bold ${Math.max(10, S.fx.px) * Math.max(1, sc / 2)}px ${S.fx.font}`; g.textAlign = "center"; g.lineWidth = Math.max(2, sc); g.strokeStyle = "#000"; g.strokeText(t.text, px, py); g.fillStyle = t.col; g.fillText(t.text, px, py); g.globalAlpha = 1; }
     // player hp bar above head only when hurt
     if (p.hp < p.max) this.bar(g, p.x + 0.5, p.y - 1.0, p.hp / p.max, "#5c5", sc, T);
+    }
   }
   /** Sparse ambient life: fireflies on summer nights near water/moss, dust motes in ruins and indoors. Deterministic, ~14 squares. */
   private motes(g: CanvasRenderingContext2D, now: number, sc: number, T: number): void {
     if (!this.fireflies) return; const W = this.scene.w, H = this.scene.h; const night = this.tod === "night" || (this.tod === "dusk" && !this.scene.indoor);
     for (let i = 0; i < 16; i++) {
       const bx = (hash(i, 11) % (W * T)), by = (hash(i, 17) % (H * T)); const wx = bx + Math.sin(now / (1800 + i * 90) + i) * 14, wy = by + Math.cos(now / (2300 + i * 70) + i * 2) * 8;
-      if (wx < this.cam.x - 8 || wy < this.cam.y - 8 || wx > this.cam.x + this.view.w / sc + 8 || wy > this.cam.y + this.view.h / sc + 8) continue;
+      if (wx < this.cam.x - 8 || wy < this.cam.y - 8 || wx > this.cam.x + this.view.w / this.view.scale + 8 || wy > this.cam.y + this.view.h / this.view.scale + 8) continue;
       const tx = Math.floor(wx / T), ty = Math.floor(wy / T); const t = this.scene.terrain[ty]?.[tx]; if (!t) continue;
       if (this.scene.indoor) { if (this.tod === "night" || i % 2) continue; g.fillStyle = "rgba(255,232,190,0.35)"; }
       else if (night && (t === "moss" || t === "forest" || t === "grass") && this.nearWater(tx, ty)) { const bl = 0.35 + 0.65 * Math.max(0, Math.sin(now / 420 + i * 3)); g.fillStyle = `rgba(214,255,140,${(0.8 * bl).toFixed(2)})`; }
@@ -268,17 +314,30 @@ export class LabEngine {
     for (let r = -rows; r <= rows; r++) { const hw = Math.round(rw * Math.sqrt(1 - (r * r) / ((rows + 0.5) * (rows + 0.5)))); g.fillRect(cx - hw, cy + r * sc, hw * 2, sc); }
   }
   private bar(g: CanvasRenderingContext2D, x: number, y: number, f: number, col: string, sc: number, T: number): void { const w = Math.round(T * 0.9 * sc), h = Math.max(2, Math.round(sc * 1.5)); const px = Math.round((x * T - this.cam.x) * sc - w / 2), py = Math.round((y * T - this.cam.y) * sc); g.fillStyle = "#000"; g.fillRect(px - 1, py - 1, w + 2, h + 2); g.fillStyle = "#3a1414"; g.fillRect(px, py, w, h); g.fillStyle = col; g.fillRect(px, py, Math.round(w * Math.max(0, f)), h); }
-  private light(g: CanvasRenderingContext2D, now: number, lights: { x: number; y: number; r: number; col?: string }[], sc: number): void {
+  /** Ambient grade + banded point lights + warm glow. Native-res buffers; the mask and glow layers are only REBUILT when their exact disc geometry
+   *  (integer centres and band radii, incl. the light flicker) changes, otherwise the cached layer is composited (lossless: identical pixels). */
+  private maskSig = ""; private glowSig = ""; private terrKey = ""; private ver = 0; terrRebuilds = 0;
+  private light(g: CanvasRenderingContext2D, now: number, lights: { x: number; y: number; r: number; col?: string }[], w: number, h: number): void {
     const L = this.style.light; const a = (this.scene.indoor && L.indoor ? L.indoor : L.ambient)[this.tod]; if (a.alpha <= 0) return;
-    const w = Math.ceil(this.view.w / sc), h = Math.ceil(this.view.h / sc); const m = mk(w, h); const lg = m.g; lg.fillStyle = a.color; lg.globalAlpha = 1; lg.fillRect(0, 0, w, h);
+    let _l = this.tp();
     const discOn = (q: CanvasRenderingContext2D, cx: number, cy: number, r: number): void => { const ry = Math.max(1, Math.round(r * 0.8)); for (let dy = -ry; dy <= ry; dy++) { const hw = Math.round(r * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry)))); q.fillRect(cx - hw, cy + dy, 2 * hw, 1); } };
     const cull = (l: { x: number; y: number; r: number }): boolean => l.x + l.r < this.cam.x || l.y + l.r < this.cam.y || l.x - l.r > this.cam.x + w || l.y - l.r > this.cam.y + h;
-    if (L.bands > 0) for (const l of lights) { if (cull(l)) continue; const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; lg.globalCompositeOperation = "destination-out"; for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * fl * (L.bands - i)) / L.bands); lg.globalAlpha = 1 / L.bands + 0.15; discOn(lg, cx, cy, r); } lg.globalAlpha = 1; lg.globalCompositeOperation = "source-over"; }
-    g.save(); g.globalAlpha = a.alpha; g.globalCompositeOperation = "multiply"; g.drawImage(m.c, 0, 0, w * sc, h * sc); g.restore();
-    if (L.bands > 0 && this.tod !== "day") {
-      const gl = mk(w, h); const q = gl.g;
-      for (const l of lights) { if (cull(l)) continue; q.fillStyle = l.col ?? L.glow; const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * (L.bands - i)) / L.bands * 0.7); q.globalAlpha = 0.5 + 0.5 * (i / L.bands); discOn(q, cx, cy, r); } }
-      g.save(); g.globalAlpha = this.style.ext ? 0.2 : 0.16; g.globalCompositeOperation = "lighter"; g.drawImage(gl.c, 0, 0, w * sc, h * sc); g.restore();
+    const vis = L.bands > 0 ? lights.filter((l) => !cull(l)) : [];
+    // mask layer (ambient colour with banded holes)
+    const m = this.buf("mask", w, h); const mr = vis.map((l) => { const fl = 1 + Math.sin(now / 130 + l.x) * 0.05; const rs: number[] = []; for (let i = 0; i < L.bands; i++) rs.push(Math.round((l.r * 0.5 * fl * (L.bands - i)) / L.bands)); return { cx: Math.round(l.x - this.cam.x), cy: Math.round(l.y - this.cam.y), rs }; });
+    const msig = `${this.style.id}|${this.sceneId}|${this.tod}|${w}x${h}|${a.color}|` + mr.map((o) => o.cx + "," + o.cy + ":" + o.rs.join(".")).join(";");
+    if (msig !== this.maskSig || this.off.has("nocache")) {
+      this.maskSig = msig; const lg = m.g; lg.globalCompositeOperation = "source-over"; lg.globalAlpha = 1; lg.clearRect(0, 0, w, h); lg.fillStyle = a.color; lg.fillRect(0, 0, w, h);
+      lg.globalCompositeOperation = "destination-out"; lg.globalAlpha = 1 / L.bands + 0.15; for (const o of mr) for (const r of o.rs) discOn(lg, o.cx, o.cy, r); lg.globalAlpha = 1; lg.globalCompositeOperation = "source-over";
+    }
+    this.te("light.maskBuild", _l); _l = this.tp(); if (!this.off.has("multiply")) { g.save(); g.globalAlpha = a.alpha; g.globalCompositeOperation = "multiply"; g.drawImage(m.c, 0, 0); g.restore(); } this.te("light.multiply", _l); _l = this.tp();
+    if (L.bands > 0 && this.tod !== "day" && !this.off.has("glow") && this.qEff !== "low") {
+      const gl = this.buf("glow", w, h); const gsig = `${this.style.id}|${w}x${h}|` + vis.map((l) => Math.round(l.x - this.cam.x) + "," + Math.round(l.y - this.cam.y) + "," + l.r + (l.col ?? "")).join(";");
+      if (gsig !== this.glowSig || this.off.has("nocache")) {
+        this.glowSig = gsig; const q = gl.g; q.clearRect(0, 0, w, h);
+        for (const l of vis) { q.fillStyle = l.col ?? L.glow; const cx = Math.round(l.x - this.cam.x), cy = Math.round(l.y - this.cam.y); for (let i = 0; i < L.bands; i++) { const r = Math.round((l.r * 0.5 * (L.bands - i)) / L.bands * 0.7); q.globalAlpha = 0.5 + 0.5 * (i / L.bands); discOn(q, cx, cy, r); } }
+      }
+      this.te("light.glowBuild", _l); _l = this.tp(); g.save(); g.globalAlpha = this.style.ext ? 0.2 : 0.16; g.globalCompositeOperation = "lighter"; g.drawImage(gl.c, 0, 0); g.restore(); this.te("light.glowDraw", _l);
     }
   }
   stats(): Stats {

@@ -21,6 +21,13 @@ export function makeCharacter(cfg: RCfg): StyleDef["character"] {
 }
 
 function build(spec: CharSpec, anim: Anim, frame: number, view: Dir, K: ReturnType<typeof kitOf>, weather: number): Sprite {
+  // Side-view fall: the rig rotates in screen space but shields/hair/weapons are painted axis-aligned, so the side lying pose splayed into a butterfly.
+  // From frame 2 on, lay the standing side sprite down by an exact 90 degree turn (head to the right, feet to the left; the engine mirrors for "r").
+  if (anim === "death" && view === "l" && frame >= 2) {
+    const st = build(spec, "idle", 0, "l", K, weather); const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d")!; g.imageSmoothingEnabled = false;
+    g.translate(AX - (frame === 2 ? 13 : 16), AY - (frame === 2 ? 8 : 5)); g.rotate(Math.PI / 2); g.drawImage(st.c, -st.ax, -st.ay);
+    return { c, ax: AX, ay: AY };
+  }
   const L = lookOf(spec, K, weather); const P = poseOf(spec, L, anim, frame, view, K); const b = new Buf(CW, CH); const pr = projector(view, P.rot, P.tx, P.ty);
   const fem = L.female; const parts: { d: number; f: () => void }[] = []; const push = (d: number, f: () => void): void => { parts.push({ d, f }); };
   const ps = P.pelvis, nk = P.neck; const side = view === "l"; const skin = L.skin; const front = side && P.front > 0.5;

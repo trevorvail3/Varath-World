@@ -1,0 +1,170 @@
+{
+ "note": "Headless Chromium (software GL) on a shared cloud CPU. Desktop and CPU-throttled emulation only; NOT physical-device numbers.",
+ "results": [
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "desktop-day",
+   "query": "style=r3&tod=day",
+   "mode": "desktop",
+   "kind": "5s",
+   "out": "301 frames over 5 s · draw ms mean 2.24 / p95 3.30 / p99 4.60 / max 15.3 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 16.9 / p99 18.2 ms · JS heap 26→13 MB · 1280×710 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "desktop-dusk",
+   "query": "style=r3&tod=dusk",
+   "mode": "desktop",
+   "kind": "5s",
+   "out": "301 frames over 5 s · draw ms mean 3.04 / p95 4.60 / p99 6.50 / max 17.4 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 13 · frame interval p50 16.7 / p95 16.9 / p99 18.8 ms · JS heap 27→13 MB · 1280×710 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "desktop-night",
+   "query": "style=r3&tod=night",
+   "mode": "desktop",
+   "kind": "5s",
+   "out": "301 frames over 5 s · draw ms mean 2.70 / p95 4.10 / p99 6.70 / max 12.5 · frames >34 ms apart: 0 (0.0%) · fps 60.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.7 / p95 17.1 / p99 19.7 ms · JS heap 28→12 MB · 1280×710 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone4-day",
+   "query": "style=r3&tod=day",
+   "mode": "phone4",
+   "kind": "5s",
+   "out": "298 frames over 5 s · draw ms mean 5.70 / p95 9.90 / p99 14.30 / max 48.5 · frames >34 ms apart: 1 (0.3%) · fps 59.6 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 16.6 / p95 19.8 / p99 23.8 ms · JS heap 27→14 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone4-dusk",
+   "query": "style=r3&tod=dusk",
+   "mode": "phone4",
+   "kind": "5s",
+   "out": "274 frames over 5 s · draw ms mean 9.42 / p95 14.10 / p99 17.70 / max 70.4 · frames >34 ms apart: 2 (0.7%) · fps 54.8 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 17.9 / p95 25.6 / p99 30.0 ms · JS heap 29→14 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone4-night",
+   "query": "style=r3&tod=night",
+   "mode": "phone4",
+   "kind": "5s",
+   "out": "264 frames over 5 s · draw ms mean 9.32 / p95 14.10 / p99 20.80 / max 60.8 · frames >34 ms apart: 2 (0.8%) · fps 52.8 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 18.9 / p95 24.9 / p99 32.8 ms · JS heap 30→14 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone6-day",
+   "query": "style=r3&tod=day",
+   "mode": "phone6",
+   "kind": "5s",
+   "out": "205 frames over 5 s · draw ms mean 10.85 / p95 18.10 / p99 21.00 / max 74.6 · frames >34 ms apart: 10 (4.9%) · fps 41.0 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 25.3 / p95 33.9 / p99 39.8 ms · JS heap 27→13 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone6-dusk",
+   "query": "style=r3&tod=dusk",
+   "mode": "phone6",
+   "kind": "5s",
+   "out": "178 frames over 5 s · draw ms mean 14.27 / p95 21.70 / p99 67.90 / max 74.2 · frames >34 ms apart: 22 (12.4%) · fps 35.6 · quality auto→low (1 switches) · terrain rebuilds 12 · frame interval p50 27.5 / p95 38.3 / p99 92.5 ms · JS heap 30→11 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone6-night",
+   "query": "style=r3&tod=night",
+   "mode": "phone6",
+   "kind": "5s",
+   "out": "196 frames over 5 s · draw ms mean 13.22 / p95 20.10 / p99 29.80 / max 64.3 · frames >34 ms apart: 9 (4.6%) · fps 39.2 · quality auto→high (0 switches) · terrain rebuilds 12 · frame interval p50 26.1 / p95 33.4 / p99 47.4 ms · JS heap 27→12 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone4-night-60s",
+   "query": "style=r3&tod=night",
+   "mode": "phone4",
+   "kind": "60s",
+   "out": "3369 frames over 60 s · draw ms mean 8.77 / p95 11.80 / p99 15.00 / max 54.4 · frames >34 ms apart: 9 (0.3%) · fps 56.1 · quality auto→high (0 switches) · terrain rebuilds 134 · frame interval p50 17.9 / p95 21.8 / p99 27.0 ms · JS heap 30→14 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  },
+  {
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "name": "phone4-day-60s",
+   "query": "style=r3&tod=day",
+   "mode": "phone4",
+   "kind": "60s",
+   "out": "3460 frames over 60 s · draw ms mean 6.85 / p95 9.70 / p99 13.70 / max 63.9 · frames >34 ms apart: 9 (0.3%) · fps 57.7 · quality auto→high (0 switches) · terrain rebuilds 135 · frame interval p50 17.7 / p95 20.9 / p99 25.9 ms · JS heap 30→14 MB · 390×754 CSS px",
+   "passMsPerFrame": {},
+   "cdp": {
+    "scriptS": 0,
+    "layoutS": 0,
+    "taskS": 0,
+    "heapMB": 0
+   }
+  }
+ ]
+}
