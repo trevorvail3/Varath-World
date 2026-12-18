@@ -16,7 +16,7 @@ Pick the lowest-numbered row whose status is `ready` and whose dependencies are 
 | A3 | G6 platform/rating/privacy rules | — | OPEN | partial (25 verified/51 rows) | research/G6_PLATFORM_RULES_RESEARCH.md |
 | A4 | G11 commercial model, fees, break-even | — | OPEN | partial | research/G11_BUSINESS_MODEL_RESEARCH.md |
 | A5 | G3 rights/provenance register completion | RIGHTS_AUDIT, PROVENANCE | OPEN (trademark search, owner facts → GATE:OWNER) | partial | [RIGHTS_AUDIT.md](RIGHTS_AUDIT.md) |
-| A6 | G7 secret scan, dependency audit, min-hardware statement | — | OPEN | partial (audit + scan done; hardware UNKNOWN; no CSP) | [research/G7_SECURITY_EVIDENCE_DRAFT.md](ivpf/research/G7_SECURITY_EVIDENCE_DRAFT.md) |
+| A6 | G7 secret scan, dependency audit, min-hardware statement | — | OPEN | done to the limit of this machine (audit, tree + history scan, never-ship terms; hardware gap named; no CSP) | [research/G7_SECURITY_EVIDENCE_DRAFT.md](ivpf/research/G7_SECURITY_EVIDENCE_DRAFT.md) |
 | A7 | G8 playtest package | — | OPEN (prep) / GATE:OWNER (humans) | prep done | [G8_OWNER_TEST_PACKAGE.md](ivpf/G8_OWNER_TEST_PACKAGE.md) |
 | A8 | Requirements-to-evidence traceability refresh | A2–A7 | OPEN | partial | [ivpf/TRACEABILITY.md](ivpf/TRACEABILITY.md) |
 | A9 | IVPF registration, evidence recording, approvals, G14 | A2–A8 + signed principal | GATE:OWNER | blocked(owner) | [ivpf/IVPF_OWNER_RUNBOOK.md](ivpf/IVPF_OWNER_RUNBOOK.md); 0/23 verified |
