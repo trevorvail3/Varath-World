@@ -1,0 +1,304 @@
+{
+ "tags": "verified (production counts parsed) + proposal (spec)",
+ "production_weather": {
+  "file": "src/client/render.ts",
+  "line": 2683,
+  "rain_drops": {
+   "light": 60,
+   "heavy": 110
+  },
+  "rain_splashes": {
+   "light": 12,
+   "heavy": 26
+  },
+  "per_biome_loops": {
+   "spine": {
+    "loops": [
+     80
+    ],
+    "total": 80
+   },
+   "ashfen": {
+    "loops": [
+     46
+    ],
+    "total": 46
+   },
+   "heartmoor": {
+    "loops": [
+     9
+    ],
+    "total": 9
+   },
+   "greyoak": {
+    "loops": [
+     34
+    ],
+    "total": 34
+   },
+   "marrow": {
+    "loops": [
+     22
+    ],
+    "total": 22
+   },
+   "redrun": {
+    "loops": [
+     16
+    ],
+    "total": 16
+   },
+   "farmland": {
+    "loops": [
+     22,
+     4
+    ],
+    "total": 26,
+    "note": "shares the hills case"
+   },
+   "hills": {
+    "loops": [
+     22,
+     4
+    ],
+    "total": 26
+   },
+   "wild": {
+    "loops": [
+     3
+    ],
+    "total": 3
+   },
+   "coast": {
+    "loops": [
+     5,
+     18
+    ],
+    "total": 23
+   },
+   "moor": {
+    "loops": [
+     8
+    ],
+    "total": 8
+   },
+   "highland": {
+    "loops": [
+     44
+    ],
+    "total": 44
+   },
+   "city": {
+    "loops": [
+     16
+    ],
+    "total": 16
+   }
+  },
+  "rain_window_ms": 300000,
+  "rain_slant_px": {
+   "dx": -2.4,
+   "dy": 7.5,
+   "angle_deg": 17.7
+  },
+  "wind_coupled_rain": false
+ },
+ "worst_single_biome_particles_prod": 80,
+ "rain_particles_prod_heavy": 136,
+ "sway_prod": {
+  "value_px": 1.7,
+  "tile_px": 40,
+  "in_lab_art_px": 1.02,
+  "file": "src/client/render.ts",
+  "line": 367
+ },
+ "wind": {
+  "tags": "proposal",
+  "state": {
+   "direction_rad": "theta(t, region) = theta_region + 0.9 sin(2 pi t / 540 s) + 0.35 sin(2 pi t / 97 s)  (continuous, |dtheta/dt| <= 0.02 rad/s)",
+   "intensity": "I(t) = clamp(I_weather(type) + 0.12 sin(2 pi t / 41 s), 0, 1), blended with the weather blend weights",
+   "gust": "G(t) = smoothstep(0.55, 0.9, 0.5 + 0.35 sin(2 pi t / 13 s) + 0.15 sin(2 pi t / 5.3 s)); G in [0,1], at most one gust per ~6 s",
+   "cost": "O(1) per frame; no per-element state"
+  },
+  "intensity_by_weather": {
+   "clear": 0.15,
+   "cloudy": 0.25,
+   "light_rain": 0.35,
+   "heavy_rain": 0.55,
+   "thunderstorm": 0.7,
+   "fog": 0.05,
+   "mist": 0.08,
+   "snow": 0.3,
+   "strong_wind": 0.85,
+   "ashfall": 0.35
+  },
+  "consumers": [
+   "trees",
+   "grass_tufts",
+   "flowers",
+   "crops",
+   "banners",
+   "smoke",
+   "falling_leaves",
+   "rain_slant",
+   "snow_drift",
+   "ash_drift",
+   "cloth_on_npcs_optional"
+  ],
+  "restraint": {
+   "max_frame_toggle_rate_hz": 2.6,
+   "min_toggle_period_ms": 380,
+   "max_toggle_period_ms": 1400,
+   "calm_hold": "at I<0.1 elements hold frame 0 and idle-breathe at most every 2.6 s",
+   "quantisation": "offsets are whole art pixels (R3 pixel grid); never sub-pixel",
+   "rain_slant_max_deg": 20,
+   "smoke_lean_max_px_native": 4
+  }
+ },
+ "elements": [
+  {
+   "id": "trees",
+   "prod": "none (drawBroadleaf/Coldpine/Greyoak take no time argument; verified)",
+   "lab": "2-frame sway via ANIMATED_PROPS, frame = floor(now/520 + hash(x,y)%7) & 1 (verified, engine.ts)",
+   "wind": "period 520 ms -> 380..1400 ms by I; gust flips frame early",
+   "max_amp_native_px": 1,
+   "cached": "existing 2-frame atlas; zero new sprites",
+   "cap": "viewport-culled; <= 1 frame toggle per 380 ms per tree"
+  },
+  {
+   "id": "grass_tufts_flowers",
+   "prod": "scatterVegetation sin(now/900 + 0.7x + 0.5y) * 1.7px (render.ts:367)",
+   "lab": "tuft/flowers 2-frame ANIMATED_PROPS",
+   "wind": "phase field travels along wind direction; amplitude scales with I",
+   "max_amp_native_px": 1,
+   "cached": "2-frame atlas",
+   "cap": "same as trees"
+  },
+  {
+   "id": "reeds",
+   "prod": "drawReeds sway (render.ts drawReeds)",
+   "lab": "reeds 2-frame",
+   "wind": "as grass, 30% larger amplitude allowed",
+   "max_amp_native_px": 1.5,
+   "cached": "2-frame atlas",
+   "cap": "same"
+  },
+  {
+   "id": "crops",
+   "prod": "plant_patch objects (growth stage art; no sway today, inferred)",
+   "lab": "not covered (no crop painter)",
+   "wind": "stage 1-2 static; stage 3+ 2-frame sway like tufts",
+   "max_amp_native_px": 1,
+   "cached": "growth stages are separate sprites (4 proposed) x 2 frames",
+   "cap": "cultivated tiles in view only"
+  },
+  {
+   "id": "lakes_ponds",
+   "prod": "paintTileLive swell + crest + glint every frame (render.ts:912)",
+   "lab": "water tile 4-frame loop, global frame floor(now/450)%4, shared by all tiles (engine.ts)",
+   "wind": "none for the loop; wind adds a second 'chop' glint layer only at I>0.6 (optional)",
+   "max_amp_native_px": 0,
+   "cached": "4 frames per water neighbourhood variant (existing)",
+   "cap": "no per-tile state"
+  },
+  {
+   "id": "ripples_on_water",
+   "prod": "fishing spot rings (drawFishingSpot); rain splashes are screen-space ticks, not on water",
+   "lab": "fishing_spot 2-frame",
+   "wind": "rain ripple rings spawn only on water tiles visible: <= 12 rings, 4-frame ring sprite",
+   "max_amp_native_px": 0,
+   "cached": "one 4-frame ring sprite",
+   "cap": "12 (high) / 6 (low) / 0 (reduced)"
+  },
+  {
+   "id": "rivers",
+   "prod": "same water tiles; spray sparkle in redrun case (16 motes)",
+   "lab": "water",
+   "wind": "flow direction is authored per tile; no simulation",
+   "max_amp_native_px": 0,
+   "cached": "reuse water frames shifted by flow phase (no new frames)",
+   "cap": "n/a"
+  },
+  {
+   "id": "waterfalls",
+   "prod": "drawFountain concentric ripples (render.ts:5495) is the only falling-water art",
+   "lab": "not covered",
+   "wind": "none",
+   "max_amp_native_px": 0,
+   "cached": "2-frame column sprite + 4-frame foam (new art, S)",
+   "cap": "<= 2 visible"
+  },
+  {
+   "id": "chimneys_smoke",
+   "prod": "3 puffs per smithy chimney (render.ts:2206), 3 puffs per furnace (:6415), home chimneys (:3688)",
+   "lab": "engine.ts:274 one 1x1 px rising smoke/ember particle per 2-in-3 lights (sway +-2 px, rise 18 px per 900 ms, no wind)",
+   "wind": "puff drift = lean(I, theta) up to 4 native px over life",
+   "max_amp_native_px": 4,
+   "cached": "1 puff sprite x 3 sizes; emitter object only",
+   "cap": "emitters 8 visible; 3 puffs each = 24 (high), 12 (low), 0 (reduced: static smoke column sprite)"
+  },
+  {
+   "id": "forges_furnaces",
+   "prod": "glow pulse + 3 puffs (drawFurnace :6388)",
+   "lab": "forge 2-frame + point light + sparks (engine.ts:274)",
+   "wind": "smoke only",
+   "max_amp_native_px": 0,
+   "cached": "existing frames",
+   "cap": "counted in emitters"
+  },
+  {
+   "id": "campfires_torches_lanterns",
+   "prod": "drawFire flicker (:6359), lamppost glow, light bloom flicker sin(now/180) (:6507)",
+   "lab": "campfire/torch/hanging_lamp/lamp_post 2-frame + light radius flicker 5% sin(now/130) (engine.ts:327)",
+   "wind": "flame lean only for torches in strong_wind (frame swap, optional)",
+   "max_amp_native_px": 0,
+   "cached": "existing 2-frame",
+   "cap": "lights <= 24 visible (existing proposal)"
+  },
+  {
+   "id": "embers_sparks",
+   "prod": "ashfen 46 rising embers (:2749); lab sparks 1 per 3rd light",
+   "lab": "engine.ts:272-274 hit-spark bursts + the per-light rising 1 px particle",
+   "wind": "drift by wind; rise speed unchanged",
+   "max_amp_native_px": 3,
+   "cached": "1 px sprite",
+   "cap": "4 per fire, 24 per view (high), 12 (low), 0 (reduced)"
+  },
+  {
+   "id": "banners",
+   "prod": "drawBanner wave sin(now/420 + phase + t*2.4)*(2+3t) (render.ts:5004)",
+   "lab": "banner 2-frame",
+   "wind": "wave speed and amplitude scale with I; gust adds one extra pixel",
+   "max_amp_native_px": 3,
+   "cached": "2-frame atlas (lab); production per-frame polyline",
+   "cap": "banners in view only"
+  },
+  {
+   "id": "dust_motes",
+   "prod": "city: 16 street-dust motes (:2928); hills 22 pollen motes (:2832)",
+   "lab": "indoor/ruin motes (engine.ts:296)",
+   "wind": "drift along wind",
+   "max_amp_native_px": 0,
+   "cached": "1 px fillRect",
+   "cap": "12 per view (high)"
+  },
+  {
+   "id": "drips",
+   "prod": "none visual (audio only: caveDrip)",
+   "lab": "none",
+   "wind": "none",
+   "max_amp_native_px": 0,
+   "cached": "3-frame drip sprite",
+   "cap": "6 per view, caves/interiors only"
+  },
+  {
+   "id": "falling_leaves",
+   "prod": "none",
+   "lab": "none",
+   "wind": "spawn probability scales with I; direction along wind",
+   "max_amp_native_px": 0,
+   "cached": "2 leaf sprites per palette",
+   "cap": "6 per view (high), 3 (low), 0 (reduced); only near tree tiles of deciduous species"
+  }
+ ]
+}

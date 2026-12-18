@@ -26,5 +26,15 @@ updated: 2026-12-18
 | [23-player-journey-and-endgame](23-player-journey-and-endgame.md) | journey and permanent endgame (§18) |
 | [24-guidance-lore-and-ui](24-guidance-lore-and-ui.md) | lore, player guidance (§17) |
 | [25-vertical-slice-spec](25-vertical-slice-spec.md) | Knuckle Hills + Ironvale slice (§20) |
+| [30-animation-audit](30-animation-audit.md) | animation coverage matrix, sync defects (animation §2) |
+| [31-weapon-animation-families](31-weapon-animation-families.md) | weapon families, combat feedback (§5–6) |
+| [32-life-skill-animations](32-life-skill-animations.md) | 15 skills, activity sequences (§4) |
+| [33-animation-architecture](33-animation-architecture.md) | state machine, layering, caching (§3, §7) |
+| [34-environmental-animation-and-wind](34-environmental-animation-and-wind.md) | ambient animation, wind (§8–9) |
+| [35-regional-weather-and-day-night](35-regional-weather-and-day-night.md) | regional weather, day/night (§10–11) |
+| [36-npc-routines-and-wildlife](36-npc-routines-and-wildlife.md) | NPC routines, wildlife, future integration (§12–14) |
+| [37-audio-framework](37-audio-framework.md) | audio (§15) |
+| [38-performance-accessibility-budgets](38-performance-accessibility-budgets.md) | budgets, accessibility (§16–17) |
+| [39-living-world-slice-and-sequence](39-living-world-slice-and-sequence.md) | slice scope, sequence, acceptance (§19–20) |
 
 Governance: [IVPF traceability](../ivpf/TRACEABILITY.md), [G14 readiness](../ivpf/G14_READINESS.md), [defect register](../DEFECT_REGISTER.md).

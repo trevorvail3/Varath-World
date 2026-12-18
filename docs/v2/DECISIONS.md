@@ -43,6 +43,8 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 | D-032 | 2026-12-18 | Validated progression findings: arrows 7/7 inert (bug vs documented intent), 16 items lacking a data source (10 true orphans + 5 code-granted + 1 prototype-only), shop inversions are **not** an NPC exploit (sale cap), boss reward 13/16 **not reproduced** (11/16 under a stated definition), quest plate ≥ craftable armour but ~0 % real difference, gathering tool replaces weapon (confirmed), starting gold 30 in code (95 unreproduced) | Claude (validation) |
 | D-033 | 2026-12-18 | Sensitive records (rights audit, owner directive text, Supabase owner record) are kept in the **private Vault**; repo holds stubs, because this repository is public. Visibility unchanged (D-027) | Claude |
 
+| D-034 | 2026-12-18 | **Living-world directive received** (animation, atmosphere, weather, wind, ambient NPCs/wildlife, audio, accessibility, mobile budgets, slice scope): authorises design/audit/planning and G14 readiness inclusion **only**; no new production implementation; R3 not reopened; no duplicate animation/gameplay engines; no boss/equipment animation before the progression framework. Text: `OWNER_DIRECTIVE_2026-12-18D.md` | Trevor |
+
 ## Open owner questions
 
 0. ~~Visual acceptance~~ — **answered 2026-12-18** (D-015..D-019).

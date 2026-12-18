@@ -1,0 +1,288 @@
+{
+ "tags": "verified (registry + source) + proposal (caps)",
+ "critters": 34,
+ "species": {
+  "horse": 2,
+  "ox": 3,
+  "cat": 1,
+  "crow": 7,
+  "butterfly": 3,
+  "rabbit": 3,
+  "sheep": 7,
+  "deer": 2,
+  "frog": 3,
+  "duck": 3
+ },
+ "by_biome": {
+  "city": {
+   "horse": 2,
+   "ox": 1,
+   "cat": 1,
+   "crow": 1,
+   "butterfly": 1
+  },
+  "spine": {
+   "rabbit": 1,
+   "sheep": 2,
+   "crow": 1
+  },
+  "farmland": {
+   "rabbit": 1,
+   "crow": 1,
+   "butterfly": 1,
+   "ox": 2,
+   "sheep": 3
+  },
+  "greyoak": {
+   "deer": 2,
+   "rabbit": 1,
+   "crow": 1
+  },
+  "heartmoor": {
+   "frog": 2,
+   "duck": 1,
+   "crow": 1
+  },
+  "ashfen": {
+   "butterfly": 1,
+   "crow": 1
+  },
+  "redrun": {
+   "duck": 2,
+   "frog": 1,
+   "crow": 1
+  },
+  "hills": {
+   "sheep": 1
+  },
+  "coast": {
+   "sheep": 1
+  }
+ },
+ "critters_ids": [
+  "cr_stable_horse1:A Stable Horse",
+  "cr_stable_horse2:A Stable Horse",
+  "cr_stable_ox:A Plough Ox",
+  "cr_cat:A Cat",
+  "cr_pigeon1:Pigeons",
+  "cr_bfly_city:A Butterfly",
+  "cr_hare1:A Moor Hare",
+  "cr_hare2:A Moor Hare",
+  "cr_crow1:A Crow",
+  "cr_sheep1:A Hill Sheep",
+  "cr_bfly_hill:Butterflies",
+  "cr_deer1:A Roe Deer",
+  "cr_deer2:A Roe Deer",
+  "cr_hare3:A Wood Hare",
+  "cr_crow2:A Crow",
+  "cr_crow3:A Crag Crow",
+  "cr_sheep2:A Mountain Goat",
+  "cr_frog1:A Marsh Frog",
+  "cr_frog2:A Marsh Frog",
+  "cr_duck1:A Moor Duck",
+  "cr_heron:A Bog Heron",
+  "cr_bfly_ash:Ash-Moths",
+  "cr_crow4:A Crow",
+  "cr_duck2:A River Duck",
+  "cr_duck3:A River Duck",
+  "cr_frog3:A River Frog",
+  "cr_crow5:A River Crow",
+  "cr_drover_ox1:A Drove Ox",
+  "cr_drover_ox2:A Drove Ox",
+  "cr_fold_sheep1:A Hill Sheep",
+  "cr_fold_sheep2:A Hill Sheep",
+  "cr_fold_sheep3:A Hill Sheep",
+  "poi_commons_sheep1:A Grazing Sheep",
+  "poi_commons_sheep2:A Grazing Sheep"
+ ],
+ "max_critters_in_24x14_tile_window": 5,
+ "drawn_cases": [
+  "deer",
+  "sheep",
+  "crow",
+  "duck",
+  "frog",
+  "butterfly",
+  "cat",
+  "horse",
+  "ox"
+ ],
+ "species_without_a_drawing_case": [
+  "rabbit (falls to default case = rabbit/hare art)"
+ ],
+ "named_species_mismatch": [
+  "cr_heron is named \"A Bog Heron\" but species \"crow\" (drawn as a crow)"
+ ],
+ "hunter_actions": [
+  "hunt_hare:Moor Hare:L1",
+  "hunt_boar:Moor Boar:L20",
+  "hunt_wolf:Grey Wolf:L30",
+  "hunt_bear:Crag Bear:L45",
+  "hunt_stag:Pale Stag:L60",
+  "hunt_moorhart:Moorhart:L75",
+  "hunt_aurochs:Ashen Aurochs:L90",
+  "hunt_marten:Reed Marten:L10",
+  "hunt_lynx:Fen Lynx:L37",
+  "hunt_ram:Crag Ram:L52",
+  "hunt_elk:Bog Elk:L67"
+ ],
+ "trap_objects": 15,
+ "beast_like_monsters": 18,
+ "beast_like_monster_ids": [
+  "moor_rat",
+  "sewer_rat",
+  "gutter_spider",
+  "hill_wolf",
+  "wild_boar",
+  "forest_bear",
+  "red_deer",
+  "mountain_lion",
+  "ridge_wolf",
+  "heartmoor_hound",
+  "mire_serpent",
+  "deep_bat",
+  "river_serpent",
+  "aelveth_white_wolf",
+  "greymane_boar",
+  "ashen_wyrm",
+  "aerie_harpy",
+  "hollow_hound"
+ ],
+ "species_overlap_with_huntable_or_combat": [
+  {
+   "term": "deer",
+   "critters": 2,
+   "huntable_actions": [],
+   "combat_monsters": [
+    "red_deer(L8)"
+   ]
+  },
+  {
+   "term": "hare",
+   "critters": 3,
+   "huntable_actions": [
+    "hunt_hare"
+   ],
+   "combat_monsters": []
+  }
+ ],
+ "decorative_client_only": [
+  {
+   "id": "bird_flock",
+   "where": "all outdoor biomes except marrow",
+   "cap": 5,
+   "src": "render.ts drawAmbientLife (flock of 5 every 15 s)"
+  },
+  {
+   "id": "butterflies",
+   "where": "farmland, hills, greyoak, heartmoor, city, moor; day",
+   "cap": "~1 per 3x3-tile cell with p=0.16",
+   "src": "render.ts BUTTERFLY_COUNTRY"
+  },
+  {
+   "id": "sea_fins_whales_leaping_fish",
+   "where": "water/deep tiles (drawWaterLife)",
+   "cap": "per 4x4 cell",
+   "src": "render.ts drawWaterLife"
+  },
+  {
+   "id": "fireflies",
+   "where": "greyoak night: 34 motes",
+   "cap": 34,
+   "src": "render.ts drawWeather greyoak"
+  }
+ ],
+ "butterfly_max_per_24x14_view_by_cell_rule": 26,
+ "proposal": {
+  "rule_authoritative": "kind 'critter' (existing): non-blocking, startles; may not be huntable, targetable for combat, or quest-relevant. Positions are core state (prevPos/moveStartTick glide), so any gameplay hook stays authoritative.",
+  "rule_decorative": "client-only fauna (birds, butterflies, moths, bats, dragonflies, fish leaps, fireflies): not objects, not clickable, no context menu, no collision, never drawn above the interaction-target layer, deterministic from the world clock + tile seed, culled outside the viewport + 2 tiles.",
+  "distinct_art": "ambient deer/rabbit/crow use a smaller silhouette and calm palette with NO combat tint, no HP bar, no level label; huntable/combat animals keep their monster art and the Watch/Attack menu.",
+  "caps_per_view": {
+   "high": {
+    "decorative_total": 24,
+    "birds": 7,
+    "butterflies_moths": 9,
+    "water_life": 4,
+    "insects_fireflies_sprites": 16
+   },
+   "low": {
+    "decorative_total": 10
+   },
+   "reduced_motion": {
+    "decorative_total": 0,
+    "note": "static perched birds/critters only; no flocks or particles"
+   }
+  },
+  "cull_rules": [
+   "skip entirely when player is in an instance/interior",
+   "skip when perfMode",
+   "no entity update when > viewport + 2 tiles away",
+   "update at 30 Hz beyond 8 tiles, 60 Hz within"
+  ],
+  "new_species_proposals": [
+   {
+    "id": "songbird",
+    "biomes": [
+     "farmland",
+     "hills",
+     "greyoak",
+     "city"
+    ],
+    "time": "dawn-day",
+    "kind": "decorative",
+    "audio": "birdChirp (exists)"
+   },
+   {
+    "id": "gull",
+    "biomes": [
+     "coast",
+     "redrun"
+    ],
+    "time": "day",
+    "kind": "decorative",
+    "audio": "gullMewl (exists)"
+   },
+   {
+    "id": "bat",
+    "biomes": [
+     "marrow",
+     "any at dusk"
+    ],
+    "time": "dusk-night",
+    "kind": "decorative",
+    "audio": "batFlutter (exists)"
+   },
+   {
+    "id": "moth",
+    "biomes": [
+     "city",
+     "farmland"
+    ],
+    "time": "night near lights",
+    "kind": "decorative",
+    "audio": "none"
+   },
+   {
+    "id": "dragonfly",
+    "biomes": [
+     "redrun",
+     "coast",
+     "greyoak"
+    ],
+    "time": "day near water",
+    "kind": "decorative",
+    "audio": "none"
+   },
+   {
+    "id": "heron",
+    "biomes": [
+     "heartmoor",
+     "redrun"
+    ],
+    "time": "dawn-dusk",
+    "kind": "authoritative critter (fixes cr_heron drawn as crow)",
+    "audio": "none"
+   }
+  ]
+ }
+}

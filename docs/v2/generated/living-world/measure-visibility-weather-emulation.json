@@ -1,0 +1,1064 @@
+{
+ "tags": "emulation: lab R3 engine, headless Chromium DPR 2 portrait 390x844; engine canvas only; synthetic weather grade blended over BOTH the with-subject and subject-hidden frames before the unchanged lab-visibility analysis; thresholds unchanged (fgShare>=0.5 and edge>=0.5); NOT an on-device review",
+ "scenarios": 7,
+ "grades": [
+  {
+   "name": "clear",
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "a": 0
+  },
+  {
+   "name": "mist a=0.10",
+   "rgb": [
+    198,
+    205,
+    196
+   ],
+   "a": 0.1
+  },
+  {
+   "name": "fog a=0.20",
+   "rgb": [
+    198,
+    205,
+    196
+   ],
+   "a": 0.2
+  },
+  {
+   "name": "fog a=0.30",
+   "rgb": [
+    198,
+    205,
+    196
+   ],
+   "a": 0.3
+  },
+  {
+   "name": "fog a=0.40",
+   "rgb": [
+    198,
+    205,
+    196
+   ],
+   "a": 0.4
+  },
+  {
+   "name": "storm grade a=0.18",
+   "rgb": [
+    50,
+    62,
+    84
+   ],
+   "a": 0.18
+  },
+  {
+   "name": "storm grade a=0.30",
+   "rgb": [
+    50,
+    62,
+    84
+   ],
+   "a": 0.3
+  },
+  {
+   "name": "ashfall haze a=0.20",
+   "rgb": [
+    150,
+    110,
+    90
+   ],
+   "a": 0.2
+  },
+  {
+   "name": "heavy rain streaks (110 drops, a=0.38)",
+   "rgb": [
+    180,
+    205,
+    230
+   ],
+   "a": 0.38,
+   "streaks": true
+  }
+ ],
+ "summary": {
+  "clear": {
+   "n": 11,
+   "pass": 10,
+   "marginal": 0,
+   "fail": 1,
+   "regress_vs_clear": 0,
+   "worst_fg_drop": 0,
+   "worst_edge_drop": 0
+  },
+  "mist a=0.10": {
+   "n": 11,
+   "pass": 10,
+   "marginal": 0,
+   "fail": 1,
+   "regress_vs_clear": 0,
+   "worst_fg_drop": 0.105,
+   "worst_edge_drop": 0.059
+  },
+  "fog a=0.20": {
+   "n": 11,
+   "pass": 9,
+   "marginal": 1,
+   "fail": 1,
+   "regress_vs_clear": 1,
+   "worst_fg_drop": 0.507,
+   "worst_edge_drop": 0.126
+  },
+  "fog a=0.30": {
+   "n": 11,
+   "pass": 8,
+   "marginal": 2,
+   "fail": 1,
+   "regress_vs_clear": 2,
+   "worst_fg_drop": 0.585,
+   "worst_edge_drop": 0.235
+  },
+  "fog a=0.40": {
+   "n": 11,
+   "pass": 3,
+   "marginal": 5,
+   "fail": 3,
+   "regress_vs_clear": 7,
+   "worst_fg_drop": 0.676,
+   "worst_edge_drop": 0.361
+  },
+  "storm grade a=0.18": {
+   "n": 11,
+   "pass": 9,
+   "marginal": 1,
+   "fail": 1,
+   "regress_vs_clear": 1,
+   "worst_fg_drop": 0.507,
+   "worst_edge_drop": 0.106
+  },
+  "storm grade a=0.30": {
+   "n": 11,
+   "pass": 8,
+   "marginal": 2,
+   "fail": 1,
+   "regress_vs_clear": 2,
+   "worst_fg_drop": 0.573,
+   "worst_edge_drop": 0.206
+  },
+  "ashfall haze a=0.20": {
+   "n": 11,
+   "pass": 9,
+   "marginal": 1,
+   "fail": 1,
+   "regress_vs_clear": 1,
+   "worst_fg_drop": 0.507,
+   "worst_edge_drop": 0.133
+  },
+  "heavy rain streaks (110 drops, a=0.38)": {
+   "n": 11,
+   "pass": 10,
+   "marginal": 0,
+   "fail": 1,
+   "regress_vs_clear": 0,
+   "worst_fg_drop": 0,
+   "worst_edge_drop": 0
+  }
+ },
+ "rows": [
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.779,
+   "edge": 0.709,
+   "dE": 9.1
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "clear",
+   "subject": "ore_node",
+   "verdict": "PASS",
+   "fgShare": 0.867,
+   "edge": 0.744,
+   "dE": 12.7
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.674,
+   "edge": 0.65,
+   "dE": 8
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "mist a=0.10",
+   "subject": "ore_node",
+   "verdict": "PASS",
+   "fgShare": 0.791,
+   "edge": 0.743,
+   "dE": 11.2
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.632,
+   "edge": 0.583,
+   "dE": 7.3
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.20",
+   "subject": "ore_node",
+   "verdict": "MARGINAL",
+   "fgShare": 0.36,
+   "edge": 0.734,
+   "dE": 9.8
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.561,
+   "edge": 0.533,
+   "dE": 6.3
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.30",
+   "subject": "ore_node",
+   "verdict": "MARGINAL",
+   "fgShare": 0.282,
+   "edge": 0.595,
+   "dE": 8.5
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "MARGINAL",
+   "fgShare": 0.514,
+   "edge": 0.436,
+   "dE": 6
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "fog a=0.40",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.191,
+   "edge": 0.41,
+   "dE": 7.2
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.642,
+   "edge": 0.603,
+   "dE": 7.8
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "storm grade a=0.18",
+   "subject": "ore_node",
+   "verdict": "MARGINAL",
+   "fgShare": 0.36,
+   "edge": 0.741,
+   "dE": 10.5
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.598,
+   "edge": 0.528,
+   "dE": 7.1
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "storm grade a=0.30",
+   "subject": "ore_node",
+   "verdict": "MARGINAL",
+   "fgShare": 0.294,
+   "edge": 0.73,
+   "dE": 8.9
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.637,
+   "edge": 0.576,
+   "dE": 7.7
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "ashfall haze a=0.20",
+   "subject": "ore_node",
+   "verdict": "MARGINAL",
+   "fgShare": 0.36,
+   "edge": 0.741,
+   "dE": 10
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.779,
+   "edge": 0.709,
+   "dE": 9.1
+  },
+  {
+   "scenario": "varath/spawn/day",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "ore_node",
+   "verdict": "PASS",
+   "fgShare": 0.867,
+   "edge": 0.745,
+   "dE": 12.7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.791,
+   "edge": 0.716,
+   "dE": 8.4
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "clear",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.419,
+   "edge": 0.456,
+   "dE": 15.7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.754,
+   "edge": 0.694,
+   "dE": 7.5
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "mist a=0.10",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.412,
+   "edge": 0.445,
+   "dE": 15.7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.607,
+   "edge": 0.619,
+   "dE": 6.6
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.20",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.348,
+   "edge": 0.353,
+   "dE": 14.2
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.574,
+   "edge": 0.585,
+   "dE": 5.7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.30",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.316,
+   "edge": 0.33,
+   "dE": 12.5
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "FAIL",
+   "fgShare": 0.488,
+   "edge": 0.437,
+   "dE": 4.9
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "fog a=0.40",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.257,
+   "edge": 0.256,
+   "dE": 10.7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.668,
+   "edge": 0.651,
+   "dE": 7
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "storm grade a=0.18",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.384,
+   "edge": 0.432,
+   "dE": 14.9
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.588,
+   "edge": 0.593,
+   "dE": 6
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "storm grade a=0.30",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.345,
+   "edge": 0.353,
+   "dE": 13.6
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.655,
+   "edge": 0.619,
+   "dE": 6.8
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "ashfall haze a=0.20",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.36,
+   "edge": 0.428,
+   "dE": 14.6
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.791,
+   "edge": 0.716,
+   "dE": 8.4
+  },
+  {
+   "scenario": "varath/knuckle/dusk",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "ore_node",
+   "verdict": "FAIL",
+   "fgShare": 0.419,
+   "edge": 0.464,
+   "dE": 15.7
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.829,
+   "edge": 0.859,
+   "dE": 19.2
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "clear",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.803,
+   "edge": 0.88,
+   "dE": 19
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.823,
+   "edge": 0.861,
+   "dE": 17.1
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "mist a=0.10",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.77,
+   "edge": 0.867,
+   "dE": 16.9
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.782,
+   "edge": 0.838,
+   "dE": 15
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.20",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.734,
+   "edge": 0.85,
+   "dE": 14.8
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.624,
+   "edge": 0.673,
+   "dE": 12.9
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.30",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.625,
+   "edge": 0.807,
+   "dE": 12.7
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.53,
+   "edge": 0.607,
+   "dE": 11
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "fog a=0.40",
+   "subject": "enemies",
+   "verdict": "MARGINAL",
+   "fgShare": 0.208,
+   "edge": 0.733,
+   "dE": 10.8
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.825,
+   "edge": 0.847,
+   "dE": 16.1
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "storm grade a=0.18",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.75,
+   "edge": 0.859,
+   "dE": 16.1
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.662,
+   "edge": 0.77,
+   "dE": 13.9
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "storm grade a=0.30",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.672,
+   "edge": 0.833,
+   "dE": 13.8
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.78,
+   "edge": 0.834,
+   "dE": 15.4
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "ashfall haze a=0.20",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.734,
+   "edge": 0.855,
+   "dE": 14.9
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.829,
+   "edge": 0.859,
+   "dE": 19.2
+  },
+  {
+   "scenario": "varath/gallows/day",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.803,
+   "edge": 0.88,
+   "dE": 19
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.821,
+   "edge": 0.847,
+   "dE": 17.8
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "clear",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.784,
+   "edge": 0.873,
+   "dE": 16
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.823,
+   "edge": 0.836,
+   "dE": 16
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "mist a=0.10",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.732,
+   "edge": 0.856,
+   "dE": 14.2
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.712,
+   "edge": 0.784,
+   "dE": 14.1
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.20",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.586,
+   "edge": 0.825,
+   "dE": 12.5
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.608,
+   "edge": 0.642,
+   "dE": 12.3
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.30",
+   "subject": "enemies",
+   "verdict": "MARGINAL",
+   "fgShare": 0.32,
+   "edge": 0.751,
+   "dE": 10.9
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "MARGINAL",
+   "fgShare": 0.497,
+   "edge": 0.601,
+   "dE": 10.5
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "fog a=0.40",
+   "subject": "enemies",
+   "verdict": "MARGINAL",
+   "fgShare": 0.19,
+   "edge": 0.639,
+   "dE": 9.2
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.758,
+   "edge": 0.811,
+   "dE": 15
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "storm grade a=0.18",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.707,
+   "edge": 0.841,
+   "dE": 13.4
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.649,
+   "edge": 0.654,
+   "dE": 13
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "storm grade a=0.30",
+   "subject": "enemies",
+   "verdict": "MARGINAL",
+   "fgShare": 0.413,
+   "edge": 0.76,
+   "dE": 11.6
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.755,
+   "edge": 0.79,
+   "dE": 14.4
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "ashfall haze a=0.20",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.614,
+   "edge": 0.83,
+   "dE": 12.5
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.821,
+   "edge": 0.847,
+   "dE": 17.8
+  },
+  {
+   "scenario": "varath/gallows/dusk",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "enemies",
+   "verdict": "PASS",
+   "fgShare": 0.784,
+   "edge": 0.873,
+   "dE": 16
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 1,
+   "edge": 0.922,
+   "dE": 26.9
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.992,
+   "edge": 0.912,
+   "dE": 24.2
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.906,
+   "edge": 0.887,
+   "dE": 21.6
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.825,
+   "edge": 0.855,
+   "dE": 18.8
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.717,
+   "edge": 0.805,
+   "dE": 15.9
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.971,
+   "edge": 0.905,
+   "dE": 22.9
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.851,
+   "edge": 0.874,
+   "dE": 19.8
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.911,
+   "edge": 0.898,
+   "dE": 21.6
+  },
+  {
+   "scenario": "varath/pool/night",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 1,
+   "edge": 0.922,
+   "dE": 26.9
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.8,
+   "edge": 0.878,
+   "dE": 9.9
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.744,
+   "edge": 0.855,
+   "dE": 8.7
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.715,
+   "edge": 0.765,
+   "dE": 7.6
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.643,
+   "edge": 0.643,
+   "dE": 6.6
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "MARGINAL",
+   "fgShare": 0.493,
+   "edge": 0.517,
+   "dE": 5.6
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.728,
+   "edge": 0.805,
+   "dE": 8.2
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.704,
+   "edge": 0.672,
+   "dE": 7.1
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.72,
+   "edge": 0.782,
+   "dE": 7.9
+  },
+  {
+   "scenario": "court/market/day",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.8,
+   "edge": 0.878,
+   "dE": 9.9
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "clear",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 1,
+   "edge": 0.987,
+   "dE": 24.6
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "mist a=0.10",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.987,
+   "edge": 0.987,
+   "dE": 21.9
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "fog a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.88,
+   "edge": 0.981,
+   "dE": 19.1
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "fog a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.726,
+   "edge": 0.956,
+   "dE": 16.6
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "fog a=0.40",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.582,
+   "edge": 0.71,
+   "dE": 14.1
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "storm grade a=0.18",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.934,
+   "edge": 0.987,
+   "dE": 20.5
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "storm grade a=0.30",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.803,
+   "edge": 0.975,
+   "dE": 17.7
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "ashfall haze a=0.20",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 0.891,
+   "edge": 0.981,
+   "dE": 19.6
+  },
+  {
+   "scenario": "court/ruin/night",
+   "grade": "heavy rain streaks (110 drops, a=0.38)",
+   "subject": "player",
+   "verdict": "PASS",
+   "fgShare": 1,
+   "edge": 0.987,
+   "dE": 24.6
+  }
+ ]
+}

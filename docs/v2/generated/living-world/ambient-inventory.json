@@ -1,0 +1,685 @@
+{
+ "tags": "verified (source scan; regexes in tools/living-world-audit.ts CATS)",
+ "files_scanned": [
+  "src/client/render.ts",
+  "src/client/avatar.ts",
+  "src/client/loop.ts",
+  "src/client/levelUp.ts",
+  "src/lab/engine.ts",
+  "src/lab/types.ts",
+  "src/lab/styles/r-terrain.ts",
+  "src/lab/styles/r-terrain-hard.ts",
+  "src/lab/styles/r-terrain-soft.ts",
+  "src/lab/styles/r-nature.ts",
+  "src/lab/styles/r-nature-trees.ts",
+  "src/lab/styles/r-nature-kit.ts",
+  "src/lab/styles/r-props.ts",
+  "src/lab/styles/r-props-a.ts",
+  "src/lab/styles/r-props-b.ts",
+  "src/lab/styles/r-props-c.ts",
+  "src/lab/styles/r-props-d.ts",
+  "src/lab/styles/r-resources.ts",
+  "src/lab/styles/r-build.ts",
+  "src/lab/styles/r-char.ts",
+  "src/lab/styles/r-crea.ts"
+ ],
+ "total_hits": 302,
+ "summary": {
+  "production": {
+   "sky": {
+    "hits": 12,
+    "animated": 3,
+    "in_time_driven_function": 8
+   },
+   "sway": {
+    "hits": 54,
+    "animated": 10,
+    "in_time_driven_function": 50
+   },
+   "water": {
+    "hits": 4,
+    "animated": 2,
+    "in_time_driven_function": 4
+   },
+   "light": {
+    "hits": 18,
+    "animated": 2,
+    "in_time_driven_function": 18
+   },
+   "ember_spark": {
+    "hits": 35,
+    "animated": 27,
+    "in_time_driven_function": 30
+   },
+   "particle": {
+    "hits": 36,
+    "animated": 0,
+    "in_time_driven_function": 17
+   },
+   "smoke_hint": {
+    "hits": 7,
+    "animated": 0,
+    "in_time_driven_function": 5
+   },
+   "flicker": {
+    "hits": 13,
+    "animated": 10,
+    "in_time_driven_function": 13
+   },
+   "fauna": {
+    "hits": 19,
+    "animated": 0,
+    "in_time_driven_function": 2
+   },
+   "banner_cloth": {
+    "hits": 4,
+    "animated": 1,
+    "in_time_driven_function": 2
+   },
+   "smoke": {
+    "hits": 11,
+    "animated": 7,
+    "in_time_driven_function": 8
+   }
+  },
+  "lab_r3": {
+   "ember_spark": {
+    "hits": 22,
+    "animated": 3,
+    "in_time_driven_function": 6
+   },
+   "particle": {
+    "hits": 8,
+    "animated": 2,
+    "in_time_driven_function": 4
+   },
+   "water": {
+    "hits": 6,
+    "animated": 2,
+    "in_time_driven_function": 3
+   },
+   "light": {
+    "hits": 19,
+    "animated": 3,
+    "in_time_driven_function": 16
+   },
+   "smoke_hint": {
+    "hits": 3,
+    "animated": 0,
+    "in_time_driven_function": 1
+   },
+   "banner_cloth": {
+    "hits": 10,
+    "animated": 0,
+    "in_time_driven_function": 5
+   },
+   "sway": {
+    "hits": 12,
+    "animated": 3,
+    "in_time_driven_function": 9
+   },
+   "smoke": {
+    "hits": 9,
+    "animated": 0,
+    "in_time_driven_function": 0
+   }
+  }
+ },
+ "shared_wind_state_declarations": [],
+ "shared_wind_state_exists": false,
+ "lab_animated_props": [
+  "tree_oak",
+  "tree_pine",
+  "bush",
+  "bush_berry",
+  "flowers",
+  "tuft",
+  "reeds",
+  "banner",
+  "torch",
+  "campfire",
+  "cookfire",
+  "forge",
+  "fishing_spot",
+  "ore_node",
+  "forage_spot",
+  "kiln",
+  "fireplace",
+  "hanging_lamp",
+  "cauldron",
+  "shrine_altar",
+  "gallows_oak",
+  "lamp_post"
+ ],
+ "lab_prop_frame_rule": {
+  "file": "src/lab/engine.ts",
+  "line": 234,
+  "text": "const fr = ANIMATED_PROPS.includes(pr.kind) ? (Math.floor(now / 520 + hash(pr.x, pr.y) % 7) % 2) : 0;"
+ },
+ "lab_water_frame_rule": {
+  "file": "src/lab/engine.ts",
+  "line": 216,
+  "text": "const wf = Math.floor(now / 450) % Math.max(1, S.waterFrames);"
+ },
+ "production_tree_draw_has_time_parameter": false,
+ "animated_functions": {
+  "production": [
+   {
+    "fn": "drawAvatarInner",
+    "file": "src/client/avatar.ts",
+    "firstLine": 309,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "update",
+    "file": "src/client/loop.ts",
+    "firstLine": 691,
+    "cats": [
+     "smoke",
+     "ember_spark"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "handleEvents",
+    "file": "src/client/loop.ts",
+    "firstLine": 997,
+    "cats": [
+     "ember_spark",
+     "particle",
+     "smoke"
+    ],
+    "animatedLines": 18
+   },
+   {
+    "fn": "emitFootsteps",
+    "file": "src/client/loop.ts",
+    "firstLine": 2323,
+    "cats": [
+     "smoke",
+     "smoke_hint"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "drawPuffs",
+    "file": "src/client/loop.ts",
+    "firstLine": 2350,
+    "cats": [
+     "smoke"
+    ],
+    "animatedLines": 3
+   },
+   {
+    "fn": "drawSparks",
+    "file": "src/client/loop.ts",
+    "firstLine": 2476,
+    "cats": [
+     "ember_spark"
+    ],
+    "animatedLines": 3
+   },
+   {
+    "fn": "scatterVegetation",
+    "file": "src/client/render.ts",
+    "firstLine": 343,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 13
+   },
+   {
+    "fn": "paintWaterBatch",
+    "file": "src/client/render.ts",
+    "firstLine": 810,
+    "cats": [
+     "water"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawWorld",
+    "file": "src/client/render.ts",
+    "firstLine": 1568,
+    "cats": [
+     "water",
+     "particle",
+     "smoke_hint"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "drawHomeDressing",
+    "file": "src/client/render.ts",
+    "firstLine": 2310,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawInteriorDressing",
+    "file": "src/client/render.ts",
+    "firstLine": 2359,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawWeather",
+    "file": "src/client/render.ts",
+    "firstLine": 2683,
+    "cats": [
+     "particle",
+     "sway",
+     "smoke_hint"
+    ],
+    "animatedLines": 17
+   },
+   {
+    "fn": "drawAmbientLife",
+    "file": "src/client/render.ts",
+    "firstLine": 2955,
+    "cats": [
+     "fauna"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "drawWaterLife",
+    "file": "src/client/render.ts",
+    "firstLine": 3023,
+    "cats": [
+     "water"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawObject",
+    "file": "src/client/render.ts",
+    "firstLine": 3258,
+    "cats": [
+     "banner_cloth"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawDuelRing",
+    "file": "src/client/render.ts",
+    "firstLine": 3443,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "drawHomeExterior",
+    "file": "src/client/render.ts",
+    "firstLine": 3605,
+    "cats": [
+     "smoke_hint"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawBackyard",
+    "file": "src/client/render.ts",
+    "firstLine": 3727,
+    "cats": [
+     "particle"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawDungeonSconces",
+    "file": "src/client/render.ts",
+    "firstLine": 3799,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "sparkle",
+    "file": "src/client/render.ts",
+    "firstLine": 4212,
+    "cats": [
+     "ember_spark"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawFurniturePiece",
+    "file": "src/client/render.ts",
+    "firstLine": 4300,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "flameFx",
+    "file": "src/client/render.ts",
+    "firstLine": 4606,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawHotspot",
+    "file": "src/client/render.ts",
+    "firstLine": 4626,
+    "cats": [
+     "flicker",
+     "ember_spark"
+    ],
+    "animatedLines": 11
+   },
+   {
+    "fn": "drawBanner",
+    "file": "src/client/render.ts",
+    "firstLine": 4974,
+    "cats": [
+     "banner_cloth",
+     "sway"
+    ],
+    "animatedLines": 5
+   },
+   {
+    "fn": "drawSkillPet",
+    "file": "src/client/render.ts",
+    "firstLine": 5201,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawReeds",
+    "file": "src/client/render.ts",
+    "firstLine": 5760,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "drawFire",
+    "file": "src/client/render.ts",
+    "firstLine": 6359,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "drawFurnace",
+    "file": "src/client/render.ts",
+    "firstLine": 6388,
+    "cats": [
+     "smoke_hint"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawLightBloom",
+    "file": "src/client/render.ts",
+    "firstLine": 6507,
+    "cats": [
+     "flicker"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "drawHunger",
+    "file": "src/client/render.ts",
+    "firstLine": 7320,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "drawBoneman",
+    "file": "src/client/render.ts",
+    "firstLine": 7447,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 10
+   },
+   {
+    "fn": "drawSerpent",
+    "file": "src/client/render.ts",
+    "firstLine": 7574,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 7
+   },
+   {
+    "fn": "drawDelveHorror",
+    "file": "src/client/render.ts",
+    "firstLine": 8144,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 2
+   }
+  ],
+  "lab_r3": [
+   {
+    "fn": "warm",
+    "file": "src/lab/engine.ts",
+    "firstLine": 114,
+    "cats": [
+     "water"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "step",
+    "file": "src/lab/engine.ts",
+    "firstLine": 160,
+    "cats": [
+     "ember_spark"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "draw",
+    "file": "src/lab/engine.ts",
+    "firstLine": 206,
+    "cats": [
+     "water",
+     "smoke_hint",
+     "ember_spark",
+     "particle"
+    ],
+    "animatedLines": 4
+   },
+   {
+    "fn": "motes",
+    "file": "src/lab/engine.ts",
+    "firstLine": 296,
+    "cats": [
+     "particle"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "build",
+    "file": "src/lab/styles/r-char.ts",
+    "firstLine": 23,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "push",
+    "file": "src/lab/styles/r-char.ts",
+    "firstLine": 89,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 6
+   },
+   {
+    "fn": "makeTrees",
+    "file": "src/lab/styles/r-nature-trees.ts",
+    "firstLine": 10,
+    "cats": [
+     "sway"
+    ],
+    "animatedLines": 2
+   },
+   {
+    "fn": "makeNature",
+    "file": "src/lab/styles/r-nature.ts",
+    "firstLine": 17,
+    "cats": [
+     "banner_cloth"
+    ],
+    "animatedLines": 5
+   },
+   {
+    "fn": "makeResources",
+    "file": "src/lab/styles/r-resources.ts",
+    "firstLine": 71,
+    "cats": [
+     "ember_spark"
+    ],
+    "animatedLines": 3
+   },
+   {
+    "fn": "makeTerrain",
+    "file": "src/lab/styles/r-terrain.ts",
+    "firstLine": 79,
+    "cats": [
+     "particle"
+    ],
+    "animatedLines": 1
+   },
+   {
+    "fn": "ICON_IDS",
+    "file": "src/lab/types.ts",
+    "firstLine": 95,
+    "cats": [
+     "water"
+    ],
+    "animatedLines": 1
+   }
+  ]
+ },
+ "sample_rows": {
+  "sway": [
+   "src/client/render.ts:367 scatterVegetation: const sway = Math.sin(now / 900 + x * 0.7 + y * 0.5) * 1.7;",
+   "src/client/render.ts:399 scatterVegetation: g.moveTo(jx, jy + 5); g.lineTo(jx + sway * 0.4, jy - 4);",
+   "src/client/render.ts:400 scatterVegetation: g.moveTo(jx + sway * 0.3, jy); g.lineTo(jx + 4, jy - 5);",
+   "src/client/render.ts:401 scatterVegetation: g.moveTo(jx + sway * 0.3, jy); g.lineTo(jx - 4, jy - 4);",
+   "src/client/render.ts:434 scatterVegetation: g.lineTo(bx + (i % 2 ? 2 : -2) + sway, jy - 7);",
+   "src/client/render.ts:439 scatterVegetation: g.fillRect(jx - 0.5 + sway, jy - 9, 2, 5);",
+   "src/client/render.ts:481 scatterVegetation: g.beginPath(); g.arc(jx + sway, jy - 2, 9, 0, Math.PI * 2); g.fill();",
+   "src/client/render.ts:483 scatterVegetation: g.beginPath(); g.arc(jx - 2 + sway, jy - 4, 6, 0, Math.PI * 2); g.fill();",
+   "src/client/render.ts:489 scatterVegetation: g.beginPath(); g.ellipse(jx - 2 + sway * 0.5, jy - 1.5, 4.5, 3.5, 0, 0, Math.PI * 2); g.fill();",
+   "src/client/render.ts:494 scatterVegetation: g.beginPath(); g.moveTo(jx, jy + 4); g.lineTo(jx + sway * 0.5, jy - 2); g.stroke();",
+   "src/client/render.ts:499 scatterVegetation: g.ellipse(jx + sway * 0.5 + Math.cos(a) * 2.2, jy - 2 + Math.sin(a) * 2.2, 1.5, 1.5, 0, 0, Math.PI * 2);",
+   "src/client/render.ts:503 scatterVegetation: g.beginPath(); g.ellipse(jx + sway * 0.5, jy - 2, 1.4, 1.4, 0, 0, Math.PI * 2); g.fill();",
+   "src/client/render.ts:511 scatterVegetation: g.lineTo(bx + (i % 2 ? 1.5 : -1.5) + sway, jy - 3);",
+   "src/client/render.ts:2752 drawWeather: const sway = Math.sin(now / 700 + i * 2) * 10;"
+  ],
+  "flicker": [
+   "src/client/render.ts:2322 drawHomeDressing: const fl = 0.6 + 0.4 * Math.sin(now / 240);",
+   "src/client/render.ts:2368 drawInteriorDressing: const fl = 0.6 + 0.4 * Math.sin(now / 240);",
+   "src/client/render.ts:3818 drawDungeonSconces: const fl = 0.6 + 0.4 * Math.sin(now / 190 + tx * 1.7 + ty);",
+   "src/client/render.ts:4456 drawFurniturePiece: const fl = 0.5 + 0.5 * Math.sin(now / 110); g.fillStyle = withAlpha(r.glow ?? \"#ff8a3a\", 0.85); g.beginPath();",
+   "src/client/render.ts:4607 flameFx: const fl = 0.6 + 0.4 * Math.sin(now / 90 + x);",
+   "src/client/render.ts:4653 drawHotspot: const fl = 0.5 + 0.5 * Math.sin(now / 110);",
+   "src/client/render.ts:4744 drawHotspot: const fl = 0.55 + 0.45 * Math.sin(now / 130);",
+   "src/client/render.ts:5465 drawSkillPet: const fl = 0.5 + 0.5 * Math.sin(now / 220);",
+   "src/client/render.ts:6369 drawFire: const flick = 0.7 + 0.3 * Math.sin(now / 120);",
+   "src/client/render.ts:6371 drawFire: flame(g, cx, cy + 2, 9 * flick, 16 * flick);",
+   "src/client/render.ts:6373 drawFire: flame(g, cx, cy + 3, 6 * flick, 12 * flick);",
+   "src/client/render.ts:6375 drawFire: flame(g, cx, cy + 4, 3 * flick, 7 * flick);",
+   "src/client/render.ts:6511 drawLightBloom: const fl = 0.7 + 0.3 * Math.sin(now / 180);"
+  ],
+  "smoke": [
+   "src/client/loop.ts:780 update: this.drawPuffs(now);",
+   "src/client/loop.ts:1234 handleEvents: this.puffs.push({ x: dp.x, y: dp.y + 0.2, born: now, kind: \"dust\" });",
+   "src/client/loop.ts:2331 emitFootsteps: if (now - this.lastPuff < 150) return;",
+   "src/client/loop.ts:2332 emitFootsteps: this.lastPuff = now;",
+   "src/client/loop.ts:2346 emitFootsteps: this.puffs.push({ x: rp.x, y: rp.y + 0.32, born: now, kind: wet ? \"splash\" : \"dust\" });",
+   "src/client/loop.ts:2350 drawPuffs: private drawPuffs(now: number): void {",
+   "src/client/loop.ts:2352 drawPuffs: this.puffs = this.puffs.filter((p) => now - p.born < LIFE);",
+   "src/client/loop.ts:2354 drawPuffs: for (const p of this.puffs) {"
+  ],
+  "ember_spark": [
+   "src/client/render.ts:4212 sparkle: function sparkle(g: CanvasRenderingContext2D, x: number, y: number, now: number): void {",
+   "src/client/render.ts:4666 drawHotspot: if (idx >= 2) { g.fillStyle = `rgba(255,90,30,${0.4 + 0.3 * gl})`; g.fillRect(cx - 6, cy + 8, 12, 1.5); sparkl",
+   "src/client/render.ts:4675 drawHotspot: if (idx >= 2) { g.fillStyle = GEM; g.fillRect(cx - 2, cy - 7, 1.6, 2); sparkle(g, cx - 6, cy - 5, now); }",
+   "src/client/render.ts:4685 drawHotspot: if (top) sparkle(g, cx + 6, cy - 6, now);",
+   "src/client/render.ts:4709 drawHotspot: if (idx === 3) { g.fillStyle = GOLD; g.fillRect(cx - 1, cy - 5, 10, 1.4); sparkle(g, cx + 9, cy - 9, now); }",
+   "src/client/render.ts:4719 drawHotspot: if (idx === 3) { g.fillStyle = GOLDLT; g.fillRect(cx - 9, cy - 2.2, 18, 1); g.fillStyle = GEM; g.fillRect(cx -",
+   "src/client/render.ts:4733 drawHotspot: if (idx === 3) { g.fillStyle = GOLDLT; g.fillRect(cx - 7, cy - 8, 14, 1.2); g.fillRect(cx - 8, cy - 2, 2, 1.2)",
+   "src/client/render.ts:4740 drawHotspot: else { g.fillStyle = \"#8b8478\"; g.fillRect(cx - 10, cy - 9, 20, 16); g.strokeStyle = GOLD; g.lineWidth = 2; g.",
+   "src/client/render.ts:4761 drawHotspot: sparkle(g, cx, cy - 10, now);",
+   "src/client/render.ts:4783 drawHotspot: sparkle(g, cx + 6, cy - 8, now);",
+   "src/client/loop.ts:783 update: this.drawSparks(now);",
+   "src/client/loop.ts:1016 handleEvents: if (tp) this.sparks.push({ x: tp.x, y: tp.y, born: now, color: SPARK_COLOR[ev.skill] ?? \"#caa05a\", n: 5 });",
+   "src/client/loop.ts:1050 handleEvents: this.sparks.push({ x: kp.x, y: kp.y, born: now, color: \"#b8453a\", n: 10 });",
+   "src/client/loop.ts:1051 handleEvents: this.sparks.push({ x: kp.x, y: kp.y, born: now + 40, color: \"#5a4038\", n: 7 });"
+  ],
+  "banner_cloth": [
+   "src/client/render.ts:3412 drawObject: drawBanner(g, cx, cy, def.tint ?? \"#8a3b3b\", now, (def.x * 5 + def.y * 11) % 6.28);",
+   "src/client/render.ts:4974 drawBanner: function drawBanner(",
+   "src/lab/styles/r-nature.ts:29 makeNature: const pennant = (b: Buf, x: number, y: number, f: number): void => {",
+   "src/lab/styles/r-nature.ts:186 makeNature: b.rect(8, 11, 5, 2, P.bloomRed[2]!); b.hline(8, 11, 5, P.bloomRed[3]!); b.ao(8, 19, 56, 3, 0.32); pennant(b, 4",
+   "src/lab/styles/r-nature.ts:198 makeNature: pennant(b, 40, 2, f); b.ao(4, gy - 1, 40, 3, 0.35);",
+   "src/lab/styles/r-nature.ts:207 makeNature: pennant(b, 5, 0, f);",
+   "src/lab/styles/r-nature.ts:217 makeNature: mossPatch(b, 1, 24, 46, 20, P.moss, 77, 0.8 - mood.weather * 0.2); pennant(b, 45, 4, f); b.ao(1, gy - 1, 46, 3"
+  ],
+  "fauna": [
+   "src/client/render.ts:2985 drawAmbientLife: if (day > 0.2 && BUTTERFLY_COUNTRY.has(b)) {",
+   "src/client/render.ts:3004 drawAmbientLife: g.fillStyle = BUTTERFLY[Math.floor(seed * 100) % BUTTERFLY.length]!;"
+  ],
+  "water": [
+   "src/client/render.ts:810 paintWaterBatch: function paintWaterBatch(",
+   "src/client/render.ts:1656 drawWorld: paintWaterBatch(g, map, cam, minX, maxX, minY, maxY, now);",
+   "src/client/render.ts:1714 drawWorld: if (!perfMode) drawWaterLife(g, map, cam, minX, maxX, minY, maxY, now, inRegion, outside);",
+   "src/client/render.ts:3023 drawWaterLife: function drawWaterLife(",
+   "src/lab/engine.ts:117 warm: if (s.waterFrames > 1) for (let f = 1; f < s.waterFrames; f++) for (let y = 0; y < H; y++) for (let x = 0; x <",
+   "src/lab/engine.ts:216 draw: const wf = Math.floor(now / 450) % Math.max(1, S.waterFrames);",
+   "src/lab/types.ts:129 ICON_IDS: waterFrames: number;"
+  ],
+  "particle": [
+   "src/client/render.ts:2098 drawWorld: ((pl.bank as Record<string, number>)[iid] ?? 0) > 0 || pl.inventory.some((s) => s?.item === (iid as ItemId));",
+   "src/client/render.ts:2701 drawWeather: if (RAINS_ON.has(b)) {",
+   "src/client/render.ts:2703 drawWeather: const wet = frac(win * 17.31 + RAIN_SEED[b]!);",
+   "src/client/render.ts:2706 drawWeather: const drops = heavy ? 110 : 60;",
+   "src/client/render.ts:2710 drawWeather: for (let i = 0; i < drops; i++) {",
+   "src/client/render.ts:2763 drawWeather: const bank = discSprite(\"mist-bank\", 64, [[0, \"rgba(170,190,180,1)\"], [1, \"rgba(170,190,180,0)\"]]);",
+   "src/client/render.ts:2770 drawWeather: g.drawImage(bank, x - r, y - r, r * 2, r * 2);",
+   "src/client/render.ts:2842 drawWeather: const bank = discSprite(\"mist-bank\", 64, [[0, \"rgba(198,205,196,1)\"], [1, \"rgba(198,205,196,0)\"]]);",
+   "src/client/render.ts:2849 drawWeather: g.drawImage(bank, x - r, y - r, r * 2, r * 2);",
+   "src/client/render.ts:2859 drawWeather: const bank = discSprite(\"wild-haze\", 72, [[0, \"rgba(150,158,170,1)\"], [1, \"rgba(150,158,170,0)\"]]);",
+   "src/client/render.ts:2866 drawWeather: g.drawImage(bank, x - r, y - r, r * 2, r * 2);",
+   "src/client/render.ts:2873 drawWeather: const bank = discSprite(\"salt-haze\", 72, [[0, \"rgba(196,214,220,1)\"], [1, \"rgba(196,214,220,0)\"]]);",
+   "src/client/render.ts:2880 drawWeather: g.drawImage(bank, x - r, y - r, r * 2, r * 2);",
+   "src/client/render.ts:2897 drawWeather: const bank = discSprite(\"moor-bank\", 64, [[0, \"rgba(164,176,164,1)\"], [1, \"rgba(164,176,164,0)\"]]);"
+  ],
+  "smoke_hint": [
+   "src/client/render.ts:2206 drawWorld: // A smithy announces itself: a chimney breathing smoke off the forge roof.",
+   "src/client/render.ts:2925 drawWeather: // Hearth-smoke and street dust hanging in the lanes — the city had no",
+   "src/client/render.ts:3688 drawHomeExterior: // Chimney(s) with drifting smoke — one from Homestead, two at Estate.",
+   "src/client/render.ts:6415 drawFurnace: // chimney smoke: three drifting puffs",
+   "src/client/loop.ts:2349 emitFootsteps: /** Footstep puffs: a dust scuff that rises and fades, or a little splash. */",
+   "src/lab/engine.ts:272 draw: // sparks + chimney smoke / fire embers (tiny squares)"
+  ]
+ }
+}

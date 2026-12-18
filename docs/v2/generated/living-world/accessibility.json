@@ -1,0 +1,113 @@
+{
+ "tags": "verified (source scan)",
+ "reduce_motion_key_line": "src/client/hud.ts:81",
+ "canvas_reads_reduce_motion": {
+  "render_ts": 0,
+  "loop_ts": 0
+ },
+ "shake_sites": [
+  "src/client/loop.ts:1057",
+  "src/client/loop.ts:1076",
+  "src/client/loop.ts:1309"
+ ],
+ "lightning_site": "src/client/render.ts:2727",
+ "pref_keys_present": {
+  "varath-reduce-motion": true,
+  "varath-perf": true,
+  "varath-brightness": true,
+  "varath_ui_scale": true,
+  "varath-audio-vol": true,
+  "varath-audio-mute": true
+ },
+ "perf_mode_gates": [
+  "src/client/render.ts:1684",
+  "src/client/render.ts:1714",
+  "src/client/render.ts:2258",
+  "src/client/render.ts:2262"
+ ],
+ "rows": [
+  {
+   "control": "Reduce motion (master)",
+   "existing": "varath-reduce-motion (hud.ts:81) toggles .reduce-motion on <html>: DOM CSS only",
+   "canvas_effects_covered": false,
+   "proposal": "also read by render/loop: kills weather streaks, flocks, emitters, screen shake, flashes, parallax-like drift; honours prefers-reduced-motion as the initial default"
+  },
+  {
+   "control": "Weather intensity",
+   "existing": "none",
+   "proposal": "Off / Light / Full (default Full); Off keeps the grade at <= 50% alpha and no particles"
+  },
+  {
+   "control": "Environmental effects",
+   "existing": "varath-perf (performance mode) drops weather + ambient life + water life (render.ts:2258-2262)",
+   "proposal": "separate slider from performance mode: Off / Reduced / Full for wind sway, emitters, fauna"
+  },
+  {
+   "control": "Combat effects",
+   "existing": "none (hit splats, boss auras, projectiles always on)",
+   "proposal": "Full / Reduced (no glow, no screen edge flash) / Minimal (text only)"
+  },
+  {
+   "control": "Screen shake",
+   "existing": "none (loop.ts shake: mag up to 9 px)",
+   "proposal": "On / Reduced (50%) / Off; Off when reduce-motion is on"
+  },
+  {
+   "control": "Lightning flashes",
+   "existing": "none (fixed alpha 0.16 wash)",
+   "proposal": "Normal (alpha 0.08, <= 2/s) / Dim (alpha 0.04) / Off (sound only); default Dim when reduce-motion or prefers-reduced-motion"
+  },
+  {
+   "control": "Music volume",
+   "existing": "master only (varath-audio-vol)",
+   "proposal": "independent slider (new key)"
+  },
+  {
+   "control": "Ambient volume",
+   "existing": "master only; ambBus fixed 0.8 / 0.4 indoor",
+   "proposal": "independent slider (new key)"
+  },
+  {
+   "control": "Effects (SFX) volume",
+   "existing": "master only; sfxBus fixed 1.0",
+   "proposal": "independent slider (new key)"
+  },
+  {
+   "control": "Mute all",
+   "existing": "varath-audio-mute",
+   "proposal": "keep; add per-bus mute"
+  },
+  {
+   "control": "Brightness / UI scale / High contrast / Colour-blind",
+   "existing": "varath-brightness, varath_ui_scale, high-contrast, colour-blind toggles (hud.ts)",
+   "proposal": "unchanged; weather grade must respect brightness (dark washes thinned by darkFactor as today)"
+  }
+ ],
+ "standards": [
+  {
+   "id": "WCAG 2.2 SC 2.3.1",
+   "status": "reported, not re-fetched",
+   "use": "no more than 3 flashes in any 1 s unless below thresholds"
+  },
+  {
+   "id": "WCAG 2.2 SC 2.3.3 Animation from Interactions (AAA)",
+   "status": "reported",
+   "use": "motion triggered by interaction can be disabled"
+  },
+  {
+   "id": "WCAG 2.2 SC 2.2.2 Pause, Stop, Hide (A)",
+   "status": "reported",
+   "use": "auto-playing motion > 5 s needs a mechanism to pause/stop/hide: the reduce-motion and effects controls are that mechanism for ambient animation"
+  },
+  {
+   "id": "WCAG 2.2 SC 1.4.1 Use of Color / 1.4.3 Contrast",
+   "status": "reported",
+   "use": "weather never conveys information by colour alone; contrast thresholds for the canvas are the project's visibility audit, not WCAG 1.4.3"
+  },
+  {
+   "id": "prefers-reduced-motion media query",
+   "status": "reported",
+   "use": "default for the reduced tier"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "raw_runs": 48,
+ "tags": "emulation: production drawWeather extracted VERBATIM from src/client/render.ts at the audited commit and run in headless Chromium (software GL) on a shared cloud CPU; CDP CPU throttle; canvas 1170x2532 (390x844 @3); NOT physical-device; getImageData(1,1) after each draw forces raster flush so the 'flush' column includes raster cost",
+ "discSprite_extracted": true,
+ "machine_load_note": "run only when uptime load < 0.5",
+ "rows": [
+  {
+   "throttle_x": 1,
+   "case": "BASELINE (no biome case: clear + 1 px readback only)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0,
+   "flush_mean_ms": 0.58,
+   "net_over_baseline_ms_median": 0,
+   "net_min": 0,
+   "net_max": 0,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "hills fine (22 pollen motes + 4 mist banks; dry window)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.06,
+   "flush_mean_ms": 1.17,
+   "net_over_baseline_ms_median": 0.71,
+   "net_min": 0.49,
+   "net_max": 0.8,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "hills heavy rain (110 drops + 26 splashes + 22 motes + 4 banks)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.11,
+   "flush_mean_ms": 1.41,
+   "net_over_baseline_ms_median": 0.93,
+   "net_min": 0.82,
+   "net_max": 0.94,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "spine snow (80 flakes)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.04,
+   "flush_mean_ms": 0.68,
+   "net_over_baseline_ms_median": 0.13,
+   "net_min": 0.09,
+   "net_max": 0.16,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "ashfen embers (46)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.07,
+   "flush_mean_ms": 0.64,
+   "net_over_baseline_ms_median": 0.11,
+   "net_min": 0.09,
+   "net_max": 0.12,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "heartmoor mist (9 banks)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.02,
+   "flush_mean_ms": 1.2,
+   "net_over_baseline_ms_median": 0.79,
+   "net_min": 0.62,
+   "net_max": 0.9,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "highland grit (44)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.02,
+   "flush_mean_ms": 0.44,
+   "net_over_baseline_ms_median": 0.02,
+   "net_min": -0.12,
+   "net_max": 0.03,
+   "reps": 3
+  },
+  {
+   "throttle_x": 1,
+   "case": "city dust (16)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.04,
+   "flush_mean_ms": 0.59,
+   "net_over_baseline_ms_median": 0.05,
+   "net_min": -0.1,
+   "net_max": 0.19,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "BASELINE (no biome case: clear + 1 px readback only)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.01,
+   "flush_mean_ms": 2.89,
+   "net_over_baseline_ms_median": 0,
+   "net_min": 0,
+   "net_max": 0,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "hills fine (22 pollen motes + 4 mist banks; dry window)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.31,
+   "flush_mean_ms": 5.57,
+   "net_over_baseline_ms_median": 2.99,
+   "net_min": 2.13,
+   "net_max": 3.18,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "hills heavy rain (110 drops + 26 splashes + 22 motes + 4 banks)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.47,
+   "flush_mean_ms": 6.56,
+   "net_over_baseline_ms_median": 4.11,
+   "net_min": 3.83,
+   "net_max": 4.34,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "spine snow (80 flakes)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.17,
+   "flush_mean_ms": 3.23,
+   "net_over_baseline_ms_median": 0.51,
+   "net_min": -0.37,
+   "net_max": 0.55,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "ashfen embers (46)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.28,
+   "flush_mean_ms": 3.04,
+   "net_over_baseline_ms_median": 0.47,
+   "net_min": -0.34,
+   "net_max": 0.48,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "heartmoor mist (9 banks)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.11,
+   "flush_mean_ms": 6.85,
+   "net_over_baseline_ms_median": 4.09,
+   "net_min": 3.02,
+   "net_max": 4.4,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "highland grit (44)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.1,
+   "flush_mean_ms": 2.97,
+   "net_over_baseline_ms_median": 0.19,
+   "net_min": -0.4,
+   "net_max": 0.2,
+   "reps": 3
+  },
+  {
+   "throttle_x": 4,
+   "case": "city dust (16)",
+   "canvas_px": "1170x2532",
+   "js_mean_ms": 0.2,
+   "flush_mean_ms": 3.16,
+   "net_over_baseline_ms_median": 0.44,
+   "net_min": 0.39,
+   "net_max": 0.48,
+   "reps": 3
+  }
+ ]
+}

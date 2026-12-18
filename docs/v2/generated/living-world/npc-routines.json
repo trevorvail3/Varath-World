@@ -1,0 +1,1312 @@
+{
+ "tags": "verified (registry) + inferred (occupation regex) + proposal (anchor classes, templates)",
+ "npc_objects": 72,
+ "with_existing_routine": 12,
+ "core_wander_radius_tiles": 2,
+ "existing_routine_source": "src/content/towns.ts dayFor (5 posts: 0.00, 0.25, 0.42, 0.72, 0.88); engine src/core/worldCore.ts postOf/dayPhase; checks in sims/routines.ts",
+ "anchor_class_counts": {
+  "A0_service": 43,
+  "A1_named": 17,
+  "A2_folk": 12
+ },
+ "by_settlement": {
+  "Ironvale": 21,
+  "open country": 20,
+  "Lodgehold": 6,
+  "Frostgate": 5,
+  "Mirehold": 5,
+  "Emberhearth": 5,
+  "Deeplight": 5,
+  "Saltreach": 4,
+  "camp:camp_crossroads": 1
+ },
+ "by_biome": {
+  "city": 21,
+  "wild": 10,
+  "farmland": 7,
+  "greyoak": 6,
+  "spine": 5,
+  "heartmoor": 5,
+  "ashfen": 5,
+  "marrow": 4,
+  "redrun": 4,
+  "hills": 3,
+  "coast": 2
+ },
+ "by_occupation_inferred": {
+  "other_villager": 17,
+  "guard": 11,
+  "forester_timber": 8,
+  "fisher_boatman": 7,
+  "child_elder_crier": 6,
+  "farmer_herder": 5,
+  "miner_delver": 5,
+  "trader_clerk": 4,
+  "smith": 3,
+  "scholar_priest": 3,
+  "herbalist_healer": 2,
+  "innkeeper_cook": 1
+ },
+ "by_reason": {
+  "quest": 29,
+  "shop": 17,
+  "bounty_guide": 4,
+  "story_gated": 2
+ },
+ "routine_npcs_that_are_also_service": [],
+ "routine_stats": [
+  {
+   "id": "seat_frostgate_folk0",
+   "settlement": "Frostgate",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_frostgate_folk1",
+   "settlement": "Frostgate",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_deeplight_folk0",
+   "settlement": "Deeplight",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_deeplight_folk1",
+   "settlement": "Deeplight",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_saltreach_folk0",
+   "settlement": "Saltreach",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_saltreach_folk1",
+   "settlement": "Saltreach",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_emberhearth_folk0",
+   "settlement": "Emberhearth",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_emberhearth_folk1",
+   "settlement": "Emberhearth",
+   "posts": 5,
+   "max_post_distance_from_spawn": 8,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_mirehold_folk0",
+   "settlement": "Mirehold",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_mirehold_folk1",
+   "settlement": "Mirehold",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_lodgehold_folk0",
+   "settlement": "Lodgehold",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  },
+  {
+   "id": "seat_lodgehold_folk1",
+   "settlement": "Lodgehold",
+   "posts": 5,
+   "max_post_distance_from_spawn": 9,
+   "share_of_cycle_beyond_wander_radius": 0.83
+  }
+ ],
+ "quest_reference_ids_without_npc_object": [],
+ "shop_npcs": 17,
+ "quest_referenced_npcs": 29,
+ "a1_radius": 3,
+ "role_templates": {
+  "smith": {
+   "dawn": "stoke_forge",
+   "day": "hammer_at_anvil",
+   "dusk": "quench_and_wipe",
+   "night": "rest_seated",
+   "movement": "none (stays at station)",
+   "props": [
+    "anvil",
+    "furnace"
+   ]
+  },
+  "guard": {
+   "dawn": "stand_post",
+   "day": "patrol_loop_6_tiles",
+   "dusk": "stand_post",
+   "night": "stand_post_lantern",
+   "movement": "loop within 6 tiles of post; A1 only if not a quest/shop NPC",
+   "props": [
+    "lamppost"
+   ]
+  },
+  "innkeeper_cook": {
+   "dawn": "light_hearth",
+   "day": "wipe_counter_stir_pot",
+   "dusk": "serve_patrons",
+   "night": "bank_fire_sit",
+   "movement": "none",
+   "props": [
+    "fire",
+    "cauldron"
+   ]
+  },
+  "fisher_boatman": {
+   "dawn": "mend_net",
+   "day": "cast_line_at_pier",
+   "dusk": "haul_boat",
+   "night": "rest_seated",
+   "movement": "within 3 tiles of pier or beach",
+   "props": [
+    "fishing_spot",
+    "boat"
+   ]
+  },
+  "farmer_herder": {
+   "dawn": "feed_animals",
+   "day": "tend_patch_or_lean_on_fence",
+   "dusk": "drive_stock_in",
+   "night": "rest_seated",
+   "movement": "within 3 tiles of patch/fold",
+   "props": [
+    "plant_patch",
+    "fence"
+   ]
+  },
+  "forester_timber": {
+   "dawn": "sharpen_axe",
+   "day": "stack_timber_or_saw",
+   "dusk": "tally_ledger",
+   "night": "rest_seated",
+   "movement": "within 3 tiles of yard",
+   "props": [
+    "sawmill",
+    "tree"
+   ]
+  },
+  "miner_delver": {
+   "dawn": "check_lamp",
+   "day": "chip_ore",
+   "dusk": "stack_crates",
+   "night": "rest_seated",
+   "movement": "none",
+   "props": [
+    "rock",
+    "lamppost"
+   ]
+  },
+  "scholar_priest": {
+   "dawn": "open_shutters",
+   "day": "read_or_write",
+   "dusk": "light_candle",
+   "night": "rest_seated",
+   "movement": "none",
+   "props": [
+    "shrine",
+    "bank"
+   ]
+  },
+  "herbalist_healer": {
+   "dawn": "gather_herbs",
+   "day": "grind_or_sort",
+   "dusk": "tend_brazier",
+   "night": "rest_seated",
+   "movement": "within 3 tiles of cauldron",
+   "props": [
+    "cauldron"
+   ]
+  },
+  "trader_clerk": {
+   "dawn": "open_stall_arrange_wares",
+   "day": "idle_beckon_arrange",
+   "dusk": "count_coin",
+   "night": "lock_up_pose (still interactable)",
+   "movement": "none",
+   "props": [
+    "stall",
+    "bank"
+   ]
+  },
+  "child_elder_crier": {
+   "dawn": "wander_short",
+   "day": "walk_between_posts",
+   "dusk": "gather_at_fire",
+   "night": "indoors_north_side (existing dayFor)",
+   "movement": "existing 5-post dayFor routine",
+   "props": [
+    "fire",
+    "fountain"
+   ]
+  },
+  "other_villager": {
+   "dawn": "walk_to_post",
+   "day": "work_or_chat_at_lane",
+   "dusk": "gather_at_fire",
+   "night": "indoors_north_side (existing dayFor)",
+   "movement": "existing 5-post dayFor routine",
+   "props": [
+    "fire"
+   ]
+  }
+ },
+ "roster": [
+  {
+   "id": "vorn",
+   "name": "Vorn",
+   "x": 189,
+   "y": 192,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "smith",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "sera",
+   "name": "Sera",
+   "x": 186,
+   "y": 192,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "scholar_priest",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "maerwen",
+   "name": "Maerwen the Antiquarian",
+   "x": 189,
+   "y": 195,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "scholar_priest",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "berric",
+   "name": "Berric",
+   "x": 186,
+   "y": 194,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "smith",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "aldric",
+   "name": "Aldric",
+   "x": 161,
+   "y": 163,
+   "biome": "hills",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "shop_quartermaster",
+   "name": "Hespa, Quartermaster",
+   "x": 202,
+   "y": 190,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "trader_clerk",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "food_vendor",
+   "name": "Brenna, Cook",
+   "x": 201,
+   "y": 195,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "innkeeper_cook",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "shop_armourer",
+   "name": "Doran, Armourer",
+   "x": 208,
+   "y": 190,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "trader_clerk",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "cape_master",
+   "name": "Master of Capes",
+   "x": 212,
+   "y": 190,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "builder_merchant",
+   "name": "Marrick, Builders' Merchant",
+   "x": 184,
+   "y": 208,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "trader_clerk",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "apothecary",
+   "name": "Wenna, Apothecary",
+   "x": 207,
+   "y": 195,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "herbalist_healer",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "shop_trader",
+   "name": "Skritt",
+   "x": 202,
+   "y": 210,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop",
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "mirren",
+   "name": "Mirren the Barber",
+   "x": 198,
+   "y": 190,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_crier",
+   "name": "The Town Crier",
+   "x": 196,
+   "y": 199,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_fishwife",
+   "name": "A Fishwife",
+   "x": 207,
+   "y": 204,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "fisher_boatman",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_guard",
+   "name": "An Off-Duty Guard",
+   "x": 200,
+   "y": 194,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_child",
+   "name": "A Child",
+   "x": 196,
+   "y": 200,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_pilgrim",
+   "name": "A Pilgrim",
+   "x": 193,
+   "y": 210,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_drunk",
+   "name": "A Cheerful Drunk",
+   "x": 209,
+   "y": 201,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "town_courier",
+   "name": "An Ironvale Courier",
+   "x": 203,
+   "y": 192,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "devotion_keeper",
+   "name": "Yorwin, the Shrinekeeper",
+   "x": 195,
+   "y": 188,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "scholar_priest",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "stablemaster",
+   "name": "Berta, the Stablemaster",
+   "x": 190,
+   "y": 201,
+   "biome": "city",
+   "settlement": "Ironvale",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "farmer_herder",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "maret",
+   "name": "Maret",
+   "x": 39,
+   "y": 195,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "lenne",
+   "name": "Lenne",
+   "x": 37,
+   "y": 194,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "serath",
+   "name": "Serath, the Spine Warden",
+   "x": 128,
+   "y": 44,
+   "biome": "spine",
+   "settlement": "Frostgate",
+   "anchor": "A0_service",
+   "reasons": [
+    "bounty_guide",
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "calder",
+   "name": "Calder",
+   "x": 32,
+   "y": 322,
+   "biome": "heartmoor",
+   "settlement": "Mirehold",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "ashfen_tender",
+   "name": "Cult Tender",
+   "x": 179,
+   "y": 332,
+   "biome": "ashfen",
+   "settlement": "Emberhearth",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "miner_delver",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "marrow_keeper",
+   "name": "The Marrow Keeper",
+   "x": 299,
+   "y": 58,
+   "biome": "marrow",
+   "settlement": "Deeplight",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "rook",
+   "name": "Rook, the Fieldwarden",
+   "x": 149,
+   "y": 156,
+   "biome": "hills",
+   "settlement": "camp:camp_crossroads",
+   "anchor": "A0_service",
+   "reasons": [
+    "bounty_guide",
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "charburner",
+   "name": "The Charburner",
+   "x": 143,
+   "y": 214,
+   "biome": "hills",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "delve_warden",
+   "name": "The Delve Warden",
+   "x": 55,
+   "y": 410,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "trail_keeper",
+   "name": "Cael the Trailkeeper",
+   "x": 142,
+   "y": 52,
+   "biome": "spine",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "mourne",
+   "name": "Mourne, the Deep Watcher",
+   "x": 267,
+   "y": 221,
+   "biome": "coast",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "bounty_guide"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "kaeda",
+   "name": "Kaeda, the Reckoner",
+   "x": 236,
+   "y": 176,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "bounty_guide"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "redmouth_warin",
+   "name": "Warin, an Old Fisher",
+   "x": 228,
+   "y": 208,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "fisher_boatman",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "redmouth_neila",
+   "name": "Neila, a Net-Mender",
+   "x": 224,
+   "y": 209,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "fisher_boatman",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "drover_tamsin",
+   "name": "Tamsin, the Reeve",
+   "x": 207,
+   "y": 222,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "miner_delver",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "drover_hodd",
+   "name": "Hodd, a Drover",
+   "x": 208,
+   "y": 222,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "farmer_herder",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "fold_brannog",
+   "name": "Brannog, the Shepherd",
+   "x": 199,
+   "y": 163,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "farmer_herder",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "fold_wyn",
+   "name": "Wyn, a Shepherd's Daughter",
+   "x": 202,
+   "y": 164,
+   "biome": "farmland",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "farmer_herder",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_frostgate_trader",
+   "name": "Hesk, a Pass-Warden",
+   "x": 127,
+   "y": 52,
+   "biome": "spine",
+   "settlement": "Frostgate",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop",
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_frostgate_folk",
+   "name": "A Shivering Porter",
+   "x": 125,
+   "y": 53,
+   "biome": "spine",
+   "settlement": "Frostgate",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_deeplight_trader",
+   "name": "Mott, a Deep-Delver",
+   "x": 291,
+   "y": 65,
+   "biome": "marrow",
+   "settlement": "Deeplight",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop",
+    "quest"
+   ],
+   "occupation": "miner_delver",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_deeplight_folk",
+   "name": "A Wary Lampwright",
+   "x": 293,
+   "y": 66,
+   "biome": "marrow",
+   "settlement": "Deeplight",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_saltreach_trader",
+   "name": "Brine, a Fishwife",
+   "x": 327,
+   "y": 255,
+   "biome": "redrun",
+   "settlement": "Saltreach",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "fisher_boatman",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_saltreach_folk",
+   "name": "A Net-Mender",
+   "x": 326,
+   "y": 256,
+   "biome": "redrun",
+   "settlement": "Saltreach",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "fisher_boatman",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_emberhearth_trader",
+   "name": "Sefa, a Flux-Trader",
+   "x": 179,
+   "y": 334,
+   "biome": "ashfen",
+   "settlement": "Emberhearth",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "trader_clerk",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_emberhearth_folk",
+   "name": "A Sweating Digger",
+   "x": 181,
+   "y": 335,
+   "biome": "ashfen",
+   "settlement": "Emberhearth",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_mirehold_trader",
+   "name": "Tam, a Peat-Cutter",
+   "x": 37,
+   "y": 327,
+   "biome": "heartmoor",
+   "settlement": "Mirehold",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop",
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_mirehold_folk",
+   "name": "A Moor-Wife",
+   "x": 35,
+   "y": 328,
+   "biome": "heartmoor",
+   "settlement": "Mirehold",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_lodgehold_trader",
+   "name": "Bryn, a Bowyer",
+   "x": 35,
+   "y": 197,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "npc_lodgehold_folk",
+   "name": "A Lodge Fletcher",
+   "x": 37,
+   "y": 198,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A1_named",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "wren_drover",
+   "name": "Wren",
+   "x": 66,
+   "y": 77,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "ada_freed",
+   "name": "Ada",
+   "x": 72,
+   "y": 77,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A1_named",
+   "reasons": [
+    "story_gated"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "calla_hedge",
+   "name": "Calla",
+   "x": 46,
+   "y": 96,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "child_elder_crier",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "ashen_widow_npc",
+   "name": "The Ashen Widow",
+   "x": 24,
+   "y": 174,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest",
+    "story_gated"
+   ],
+   "occupation": "farmer_herder",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "pier_warden",
+   "name": "Jacob, the Pier-Warden",
+   "x": 344,
+   "y": 289,
+   "biome": "coast",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "shop",
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "captain_morn",
+   "name": "Captain Hesta Morn",
+   "x": 60,
+   "y": 36,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "guard",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "wick_burner",
+   "name": "Wick, a Charcoal-Burner",
+   "x": 29,
+   "y": 37,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "forester_timber",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "serjeant_vane",
+   "name": "Serjeant Garrick Vane",
+   "x": 8,
+   "y": 9,
+   "biome": "wild",
+   "settlement": "open country",
+   "anchor": "A0_service",
+   "reasons": [
+    "quest"
+   ],
+   "occupation": "other_villager",
+   "has_routine": false,
+   "routine_posts": 0
+  },
+  {
+   "id": "seat_frostgate_folk0",
+   "name": "Ganna, a Pass-Wife",
+   "x": 121,
+   "y": 56,
+   "biome": "wild",
+   "settlement": "Frostgate",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "smith",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_frostgate_folk1",
+   "name": "Odd, a Gate-Watch",
+   "x": 126,
+   "y": 56,
+   "biome": "spine",
+   "settlement": "Frostgate",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "guard",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_deeplight_folk0",
+   "name": "Brill, a Shift-Captain",
+   "x": 285,
+   "y": 69,
+   "biome": "wild",
+   "settlement": "Deeplight",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "guard",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_deeplight_folk1",
+   "name": "Tace, a Lamp-Keeper",
+   "x": 290,
+   "y": 69,
+   "biome": "marrow",
+   "settlement": "Deeplight",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "miner_delver",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_saltreach_folk0",
+   "name": "Wenna, a Net-Mender",
+   "x": 322,
+   "y": 259,
+   "biome": "redrun",
+   "settlement": "Saltreach",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "fisher_boatman",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_saltreach_folk1",
+   "name": "Orrick, a Boat-Hand",
+   "x": 327,
+   "y": 259,
+   "biome": "redrun",
+   "settlement": "Saltreach",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "fisher_boatman",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_emberhearth_folk0",
+   "name": "Sela, an Ash-Warden",
+   "x": 173,
+   "y": 338,
+   "biome": "ashfen",
+   "settlement": "Emberhearth",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "guard",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_emberhearth_folk1",
+   "name": "Haldric, a Flats-Runner",
+   "x": 177,
+   "y": 337,
+   "biome": "ashfen",
+   "settlement": "Emberhearth",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "other_villager",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_mirehold_folk0",
+   "name": "Bryn, a Boardwalk-Keeper",
+   "x": 31,
+   "y": 331,
+   "biome": "heartmoor",
+   "settlement": "Mirehold",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "miner_delver",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_mirehold_folk1",
+   "name": "Nessa, a Herb-Wife",
+   "x": 36,
+   "y": 331,
+   "biome": "heartmoor",
+   "settlement": "Mirehold",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "herbalist_healer",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_lodgehold_folk0",
+   "name": "Corvin, a Yard-Master",
+   "x": 29,
+   "y": 201,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "forester_timber",
+   "has_routine": true,
+   "routine_posts": 5
+  },
+  {
+   "id": "seat_lodgehold_folk1",
+   "name": "Ilsa, a Tally-Clerk",
+   "x": 34,
+   "y": 201,
+   "biome": "greyoak",
+   "settlement": "Lodgehold",
+   "anchor": "A2_folk",
+   "reasons": [],
+   "occupation": "forester_timber",
+   "has_routine": true,
+   "routine_posts": 5
+  }
+ ]
+}

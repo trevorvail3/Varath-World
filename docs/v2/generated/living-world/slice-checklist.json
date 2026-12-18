@@ -1,0 +1,221 @@
+{
+ "tags": "proposal (mapping) + verified (phase list parsed from CONVERSION_PLAN section 4)",
+ "conversion_phases": [
+  {
+   "cp": 0,
+   "work": "Approval gate; decide zoom/TILE strategy (3.1); remove lab/prod coupling risks"
+  },
+  {
+   "cp": 1,
+   "work": "`ArtProvider` seam, integer-scale blit, flag, no visual change"
+  },
+  {
+   "cp": 2,
+   "work": "Vertical slice (spec: `VERTICAL_SLICE_VISUAL_SPEC.md`): Knuckle Hills + Ironvale"
+  },
+  {
+   "cp": 3,
+   "work": "Terrain complete (16 kinds), water, chunk cache, minimap re-tint"
+  },
+  {
+   "cp": 4,
+   "work": "Resources: 14 ores, 11 species, fishing, depleted states"
+  },
+  {
+   "cp": 5,
+   "work": "Characters: Appearance adapter, equipment tiers, 72 NPCs"
+  },
+  {
+   "cp": 6,
+   "work": "Creatures and bosses (about 17 painters + 16 bosses)"
+  },
+  {
+   "cp": 7,
+   "work": "Settlements and buildings: 9 palettes, 39 footprints, interiors"
+  },
+  {
+   "cp": 8,
+   "work": "Remaining regions and dungeons (5 regions, 8 dungeons)"
+  },
+  {
+   "cp": 9,
+   "work": "Interfaces and icons: remaining panels, 710-item icon map, fonts"
+  },
+  {
+   "cp": 10,
+   "work": "Effects, weather, furniture, mounts, cleanup; retire dead legacy code"
+  }
+ ],
+ "items": [
+  {
+   "n": 1,
+   "item": "idle and movement animations",
+   "cp": 5,
+   "phase_note": "CP-5 characters; base appearance not blocked by G-EQ",
+   "metric": "4 facings x idle 4f/walk 6f at the R3 frame timings (420/72 ms); pixel-diff determinism 0",
+   "dep": "none for base; G-EQ for worn gear"
+  },
+  {
+   "n": 2,
+   "item": "distinct mining animation",
+   "cp": 4,
+   "phase_note": "CP-4 resources + life-skill spec (ch.31)",
+   "metric": "6-beat sequence recognisable in a blind frame-strip test (3 of 3 reviewers) and distinct from forestry by silhouette",
+   "dep": "none"
+  },
+  {
+   "n": 3,
+   "item": "distinct fishing animation",
+   "cp": 4,
+   "phase_note": "CP-4",
+   "metric": "cast/wait/bite/reel/catch beats map 1:1 to existing core events; no timing change",
+   "dep": "none"
+  },
+  {
+   "n": 4,
+   "item": "distinct forestry animation",
+   "cp": 4,
+   "phase_note": "CP-4",
+   "metric": "as mining; falling leaves bounded by emitter caps",
+   "dep": "none"
+  },
+  {
+   "n": 5,
+   "item": "representative crafting and smithing",
+   "cp": 4,
+   "phase_note": "CP-4/CP-7 (workstations)",
+   "metric": "forge + anvil + one crafting bench animate with sparks within caps; light active only while working",
+   "dep": "none"
+  },
+  {
+   "n": 6,
+   "item": "sword combat",
+   "cp": 5,
+   "phase_note": "CP-5 with weapon-family spec (ch.30/32)",
+   "metric": "attack frame count 4 x 115 ms; hit frame aligned within 1 frame to the core hit event; zero change to combat maths",
+   "dep": "G-EQ for named weapons"
+  },
+  {
+   "n": 7,
+   "item": "spear combat",
+   "cp": 5,
+   "phase_note": "as sword",
+   "metric": "reach read: tip extends >= 1 tile in facing; same sync metric",
+   "dep": "G-EQ"
+  },
+  {
+   "n": 8,
+   "item": "ranged combat",
+   "cp": 5,
+   "phase_note": "CP-5; projectile art CP-10",
+   "metric": "draw/aim/release/recovery beats; projectile spawn within 1 frame of release; ammo inert defect DEF-19 fixed first or documented",
+   "dep": "DEF-19"
+  },
+  {
+   "n": 9,
+   "item": "representative magic",
+   "cp": 5,
+   "phase_note": "CP-5; effects CP-10",
+   "metric": "one cast gesture + one bolt + one impact; flash alpha within the lightning/flash cap",
+   "dep": "none"
+  },
+  {
+   "n": 10,
+   "item": "damage and defeat feedback",
+   "cp": 10,
+   "phase_note": "CP-10 effects; hurt/death frames CP-5",
+   "metric": "hurt 2f/death 5f present; screen shake and flash obey the combat-effects and shake settings",
+   "dep": "none"
+  },
+  {
+   "n": 11,
+   "item": "animated water",
+   "cp": 3,
+   "phase_note": "CP-3 terrain/water (lab loop exists)",
+   "metric": "4-frame loop, global phase, 0 new per-frame allocations; visible at 1x without a 24 px lattice",
+   "dep": "none"
+  },
+  {
+   "n": 12,
+   "item": "moving foliage",
+   "cp": 2,
+   "phase_note": "CP-2 slice (lab 2-frame props exist)",
+   "metric": "tree/grass frame cadence follows wind intensity; amplitude <= 1 native px; paused at reduce-motion",
+   "dep": "wind state (LW-1)"
+  },
+  {
+   "n": 13,
+   "item": "wind",
+   "cp": 2,
+   "phase_note": "CP-2 slice (state) -> CP-10 (all consumers)",
+   "metric": "one shared WindState; 0 consumers hold private wind variables (scan); O(1)/frame",
+   "dep": "none"
+  },
+  {
+   "n": 14,
+   "item": "rain",
+   "cp": 2,
+   "phase_note": "slice demonstrates rain+clear+cloudy+mist; full set CP-10",
+   "metric": "rain slant follows wind; world-anchored splashes on ground/water; visibility audit under rain passes",
+   "dep": "weather clock (LW-3)"
+  },
+  {
+   "n": 15,
+   "item": "day and night transitions",
+   "cp": 2,
+   "phase_note": "CP-2 lighting adapt (conversion row 23)",
+   "metric": "continuous cycle drives the 3-state lab grade with continuity <= 0.1 per second; windows/campfires follow litWindows()",
+   "dep": "none"
+  },
+  {
+   "n": 16,
+   "item": "lit windows and campfires",
+   "cp": 2,
+   "phase_note": "CP-2/CP-7",
+   "metric": "windows lit per mapping; lights <= 24 visible; no light on depleted/inactive things",
+   "dep": "none"
+  },
+  {
+   "n": 17,
+   "item": "ambient NPC behaviour",
+   "cp": 5,
+   "phase_note": "CP-5 NPCs + routine tests",
+   "metric": "anchor-window tests pass for all NPCs; every A0 NPC reachable at all 2400 sampled phases",
+   "dep": "quest set (anchor classes derive from it)"
+  },
+  {
+   "n": 18,
+   "item": "appropriate wildlife",
+   "cp": 2,
+   "phase_note": "CP-2 slice region; species art CP-6",
+   "metric": "caps respected; no decorative fauna clickable; critters distinct from huntable animals",
+   "dep": "none"
+  },
+  {
+   "n": 19,
+   "item": "representative environmental audio",
+   "cp": 10,
+   "phase_note": "mixer + 4 weather beds in slice; rest CP-10",
+   "metric": "independent music/ambient/SFX sliders; unlock on first gesture; 0 external files",
+   "dep": "provenance register"
+  },
+  {
+   "n": 20,
+   "item": "mobile performance",
+   "cp": 2,
+   "phase_note": "CP-2 acceptance; physical phone = G8 owner step",
+   "metric": "increment <= 1.0 ms at 4x emulation, >= 50 fps sustained 60 s; physical-device acceptance outstanding",
+   "dep": "owner phone"
+  },
+  {
+   "n": 21,
+   "item": "accessibility controls",
+   "cp": 9,
+   "phase_note": "settings UI CP-9; wiring starts CP-2",
+   "metric": "all 10 controls present, persisted, honoured by canvas; flash <= 3/s verified by schedule sim",
+   "dep": "none"
+  }
+ ],
+ "items_unmapped_to_a_cp_phase": [],
+ "directive_section19_item_count": 21
+}

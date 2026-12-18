@@ -1,0 +1,329 @@
+{
+ "tags": "verified (production formulas read from render.ts) + proposal (mapping)",
+ "day_cycle_ms": 420000,
+ "production_phase_lines": [
+  "src/client/render.ts:2491",
+  "src/client/render.ts:6441"
+ ],
+ "audio_duplicate_constant": "src/client/audio.ts:41",
+ "share_of_cycle": {
+  "day_sun_gt_1_3": 0.392,
+  "dusk_or_dawn_abs_sun_le_1_3": 0.216,
+  "night_sun_lt_minus_1_3": 0.392
+ },
+ "seconds_of_cycle": {
+  "day": 164.6,
+  "twilight_total": 90.9,
+  "night": 164.6
+ },
+ "clock_events_s": {
+  "midnight": 0,
+  "dawn_mid": 105,
+  "noon": 210,
+  "dusk_mid": 315
+ },
+ "mapping_check": {
+  "ok": true,
+  "maxJumpPerSecond": 0.0314,
+  "errors": []
+ },
+ "rows": [
+  {
+   "phase": 0,
+   "t_s": 0,
+   "sun": -1,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.46,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.042,
+   "t_s": 17.5,
+   "sun": -0.966,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.444,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.083,
+   "t_s": 35,
+   "sun": -0.866,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.398,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.125,
+   "t_s": 52.5,
+   "sun": -0.707,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.325,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.167,
+   "t_s": 70,
+   "sun": -0.5,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.23,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.208,
+   "t_s": 87.5,
+   "sun": -0.259,
+   "day": 0,
+   "dusk": 0.224,
+   "night": 0.776,
+   "ambient_alpha": 0.637,
+   "lit_windows": 0.933,
+   "prod_night_veil_alpha": 0.119,
+   "prod_twilight_alpha": 0.038
+  },
+  {
+   "phase": 0.25,
+   "t_s": 105,
+   "sun": 0,
+   "day": 0,
+   "dusk": 1,
+   "night": 0,
+   "ambient_alpha": 0.42,
+   "lit_windows": 0.7,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0.17
+  },
+  {
+   "phase": 0.292,
+   "t_s": 122.5,
+   "sun": 0.259,
+   "day": 0.776,
+   "dusk": 0.224,
+   "night": 0,
+   "ambient_alpha": 0.156,
+   "lit_windows": 0.156,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0.038
+  },
+  {
+   "phase": 0.333,
+   "t_s": 140,
+   "sun": 0.5,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.375,
+   "t_s": 157.5,
+   "sun": 0.707,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.417,
+   "t_s": 175,
+   "sun": 0.866,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.458,
+   "t_s": 192.5,
+   "sun": 0.966,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.5,
+   "t_s": 210,
+   "sun": 1,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.542,
+   "t_s": 227.5,
+   "sun": 0.966,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.583,
+   "t_s": 245,
+   "sun": 0.866,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.625,
+   "t_s": 262.5,
+   "sun": 0.707,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.667,
+   "t_s": 280,
+   "sun": 0.5,
+   "day": 1,
+   "dusk": 0,
+   "night": 0,
+   "ambient_alpha": 0.08,
+   "lit_windows": 0,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.708,
+   "t_s": 297.5,
+   "sun": 0.259,
+   "day": 0.776,
+   "dusk": 0.224,
+   "night": 0,
+   "ambient_alpha": 0.156,
+   "lit_windows": 0.156,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0.038
+  },
+  {
+   "phase": 0.75,
+   "t_s": 315,
+   "sun": 0,
+   "day": 0,
+   "dusk": 1,
+   "night": 0,
+   "ambient_alpha": 0.42,
+   "lit_windows": 0.7,
+   "prod_night_veil_alpha": 0,
+   "prod_twilight_alpha": 0.17
+  },
+  {
+   "phase": 0.792,
+   "t_s": 332.5,
+   "sun": -0.259,
+   "day": 0,
+   "dusk": 0.224,
+   "night": 0.776,
+   "ambient_alpha": 0.637,
+   "lit_windows": 0.933,
+   "prod_night_veil_alpha": 0.119,
+   "prod_twilight_alpha": 0.038
+  },
+  {
+   "phase": 0.833,
+   "t_s": 350,
+   "sun": -0.5,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.23,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.875,
+   "t_s": 367.5,
+   "sun": -0.707,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.325,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.917,
+   "t_s": 385,
+   "sun": -0.866,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.398,
+   "prod_twilight_alpha": 0
+  },
+  {
+   "phase": 0.958,
+   "t_s": 402.5,
+   "sun": -0.966,
+   "day": 0,
+   "dusk": 0,
+   "night": 1,
+   "ambient_alpha": 0.7,
+   "lit_windows": 1,
+   "prod_night_veil_alpha": 0.444,
+   "prod_twilight_alpha": 0
+  }
+ ],
+ "notes": {
+  "windows_dusk_threshold_prod": "drawHomeExterior lit = night > 0.28 (render.ts)",
+  "lab": "dusk 70 percent, night 100 percent"
+ },
+ "calibration_gap": {
+  "prod_max_night_veil_alpha": 0.46,
+  "lab_night_ambient_alpha": 0.7,
+  "note": "Production's night veil is a lighter wash than R3's night grade; the converted game must choose one calibration (decision for the owner at CP-2)."
+ }
+}

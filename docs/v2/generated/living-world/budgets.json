@@ -1,0 +1,247 @@
+{
+ "tags": "verified (lab measurements, headless Chromium, emulation) + proposal (budgets)",
+ "source": "docs/v2/generated/lab-perf-0_5c-after.json (R3 only)",
+ "lab_rows": [
+  {
+   "name": "desktop-day",
+   "mode": "desktop",
+   "kind": "5s",
+   "draw_ms_mean": 2.24,
+   "draw_ms_p95": 3.3,
+   "draw_ms_p99": 4.6,
+   "fps": 60.2,
+   "janky_pct": 0,
+   "headroom_ms_to_50fps": 3.39,
+   "headroom_ms_to_30fps": 16.72
+  },
+  {
+   "name": "desktop-dusk",
+   "mode": "desktop",
+   "kind": "5s",
+   "draw_ms_mean": 3.04,
+   "draw_ms_p95": 4.6,
+   "draw_ms_p99": 6.5,
+   "fps": 60.2,
+   "janky_pct": 0,
+   "headroom_ms_to_50fps": 3.39,
+   "headroom_ms_to_30fps": 16.72
+  },
+  {
+   "name": "desktop-night",
+   "mode": "desktop",
+   "kind": "5s",
+   "draw_ms_mean": 2.7,
+   "draw_ms_p95": 4.1,
+   "draw_ms_p99": 6.7,
+   "fps": 60.2,
+   "janky_pct": 0,
+   "headroom_ms_to_50fps": 3.39,
+   "headroom_ms_to_30fps": 16.72
+  },
+  {
+   "name": "phone4-day",
+   "mode": "phone4",
+   "kind": "5s",
+   "draw_ms_mean": 5.7,
+   "draw_ms_p95": 9.9,
+   "draw_ms_p99": 14.3,
+   "fps": 59.6,
+   "janky_pct": 0.3,
+   "headroom_ms_to_50fps": 3.22,
+   "headroom_ms_to_30fps": 16.55
+  },
+  {
+   "name": "phone4-dusk",
+   "mode": "phone4",
+   "kind": "5s",
+   "draw_ms_mean": 9.42,
+   "draw_ms_p95": 14.1,
+   "draw_ms_p99": 17.7,
+   "fps": 54.8,
+   "janky_pct": 0.7,
+   "headroom_ms_to_50fps": 1.75,
+   "headroom_ms_to_30fps": 15.09
+  },
+  {
+   "name": "phone4-night",
+   "mode": "phone4",
+   "kind": "5s",
+   "draw_ms_mean": 9.32,
+   "draw_ms_p95": 14.1,
+   "draw_ms_p99": 20.8,
+   "fps": 52.8,
+   "janky_pct": 0.8,
+   "headroom_ms_to_50fps": 1.06,
+   "headroom_ms_to_30fps": 14.39
+  },
+  {
+   "name": "phone6-day",
+   "mode": "phone6",
+   "kind": "5s",
+   "draw_ms_mean": 10.85,
+   "draw_ms_p95": 18.1,
+   "draw_ms_p99": 21,
+   "fps": 41,
+   "janky_pct": 4.9,
+   "headroom_ms_to_50fps": -4.39,
+   "headroom_ms_to_30fps": 8.94
+  },
+  {
+   "name": "phone6-dusk",
+   "mode": "phone6",
+   "kind": "5s",
+   "draw_ms_mean": 14.27,
+   "draw_ms_p95": 21.7,
+   "draw_ms_p99": 67.9,
+   "fps": 35.6,
+   "janky_pct": 12.4,
+   "headroom_ms_to_50fps": -8.09,
+   "headroom_ms_to_30fps": 5.24
+  },
+  {
+   "name": "phone6-night",
+   "mode": "phone6",
+   "kind": "5s",
+   "draw_ms_mean": 13.22,
+   "draw_ms_p95": 20.1,
+   "draw_ms_p99": 29.8,
+   "fps": 39.2,
+   "janky_pct": 4.6,
+   "headroom_ms_to_50fps": -5.51,
+   "headroom_ms_to_30fps": 7.82
+  },
+  {
+   "name": "phone4-night-60s",
+   "mode": "phone4",
+   "kind": "60s",
+   "draw_ms_mean": 8.77,
+   "draw_ms_p95": 11.8,
+   "draw_ms_p99": 15,
+   "fps": 56.1,
+   "janky_pct": 0.3,
+   "headroom_ms_to_50fps": 2.17,
+   "headroom_ms_to_30fps": 15.51
+  },
+  {
+   "name": "phone4-day-60s",
+   "mode": "phone4",
+   "kind": "60s",
+   "draw_ms_mean": 6.85,
+   "draw_ms_p95": 9.7,
+   "draw_ms_p99": 13.7,
+   "fps": 57.7,
+   "janky_pct": 0.3,
+   "headroom_ms_to_50fps": 2.67,
+   "headroom_ms_to_30fps": 16
+  }
+ ],
+ "binding_row": {
+  "name": "phone4-night",
+  "fps": 52.8,
+  "headroom_ms_to_50fps": 1.06
+ },
+ "unmeasured": [
+  "physical phone frame time",
+  "GPU-accelerated canvas",
+  "thermal throttling / battery",
+  "moving camera (terrain rebuilds each camera step)",
+  "any weather, wind, emitter or fauna cost in the lab (the lab has none)",
+  "audio CPU",
+  "multi-hour soak with weather"
+ ],
+ "proposals": {
+  "frame_increment_ms": {
+   "desktop_mean": 0.3,
+   "phone4_emulated_mean": 1,
+   "note": "must fit inside the measured 4x night headroom (≈1.06 ms to 50 fps); any addition beyond this forces Low tier to shed it"
+  },
+  "per_layer_ms_phone4": {
+   "weather_overlay": 0.4,
+   "emitters_smoke_embers_dust_leaves_drips": 0.3,
+   "ambient_fauna_decorative": 0.2,
+   "wind_state_and_frame_selection": 0.05,
+   "npc_wildlife_state_machines": 0.05,
+   "total_cap": 1
+  },
+  "particles": {
+   "high": {
+    "per_view_total_primitives": 160,
+    "rain_drops": 110,
+    "rain_splashes": 26,
+    "emitters_visible": 8,
+    "smoke_puffs": 24,
+    "embers": 24,
+    "leaves": 6,
+    "dust": 12,
+    "drips": 6,
+    "decorative_fauna": 24
+   },
+   "low": {
+    "per_view_total_primitives": 70,
+    "rain_drops": 60,
+    "rain_splashes": 8,
+    "smoke_puffs": 12,
+    "embers": 12,
+    "leaves": 3,
+    "dust": 6,
+    "decorative_fauna": 10
+   },
+   "reduced_motion": {
+    "per_view_total_primitives": 0,
+    "note": "static grade + static smoke columns; no streaks, flashes, flocks, particles"
+   }
+  },
+  "atlas": {
+   "new_sprites_cap": 64,
+   "worst_case_MB_if_all_were_character_sized": 0.82,
+   "existing_budget_MB": 15,
+   "note": "wind reuses the 2-frame atlas (zero new sprites); new sprites are puffs, leaves, drips, ring, crop stages"
+  },
+  "network": {
+   "extra_requests_for_cosmetics": 0,
+   "rule": "no fetch/XHR/image/audio request for any cosmetic effect; all art procedural or in the atlas build; audio synthesised"
+  },
+  "update_rates": {
+   "wind_state_hz": 60,
+   "weather_state_recompute": "on window change only (120 s)",
+   "npc_anim_state": "on world-clock phase change + 30 Hz pose advance",
+   "fauna_outside_8_tiles_hz": 30,
+   "fauna_outside_viewport_plus_2": 0
+  },
+  "tiers": {
+   "auto": "start High; drop to Low on sustained interval > 1.45x vsync (existing lab rule, engine.ts adapt)",
+   "high": "everything",
+   "low": "drops: additive glow, motes, leaves, drips, half rain, emitters 12, fauna 10 (existing Low drops glow+motes only)",
+   "reduced_motion": "see accessibility; independent of quality tier"
+  },
+  "battery_proxies": [
+   "JS ms per frame at fixed fps (rAF interval and draw ms)",
+   "frames rendered per second while idle (proposal: 30 fps cap when nothing is animating and reduced-motion is on; unmeasured)",
+   "active WebAudio source count (existing scene: up to 6 interval timers, parse in audio-audit.json)",
+   "suspend AudioContext + stop timers when document.hidden (missing today)"
+  ]
+ },
+ "visibility_baseline_r3": {
+  "player": {
+   "pass": 48,
+   "marginal": 0,
+   "fail": 0,
+   "n": 48,
+   "meanDE": 15
+  },
+  "ore_node": {
+   "pass": 6,
+   "marginal": 2,
+   "fail": 2,
+   "n": 10,
+   "meanDE": 15.9
+  },
+  "enemies": {
+   "pass": 12,
+   "marginal": 0,
+   "fail": 2,
+   "n": 14,
+   "meanDE": 11.9
+  }
+ }
+}

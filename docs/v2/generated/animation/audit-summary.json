@@ -1,0 +1,496 @@
+{
+ "generator": "tools/animation-audit.ts",
+ "directive": "OWNER_DIRECTIVE_2026-12-18D sections 2, 20",
+ "tickMs": 600,
+ "slice": {
+  "x0": 142,
+  "x1": 217,
+  "y0": 152,
+  "y1": 214
+ },
+ "totals": {
+  "rows": 249,
+  "byKind": {
+   "activity": 43,
+   "attack_style": 31,
+   "boss": 16,
+   "boss_mechanic": 10,
+   "character_state": 9,
+   "companion": 1,
+   "creature_class": 21,
+   "effect": 31,
+   "mount": 1,
+   "npc_role": 5,
+   "object_kind": 48,
+   "spell_kind": 8,
+   "weapon_family": 12,
+   "weather": 13
+  },
+  "byClass": {
+   "missing": 64,
+   "generic-insufficient": 106,
+   "incorrectly-synchronised": 4,
+   "inconsistent": 4,
+   "implemented-in-production": 66,
+   "implemented-in-lab-R3-only": 5
+  },
+  "byProduction": {
+   "missing": 61,
+   "generic": 98,
+   "implemented": 90
+  },
+  "bySyncFlag": {
+   "S4": 24,
+   "S1": 82,
+   "S6": 42,
+   "S5": 7,
+   "S2": 1,
+   "S3": 2,
+   "S7": 14
+  },
+  "byPhase": {
+   "CP-5": 90,
+   "CP-6": 50,
+   "CP-10": 52,
+   "CP-9": 8,
+   "CP-7": 38,
+   "CP-8": 6,
+   "CP-4": 5
+  },
+  "sliceRows": 81
+ },
+ "lifeSkills": {
+  "count": 15,
+  "ids": [
+   "mining",
+   "smithing",
+   "forestry",
+   "woodcraft",
+   "hunter",
+   "fishing",
+   "cooking",
+   "farming",
+   "survivalist",
+   "herblore",
+   "construction",
+   "crafting",
+   "bounty",
+   "thieving",
+   "agility"
+  ],
+  "perSkill": [
+   {
+    "skill": "mining",
+    "rows": 1,
+    "actions": 14
+   },
+   {
+    "skill": "smithing",
+    "rows": 3,
+    "actions": 93
+   },
+   {
+    "skill": "forestry",
+    "rows": 1,
+    "actions": 11
+   },
+   {
+    "skill": "woodcraft",
+    "rows": 7,
+    "actions": 43
+   },
+   {
+    "skill": "hunter",
+    "rows": 1,
+    "actions": 11
+   },
+   {
+    "skill": "fishing",
+    "rows": 1,
+    "actions": 14
+   },
+   {
+    "skill": "cooking",
+    "rows": 5,
+    "actions": 43
+   },
+   {
+    "skill": "farming",
+    "rows": 1,
+    "actions": 0
+   },
+   {
+    "skill": "survivalist",
+    "rows": 3,
+    "actions": 16
+   },
+   {
+    "skill": "herblore",
+    "rows": 1,
+    "actions": 17
+   },
+   {
+    "skill": "construction",
+    "rows": 5,
+    "actions": 20
+   },
+   {
+    "skill": "crafting",
+    "rows": 6,
+    "actions": 71
+   },
+   {
+    "skill": "bounty",
+    "rows": 1,
+    "actions": 0
+   },
+   {
+    "skill": "thieving",
+    "rows": 2,
+    "actions": 0
+   },
+   {
+    "skill": "agility",
+    "rows": 1,
+    "actions": 0
+   }
+  ],
+  "contentActions": 355,
+  "actionsBound": 353,
+  "unbound": [
+   "reforge_melt_all",
+   "surv_strip_dusk"
+  ]
+ },
+ "weapons": {
+  "weaponItems": 63,
+  "gatheringTools": 23,
+  "shields": 17,
+  "ammo": 7,
+  "familyCounts": {
+   "bow": 10,
+   "sword": 11,
+   "staff": 10,
+   "dagger": 9,
+   "spear": 7,
+   "hammer": 9,
+   "claymore": 7
+  },
+  "itemsWithDisagreeingDerivations": 1,
+  "examples": [
+   {
+    "id": "marrow_flail",
+    "core": "hammer",
+    "gear": "hammer",
+    "swing": "sword"
+   }
+  ],
+  "noExplicitWepType": 10
+ },
+ "attackStyles": {
+  "families": 9,
+  "options": 31,
+  "consumedByClient": 0
+ },
+ "creatures": {
+  "monsters": 85,
+  "bodyClasses": 20,
+  "unknownBodyMonsters": [],
+  "humanoidKitButLungeOnly": [
+   "sewer_kobold",
+   "marrow_keeper",
+   "berric_fighter",
+   "cult_devotee",
+   "ashforge_enforcer",
+   "lodge_warden_npc",
+   "hollow_warden",
+   "spine_warlord",
+   "bog_warden",
+   "hired_blade",
+   "quartermaster_brann",
+   "green_baron",
+   "hollow_prophet",
+   "hollow_hexling",
+   "ashen_widow",
+   "barrow_sentinel",
+   "barrow_king",
+   "vault_sentinel",
+   "vault_warden",
+   "drowned_thrall",
+   "court_reliquarist",
+   "drowned_magistrate",
+   "sky_warder",
+   "storm_herald",
+   "pale_gatekeeper",
+   "pale_herald",
+   "pale_warden"
+  ],
+  "humanoidSwingSet": 20,
+  "bosses": 16,
+  "bossesWithAura": 20,
+  "scaledMonsters": 38,
+  "labCreatureKinds": [
+   "hound",
+   "golem"
+  ]
+ },
+ "objects": {
+  "kinds": 50,
+  "placed": 1709,
+  "inSlice": 290
+ },
+ "lab": {
+  "frames": {
+   "idle": 4,
+   "walk": 6,
+   "attack": 4,
+   "hurt": 2,
+   "death": 5
+  },
+  "frameMs": {
+   "idle": 420,
+   "walk": 72,
+   "attack": 115,
+   "hurt": 170,
+   "death": 190
+  },
+  "waterFrames": 4,
+  "animatedPropKinds": 22,
+  "creatureKinds": 2,
+  "weaponKinds": [
+   "none",
+   "sword",
+   "bow",
+   "staff",
+   "pickaxe"
+  ],
+  "source": "src/lab/styles/r.ts:45"
+ },
+ "events": {
+  "total": 39,
+  "names": [
+   "LOG",
+   "XP_GAINED",
+   "LEVEL_UP",
+   "ITEM_GAINED",
+   "INVENTORY_FULL",
+   "DIALOGUE",
+   "DAMAGE",
+   "HEALED",
+   "OBJECT_DEPLETED",
+   "OBJECT_RESPAWNED",
+   "MONSTER_KILLED",
+   "PLAYER_DIED",
+   "PLAYER_RESPAWNED",
+   "OPEN_BANK",
+   "OPEN_EXCHANGE",
+   "OPEN_BARBER",
+   "OPEN_SHOP",
+   "OPEN_PLANT",
+   "OPEN_BOUNTY",
+   "OPEN_TRAVEL",
+   "OPEN_RECORDS",
+   "OPEN_TRAIL_BOARD",
+   "HOOKED_FISH",
+   "FISH_LANDED",
+   "PICKED_UP",
+   "RARE_DROP",
+   "RICH_FIND",
+   "OPEN_CRAFT",
+   "OPEN_BUILD",
+   "OPEN_EXTENSION",
+   "QUEST_STARTED",
+   "QUEST_ADVANCED",
+   "QUEST_COMPLETED",
+   "QUEST_CHOICE",
+   "XP_LAMP",
+   "CONTAINER_OPENED",
+   "WORLD_BOSS_MOVED",
+   "COMPANION_FOUND",
+   "ACHIEVEMENT"
+  ],
+  "handledInLoop": [
+   "LOG",
+   "XP_GAINED",
+   "LEVEL_UP",
+   "ITEM_GAINED",
+   "INVENTORY_FULL",
+   "DIALOGUE",
+   "DAMAGE",
+   "HEALED",
+   "OBJECT_DEPLETED",
+   "OBJECT_RESPAWNED",
+   "MONSTER_KILLED",
+   "PLAYER_DIED",
+   "PLAYER_RESPAWNED",
+   "OPEN_BANK",
+   "OPEN_EXCHANGE",
+   "OPEN_BARBER",
+   "OPEN_SHOP",
+   "OPEN_PLANT",
+   "OPEN_BOUNTY",
+   "OPEN_TRAVEL",
+   "OPEN_RECORDS",
+   "OPEN_TRAIL_BOARD",
+   "HOOKED_FISH",
+   "FISH_LANDED",
+   "PICKED_UP",
+   "RARE_DROP",
+   "RICH_FIND",
+   "OPEN_CRAFT",
+   "OPEN_BUILD",
+   "OPEN_EXTENSION",
+   "QUEST_STARTED",
+   "QUEST_ADVANCED",
+   "QUEST_COMPLETED",
+   "QUEST_CHOICE",
+   "XP_LAMP",
+   "CONTAINER_OPENED",
+   "WORLD_BOSS_MOVED",
+   "COMPANION_FOUND",
+   "ACHIEVEMENT"
+  ],
+  "unhandledInLoop": []
+ },
+ "audio": {
+  "sfxCount": 32,
+  "sfx": [
+   "hit",
+   "miss",
+   "bow",
+   "magic",
+   "kill",
+   "hurt",
+   "death",
+   "chop",
+   "mine",
+   "splash",
+   "sizzle",
+   "smith",
+   "craft",
+   "brew",
+   "dig",
+   "vault",
+   "pray",
+   "rustle",
+   "gather",
+   "levelup",
+   "quest",
+   "achieve",
+   "teleport",
+   "pickup",
+   "heal",
+   "drink",
+   "coin",
+   "bank",
+   "equip",
+   "ui",
+   "open",
+   "error"
+  ],
+  "skillSfxKeys": [
+   "forestry",
+   "mining",
+   "fishing",
+   "hunter",
+   "smithing",
+   "cooking",
+   "crafting",
+   "herblore",
+   "construction",
+   "woodcraft",
+   "farming",
+   "agility",
+   "faith"
+  ],
+  "lifeSkillsWithoutSfx": [
+   "survivalist",
+   "bounty",
+   "thieving"
+  ],
+  "reducedMotionRefsInCanvasCode": 0
+ },
+ "unclassifiable": [
+  "Per-asset art quality, readability and style consistency cannot be judged from code: classification is structural (is there an animation, is it keyed to state), not aesthetic.",
+  "Whether a lab R3 frame set matches a production weapon family cannot be inferred beyond the lab WeaponKind union (sword, bow, staff, pickaxe; dagger and spear are role flags L.dagger / L.spear in r-char-look.ts).",
+  "Weather/ambient/wildlife are enumerated by function and biome case, not by every particle type inside drawWeather; each biome row is one profile.",
+  "Boss telegraph quality (readability of the 2.2 s slam tell on a phone) is outstanding: it needs device testing.",
+  "Audio sync was only classified from the call sites (XP_GAINED/DAMAGE/MONSTER_KILLED) and the Sfx union; the sounds themselves were not auditioned.",
+  "DUEL (src/client/duelUI.ts, src/core/duelCore.ts) runs its own splat/clock path at DUEL_TICK_MS 600 and is not a matrix row; it is a separate animation consumer to port later.",
+  "Object kinds npc and monster are covered by npc_role and creature_class rows; housing furniture (535 pieces / 45 surfaces) is excluded from per-piece rows (CP-10, cosmetic)."
+ ],
+ "probes": {
+  "skipped": false,
+  "seed": 11,
+  "P1_tickClockLag": [
+   {
+    "stallMs": 0,
+    "tickNowLagMs": 200
+   },
+   {
+    "stallMs": 1000,
+    "tickNowLagMs": 0
+   },
+   {
+    "stallMs": 20000,
+    "tickNowLagMs": 19000
+   },
+   {
+    "stallMs": 300000,
+    "tickNowLagMs": 299000
+   }
+  ],
+  "P2_strikeVsDamage": [
+   {
+    "start": "intent-start (path [])",
+    "stallMs": 0,
+    "damageMinusStrikeMs": [
+     400,
+     400,
+     400
+    ]
+   },
+   {
+    "start": "intent-start (path [])",
+    "stallMs": 20000,
+    "damageMinusStrikeMs": [
+     19008
+    ]
+   },
+   {
+    "start": "tick-start (walk then engage)",
+    "stallMs": 0,
+    "damageMinusStrikeMs": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "start": "tick-start (walk then engage)",
+    "stallMs": 20000,
+    "damageMinusStrikeMs": [
+     18800
+    ]
+   }
+  ],
+  "P3_fishingInterval": {
+   "actionIntervalFrozenMs": 3020,
+   "observedCatchIntervalsMs": [
+    3600,
+    1792,
+    3008,
+    2992,
+    3600,
+    3600,
+    2400,
+    3600,
+    2400,
+    2400
+   ],
+   "minMs": 1792,
+   "maxMs": 3600,
+   "catches": 14
+  }
+ }
+}

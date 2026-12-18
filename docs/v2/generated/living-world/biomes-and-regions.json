@@ -1,0 +1,262 @@
+{
+ "tags": "verified (map data; biomeAt mirrored from render.ts and drift-checked)",
+ "map": {
+  "width": 400,
+  "height": 600,
+  "tiles": 240000
+ },
+ "mirror": {
+  "FARMLAND_R": 52,
+  "WILD_R": 150,
+  "biomes": [
+   "spine",
+   "marrow",
+   "redrun",
+   "ashfen",
+   "heartmoor",
+   "greyoak",
+   "city",
+   "farmland",
+   "hills",
+   "wild",
+   "coast",
+   "moor",
+   "highland"
+  ]
+ },
+ "regions": [
+  {
+   "key": "spine",
+   "nx": 124,
+   "ny": 38,
+   "w": 20,
+   "h": 34
+  },
+  {
+   "key": "marrow",
+   "nx": 287,
+   "ny": 49,
+   "w": 16,
+   "h": 28
+  },
+  {
+   "key": "redrun",
+   "nx": 316,
+   "ny": 250,
+   "w": 16,
+   "h": 28
+  },
+  {
+   "key": "ashfen",
+   "nx": 170,
+   "ny": 329,
+   "w": 20,
+   "h": 22
+  },
+  {
+   "key": "heartmoor",
+   "nx": 23,
+   "ny": 320,
+   "w": 28,
+   "h": 22
+  },
+  {
+   "key": "greyoak",
+   "nx": 23,
+   "ny": 188,
+   "w": 28,
+   "h": 16
+  }
+ ],
+ "city": {
+  "x0": 182,
+  "y0": 185,
+  "x1": 217,
+  "y1": 214
+ },
+ "towns": [
+  {
+   "id": "frostgate",
+   "name": "Frostgate",
+   "palette": "frostgate",
+   "floor": "stone",
+   "folk": 2
+  },
+  {
+   "id": "deeplight",
+   "name": "Deeplight",
+   "palette": "deeplight",
+   "floor": "cave",
+   "folk": 2
+  },
+  {
+   "id": "saltreach",
+   "name": "Saltreach",
+   "palette": "saltreach",
+   "floor": "sand",
+   "folk": 2
+  },
+  {
+   "id": "emberhearth",
+   "name": "Emberhearth",
+   "palette": "emberhearth",
+   "floor": "ash",
+   "folk": 2
+  },
+  {
+   "id": "mirehold",
+   "name": "Mirehold",
+   "palette": "mirehold",
+   "floor": "dirt",
+   "folk": 2
+  },
+  {
+   "id": "lodgehold",
+   "name": "Lodgehold",
+   "palette": "lodgehold",
+   "floor": "dirt",
+   "folk": 2
+  }
+ ],
+ "camps": 14,
+ "biome_tile_counts": {
+  "wild": 141249,
+  "highland": 4490,
+  "coast": 25630,
+  "spine": 680,
+  "marrow": 448,
+  "hills": 56302,
+  "farmland": 6967,
+  "city": 1080,
+  "greyoak": 448,
+  "moor": 1202,
+  "redrun": 448,
+  "heartmoor": 616,
+  "ashfen": 440
+ },
+ "biome_share_of_map": {
+  "wild": 0.5885,
+  "hills": 0.2346,
+  "coast": 0.1068,
+  "farmland": 0.029,
+  "highland": 0.0187,
+  "moor": 0.005,
+  "city": 0.0045,
+  "spine": 0.0028,
+  "heartmoor": 0.0026,
+  "marrow": 0.0019,
+  "greyoak": 0.0019,
+  "redrun": 0.0019,
+  "ashfen": 0.0018
+ },
+ "biome_share_of_walkable_tiles": {
+  "wild": 0.4669,
+  "hills": 0.3655,
+  "coast": 0.0736,
+  "farmland": 0.0449,
+  "highland": 0.0181,
+  "moor": 0.0078,
+  "city": 0.0044,
+  "spine": 0.004,
+  "heartmoor": 0.0039,
+  "greyoak": 0.0028,
+  "redrun": 0.0028,
+  "ashfen": 0.0028,
+  "marrow": 0.0024
+ },
+ "walkable_tile_count": 154034,
+ "biome_top_tiles": {
+  "wild": {
+   "wall": 0.377,
+   "grass": 0.156,
+   "dirt": 0.156,
+   "cave_wall": 0.114,
+   "moss": 0.099
+  },
+  "highland": {
+   "snow": 0.622,
+   "mountain": 0.378
+  },
+  "coast": {
+   "deep": 0.509,
+   "water": 0.125,
+   "sand": 0.085,
+   "grass": 0.084,
+   "dirt": 0.066
+  },
+  "spine": {
+   "stone": 0.519,
+   "snow": 0.301,
+   "mountain": 0.094,
+   "path": 0.071,
+   "water": 0.015
+  },
+  "marrow": {
+   "cave": 0.83,
+   "cave_wall": 0.156,
+   "wall": 0.013
+  },
+  "hills": {
+   "grass": 0.411,
+   "dirt": 0.314,
+   "moss": 0.221,
+   "path": 0.027,
+   "stone": 0.024
+  },
+  "farmland": {
+   "grass": 0.377,
+   "dirt": 0.314,
+   "moss": 0.186,
+   "path": 0.076,
+   "stone": 0.04
+  },
+  "city": {
+   "wall": 0.37,
+   "path": 0.283,
+   "dirt": 0.198,
+   "stone": 0.148
+  },
+  "greyoak": {
+   "dirt": 0.634,
+   "moss": 0.161,
+   "path": 0.094,
+   "grass": 0.085,
+   "wall": 0.027
+  },
+  "moor": {
+   "bog": 1
+  },
+  "redrun": {
+   "sand": 0.379,
+   "grass": 0.288,
+   "dirt": 0.217,
+   "moss": 0.085,
+   "wall": 0.027
+  },
+  "heartmoor": {
+   "dirt": 0.482,
+   "bog": 0.373,
+   "water": 0.05,
+   "grass": 0.041,
+   "path": 0.024
+  },
+  "ashfen": {
+   "ash": 0.877,
+   "stone": 0.068,
+   "path": 0.027,
+   "wall": 0.027
+  }
+ },
+ "slice_rect": {
+  "x0": 142,
+  "x1": 217,
+  "y0": 152,
+  "y1": 214
+ },
+ "slice_biome_share": {
+  "farmland": 0.5712,
+  "city": 0.2256,
+  "hills": 0.1704,
+  "coast": 0.0328
+ }
+}

@@ -1,0 +1,1031 @@
+{
+ "tags": "proposal (weights, graph, timing) + sim (chain behaviour) + verified (production occupancy simulated from the real hash)",
+ "types": [
+  "clear",
+  "cloudy",
+  "light_rain",
+  "heavy_rain",
+  "thunderstorm",
+  "fog",
+  "mist",
+  "snow",
+  "strong_wind",
+  "ashfall"
+ ],
+ "biomes": [
+  "spine",
+  "marrow",
+  "redrun",
+  "ashfen",
+  "heartmoor",
+  "greyoak",
+  "city",
+  "farmland",
+  "hills",
+  "wild",
+  "coast",
+  "moor",
+  "highland"
+ ],
+ "weights": {
+  "city": {
+   "clear": 0.42,
+   "cloudy": 0.19,
+   "light_rain": 0.15,
+   "heavy_rain": 0.06,
+   "thunderstorm": 0.02,
+   "fog": 0.02,
+   "mist": 0.06,
+   "strong_wind": 0.08
+  },
+  "farmland": {
+   "clear": 0.4,
+   "cloudy": 0.18,
+   "light_rain": 0.15,
+   "heavy_rain": 0.06,
+   "thunderstorm": 0.02,
+   "fog": 0.04,
+   "mist": 0.08,
+   "strong_wind": 0.07
+  },
+  "hills": {
+   "clear": 0.39,
+   "cloudy": 0.18,
+   "light_rain": 0.16,
+   "heavy_rain": 0.07,
+   "thunderstorm": 0.02,
+   "fog": 0.03,
+   "mist": 0.07,
+   "strong_wind": 0.08
+  },
+  "wild": {
+   "clear": 0.3,
+   "cloudy": 0.24,
+   "light_rain": 0.12,
+   "heavy_rain": 0.05,
+   "thunderstorm": 0.03,
+   "fog": 0.06,
+   "mist": 0.08,
+   "strong_wind": 0.12
+  },
+  "greyoak": {
+   "clear": 0.34,
+   "cloudy": 0.2,
+   "light_rain": 0.16,
+   "heavy_rain": 0.06,
+   "thunderstorm": 0.01,
+   "fog": 0.06,
+   "mist": 0.12,
+   "strong_wind": 0.05
+  },
+  "redrun": {
+   "clear": 0.38,
+   "cloudy": 0.18,
+   "light_rain": 0.14,
+   "heavy_rain": 0.05,
+   "thunderstorm": 0.01,
+   "fog": 0.06,
+   "mist": 0.12,
+   "strong_wind": 0.06
+  },
+  "coast": {
+   "clear": 0.36,
+   "cloudy": 0.18,
+   "light_rain": 0.12,
+   "heavy_rain": 0.06,
+   "thunderstorm": 0.03,
+   "fog": 0.07,
+   "mist": 0.06,
+   "strong_wind": 0.12
+  },
+  "moor": {
+   "clear": 0.26,
+   "cloudy": 0.22,
+   "light_rain": 0.14,
+   "heavy_rain": 0.05,
+   "thunderstorm": 0.01,
+   "fog": 0.12,
+   "mist": 0.14,
+   "strong_wind": 0.06
+  },
+  "heartmoor": {
+   "clear": 0.24,
+   "cloudy": 0.22,
+   "light_rain": 0.14,
+   "heavy_rain": 0.05,
+   "thunderstorm": 0.01,
+   "fog": 0.14,
+   "mist": 0.15,
+   "strong_wind": 0.05
+  },
+  "spine": {
+   "clear": 0.3,
+   "cloudy": 0.22,
+   "snow": 0.26,
+   "strong_wind": 0.14,
+   "fog": 0.04,
+   "mist": 0.04
+  },
+  "highland": {
+   "clear": 0.34,
+   "cloudy": 0.22,
+   "snow": 0.18,
+   "strong_wind": 0.18,
+   "mist": 0.04,
+   "fog": 0.04
+  },
+  "ashfen": {
+   "clear": 0.4,
+   "cloudy": 0.16,
+   "ashfall": 0.2,
+   "strong_wind": 0.12,
+   "mist": 0.1,
+   "fog": 0.02
+  },
+  "marrow": {
+   "clear": 1
+  }
+ },
+ "edges": [
+  [
+   "clear",
+   "cloudy"
+  ],
+  [
+   "cloudy",
+   "light_rain"
+  ],
+  [
+   "light_rain",
+   "heavy_rain"
+  ],
+  [
+   "heavy_rain",
+   "thunderstorm"
+  ],
+  [
+   "clear",
+   "mist"
+  ],
+  [
+   "mist",
+   "fog"
+  ],
+  [
+   "cloudy",
+   "fog"
+  ],
+  [
+   "fog",
+   "light_rain"
+  ],
+  [
+   "mist",
+   "light_rain"
+  ],
+  [
+   "clear",
+   "strong_wind"
+  ],
+  [
+   "cloudy",
+   "strong_wind"
+  ],
+  [
+   "cloudy",
+   "snow"
+  ],
+  [
+   "snow",
+   "strong_wind"
+  ],
+  [
+   "clear",
+   "ashfall"
+  ],
+  [
+   "cloudy",
+   "ashfall"
+  ],
+  [
+   "ashfall",
+   "strong_wind"
+  ]
+ ],
+ "weights_valid": {
+  "ok": true,
+  "errors": []
+ },
+ "rain_allowed_biomes": [
+  "city",
+  "coast",
+  "farmland",
+  "greyoak",
+  "heartmoor",
+  "hills",
+  "moor",
+  "redrun",
+  "wild"
+ ],
+ "rain_widened_vs_production": [
+  "heartmoor"
+ ],
+ "canon_support": {
+  "snow_tiles_share": {
+   "spine": 0.301,
+   "highland": 1
+  },
+  "ash_tiles_share": {
+   "ashfen": 0.877
+  },
+  "bog_tiles_share": {
+   "heartmoor": 0.373,
+   "moor": 1
+  }
+ },
+ "production_rain_occupancy_sim": {
+  "city": {
+   "rainy": 0.378,
+   "heavy_with_lightning": 0.149,
+   "light": 0.23
+  },
+  "hills": {
+   "rainy": 0.378,
+   "heavy_with_lightning": 0.149,
+   "light": 0.23
+  },
+  "greyoak": {
+   "rainy": 0.38,
+   "heavy_with_lightning": 0.149,
+   "light": 0.231
+  },
+  "redrun": {
+   "rainy": 0.378,
+   "heavy_with_lightning": 0.15,
+   "light": 0.228
+  },
+  "farmland": {
+   "rainy": 0.379,
+   "heavy_with_lightning": 0.149,
+   "light": 0.23
+  },
+  "wild": {
+   "rainy": 0.379,
+   "heavy_with_lightning": 0.149,
+   "light": 0.23
+  },
+  "moor": {
+   "rainy": 0.379,
+   "heavy_with_lightning": 0.148,
+   "light": 0.231
+  },
+  "coast": {
+   "rainy": 0.379,
+   "heavy_with_lightning": 0.151,
+   "light": 0.228
+  }
+ },
+ "precipitation_share_proposed": {
+  "spine": 0.26,
+  "marrow": 0,
+  "redrun": 0.2,
+  "ashfen": 0,
+  "heartmoor": 0.2,
+  "greyoak": 0.23,
+  "city": 0.23,
+  "farmland": 0.23,
+  "hills": 0.25,
+  "wild": 0.2,
+  "coast": 0.21,
+  "moor": 0.2,
+  "highland": 0.18
+ },
+ "chain": {
+  "tags": "sim (proposal model; deterministic integer hash; no network)",
+  "windows_simulated_per_biome": 12000,
+  "window_ms": 120000,
+  "transition_ms": 30000,
+  "anchor_windows": 48,
+  "burn_in_windows": 192,
+  "hold_probability": 0.5,
+  "worst_abs_occupancy_deviation": 0.0217,
+  "illegal_transitions_total": 0,
+  "illegal_at_group_boundaries_before_routing": 0,
+  "group_boundaries_checked": 3250,
+  "illegal_blends_after_routing": 0,
+  "blend_samples_checked": 624000,
+  "max_blend_change_per_frame_60fps": 0.0008,
+  "per_biome": {
+   "spine": {
+    "target": {
+     "clear": 0.3,
+     "cloudy": 0.22,
+     "snow": 0.26,
+     "strong_wind": 0.14,
+     "fog": 0.04,
+     "mist": 0.04
+    },
+    "empirical": {
+     "snow": 0.2643,
+     "cloudy": 0.2182,
+     "strong_wind": 0.1451,
+     "clear": 0.2925,
+     "mist": 0.0378,
+     "fog": 0.0421
+    },
+    "deviation_pp": {
+     "clear": -0.0075,
+     "cloudy": -0.0018,
+     "fog": 0.0021,
+     "mist": -0.0022,
+     "snow": 0.0043,
+     "strong_wind": 0.0051
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 10,
+     "cloudy": 5.1,
+     "fog": 4.3,
+     "mist": 4,
+     "snow": 10.4,
+     "strong_wind": 4.1
+    }
+   },
+   "marrow": {
+    "target": {
+     "clear": 1
+    },
+    "empirical": {
+     "clear": 1
+    },
+    "deviation_pp": {
+     "clear": 0
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": null
+    }
+   },
+   "redrun": {
+    "target": {
+     "clear": 0.38,
+     "cloudy": 0.18,
+     "light_rain": 0.14,
+     "heavy_rain": 0.05,
+     "thunderstorm": 0.01,
+     "fog": 0.06,
+     "mist": 0.12,
+     "strong_wind": 0.06
+    },
+    "empirical": {
+     "clear": 0.3583,
+     "cloudy": 0.1869,
+     "light_rain": 0.1477,
+     "strong_wind": 0.0536,
+     "mist": 0.1241,
+     "heavy_rain": 0.0534,
+     "fog": 0.0664,
+     "thunderstorm": 0.0097
+    },
+    "deviation_pp": {
+     "clear": -0.0217,
+     "cloudy": 0.0069,
+     "light_rain": 0.0077,
+     "heavy_rain": 0.0034,
+     "thunderstorm": -0.0003,
+     "fog": 0.0064,
+     "mist": 0.0041,
+     "strong_wind": -0.0064
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 12.8,
+     "cloudy": 5.7,
+     "light_rain": 4.8,
+     "heavy_rain": 5.7,
+     "thunderstorm": 4,
+     "fog": 4,
+     "mist": 4.9,
+     "strong_wind": 4
+    }
+   },
+   "ashfen": {
+    "target": {
+     "clear": 0.4,
+     "cloudy": 0.16,
+     "ashfall": 0.2,
+     "strong_wind": 0.12,
+     "mist": 0.1,
+     "fog": 0.02
+    },
+    "empirical": {
+     "clear": 0.3848,
+     "ashfall": 0.2047,
+     "mist": 0.1032,
+     "cloudy": 0.1662,
+     "strong_wind": 0.1194,
+     "fog": 0.0217
+    },
+    "deviation_pp": {
+     "clear": -0.0153,
+     "cloudy": 0.0062,
+     "fog": 0.0017,
+     "mist": 0.0032,
+     "strong_wind": -0.0006,
+     "ashfall": 0.0047
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 7.9,
+     "cloudy": 5,
+     "fog": 4.4,
+     "mist": 6.9,
+     "strong_wind": 3.9,
+     "ashfall": 5.6
+    }
+   },
+   "heartmoor": {
+    "target": {
+     "clear": 0.24,
+     "cloudy": 0.22,
+     "light_rain": 0.14,
+     "heavy_rain": 0.05,
+     "thunderstorm": 0.01,
+     "fog": 0.14,
+     "mist": 0.15,
+     "strong_wind": 0.05
+    },
+    "empirical": {
+     "clear": 0.2396,
+     "strong_wind": 0.0508,
+     "cloudy": 0.2252,
+     "fog": 0.1335,
+     "mist": 0.1507,
+     "light_rain": 0.1434,
+     "heavy_rain": 0.0469,
+     "thunderstorm": 0.0099
+    },
+    "deviation_pp": {
+     "clear": -0.0004,
+     "cloudy": 0.0052,
+     "light_rain": 0.0034,
+     "heavy_rain": -0.0031,
+     "thunderstorm": -0.0001,
+     "fog": -0.0065,
+     "mist": 0.0007,
+     "strong_wind": 0.0008
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 7.3,
+     "cloudy": 5.6,
+     "light_rain": 4.4,
+     "heavy_rain": 5.5,
+     "thunderstorm": 3.7,
+     "fog": 4.2,
+     "mist": 4.5,
+     "strong_wind": 4
+    }
+   },
+   "greyoak": {
+    "target": {
+     "clear": 0.34,
+     "cloudy": 0.2,
+     "light_rain": 0.16,
+     "heavy_rain": 0.06,
+     "thunderstorm": 0.01,
+     "fog": 0.06,
+     "mist": 0.12,
+     "strong_wind": 0.05
+    },
+    "empirical": {
+     "light_rain": 0.1615,
+     "cloudy": 0.2056,
+     "clear": 0.3383,
+     "strong_wind": 0.0478,
+     "mist": 0.1157,
+     "heavy_rain": 0.0673,
+     "fog": 0.0547,
+     "thunderstorm": 0.0093
+    },
+    "deviation_pp": {
+     "clear": -0.0018,
+     "cloudy": 0.0056,
+     "light_rain": 0.0015,
+     "heavy_rain": 0.0073,
+     "thunderstorm": -0.0008,
+     "fog": -0.0053,
+     "mist": -0.0043,
+     "strong_wind": -0.0022
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 11.5,
+     "cloudy": 6.1,
+     "light_rain": 5,
+     "heavy_rain": 6.6,
+     "thunderstorm": 3.4,
+     "fog": 3.8,
+     "mist": 4.6,
+     "strong_wind": 3.8
+    }
+   },
+   "city": {
+    "target": {
+     "clear": 0.42,
+     "cloudy": 0.19,
+     "light_rain": 0.15,
+     "heavy_rain": 0.06,
+     "thunderstorm": 0.02,
+     "fog": 0.02,
+     "mist": 0.06,
+     "strong_wind": 0.08
+    },
+    "empirical": {
+     "cloudy": 0.1928,
+     "strong_wind": 0.0783,
+     "clear": 0.4068,
+     "light_rain": 0.1528,
+     "mist": 0.0597,
+     "heavy_rain": 0.0664,
+     "thunderstorm": 0.0198,
+     "fog": 0.0234
+    },
+    "deviation_pp": {
+     "clear": -0.0132,
+     "cloudy": 0.0028,
+     "light_rain": 0.0028,
+     "heavy_rain": 0.0064,
+     "thunderstorm": -0.0003,
+     "fog": 0.0034,
+     "mist": -0.0003,
+     "strong_wind": -0.0017
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 15.3,
+     "cloudy": 5.6,
+     "light_rain": 6,
+     "heavy_rain": 4.8,
+     "thunderstorm": 3.7,
+     "fog": 3.9,
+     "mist": 4.8,
+     "strong_wind": 4
+    }
+   },
+   "farmland": {
+    "target": {
+     "clear": 0.4,
+     "cloudy": 0.18,
+     "light_rain": 0.15,
+     "heavy_rain": 0.06,
+     "thunderstorm": 0.02,
+     "fog": 0.04,
+     "mist": 0.08,
+     "strong_wind": 0.07
+    },
+    "empirical": {
+     "clear": 0.395,
+     "strong_wind": 0.0717,
+     "cloudy": 0.1642,
+     "light_rain": 0.1543,
+     "fog": 0.0408,
+     "mist": 0.0858,
+     "heavy_rain": 0.0642,
+     "thunderstorm": 0.0241
+    },
+    "deviation_pp": {
+     "clear": -0.005,
+     "cloudy": -0.0158,
+     "light_rain": 0.0043,
+     "heavy_rain": 0.0042,
+     "thunderstorm": 0.0041,
+     "fog": 0.0008,
+     "mist": 0.0058,
+     "strong_wind": 0.0017
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 15.1,
+     "cloudy": 5.1,
+     "light_rain": 5.7,
+     "heavy_rain": 4.7,
+     "thunderstorm": 4,
+     "fog": 4.2,
+     "mist": 5.1,
+     "strong_wind": 3.9
+    }
+   },
+   "hills": {
+    "target": {
+     "clear": 0.39,
+     "cloudy": 0.18,
+     "light_rain": 0.16,
+     "heavy_rain": 0.07,
+     "thunderstorm": 0.02,
+     "fog": 0.03,
+     "mist": 0.07,
+     "strong_wind": 0.08
+    },
+    "empirical": {
+     "strong_wind": 0.0758,
+     "clear": 0.3801,
+     "cloudy": 0.1678,
+     "mist": 0.0727,
+     "light_rain": 0.1661,
+     "fog": 0.03,
+     "heavy_rain": 0.0821,
+     "thunderstorm": 0.0255
+    },
+    "deviation_pp": {
+     "clear": -0.0099,
+     "cloudy": -0.0122,
+     "light_rain": 0.0061,
+     "heavy_rain": 0.0121,
+     "thunderstorm": 0.0055,
+     "fog": 0,
+     "mist": 0.0027,
+     "strong_wind": -0.0042
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 13.9,
+     "cloudy": 5.3,
+     "light_rain": 5.8,
+     "heavy_rain": 4.8,
+     "thunderstorm": 3.8,
+     "fog": 3.9,
+     "mist": 4.9,
+     "strong_wind": 3.9
+    }
+   },
+   "wild": {
+    "target": {
+     "clear": 0.3,
+     "cloudy": 0.24,
+     "light_rain": 0.12,
+     "heavy_rain": 0.05,
+     "thunderstorm": 0.03,
+     "fog": 0.06,
+     "mist": 0.08,
+     "strong_wind": 0.12
+    },
+    "empirical": {
+     "mist": 0.0791,
+     "light_rain": 0.1041,
+     "heavy_rain": 0.0491,
+     "clear": 0.315,
+     "cloudy": 0.2389,
+     "strong_wind": 0.1268,
+     "thunderstorm": 0.0279,
+     "fog": 0.0592
+    },
+    "deviation_pp": {
+     "clear": 0.015,
+     "cloudy": -0.0011,
+     "light_rain": -0.0159,
+     "heavy_rain": -0.0009,
+     "thunderstorm": -0.0021,
+     "fog": -0.0008,
+     "mist": -0.0009,
+     "strong_wind": 0.0068
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 8.1,
+     "cloudy": 5.6,
+     "light_rain": 4.7,
+     "heavy_rain": 4.2,
+     "thunderstorm": 4.4,
+     "fog": 4.1,
+     "mist": 4.4,
+     "strong_wind": 4
+    }
+   },
+   "coast": {
+    "target": {
+     "clear": 0.36,
+     "cloudy": 0.18,
+     "light_rain": 0.12,
+     "heavy_rain": 0.06,
+     "thunderstorm": 0.03,
+     "fog": 0.07,
+     "mist": 0.06,
+     "strong_wind": 0.12
+    },
+    "empirical": {
+     "cloudy": 0.1792,
+     "strong_wind": 0.1208,
+     "clear": 0.3794,
+     "light_rain": 0.1159,
+     "fog": 0.0689,
+     "mist": 0.0598,
+     "heavy_rain": 0.0503,
+     "thunderstorm": 0.0256
+    },
+    "deviation_pp": {
+     "clear": 0.0194,
+     "cloudy": -0.0008,
+     "light_rain": -0.0041,
+     "heavy_rain": -0.0097,
+     "thunderstorm": -0.0044,
+     "fog": -0.0011,
+     "mist": -0.0002,
+     "strong_wind": 0.0008
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 11.7,
+     "cloudy": 5.1,
+     "light_rain": 4.9,
+     "heavy_rain": 4,
+     "thunderstorm": 3.9,
+     "fog": 4.3,
+     "mist": 4,
+     "strong_wind": 4.5
+    }
+   },
+   "moor": {
+    "target": {
+     "clear": 0.26,
+     "cloudy": 0.22,
+     "light_rain": 0.14,
+     "heavy_rain": 0.05,
+     "thunderstorm": 0.01,
+     "fog": 0.12,
+     "mist": 0.14,
+     "strong_wind": 0.06
+    },
+    "empirical": {
+     "light_rain": 0.1439,
+     "heavy_rain": 0.0436,
+     "mist": 0.1396,
+     "fog": 0.1163,
+     "cloudy": 0.2204,
+     "clear": 0.273,
+     "strong_wind": 0.0551,
+     "thunderstorm": 0.0081
+    },
+    "deviation_pp": {
+     "clear": 0.013,
+     "cloudy": 0.0004,
+     "light_rain": 0.0039,
+     "heavy_rain": -0.0064,
+     "thunderstorm": -0.0019,
+     "fog": -0.0037,
+     "mist": -0.0004,
+     "strong_wind": -0.0049
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 7.9,
+     "cloudy": 5.7,
+     "light_rain": 4.4,
+     "heavy_rain": 5.6,
+     "thunderstorm": 4,
+     "fog": 4.1,
+     "mist": 4.5,
+     "strong_wind": 3.9
+    }
+   },
+   "highland": {
+    "target": {
+     "clear": 0.34,
+     "cloudy": 0.22,
+     "snow": 0.18,
+     "strong_wind": 0.18,
+     "mist": 0.04,
+     "fog": 0.04
+    },
+    "empirical": {
+     "clear": 0.36,
+     "strong_wind": 0.1855,
+     "cloudy": 0.2013,
+     "snow": 0.1783,
+     "fog": 0.0364,
+     "mist": 0.0386
+    },
+    "deviation_pp": {
+     "clear": 0.02,
+     "cloudy": -0.0187,
+     "fog": -0.0036,
+     "mist": -0.0014,
+     "snow": -0.0018,
+     "strong_wind": 0.0055
+    },
+    "illegal_adjacent_jumps": 0,
+    "boundary_jumps": 0,
+    "mean_dwell_min": {
+     "clear": 10.5,
+     "cloudy": 4.5,
+     "fog": 3.8,
+     "mist": 3.7,
+     "snow": 6.4,
+     "strong_wind": 4.2
+    }
+   }
+  }
+ },
+ "flash_safety": {
+  "tags": "sim (relative luminance per WCAG definition; criterion text reported, not re-fetched this session)",
+  "criterion": "WCAG 2.2 SC 2.3.1 Three Flashes or Below Threshold (A); SC 2.3.2 Three Flashes (AAA). General flash: a pair of opposing relative-luminance changes of >=10% of the maximum (white=1.0) where the darker state is below 0.80, and the flashing area exceeds the small-area threshold. No more than 3 flashes in any 1 s period.",
+  "white_wash_luminance": 0.872,
+  "rows": [
+   {
+    "scene": "night_sky_ground",
+    "scene_L": 0.033,
+    "alpha": 0.04,
+    "delta_L": 0.034,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "night_sky_ground",
+    "scene_L": 0.033,
+    "alpha": 0.08,
+    "delta_L": 0.067,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "night_sky_ground",
+    "scene_L": 0.033,
+    "alpha": 0.1,
+    "delta_L": 0.084,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "night_sky_ground",
+    "scene_L": 0.033,
+    "alpha": 0.12,
+    "delta_L": 0.101,
+    "reaches_10pct_threshold": true
+   },
+   {
+    "scene": "night_sky_ground",
+    "scene_L": 0.033,
+    "alpha": 0.16,
+    "delta_L": 0.134,
+    "reaches_10pct_threshold": true
+   },
+   {
+    "scene": "dusk",
+    "scene_L": 0.114,
+    "alpha": 0.04,
+    "delta_L": 0.03,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "dusk",
+    "scene_L": 0.114,
+    "alpha": 0.08,
+    "delta_L": 0.061,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "dusk",
+    "scene_L": 0.114,
+    "alpha": 0.1,
+    "delta_L": 0.076,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "dusk",
+    "scene_L": 0.114,
+    "alpha": 0.12,
+    "delta_L": 0.091,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "dusk",
+    "scene_L": 0.114,
+    "alpha": 0.16,
+    "delta_L": 0.121,
+    "reaches_10pct_threshold": true
+   },
+   {
+    "scene": "day_grass",
+    "scene_L": 0.265,
+    "alpha": 0.04,
+    "delta_L": 0.024,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_grass",
+    "scene_L": 0.265,
+    "alpha": 0.08,
+    "delta_L": 0.049,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_grass",
+    "scene_L": 0.265,
+    "alpha": 0.1,
+    "delta_L": 0.061,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_grass",
+    "scene_L": 0.265,
+    "alpha": 0.12,
+    "delta_L": 0.073,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_grass",
+    "scene_L": 0.265,
+    "alpha": 0.16,
+    "delta_L": 0.097,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_stone",
+    "scene_L": 0.4,
+    "alpha": 0.04,
+    "delta_L": 0.019,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_stone",
+    "scene_L": 0.4,
+    "alpha": 0.08,
+    "delta_L": 0.038,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_stone",
+    "scene_L": 0.4,
+    "alpha": 0.1,
+    "delta_L": 0.047,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_stone",
+    "scene_L": 0.4,
+    "alpha": 0.12,
+    "delta_L": 0.057,
+    "reaches_10pct_threshold": false
+   },
+   {
+    "scene": "day_stone",
+    "scene_L": 0.4,
+    "alpha": 0.16,
+    "delta_L": 0.076,
+    "reaches_10pct_threshold": false
+   }
+  ],
+  "max_safe_alpha_for_delta_below_10pct": {
+   "night_sky_ground": 0.119,
+   "dusk": 0.132,
+   "day_grass": 0.165,
+   "day_stone": 0.212
+  },
+  "production": {
+   "file": "src/client/render.ts",
+   "wash_alpha": 0.16,
+   "strobe_period_ms": 565.5,
+   "flashes_per_second_inside_window": 1.77,
+   "window_ms": 4200,
+   "share_of_windows_selected_when_heavy": 0.143,
+   "full_screen": true,
+   "gated_by_reduce_motion": false
+  },
+  "proposal": {
+   "wash_alpha": 0.08,
+   "rise_ms": 80,
+   "decay_ms": 300,
+   "max_flashes_per_second_design_cap": 2,
+   "schedule_max_flashes_in_any_1s_over_24h": 2,
+   "strikes_per_24h_if_thunderstorm_were_continuous": 6435
+  }
+ },
+ "production_weather_biome_gate": {
+  "rain_on": [
+   "city",
+   "coast",
+   "farmland",
+   "greyoak",
+   "heartmoor",
+   "hills",
+   "moor",
+   "redrun",
+   "wild"
+  ],
+  "no_rain": [
+   "spine",
+   "marrow",
+   "ashfen",
+   "highland"
+  ]
+ }
+}

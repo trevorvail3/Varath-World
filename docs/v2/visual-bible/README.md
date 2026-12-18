@@ -35,3 +35,4 @@ updated: 2026-12-18
 | Palette | **450 authored-colour cap** is a governance guideline, not a runtime limit; authored ≠ generated shades ≠ transparency ≠ lighting ≠ runtime effects; no rework just to reach the old ~130 target | §02 *Palette governance* |
 | Occlusion | Unobstructed sprite contrast and environmental occlusion are different measures; a restrained foreground-occlusion mitigation is to be evaluated | [../DEFECT_REGISTER.md](../DEFECT_REGISTER.md) DEF-08 |
 | Equipment/boss art | Waits for the progression framework (no mass equipment/boss art ahead of it) | [../CONVERSION_PLAN.md](../CONVERSION_PLAN.md) §9 |
+| Living world | Animation, wind, weather, ambient life, audio, accessibility and budgets extend this Bible (draft chapters in [../design-bible/](../design-bible/README.md) 30–39; folded in here once approved). R3 identity unchanged | [../OWNER_DIRECTIVE_2026-12-18D.md](../OWNER_DIRECTIVE_2026-12-18D.md) |

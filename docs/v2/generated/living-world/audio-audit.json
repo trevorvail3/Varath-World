@@ -1,0 +1,411 @@
+{
+ "tags": "verified (source scan)",
+ "sfx_ids": [
+  "hit",
+  "miss",
+  "bow",
+  "magic",
+  "kill",
+  "hurt",
+  "death",
+  "chop",
+  "mine",
+  "splash",
+  "sizzle",
+  "smith",
+  "craft",
+  "brew",
+  "dig",
+  "vault",
+  "pray",
+  "rustle",
+  "gather",
+  "levelup",
+  "quest",
+  "achieve",
+  "teleport",
+  "pickup",
+  "heal",
+  "drink",
+  "coin",
+  "bank",
+  "equip",
+  "ui",
+  "open",
+  "error"
+ ],
+ "scene_keys": [
+  "hills",
+  "city",
+  "greyoak",
+  "spine",
+  "marrow",
+  "ashfen",
+  "heartmoor",
+  "redrun",
+  "menu"
+ ],
+ "creature_voices": [
+  "wolf",
+  "boar",
+  "bear",
+  "cat",
+  "small",
+  "insect",
+  "serpent",
+  "undead",
+  "brute",
+  "human",
+  "orc",
+  "dragon"
+ ],
+ "step_surfaces": [
+  "grass",
+  "stone",
+  "sand",
+  "wood",
+  "water"
+ ],
+ "per_scene": {
+  "city": {
+   "beds": 2,
+   "timers": 2,
+   "drones": 0
+  },
+  "greyoak": {
+   "beds": 1,
+   "timers": 6,
+   "drones": 0
+  },
+  "spine": {
+   "beds": 2,
+   "timers": 0,
+   "drones": 0
+  },
+  "marrow": {
+   "beds": 0,
+   "timers": 2,
+   "drones": 0
+  },
+  "ashfen": {
+   "beds": 2,
+   "timers": 2,
+   "drones": 0
+  },
+  "heartmoor": {
+   "beds": 1,
+   "timers": 4,
+   "drones": 0
+  },
+  "redrun": {
+   "beds": 1,
+   "timers": 3,
+   "drones": 0
+  },
+  "menu": {
+   "beds": 1,
+   "timers": 0,
+   "drones": 2
+  },
+  "hills": {
+   "beds": 1,
+   "timers": 4,
+   "drones": 2
+  }
+ },
+ "skill_sfx_map": {
+  "forestry": "chop",
+  "mining": "mine",
+  "fishing": "splash",
+  "hunter": "rustle",
+  "smithing": "smith",
+  "cooking": "sizzle",
+  "crafting": "craft",
+  "herblore": "brew",
+  "construction": "craft",
+  "woodcraft": "craft",
+  "farming": "dig",
+  "agility": "vault",
+  "faith": "pray"
+ },
+ "skills_without_sfx": [
+  "survivalist",
+  "bounty",
+  "thieving",
+  "vitality",
+  "edge",
+  "vigour",
+  "ward",
+  "draw"
+ ],
+ "buses": [
+  {
+   "bus": "sfxBus",
+   "gain": 1
+  },
+  {
+   "bus": "ambBus",
+   "gain": 0.8
+  },
+  {
+   "bus": "musBus",
+   "gain": 1.7
+  }
+ ],
+ "pref_keys": {
+  "vol": "varath-audio-vol",
+  "mute": "varath-audio-mute"
+ },
+ "unlock_events": [
+  "pointerdown",
+  "keydown",
+  "touchstart"
+ ],
+ "background_suspend_handling": false,
+ "independent_music_ambient_sfx_volume": false,
+ "has_rain_or_thunder": false,
+ "has_fire_crackle": false,
+ "private_ambient_voices": [
+  "birdChirp",
+  "owlHoot",
+  "cricket",
+  "caveDrip",
+  "bubble",
+  "frogCroak",
+  "gullMewl",
+  "woodpecker",
+  "squirrelChitter",
+  "distantHowl",
+  "cicadaShimmer",
+  "ravenCaw",
+  "batFlutter",
+  "fishJump",
+  "cityHammer",
+  "distantToll"
+ ],
+ "external_audio_files": false,
+ "section15_coverage": [
+  {
+   "category": "weapon swings",
+   "existing": [
+    "miss"
+   ],
+   "kind": "sfx",
+   "note": "played at hit-resolution as a whiff, not at wind-up; no per-family swing",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "impacts",
+   "existing": [
+    "hit"
+   ],
+   "kind": "sfx",
+   "note": "one thud for all damage types",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "shield blocks",
+   "existing": [],
+   "kind": "none",
+   "note": "none",
+   "status": "missing",
+   "unknown_ids": []
+  },
+  {
+   "category": "spellcasting",
+   "existing": [
+    "magic"
+   ],
+   "kind": "sfx",
+   "note": "one bolt sound for all spells",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "bows/projectiles",
+   "existing": [
+    "bow"
+   ],
+   "kind": "sfx",
+   "note": "release only; no draw/aim",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "mining",
+   "existing": [
+    "mine"
+   ],
+   "kind": "sfx",
+   "note": "",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "forestry",
+   "existing": [
+    "chop"
+   ],
+   "kind": "sfx",
+   "note": "",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "smithing",
+   "existing": [
+    "smith"
+   ],
+   "kind": "sfx",
+   "note": "",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "fishing",
+   "existing": [
+    "splash"
+   ],
+   "kind": "sfx",
+   "note": "splash only (no cast/reel/bite)",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "cooking",
+   "existing": [
+    "sizzle"
+   ],
+   "kind": "sfx",
+   "note": "",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "crafting",
+   "existing": [
+    "craft"
+   ],
+   "kind": "sfx",
+   "note": "shared by construction and woodcraft",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "footsteps",
+   "existing": [
+    "grass",
+    "stone",
+    "sand",
+    "wood",
+    "water"
+   ],
+   "kind": "step",
+   "note": "5 surfaces",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "water",
+   "existing": [
+    "city",
+    "redrun",
+    "splash"
+   ],
+   "kind": "scene",
+   "note": "fountain bed, river rush; no lake lapping or waterfall",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "wind",
+   "existing": [
+    "spine",
+    "greyoak",
+    "hills"
+   ],
+   "kind": "scene",
+   "note": "filtered-noise beds per scene; not weather-driven",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "rain",
+   "existing": [],
+   "kind": "none",
+   "note": "none (production draws rain; audio ignores it)",
+   "status": "missing",
+   "unknown_ids": []
+  },
+  {
+   "category": "thunder",
+   "existing": [],
+   "kind": "none",
+   "note": "none",
+   "status": "missing",
+   "unknown_ids": []
+  },
+  {
+   "category": "fire",
+   "existing": [],
+   "kind": "none",
+   "note": "no campfire/forge/torch loop (sizzle is cooking)",
+   "status": "missing",
+   "unknown_ids": []
+  },
+  {
+   "category": "wildlife",
+   "existing": [
+    "greyoak",
+    "hills",
+    "heartmoor",
+    "redrun",
+    "ashfen"
+   ],
+   "kind": "scene",
+   "note": "birds, owls, crickets, frogs, gulls, ravens, wolves, bats via timers",
+   "status": "present",
+   "unknown_ids": []
+  },
+  {
+   "category": "settlement ambience",
+   "existing": [
+    "city"
+   ],
+   "kind": "scene",
+   "note": "crowd murmur, far toll, far hammer; only the city scene",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "dungeon ambience",
+   "existing": [
+    "marrow"
+   ],
+   "kind": "scene",
+   "note": "drone + drips + bats",
+   "status": "partial",
+   "unknown_ids": []
+  },
+  {
+   "category": "night ambience",
+   "existing": [
+    "greyoak",
+    "hills",
+    "heartmoor",
+    "redrun"
+   ],
+   "kind": "scene",
+   "note": "crickets/owls/howls gated by nightNow()",
+   "status": "present",
+   "unknown_ids": []
+  }
+ ],
+ "section15_counts": {
+  "present": 8,
+  "partial": 9,
+  "missing": 4
+ }
+}
