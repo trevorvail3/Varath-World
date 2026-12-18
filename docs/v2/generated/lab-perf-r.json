@@ -1,0 +1,225 @@
+{
+ "note": "Headless Chromium on a shared cloud CPU. Desktop and CPU-throttled emulation only — NOT physical-device numbers.",
+ "results": [
+  {
+   "mode": "desktop",
+   "style": "d",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 689,
+   "wallMs": 7977,
+   "out": "301 frames over 5 s · draw ms mean 1.33 / p95 1.60 / p99 2.20 / max 7.1 · frames >34 ms apart: 0 (0.0%) · JS heap 20→20 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "d",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 678,
+   "wallMs": 7978,
+   "out": "301 frames over 5 s · draw ms mean 3.13 / p95 3.50 / p99 4.30 / max 8.3 · frames >34 ms apart: 0 (0.0%) · JS heap 19→7 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r1",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 747,
+   "wallMs": 7962,
+   "out": "301 frames over 5 s · draw ms mean 1.38 / p95 1.90 / p99 2.70 / max 10.3 · frames >34 ms apart: 0 (0.0%) · JS heap 28→10 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r1",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 658,
+   "wallMs": 7975,
+   "out": "301 frames over 5 s · draw ms mean 3.08 / p95 3.80 / p99 6.20 / max 9.5 · frames >34 ms apart: 0 (0.0%) · JS heap 29→9 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r2",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 665,
+   "wallMs": 7968,
+   "out": "301 frames over 5 s · draw ms mean 1.92 / p95 2.40 / p99 3.70 / max 9.6 · frames >34 ms apart: 0 (0.0%) · JS heap 28→9 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r2",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 667,
+   "wallMs": 7982,
+   "out": "301 frames over 5 s · draw ms mean 2.85 / p95 3.70 / p99 4.50 / max 10.4 · frames >34 ms apart: 0 (0.0%) · JS heap 27→11 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 648,
+   "wallMs": 7979,
+   "out": "301 frames over 5 s · draw ms mean 1.77 / p95 2.30 / p99 3.00 / max 10.5 · frames >34 ms apart: 0 (0.0%) · JS heap 30→13 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 682,
+   "wallMs": 7980,
+   "out": "301 frames over 5 s · draw ms mean 2.82 / p95 3.40 / p99 4.80 / max 10.0 · frames >34 ms apart: 0 (0.0%) · JS heap 29→11 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "night",
+   "kind": "switch",
+   "loadMs": 705,
+   "wallMs": 12147,
+   "out": "atlas rebuild after dispose, 6 cycles: d: 400 ms (first 478, last 357) · r1: 375 ms (first 384, last 325) · r2: 363 ms (first 390, last 319) · r3: 556 ms (first 393, last 320) · heap 27→67 MB",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r3",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 639,
+   "wallMs": 63981,
+   "out": "3601 frames over 60 s · draw ms mean 2.84 / p95 3.40 / p99 3.90 / max 8.2 · frames >34 ms apart: 0 (0.0%) · JS heap 28→12 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "desktop",
+   "style": "r2",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 703,
+   "wallMs": 63971,
+   "out": "3601 frames over 60 s · draw ms mean 2.80 / p95 3.30 / p99 3.80 / max 10.4 · frames >34 ms apart: 0 (0.0%) · JS heap 30→12 MB · 1280×710 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "d",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2272,
+   "wallMs": 7909,
+   "out": "169 frames over 5 s · draw ms mean 4.20 / p95 5.90 / p99 8.50 / max 38.6 · frames >34 ms apart: 7 (4.1%) · JS heap 19→20 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "d",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2303,
+   "wallMs": 7927,
+   "out": "69 frames over 5 s · draw ms mean 11.10 / p95 13.60 / p99 54.50 / max 54.5 · frames >34 ms apart: 68 (98.6%) · JS heap 19→10 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r1",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2769,
+   "wallMs": 7885,
+   "out": "148 frames over 5 s · draw ms mean 4.98 / p95 7.30 / p99 41.40 / max 53.8 · frames >34 ms apart: 31 (20.9%) · JS heap 28→14 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r1",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2462,
+   "wallMs": 7861,
+   "out": "79 frames over 5 s · draw ms mean 9.89 / p95 13.80 / p99 47.80 / max 47.8 · frames >34 ms apart: 78 (98.7%) · JS heap 26→11 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r2",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2593,
+   "wallMs": 7883,
+   "out": "104 frames over 5 s · draw ms mean 6.53 / p95 8.20 / p99 21.10 / max 54.3 · frames >34 ms apart: 103 (99.0%) · JS heap 28→13 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r2",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2644,
+   "wallMs": 7845,
+   "out": "66 frames over 5 s · draw ms mean 11.34 / p95 14.20 / p99 57.30 / max 57.3 · frames >34 ms apart: 65 (98.5%) · JS heap 26→13 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "day",
+   "kind": "5s",
+   "loadMs": 2449,
+   "wallMs": 7910,
+   "out": "108 frames over 5 s · draw ms mean 6.60 / p95 9.20 / p99 40.80 / max 45.2 · frames >34 ms apart: 107 (99.1%) · JS heap 28→10 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "night",
+   "kind": "5s",
+   "loadMs": 2323,
+   "wallMs": 7923,
+   "out": "71 frames over 5 s · draw ms mean 10.98 / p95 17.50 / p99 48.20 / max 48.2 · frames >34 ms apart: 70 (98.6%) · JS heap 28→11 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "night",
+   "kind": "switch",
+   "loadMs": 2419,
+   "wallMs": 51919,
+   "out": "atlas rebuild after dispose, 6 cycles: d: 1612 ms (first 1809, last 1665) · r1: 1934 ms (first 1863, last 1549) · r2: 3101 ms (first 1657, last 3710) · r3: 1515 ms (first 1470, last 1548) · heap 24→48 MB",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r3",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 2834,
+   "wallMs": 63847,
+   "out": "826 frames over 60 s · draw ms mean 10.79 / p95 29.20 / p99 33.20 / max 52.9 · frames >34 ms apart: 825 (99.9%) · JS heap 26→13 MB · 390×754 CSS px",
+   "heapMB": 0
+  },
+  {
+   "mode": "phone-emulated-4xCPU",
+   "style": "r2",
+   "tod": "night",
+   "kind": "60s",
+   "loadMs": 2594,
+   "wallMs": 63870,
+   "out": "846 frames over 60 s · draw ms mean 10.54 / p95 28.10 / p99 32.60 / max 61.8 · frames >34 ms apart: 845 (99.9%) · JS heap 26→12 MB · 390×754 CSS px",
+   "heapMB": 0
+  }
+ ]
+}

@@ -192,7 +192,7 @@ export function buildVarath(): SceneData {
   for (const b of buildings) { const s = BUILDING_SHAPES[b.kind]; for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { if (j === s.h - 1 && i === s.door) continue; blocked[b.y + j]![b.x + i] = true; } }
   const names: Record<string, string> = { ashforge: "The Ashforge", vault: "The Varath Vault" };
   return { id: "varath", label: "Varath: Knuckle Hills", blurb: "REAL data: a 57×39 window of the production map from the player's first spawn (Aldric, the Knuckle, Hill Kiln, the Gallows Oak footpads, the scramble course, the head-stream pool) to Ironvale's north wall.", w, h, start: { ...RG.spawn }, indoor: false,
-    terrain: T, props, buildings, npcs, enemies, blocked, names, spots: { spawn: { x: RG.spawn.x, y: RG.spawn.y, label: "Spawn · Aldric" }, knuckle: { x: 18, y: 8, label: "The Knuckle" }, gallows: { x: 23, y: 15, label: "Gallows Oak" }, pool: { x: 27, y: 25, label: "Head-stream pool" }, gate: { x: 46, y: 37, label: "Ironvale north wall" } } };
+    terrain: T, props, buildings, npcs, enemies, blocked, names, spots: { spawn: { x: RG.spawn.x, y: RG.spawn.y, label: "Spawn · Aldric" }, knuckle: { x: 18, y: 8, label: "The Knuckle" }, gallows: { x: 23, y: 15, label: "Gallows Oak" }, pool: { x: 31, y: 27, label: "Head-stream pool" }, gate: { x: 46, y: 37, label: "Ironvale north wall" }, oldwood: { x: 14, y: 30, label: "The Old Wood" } } };
 }
 
 // ======================================================================================================

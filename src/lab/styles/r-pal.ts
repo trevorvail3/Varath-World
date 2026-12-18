@@ -111,8 +111,8 @@ export function buildPal(gr: Grade): Pal {
 const NEUTRAL: GradeOne = { sat: 1, val: 1, hue: 0 };
 /** R1: warm natural colours, strong readability. R2: muted, cooler shadows, greener-blue foliage, weathered stone. R3: the production balance. */
 export const GRADES: Record<"r1" | "r2" | "r3", Grade> = {
-  r1: { foliage: { sat: 1.04, val: 1.02, hue: 3 }, earth: { ...NEUTRAL, sat: 1.04 }, stone: NEUTRAL, wood: NEUTRAL, water: NEUTRAL, warm: NEUTRAL, metal: NEUTRAL, skin: NEUTRAL, cloth: { sat: 1.02, val: 1, hue: 0 }, coolShadow: 0 },
-  r2: { foliage: { sat: 0.7, val: 0.88, hue: -9 }, earth: { sat: 0.76, val: 0.92, hue: -2 }, stone: { sat: 0.78, val: 0.94, hue: -5 }, wood: { sat: 0.8, val: 0.92, hue: -2 }, water: { sat: 0.78, val: 0.9, hue: -3 }, warm: { sat: 0.9, val: 0.96, hue: 0 }, metal: { sat: 0.8, val: 0.95, hue: 0 }, skin: { sat: 0.94, val: 0.97, hue: 0 }, cloth: { sat: 0.78, val: 0.92, hue: 0 }, coolShadow: 0.7 },
+  r1: { foliage: { sat: 1.18, val: 1.07, hue: 6 }, earth: { sat: 1.14, val: 1.05, hue: 2 }, stone: { sat: 1.05, val: 1.05, hue: 3 }, wood: { sat: 1.1, val: 1.04, hue: 1 }, water: { sat: 1.08, val: 1.04, hue: 0 }, warm: { sat: 1.1, val: 1.04, hue: 0 }, metal: NEUTRAL, skin: NEUTRAL, cloth: { sat: 1.1, val: 1.03, hue: 0 }, coolShadow: 0 },
+  r2: { foliage: { sat: 0.52, val: 0.8, hue: -14 }, earth: { sat: 0.62, val: 0.86, hue: -4 }, stone: { sat: 0.66, val: 0.9, hue: -8 }, wood: { sat: 0.7, val: 0.86, hue: -3 }, water: { sat: 0.66, val: 0.82, hue: -5 }, warm: { sat: 0.86, val: 0.94, hue: 0 }, metal: { sat: 0.75, val: 0.92, hue: 0 }, skin: { sat: 0.92, val: 0.96, hue: 0 }, cloth: { sat: 1.12, val: 1.04, hue: 0 }, coolShadow: 0.95 },
   r3: { foliage: { sat: 0.9, val: 0.95, hue: -3 }, earth: { sat: 0.92, val: 0.97, hue: -1 }, stone: { sat: 0.92, val: 0.97, hue: -2 }, wood: { sat: 0.93, val: 0.96, hue: -1 }, water: { sat: 0.9, val: 0.95, hue: -1 }, warm: { sat: 0.96, val: 0.98, hue: 0 }, metal: { sat: 0.92, val: 0.97, hue: 0 }, skin: { sat: 0.98, val: 0.99, hue: 0 }, cloth: { sat: 0.9, val: 0.96, hue: 0 }, coolShadow: 0.35 },
 };
 export const REGION_KEYS = Object.keys(REGION_SRC);

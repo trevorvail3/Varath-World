@@ -50,7 +50,7 @@ function world(s: typeof STYLES[number]): void {
   const ui = el("div", "lab-ui"); ui.dataset["style"] = s.id; ui.style.fontFamily = s.ui.fontStack; for (const [k, v] of Object.entries(s.ui.vars?.() ?? {})) ui.style.setProperty(k, v); stage.append(ui);
   const log = el("div", "lab-log"); stage.append(log); e.onLog = () => { log.innerHTML = e.log.slice(0, 4).map((l) => `<div>${l}</div>`).join(""); };
   const ctx: Ctx = { eng: e, close: () => { openName = ""; paint(); }, toast, refresh: () => paint(), openPanel: (n) => { openName = n; paint(); } };
-  e.onNpc = (n) => { openName = n.id === "merchant" ? "dialogue-merchant" : n.id === "smith" ? "dialogue" : ""; if (!openName) toast(`${n.name}: ${n.line}`); paint(); };
+  e.onNpc = (n) => { openName = n.id === "merchant" ? "dialogue-merchant" : n.id === "smith" ? "dialogue" : n.id === "cook" ? "dialogue-cook" : ""; if (!openName) toast(`${n.name}: ${n.line}`); paint(); };
   const sizeIt = (): void => { const r = stage.getBoundingClientRect(); e.resize(r.width, r.height); };
   const paint = (): void => {
     ui.innerHTML = ""; if (tab === "world" || tab === "ui") ui.append(hud(ctx));
@@ -66,7 +66,9 @@ function world(s: typeof STYLES[number]): void {
   stage.append(ctl);
   const act = el("div", "lab-act"); const sc = SCENES.find((x) => x.id === sceneId)!; const sdat = e.scene;
   const mkA = (t: string, f: () => void): void => { const b = el("button", "", t); b.style.padding = "0 10px"; b.onclick = f; act.append(b); };
-  mkA("Attack", () => e.attackNearest()); for (const [id, sp] of Object.entries(sdat.spots)) mkA(sp.label, () => { spotId = id; e.teleport(sp.x, sp.y); history.replaceState(null, "", url()); }); mkA("Home", () => { e.reset(); });
+  mkA("Attack", () => e.attackNearest()); mkA("Home", () => { e.reset(); });
+  const spotSel = el("select", "lab-scene") as HTMLSelectElement; { const o0 = document.createElement("option"); o0.textContent = "Go to…"; o0.value = ""; spotSel.append(o0); for (const [id, sp] of Object.entries(sdat.spots)) { const o = document.createElement("option"); o.value = id; o.textContent = sp.label; o.selected = id === spotId; spotSel.append(o); } }
+  spotSel.onchange = () => { const sp = sdat.spots[spotSel.value]; if (sp) { spotId = spotSel.value; e.teleport(sp.x, sp.y); history.replaceState(null, "", url()); } }; act.append(spotSel);
   const sel = el("select", "lab-scene") as HTMLSelectElement; for (const x of SCENES) { const o = document.createElement("option"); o.value = x.id; o.textContent = x.label; o.selected = x.id === sceneId; sel.append(o); } sel.onchange = () => { sceneId = sel.value; spotId = ""; eng!.setScene(sceneId); history.replaceState(null, "", url()); view(); }; void sc;
   act.append(sel); stage.append(act);
   const legacy: Record<string, string> = { fight: "fight", ruin: "ruin", market: "market" }; const wantSpot = spotId || legacy[q.get("act") ?? ""] || ""; if (wantSpot && sdat.spots[wantSpot]) { spotId = wantSpot; e.teleport(sdat.spots[wantSpot]!.x, sdat.spots[wantSpot]!.y); }

@@ -80,3 +80,4 @@ html,body{margin:0;height:100%;background:#0c0c0e;color:#ddd;font-family:system-
 .lab-cmpcv{width:100%;height:100%;image-rendering:pixelated;display:block}
 .lab-icons .note{font:12px/1.4 system-ui;color:#aaa;margin:0 0 8px}.lab-icons h4{margin:14px 0 6px;font:700 13px system-ui;color:#e8c66a}
 .lab-icons .row{display:flex;flex-wrap:wrap;gap:8px}.lab-icons .card{display:flex;flex-direction:column;align-items:center;gap:3px;font:10px system-ui;color:#bbb;min-width:56px;padding:6px;background:#17171b;border-radius:6px}
+.lab-act{left:8px;bottom:8px;max-width:calc(100% - 66px);gap:5px}.lab-act button{min-height:40px;min-width:40px;font-size:13px}.lab-scene{max-width:128px;min-height:40px}

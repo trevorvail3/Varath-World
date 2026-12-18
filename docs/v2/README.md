@@ -9,7 +9,8 @@
 | [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
 | [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md) | Every system classed (verified / partial / stub / planned …) with sources and V2 treatment | Living; update when a feature changes class |
-| [PHASE_0_5_VISUAL.md](PHASE_0_5_VISUAL.md) | Visual identity: five playable styles, measurements, recommendation, owner selection request (+ [VISUAL_AUDIT.md](VISUAL_AUDIT.md)) | Current owner gate |
+| [PHASE_0_5_VISUAL.md](PHASE_0_5_VISUAL.md) | Visual identity: five playable styles, measurements, recommendation, owner selection request (+ [VISUAL_AUDIT.md](VISUAL_AUDIT.md)) | Superseded by 0.5B (direction accepted as exploratory) |
+| [PHASE_0_5B_VISUAL.md](PHASE_0_5B_VISUAL.md) | Medieval Pixel Fantasy: R1/R2/R3 interpretations in the real Varath region, visibility audit, perf, quality review, recommendation, owner selection request (+ [R_FAMILY_SPEC.md](R_FAMILY_SPEC.md)) | **Current owner gate** |
 | [PHASE0_CLOSURE.md](PHASE0_CLOSURE.md) | Phase 0 closure package: results, risk register, executive assessment, revised roadmap, owner decisions | Current gate document |
 | [INTERFACE_STANDARD.md](INTERFACE_STANDARD.md) | Permanent mobile/interface acceptance requirements (UI-1..UI-11) | Binding |
 | [NETWORK_INVENTORY.md](NETWORK_INVENTORY.md) | Every request, rate before/after, tradeoffs | Update when polling changes |

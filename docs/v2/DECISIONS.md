@@ -18,10 +18,11 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 | D-010 | 2026-12-18 | Mobile interface acceptance requirements UI-1..UI-11 are permanent for every V2 change (`INTERFACE_STANDARD.md`, enforced by `npm run test:layout`) | Trevor (approval block), recorded by Claude |
 | D-011 | 2026-12-18 | Polling governed by `pollGovernor`; invitations kept alive when idle (4 s); presence stale window 15 s -> 25 s. Measured -57 % idle, -91 % background requests; cost is ~3-4 s later invitations/chat when alone | Claude within the approved scope |
 | D-012 | 2026-12-18 | Phase 0.5 inserted before Phase 1; no content expansion in the old visual style; lab is isolated (separate page, no saves/auth/db) | Trevor (directive) |
+| D-013 | 2026-12-18 | Phase 0.5B: Medieval Pixel Fantasy (Style D base, B lighting, E regional/manuscript, C info layout) taken forward as three grades of one painter set (R1/R2/R3); selection gate before any conversion. Claude recommends R3; R2 fails the player-visibility audit as drawn | Trevor (directive), recorded by Claude |
 
 ## Open owner questions
 
-0. **Visual direction** (Phase 0.5): select a style or combination from `lab.html`; see PHASE_0_5_VISUAL.md.
+0. **Visual direction** (Phase 0.5B): choose R1, R2, R3 or a blend from `lab.html`; see PHASE_0_5B_VISUAL.md §8. Also: is hand-made hero art an acceptable future dependency?
 
 1. **Page zoom lock (A2).** Keep `user-scalable=no` (pinch is the in-game world zoom) or lift it? Recommendation: decide after the physical-phone check; lifting without a device test risks pinch/scroll conflicts.
 2. **Supabase plan** for the shared project: Free plan pauses after ~7 days idle and has no automatic backups (R3, reported, not confirmed for this project). Please confirm the plan; this is the largest single operational risk.

@@ -16,7 +16,9 @@ export interface Stats { frameMs: number; drawMs: number; fps: number; atlasSpri
 
 export class LabEngine {
   scene!: SceneData; sceneId = "varath";
-  style!: StyleDef; tod: Tod = "day"; zoom = 1; paused = false; hidePlayer = false; fireflies = true;
+  style!: StyleDef; tod: Tod = "day"; zoom = 1; paused = false; fireflies = true;
+  /** Audit hook: tokens "player" | "enemies" | "npcs" | any PropKind are not drawn (lets the visibility audit diff a frame with/without the subject). */
+  hide = new Set<string>(); get hidePlayer(): boolean { return this.hide.has("player"); } set hidePlayer(v: boolean) { if (v) this.hide.add("player"); else this.hide.delete("player"); }
   player = { x: 0, y: 0, face: "d" as Face, path: [] as { x: number; y: number }[], moveT: 0, hp: 20, max: 20, anim: "idle" as Anim, animT: 0, hurtT: 0, atkT: 0, target: "" as string, atkCool: 0,
     spec: { sex: "m", skin: 1, hair: 1, hairStyle: 0, outfit: "civil", weapon: "sword", shield: false, role: "player", accent: 0 } as CharSpec };
   enemies: (EnemyInst & { face: Face; dieT: number; hurtT: number; atkT: number; cool: number; home: { x: number; y: number }; fx: number; fy: number })[] = [];
@@ -194,7 +196,7 @@ export class LabEngine {
     const FIRE = "#ff9a40", WINDOW = "#ffd27a", LAMP = "#ffe0a0";
     for (const pr of this.scene.props) {
       const sh = PROP_SHAPES[pr.kind]; const px = pr.x * T; if (px > this.cam.x + vw + 3 * T || (pr.x + sh.w) * T < this.cam.x - 3 * T || (pr.y + sh.h) * T < this.cam.y - 4 * T || pr.y * T > this.cam.y + vh + 4 * T) continue;
-      const decal = DECAL_PROPS.includes(pr.kind);
+      if (this.hide.has(pr.kind)) continue; const decal = DECAL_PROPS.includes(pr.kind);
       const fr = ANIMATED_PROPS.includes(pr.kind) ? (Math.floor(now / 520 + hash(pr.x, pr.y) % 7) % 2) : 0;
       const spr = this.propSprite(pr.kind, pr.v, fr, this.pctx(pr));
       if (sh.light) lights.push({ x: (pr.x + sh.light.dx) * T, y: (pr.y + sh.light.dy) * T, r: sh.light.r * T, col: pr.kind === "lamp_post" || pr.kind === "hanging_lamp" ? LAMP : FIRE });
@@ -211,8 +213,8 @@ export class LabEngine {
     }
     const afr = (a: Anim, t: number): number => Math.floor(t / S.frameMs[a]) % S.frames[a];
     if (this.tod !== "day") lights.push({ x: (p.x + 0.5) * T, y: (p.y + 0.4) * T, r: 3.2 * T * 2 });
-    for (const n of this.scene.npcs) { const spr = this.char(n.spec, "idle", afr("idle", now + hash(n.x) % 500), n.dir); list.push({ y: n.y + 1, draw: () => { this.shadow(g, n.x, n.y, sc, T); D(spr.c, (n.x + 0.5) * T - spr.ax, (n.y + 1) * T - spr.ay); } }); }
-    for (const e of this.enemies) {
+    if (!this.hide.has("npcs")) for (const n of this.scene.npcs) { const spr = this.char(n.spec, "idle", afr("idle", now + hash(n.x) % 500), n.dir); list.push({ y: n.y + 1, draw: () => { this.shadow(g, n.x, n.y, sc, T); D(spr.c, (n.x + 0.5) * T - spr.ax, (n.y + 1) * T - spr.ay); } }); }
+    if (!this.hide.has("enemies")) for (const e of this.enemies) {
       const anim: Anim = e.dieT ? "death" : e.hurtT > 0 ? "hurt" : e.atkT > 0 ? "attack" : (Math.hypot(e.fx - p.x, e.fy - p.y) < (e.aggro || 5.5) ? "walk" : "idle");
       const fr = e.dieT ? Math.min(S.frames.death - 1, Math.floor((now - e.dieT) / S.frameMs.death)) : afr(anim, now + hash(e.home.x) % 300);
       const spr = e.kind === "footpad" ? this.char(e.spec!, anim, fr, e.face) : this.crea(e.kind, anim, fr, e.face);
@@ -222,8 +224,8 @@ export class LabEngine {
     let ghost: { spr: Canvas; x: number; y: number } | null = null;
     { const fr = p.anim === "death" ? Math.min(S.frames.death - 1, Math.floor(p.animT / S.frameMs.death)) : p.anim === "attack" ? Math.min(S.frames.attack - 1, Math.floor(p.animT / S.frameMs.attack)) : p.anim === "hurt" ? Math.min(S.frames.hurt - 1, Math.floor(p.animT / S.frameMs.hurt)) : afr(p.anim, now);
       const spr = this.char(p.spec, p.anim, fr, p.face); const pdx = Math.round((p.x + 0.5) * T) - spr.ax, pdy = Math.round((p.y + 1) * T) - spr.ay; this.pbox = { x: pdx, y: pdy, w: spr.c.width, h: spr.c.height };
-      if (!this.hidePlayer) list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); D(spr.c, pdx, pdy); } });
-      ghost = this.hidePlayer ? null : { spr: spr.c, x: pdx, y: pdy }; }
+      const noSpr = this.hide.has("player-sprite"); if (!this.hidePlayer) list.push({ y: p.y + 1 + 0.01, draw: () => { if (p.anim !== "death") this.shadow(g, p.x, p.y, sc, T); if (!noSpr) D(spr.c, pdx, pdy); } });
+      ghost = this.hidePlayer || noSpr ? null : { spr: spr.c, x: pdx, y: pdy }; }
     // cast shadows (ground layer, under every sprite)
     for (const sd of shadows) { g.globalAlpha = this.tod === "dusk" ? 0.3 : 0.26; D(sd.c, sd.x, sd.y); } g.globalAlpha = 1;
     list.sort((a, b) => a.y - b.y); for (const d of list) d.draw();

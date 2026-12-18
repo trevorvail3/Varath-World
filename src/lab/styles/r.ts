@@ -16,8 +16,13 @@ import { h2, vn } from "./d-kit.ts";
 
 /** Deterministic, aperiodic terrain variant: golden-ratio lattice picks the shape (neighbours always differ, no short period), smooth value noise picks a tone patch (large areas drift). */
 const KSEED: Record<string, number> = { grass: 1, moss: 2, forest: 3, dirt: 4, road: 5, rock: 6, sand: 7, cobble: 8, flag: 9, planks: 10, field: 11, water: 12, wall: 13 };
+function ih(x: number, y: number, s: number): number { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; }
 export function terrainVariant(kind: TerrainKindX, x: number, y: number): number {
-  const s = KSEED[kind] ?? 0; const f = (x * 0.7548776662466927 + y * 0.5698402909980532 + s * 0.318) % 1; const shape = Math.floor(f * TV_N) % TV_N;
+  const s = KSEED[kind] ?? 0, N = TV_N;
+  const raw = (a: number, b: number) => ih(a, b, s + 7) % N;
+  let shape = raw(x, y); const sl = raw(x - 1, y), su = raw(x, y - 1);
+  // never repeat the left or upper neighbour's shape: aperiodic, no visible lattice
+  if (shape === sl || shape === su) { const step = 1 + (ih(x, y, s + 99) % (N - 1)); for (let i = 0; i < N; i++) { shape = (shape + step + i) % N; if (shape !== sl && shape !== su) break; } }
   const m = vn(x / 6.5 + s * 3.1, y / 6.5 - s * 1.7, 40 + s); const tone = Math.min(TV_TONES - 1, Math.floor(m * TV_TONES * 0.999)); void h2;
   return tone * TV_N + shape;
 }
