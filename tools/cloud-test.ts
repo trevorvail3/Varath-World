@@ -55,13 +55,21 @@ interface Case {
 
 const CASES: Case[] = [
   // There is no sign-in in the game: signed out is a door to the studio and back.
-  { name: "signed out", session: null, expect: /Sign in to play[\s\S]*Create an account/, kept: false, gate: true },
+  { name: "signed out", session: null, expect: /Sign in to play[\s\S]*Create an account[\s\S]*Play offline/, kept: false, gate: true },
   // Signed in with a character: the game opens on that character, not mid-step.
-  // Offline play is no longer offered, but a character already kept offline on
-  // this device must not be stranded behind the closed door.
+  // Offline play is offered again (V2, 2026-12-18); a character already kept offline
+  // on this device is continued, not replaced.
   { name: "signed out, with an offline character", session: null, gate: true, kept: false,
     local: { "varath-world-save-v1::__offline__": JSON.stringify({ appearance: { name: "Wren" } }) },
     expect: /Sign in to play[\s\S]*Continue your offline character/ },
+  // ISOLATION (V2): a local character is never merged into an account on its own. With an
+  // empty cloud, a signed-in player gets the creator, not the offline or another account's save.
+  { name: "signed in, empty cloud, offline character on device: not adopted", session: sess(now() + 3600), saves: [200, []], kept: true,
+    local: { "varath-world-save-v1::__offline__": JSON.stringify({ appearance: { name: "Wren" } }), "varath-world-accounts": JSON.stringify(["__offline__"]) },
+    expect: /Who will you become/ },
+  { name: "signed in, empty cloud, another account's slot on device: not adopted", session: sess(now() + 3600), saves: [200, []], kept: true,
+    local: { "varath-world-save-v1::11111111-2222-4333-8444-555555555555": JSON.stringify({ appearance: { name: "Other" } }), "varath-world-accounts": JSON.stringify(["11111111-2222-4333-8444-555555555555"]) },
+    expect: /Who will you become/ },
   { name: "signed in, has a character", session: sess(now() + 3600),
     saves: [200, [{ data: { appearance: { name: "Brannoc" }, mode: "ironman", questsDone: ["a", "b"], playMs: 7_200_000 } }]],
     expect: /Brannoc[\s\S]*Ironman · 2 quests done · 2h played[\s\S]*Enter the world/, kept: true },

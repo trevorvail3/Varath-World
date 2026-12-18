@@ -1459,6 +1459,10 @@ export class Hud {
       this.log("The Grand Exchange is closed to you. What you have, you get yourself.");
       return Promise.resolve();
     }
+    if (!currentUser()) {
+      this.log("The Grand Exchange needs an account. Offline characters keep to themselves.");
+      return Promise.resolve();
+    }
     return this.exchange.show();
   }
 

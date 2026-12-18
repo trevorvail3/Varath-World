@@ -5177,6 +5177,7 @@ button.inv-slot {
 .iv-msg.ok { color: var(--iv-good); }
 .iv-foot { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--iv-rule); font: 400 12px/1.55 var(--iv-face); color: var(--iv-soft); }
 .iv-foot b { color: var(--iv-ink); font-weight: 700; }
+.iv-note { margin: 10px 0 0; font: 400 12px/1.5 var(--iv-face); color: var(--iv-soft); }
 .iv-acct :focus-visible { outline: 2px solid var(--iv-gold); outline-offset: 3px; }
 
 /* World's own seams around the shared block: the card keeps World's panel,

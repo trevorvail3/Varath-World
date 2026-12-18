@@ -136,9 +136,10 @@ function start(): void {
  * A BUTTON, NOT A REDIRECT: if the studio accepts a session this game cannot
  * use, an automatic bounce would loop between the two pages forever.
  *
- * Offline play is no longer offered — signing in comes first in every game —
- * but a character already kept offline on this device stays reachable. A door
- * closing must not strand somebody's save behind it.
+ * OFFLINE PLAY (restored 2026-12-18 on the owner's direction; it had been removed
+ * on purpose in 1d3b51a): a purely local character in its own slot, signed out, so
+ * every shared service (Exchange, trade, duels, chat, presence, hiscores) is off
+ * by construction. It is never merged into an account — see afterLogin().
  */
 const STUDIO = "https://ivstudios.vercel.app";
 const SIGN_IN = `${STUDIO}/account?next=%2Fworld%2F`;
@@ -156,7 +157,8 @@ function showGate(message = ""): void {
       <div class="iv-form">
         <a class="iv-go" id="gate-signin" href="${SIGN_IN}">Sign in to play</a>
         <a class="iv-alt" href="${SIGN_IN}#create">Create an account</a>
-        ${offline ? `<button class="iv-alt quiet" id="gate-offline" type="button">Continue your offline character</button>` : ""}
+        <button class="iv-alt quiet" id="gate-offline" type="button">${offline ? "Continue your offline character" : "Play offline"}</button>
+        <div class="iv-note">Offline keeps one character on this device only. No Exchange, trading, duels, chat or hiscores, and it never joins an account.</div>
       </div>
       <div class="login-msg iv-msg"></div>
       <div class="iv-foot"><b>One IronVail account</b> opens Varath World, Varath and Hearthkeep.
@@ -219,6 +221,7 @@ function showCharacter(data: unknown, enter: () => void): void {
 //     play with progress kept in this browser. cloudReady=false so boot never
 //     touches the cloud. ---
 const OFFLINE_ACCOUNT = "__offline__";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function playOffline(): void {
   setCurrentAccount(OFFLINE_ACCOUNT);
   if (readSave()) { boot(null, false); return; }
@@ -238,7 +241,11 @@ async function afterLogin(): Promise<void> {
   if (!user) { start(); return; }
 
   // A character made on this device before cloud saves existed (keyed by name).
-  const priorNames = listAccounts().filter((n) => n !== user.id);
+  // ONLY a pre-cloud, name-keyed character qualifies. The offline slot and any other
+  // account's slot (a UUID) must never be adopted: a local character is never merged
+  // into a cloud account automatically (V2 isolation rule; also stops a second account
+  // on a shared device from inheriting the first one's character).
+  const priorNames = listAccounts().filter((n) => n !== user.id && n !== OFFLINE_ACCOUNT && !UUID_RE.test(n));
   const priorSave = priorNames.length > 0 ? readSaveFor(priorNames[0]!) : null;
 
   setCurrentAccount(user.id); // saves now target this account's slot

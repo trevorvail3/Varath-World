@@ -29,7 +29,7 @@ Tap the ground to walk. Tap a person, rock, tree or beast to act on it. Hold to
 inspect. It is mobile-first and plays in a browser with no install.
 
 **Sign-in is the same account as the idle game and Hearthkeep** — one Supabase
-project, one `auth.users`. There is a **"Play offline"** door too: a purely
+project, one `auth.users`. There is a **"Play offline"** door too (restored 2026-12-18; see `docs/v2/DECISIONS.md` D-009): a purely
 local character kept in this browser, which never touches the cloud.
 
 ---
