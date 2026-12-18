@@ -94,3 +94,8 @@ Counts: evidence of some kind for 11 of G1 to G13 (G4 and G11 skeleton only; G13
 **Owner's next actions, in order:** follow `OWNER_COMMANDS.md` sections 2 to 6; decide G4, G8, G11 treatment; confirm the reviewer designation in `REVIEWERS.md`; give store-host access or pages for G4/G6; set the G8 session count; answer the G3 and G12 facts; run the dashboard checks.
 
 **Pre-G14 record.** The Conversion Phase 1 seam was built before registration under the owner's written exception and is "pre-G14, owner-authorised, not IVPF-verified" (`EXCEPTION_PHASE1.md` section 0). It is outside the engine and is not counted as evidence for any G requirement.
+
+
+## Update 2026-12-18 (autonomous research round)
+Sourced advisory drafts now exist for G4 ([G4](research/G4_MARKET_RESEARCH.md): 5 games verified, thin on Android/browser), G6 ([G6](research/G6_PLATFORM_RULES_RESEARCH.md): 25 verified, 12 reported, 4 estimate, 10 unknown rows) and G11 ([G11](research/G11_BUSINESS_MODEL_RESEARCH.md): processor, Apple, Steam-refund, Vercel, Supabase figures verified; several fee pages unknown). Gaps are consolidated in [EXTERNAL_RESEARCH_PACKAGE.md](research/EXTERNAL_RESEARCH_PACKAGE.md). Fetches returned model-written extracts, so any load-bearing figure must be rechecked. None of this is IVPF-verified; 0 of 23 gates are verified and G14 is still NOT READY.
+Findings that affect the design: Apple 4.2 (thin wrapper), 1.2 (user content) and 5.1.1(v) (account deletion) constrain any App Store route; Safari storage eviction and private-mode loss threaten the offline-profile promise (needs cloud-save nudge and export); every priced comparable is monetised, so a free no-purchase title is unproven demand.

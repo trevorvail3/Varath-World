@@ -13,8 +13,8 @@ Pick the lowest-numbered row whose status is `ready` and whose dependencies are 
 |---|---|---|---|---|---|
 | A1 | Reconcile handoff, directives, decisions (D-001..D-056), defect register | — | OPEN | done 2026-12-18 | this file; HANDOFF §8 |
 | A2 | G4 market comparables | — | OPEN | partial (5 games verified via extract; Google Play, itch.io, own-site pages blocked) | [research/G4_MARKET_RESEARCH.md](ivpf/research/G4_MARKET_RESEARCH.md) |
-| A3 | G6 platform/rating/privacy rules | — | OPEN | running | research/G6_PLATFORM_RULES_RESEARCH.md |
-| A4 | G11 commercial model, fees, break-even | — | OPEN | running | research/G11_BUSINESS_MODEL_RESEARCH.md |
+| A3 | G6 platform/rating/privacy rules | — | OPEN | partial (25 verified/51 rows) | research/G6_PLATFORM_RULES_RESEARCH.md |
+| A4 | G11 commercial model, fees, break-even | — | OPEN | partial | research/G11_BUSINESS_MODEL_RESEARCH.md |
 | A5 | G3 rights/provenance register completion | RIGHTS_AUDIT, PROVENANCE | OPEN (trademark search, owner facts → GATE:OWNER) | partial | [RIGHTS_AUDIT.md](RIGHTS_AUDIT.md) |
 | A6 | G7 secret scan, dependency audit, min-hardware statement | — | OPEN | ready | evidence file to write under ivpf/ |
 | A7 | G8 playtest package | — | OPEN (prep) / GATE:OWNER (humans) | prep done | [G8_OWNER_TEST_PACKAGE.md](ivpf/G8_OWNER_TEST_PACKAGE.md) |
@@ -49,7 +49,7 @@ Pick the lowest-numbered row whose status is `ready` and whose dependencies are 
 | C12 | Controlled release, rollback drill, monetisation proposal | 9 | C11 | GATE:OWNER (production, any monetisation) |
 
 ## D. Work that is OPEN now (no owner, no gate) — selector order
-1. Finish A3, A4; fold A2–A4 into readiness (A8).
+1. A2–A4 done to the limit of the sandbox; remaining gaps in [EXTERNAL_RESEARCH_PACKAGE.md](ivpf/research/EXTERNAL_RESEARCH_PACKAGE.md) (owner relays to a browsing reviewer).
 2. A6 evidence (secret scan, dependency audit, hardware floor).
 3. A5 draft: rights/provenance gaps list and the single trademark-search request.
 4. Non-code design evidence: economy/progression simulations already in `tools/` and `design-bible/` may be extended (read-only against game code; no game-code changes).
