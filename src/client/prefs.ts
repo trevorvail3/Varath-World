@@ -55,8 +55,15 @@ export function readBrightness(): number {
   return Number.isFinite(v) && v >= 0.6 && v <= 2 ? v : 1;
 }
 
-/** Whether the game log is collapsed. Open by default. */
+/** A phone-sized screen (portrait width or landscape height). Used for the starting layout only. */
+export function compactViewport(): boolean {
+  try { return window.matchMedia("(max-width: 520px), (max-height: 540px)").matches; } catch { return false; }
+}
+
+/** Whether the game log is collapsed. A stored choice always wins; with none, it starts
+ *  compact on a phone and open elsewhere (V2 interface rule: the world is the focus). */
 export const LOG_MIN_KEY = "varath-log-min";
 export function readLogMinimized(): boolean {
-  return readPref(LOG_MIN_KEY) === "1";
+  const v = readPref(LOG_MIN_KEY);
+  return v === "1" ? true : v === "0" ? false : compactViewport();
 }

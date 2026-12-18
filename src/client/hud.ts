@@ -45,8 +45,9 @@ import { currentTrade, requestTrade } from "./trade.ts";
 import { recentChat, sendChat } from "./chat.ts";
 import { listFriends } from "./friends.ts";
 import { currentUser } from "./supabase.ts";
+import { startPoll } from "./pollGovernor.ts";
 import { getTrackedQuest, setTrackedQuest, dismissTracking } from "./questTrack.ts";
-import { BRIGHT_KEY, LOG_MIN_KEY, PERF_KEY, readBrightness, readLogMinimized, readPerfMode, readUiScale, UI_SCALE_KEY } from "./prefs.ts";
+import { BRIGHT_KEY, compactViewport, LOG_MIN_KEY, PERF_KEY, readBrightness, readLogMinimized, readPerfMode, readUiScale, UI_SCALE_KEY } from "./prefs.ts";
 
 // How many lines of history the log keeps (you can scroll back through them).
 // The panel itself shows ~7 at a time; older lines stay available above. Game
@@ -237,7 +238,8 @@ export class Hud {
   private tabPanels = new Map<TabId, HTMLElement>();
   private tabButtons = new Map<TabId, HTMLElement>();
   private activeTab: TabId = "inventory";
-  private collapsed = false;
+  /** The dock starts closed on a phone so the world, not a menu, is the first thing seen. */
+  private collapsed = compactViewport();
   /** How many times the dock has been opened — gates the collapse-on-second-tap
    *  gesture so it never surprises a newcomer (T7·03). Persisted. */
   private dockOpenCount = readDockOpens();
@@ -316,7 +318,7 @@ export class Hud {
     this.players = new PlayersUI(root, content, (id, name) => void this.startTrade(id, name));
     registerStackables(content);
     this.trade = new TradeUI(
-      root, content, () => this.lastState?.player ?? null, dispatch, () => this.pollTrade(),
+      root, content, () => this.lastState?.player ?? null, dispatch, async () => { await this.pollTrade(); },
     );
     this.build(root);
     this.buildSkillPicker(root);
@@ -333,18 +335,15 @@ export class Hud {
    *  friend transitions to online — "Bob has logged in." Local-only (never sent
    *  to world chat), and a no-op while signed out. */
   private startFriendWatch(): void {
-    const tick = (): void => {
-      void this.pollFriends();
-      window.setTimeout(tick, 20000); // ~ONLINE_MS/3, so a login shows within ~20s
-    };
-    window.setTimeout(tick, 4000); // let boot settle before the first poll
+    // ~ONLINE_MS/3 so a login shows within ~20s; the tab in the background asks once a minute.
+    startPoll("friends", () => this.pollFriends(), { fast: 20000, slow: 20000, hidden: 60000, first: 4000 });
   }
 
-  private async pollFriends(): Promise<void> {
-    if (!currentUser()) { this.onlineFriends = null; return; } // signed out
+  private async pollFriends(): Promise<boolean> {
+    if (!currentUser()) { this.onlineFriends = null; return true; } // signed out: nothing to ask
     let friends;
     try { friends = await listFriends(); }
-    catch { return; } // offline — try again next tick
+    catch { return false; } // offline: back off
     const online = new Map<string, string>();
     for (const f of friends) if (f.status === "accepted" && f.online) online.set(f.id, f.name);
     if (this.onlineFriends !== null) {
@@ -353,6 +352,7 @@ export class Hud {
       }
     }
     this.onlineFriends = new Set(online.keys());
+    return true;
   }
 
   private hiscores: HiscoresUI;
@@ -571,6 +571,7 @@ export class Hud {
       logPanel.classList.toggle("collapsed", on);
       minBtn.textContent = on ? "▢" : "—";
       minBtn.title = on ? "Show messages" : "Minimize messages";
+      this.logEl.scrollTop = this.logEl.scrollHeight; // a collapsed log shows the newest line
     };
     minBtn.addEventListener("pointerdown", (e) => {
       e.stopPropagation();
@@ -1254,6 +1255,7 @@ export class Hud {
   /** Reflect the current active-tab / collapsed state in the DOM. */
   private applyTabState(): void {
     this.dock.classList.toggle("collapsed", this.collapsed);
+    document.documentElement.dataset["dock"] = this.collapsed ? "collapsed" : "open"; // the log's layout follows it
     // Pack and Skills are fixed grids that fit the dock exactly — no scrolling,
     // so the slots never shift under your finger. Other tabs may still scroll.
     this.dock.classList.toggle(
@@ -1421,25 +1423,23 @@ export class Hud {
    *  their overhead bubble arrive promptly — and relaxes to a lazy ~3.5s when
    *  you're alone, to avoid hammering the server for chatter no one's sending. */
   private startChatFeed(): void {
-    const tick = (): void => {
-      void this.pollChat();
-      const near = this.nearbyPlayers?.() ?? false;
-      window.setTimeout(tick, near ? 1200 : 3500);
-    };
-    tick();
+    // 1.5 s while other players are near (their lines and bubbles arrive promptly), 5 s alone
+    // (was 3.5 s), 20 s in a background tab. Signed-out characters never ask.
+    startPoll("chat", () => this.pollChat(), { fast: 1500, slow: 5000, hidden: 20000, isFast: () => this.nearbyPlayers?.() ?? false });
   }
 
-  private async pollChat(): Promise<void> {
+  private async pollChat(): Promise<boolean> {
+    if (!currentUser()) return true;
     let msgs;
     try { msgs = await recentChat(); }
-    catch { return; } // not signed in / offline — try again next tick
+    catch { return false; } // offline: back off
     if (!this.chatSeeded) {
       // Don't flood the box on load: show only the last few for context, then
       // track the newest id and append only what arrives after.
       for (const m of msgs.slice(-6)) this.chatLine(m.name, m.body, m.you);
       this.chatLastId = msgs.length ? msgs[msgs.length - 1]!.id : -1;
       this.chatSeeded = true;
-      return;
+      return true;
     }
     for (const m of msgs) {
       if (m.id > this.chatLastId) {
@@ -1450,6 +1450,7 @@ export class Hud {
         this.chatLastId = m.id;
       }
     }
+    return true;
   }
 
   /** Open the Grand Exchange (called when the player uses its market booth). */
@@ -1467,16 +1468,22 @@ export class Hud {
   }
 
   /** Poll for the trade I'm in (so a request pops even with no window open). */
+  private tradeLive = false;
   private startTradeFeed(): void {
-    void this.pollTrade();
-    window.setInterval(() => void this.pollTrade(), 1500);
+    // Incoming requests arrive as a `trades` row, so the feed must keep asking even when no trade
+    // is open: every ~4 s in the foreground (was 1.5 s), 1.5 s while a trade is actually open, 15 s
+    // in a background tab. Signed-out (offline) characters never ask at all.
+    startPoll("trade", () => this.pollTrade(), { fast: 1500, slow: 4000, hidden: 15000, isFast: () => this.tradeLive });
   }
 
-  private async pollTrade(): Promise<void> {
+  private async pollTrade(): Promise<boolean> {
+    if (!currentUser()) return true;
     let row;
     try { row = await currentTrade(); }
-    catch { return; }
+    catch { return false; }
+    this.tradeLive = row !== null && row.status !== "cancelled";
     this.trade.sync(row);
+    return true;
   }
 
   /** Ask an online player to trade (from the Players panel). */

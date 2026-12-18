@@ -16,6 +16,7 @@
 
 import type { Player, SkillId, WorldState } from "../core/types.ts";
 import { glyph } from "./glyph.ts";
+import { compactViewport } from "./prefs.ts";
 
 /** Set once the tutorial is finished (or skipped), so it never runs again. */
 const DONE_KEY = "varath-tutorial-done";
@@ -115,8 +116,9 @@ export class Tutorial {
     this.panel.innerHTML =
       `<div class="tutorial-head">` +
       `<span class="tutorial-head-ic">${glyph("compass")}</span>` +
-      `<span class="tutorial-head-t">First Steps</span>` +
-      `<button class="tutorial-skip" type="button">Skip</button>` +
+      `<span class="tutorial-head-t">First Steps</span><span class="tutorial-count"></span>` +
+      `<button class="tutorial-toggle" type="button" aria-label="Show or hide the checklist" aria-expanded="false">▾</button>` +
+      `<button class="tutorial-skip" type="button" aria-label="Dismiss the checklist">Skip</button>` +
       `</div>` +
       `<div class="tutorial-steps"></div>` +
       `<div class="tutorial-hint"></div>`;
@@ -127,6 +129,14 @@ export class Tutorial {
       "click",
       () => this.finish(false),
     );
+    // Compact on a phone (objective only); the toggle opens the full list.
+    if (compactViewport()) this.panel.classList.add("compact");
+    const tg = this.panel.querySelector(".tutorial-toggle") as HTMLElement;
+    tg.addEventListener("click", () => {
+      const compact = this.panel.classList.toggle("compact");
+      tg.textContent = compact ? "▾" : "▴";
+      tg.setAttribute("aria-expanded", compact ? "false" : "true");
+    });
   }
 
   /** Begin the tutorial for a brand-new hero. Self-guards: no-op if it has
@@ -178,6 +188,8 @@ export class Tutorial {
     }).join("");
     const active = STEPS[activeIdx];
     this.hintEl.textContent = active ? active.hint : "";
+    const cnt = this.panel.querySelector(".tutorial-count");
+    if (cnt) cnt.textContent = `${Math.min(this.cleared.size, STEPS.length)}/${STEPS.length}`;
   }
 
   /** All five done: swap to a short graduation, then retire for good. */

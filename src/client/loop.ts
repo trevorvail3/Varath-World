@@ -864,14 +864,70 @@ export class Game {
     return objectPos(def, obj);
   }
 
+  /** Where, as a fraction of the canvas, the player should stand: the centre of the area the HUD
+   *  leaves free. (0.5, 0.5) when nothing covers the middle. Re-measured at most every 250 ms. */
+  private insetCache = { cx: 0.5, cy: 0.5, at: 0 };
+  private measureInsets(): { cx: number; cy: number } {
+    const now = performance.now();
+    if (now - this.insetCache.at < 250) return this.insetCache;
+    this.insetCache.at = now;
+    const cr = this.canvas.getBoundingClientRect();
+    const W = cr.width, H = cr.height;
+    if (W < 10 || H < 10) { this.insetCache.cx = 0.5; this.insetCache.cy = 0.5; return this.insetCache; }
+    const rect = (sel: string): DOMRect | null => {
+      const el = document.querySelector(sel) as HTMLElement | null;
+      if (!el) return null;
+      const st = getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") return null;
+      const r = el.getBoundingClientRect();
+      return r.width < 4 || r.height < 4 ? null : r;
+    };
+    const midX = W / 2, midY = H / 2;
+    // Intervals of the centre column / centre row that a panel covers; the player belongs in the
+    // LARGEST gap between them (a log above a dock is two blockers, not a banner plus a floor).
+    const colBlocks: [number, number][] = [], rowBlocks: [number, number][] = [];
+    for (const sel of [".hud-log", ".hud-dock", ".tutorial-panel", ".guide-banner"]) {
+      const r = rect(sel); if (!r) continue;
+      const l = r.left - cr.left, rr = r.right - cr.left, t = r.top - cr.top, b = r.bottom - cr.top;
+      if (l < midX + 24 && rr > midX - 24) colBlocks.push([Math.max(0, t), Math.min(H, b)]);
+      if (t < midY + 24 && b > midY - 24) rowBlocks.push([Math.max(0, l), Math.min(W, rr)]);
+    }
+    const bestGap = (blocks: [number, number][], len: number, minFrac: number): [number, number] => {
+      if (!blocks.length) return [0, len];
+      blocks.sort((x, y) => x[0] - y[0]);
+      let best: [number, number] = [0, 0]; let cursor = 0;
+      for (const [s0, e0] of blocks) { if (s0 - cursor > best[1] - best[0]) best = [cursor, s0]; cursor = Math.max(cursor, e0); }
+      if (len - cursor > best[1] - best[0]) best = [cursor, len];
+      // Never squeeze the playfield into a sliver: below the minimum, ignore this axis.
+      return best[1] - best[0] < len * minFrac ? [0, len] : best;
+    };
+    const [top, bottom] = bestGap(colBlocks, H, 0.25);
+    const [left, right] = bestGap(rowBlocks, W, 0.3);
+    this.insetCache.cx = (left + right) / 2 / W;
+    this.insetCache.cy = (top + bottom) / 2 / H;
+    return this.insetCache;
+  }
+
+  /** Read-only probe for layout tests (`?probe=1`): where the player is drawn, in CSS px from the
+   *  top-left of the page, and how big one tile is. No game effect. */
+  playerScreenPos(): { x: number; y: number; tile: number } {
+    const st = this.bridge.state, pl = st.player;
+    const p = interpTile(pl.prevPos, pl.pos, stepProgress(pl.stepStartTick, pl.stepDurTicks, st.tickCount, this.frameAlpha));
+    const r = this.canvas.getBoundingClientRect();
+    return { x: r.left + (p.x * TILE + TILE / 2 - this.cam.x) * this.zoom, y: r.top + (p.y * TILE + TILE / 2 - this.cam.y) * this.zoom, tile: TILE * this.zoom };
+  }
+
   private followCamera(alpha: number, frameDt: number): void {
     // Follow the INTERPOLATED player position (same smooth tile step the renderer
     // draws) rather than the raw sim tile, so the camera doesn't jerk each step.
     const st = this.bridge.state;
     const pl = st.player;
     const p = interpTile(pl.prevPos, pl.pos, stepProgress(pl.stepStartTick, pl.stepDurTicks, st.tickCount, alpha));
-    const targetX = p.x * TILE + TILE / 2 - this.viewW / 2;
-    const targetY = p.y * TILE + TILE / 2 - this.viewH / 2;
+    // Centre the player in the part of the screen the interface leaves free, not in the raw canvas:
+    // on a phone the log and dock cover the middle of the canvas (V2 interface acceptance rule).
+    const ins = this.measureInsets();
+    const targetX = p.x * TILE + TILE / 2 - this.viewW * ins.cx;
+    const targetY = p.y * TILE + TILE / 2 - this.viewH * ins.cy;
     if (!this.camInitialised) {
       this.cam.x = targetX;
       this.cam.y = targetY;

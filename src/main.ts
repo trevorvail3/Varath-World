@@ -475,14 +475,26 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
   // cloudReady (only when we've confirmed the cloud's state) so an offline start
   // can never overwrite a real save. Runs less often than the local autosave.
   let cloudInFlight = false;
+  // Dedupe: an unchanged character (AFK, or the 30 s timer firing while nothing happened) sends
+  // nothing. The hiscore row is only re-sent when it could have changed, i.e. when the save did.
+  let lastCloudJson = "";
+  let lastCloudAt = 0;
   const cloudPersist = async (): Promise<void> => {
     if (!cloudReady || wiped || cloudInFlight) return;
     cloudInFlight = true;
     try {
-      await saveCloud(serializePlayer(state), state.player.appearance.name);
-      // Keep the shared hiscores board live as you play — not only when you
-      // happen to open it. No-ops when signed out (reads stay public).
-      await submitCurrent(content);
+      const blob = serializePlayer(state);
+      // playMs ticks every frame, so it is excluded from the comparison; an otherwise identical
+      // save is still re-sent every 5 minutes so time-played stays roughly right.
+      const json = JSON.stringify({ ...blob, playMs: 0 });
+      if (json === lastCloudJson && Date.now() - lastCloudAt < 300_000) return;
+      if (await saveCloud(blob, state.player.appearance.name)) {
+        // Keep the shared hiscores board live as you play, not only when you
+        // happen to open it. No-ops when signed out (reads stay public).
+        await submitCurrent(content);
+        lastCloudJson = json;
+        lastCloudAt = Date.now();
+      }
     }
     finally { cloudInFlight = false; }
   };
@@ -525,6 +537,11 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
       game, bridge, audio, content,
       teleport: (x: number, y: number) => game.teleport(x, y),
     };
+  }
+
+  // Layout-test probe (?probe=1): read-only, exposes only the player's on-screen position.
+  if (new URLSearchParams(location.search).has("probe")) {
+    (window as unknown as Record<string, unknown>)["__varathProbe"] = { playerScreenPos: () => game.playerScreenPos() };
   }
 
   const enter = (): void => {

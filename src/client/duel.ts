@@ -30,6 +30,7 @@ import {
 } from "../core/duelCore.ts";
 import { duelEquip, duelFighterFrom, duelStatsFor } from "../core/worldCore.ts";
 import { currentUser, rest } from "./supabase.ts";
+import { startPoll, type Poll } from "./pollGovernor.ts";
 
 export interface StakeItem { item: ItemId; qty: number }
 export interface StakeSide { gold: number; items: StakeItem[]; ok: boolean }
@@ -68,24 +69,25 @@ export class LocalDuelTransport implements DuelTransport {
 export class BusDuelTransport implements DuelTransport {
   private cbs: ((m: DuelMsg) => void)[] = [];
   private lastId = 0;
-  private timer = 0;
-  private stopped = false;
+  private poll: Poll | null = null;
+  /** Set by the DuelSession: true while a duel is live or the board is open. */
+  live: () => boolean = () => false;
   constructor() {
-    const poll = async (): Promise<void> => {
-      if (this.stopped) return;
+    const once = async (): Promise<boolean> => {
       try {
         const res = await rest(`duel_msgs?select=id,payload&id=gt.${this.lastId}&order=id.asc&limit=60`);
-        if (res.ok) {
-          const rows = (await res.json()) as { id: number; payload: DuelMsg }[];
-          for (const r of rows) {
-            this.lastId = Math.max(this.lastId, r.id);
-            for (const cb of this.cbs) cb(r.payload);
-          }
+        if (!res.ok) return false;
+        const rows = (await res.json()) as { id: number; payload: DuelMsg }[];
+        for (const r of rows) {
+          this.lastId = Math.max(this.lastId, r.id);
+          for (const cb of this.cbs) cb(r.payload);
         }
-      } catch { /* offline blip — keep polling */ }
-      this.timer = window.setTimeout(() => void poll(), 1200);
+        return true;
+      } catch { return false; /* offline blip: back off */ }
     };
-    // Start from "now": fetch the current max id, then stream forward.
+    // Start from "now": fetch the current max id, then stream forward. A challenge is a message
+    // addressed to me, so it can only arrive by asking: ~4 s when nothing is happening (was
+    // 1.2 s always), 1.2 s while a duel is live or the ring board is open, 15 s in a hidden tab.
     void (async () => {
       try {
         const res = await rest(`duel_msgs?select=id&order=id.desc&limit=1`);
@@ -94,14 +96,14 @@ export class BusDuelTransport implements DuelTransport {
           this.lastId = rows[0]?.id ?? 0;
         }
       } catch { /* start from 0 */ }
-      void poll();
+      this.poll = startPoll("duel", once, { fast: 1200, slow: 4000, hidden: 15000, isFast: () => this.live(), first: 1200 });
     })();
   }
   send(msg: DuelMsg): void {
     void rest("duel_msgs", { method: "POST", body: { payload: msg } }).catch(() => {});
   }
   onMsg(cb: (m: DuelMsg) => void): void { this.cbs.push(cb); }
-  close(): void { this.stopped = true; window.clearTimeout(this.timer); }
+  close(): void { this.poll?.stop(); }
 }
 
 export type DuelPhase =
@@ -178,6 +180,7 @@ export class DuelSession {
     this.transport = transport ?? (currentUser() ? new BusDuelTransport() : new LocalDuelTransport());
     this.myId = currentUser()?.id ?? `local-${Math.random().toString(36).slice(2, 10)}`;
     this.transport.onMsg((m) => this.onMsg(m));
+    if (this.transport instanceof BusDuelTransport) this.transport.live = () => this.phase !== "idle" || this.helloTimer !== 0;
   }
 
   /** Begin announcing at the ring (called when the duel board opens). */

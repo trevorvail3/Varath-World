@@ -43,9 +43,17 @@ export type Facing = "up" | "down" | "left" | "right";
 /** What the game feeds us each beat: where the player is and how they look. */
 export interface PresenceSnapshot { x: number; y: number; name: string; look: Appearance; gear: GearLook }
 
+import { startPoll } from "./pollGovernor.ts";
 const STALE_MS = 15_000; // a presence older than this is treated as gone
-const PUSH_MS = 1_500;   // how often we publish our own position
-const PULL_MS = 1_500;   // how often we refresh the ghosts around us
+// Cadence (V2 network pass; was a flat 1.5 s for both, whatever was happening):
+//   push: 2 s while we are moving; a 10 s heartbeat when standing still (the 15 s STALE_MS and the
+//         friends list's 60 s "online" window both stay satisfied); 12 s in a background tab.
+//   pull: 2 s while ghosts are around us; 5 s when alone (10 s once the player is idle);
+//         paused in a background tab and refreshed the moment it returns.
+const PUSH_MOVING_MS = 2_000;
+const PUSH_HEARTBEAT_MS = 10_000;
+const PULL_BUSY_MS = 2_000;
+const PULL_ALONE_MS = 5_000;
 const GLIDE_MS = 1_600;  // how long a ghost takes to slide to its new snapshot
 const TELEPORT_TILES = 10; // jumps larger than this snap instead of gliding
 
@@ -96,11 +104,17 @@ export function currentGhosts(): Ghost[] {
   return out;
 }
 
-async function push(): Promise<void> {
+let lastPushed: { x: number; y: number; zone: string; at: number } | null = null;
+
+async function push(): Promise<boolean> {
   const user = currentUser();
-  if (!user || !provider) return;
+  if (!user || !provider) return true;
   const s = provider();
-  if (!s) return;
+  if (!s) return true;
+  // Standing still: a heartbeat is enough. Moving: publish at the fast cadence.
+  const z = zoneKey(s.x, s.y);
+  const moved = !lastPushed || lastPushed.x !== s.x || lastPushed.y !== s.y || lastPushed.zone !== z;
+  if (!moved && lastPushed && Date.now() - lastPushed.at < PUSH_HEARTBEAT_MS - 500) return true;
   try {
     await rest("world_presence?on_conflict=user_id", {
       method: "POST",
@@ -112,14 +126,16 @@ async function push(): Promise<void> {
         look: { ...s.look, _gear: s.gear }, updated_at: new Date().toISOString(),
       },
     });
-  } catch { /* offline — try again next beat */ }
+    lastPushed = { x: s.x, y: s.y, zone: z, at: Date.now() };
+    return true;
+  } catch { return false; /* offline: back off, retry */ }
 }
 
-async function pull(): Promise<void> {
+async function pull(): Promise<boolean> {
   const user = currentUser();
-  if (!user || !provider) return;
+  if (!user || !provider) return true;
   const s = provider();
-  if (!s) return;
+  if (!s) return true;
   const zone = zoneKey(s.x, s.y);
   const since = new Date(Date.now() - STALE_MS).toISOString();
   try {
@@ -127,9 +143,9 @@ async function pull(): Promise<void> {
       + `&zone=eq.${encodeURIComponent(zone)}`
       + `&updated_at=gte.${encodeURIComponent(since)}`;
     const res = await rest(q);
-    if (!res.ok) return;
+    if (!res.ok) return false;
     const rows = await res.json();
-    if (!Array.isArray(rows)) return;
+    if (!Array.isArray(rows)) return false;
 
     const now = Date.now();
     const seen = new Set<string>();
@@ -177,7 +193,8 @@ async function pull(): Promise<void> {
     }
     // Drop ghosts that aged out of the latest result.
     for (const id of [...recs.keys()]) if (!seen.has(id)) recs.delete(id);
-  } catch { /* offline — keep the last set until we can refresh */ }
+    return true;
+  } catch { return false; /* offline: keep the last set, back off */ }
 }
 
 /** Begin publishing + polling presence. `get` returns the live snapshot, or null
@@ -187,8 +204,7 @@ export function startPresence(get: () => PresenceSnapshot | null): void {
   started = true;
   provider = get;
   if (!currentUser()) return; // ghosts are an online-only feature
-  void push();
-  void pull();
-  window.setInterval(() => void push(), PUSH_MS);
-  window.setInterval(() => void pull(), PULL_MS);
+  // Push: "fast" means we moved since the last publish; the heartbeat logic above spaces the rest.
+  startPoll("presence-push", push, { fast: PUSH_MOVING_MS, slow: PUSH_HEARTBEAT_MS, hidden: 12_000, isFast: () => true });
+  startPoll("presence-pull", pull, { fast: PULL_BUSY_MS, slow: PULL_ALONE_MS, hidden: null, isFast: () => recs.size > 0 });
 }

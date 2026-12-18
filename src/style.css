@@ -1122,8 +1122,9 @@ body {
 }
 .log-min-btn:hover { color: var(--ember); border-color: var(--ember); }
 /* Collapsed: hide the scrollback and the chat input, leaving just the bar. */
-.hud-log.collapsed .log-lines,
 .hud-log.collapsed .log-chat { display: none; }
+/* Collapsed keeps the newest message visible (two lines at most), so feedback is never lost. */
+.hud-log.collapsed .log-lines { max-height: 2.9em; overflow: hidden; }
 .hud-log.collapsed { padding-bottom: 4px; }
 .hud-log.collapsed .log-filter { margin-bottom: 0; }
 .log-filter-btn {
@@ -2095,6 +2096,12 @@ body {
 }
 
 .tutorial-panel.hidden { display: none; }
+/* Compact (phone default): header + the one current objective; the full list is a tap away. */
+.tutorial-panel.compact .tutorial-steps { display: none; }
+.tutorial-panel.compact { padding: 6px 9px 7px; }
+.tutorial-panel.compact .tutorial-hint { margin-top: 3px; }
+.tutorial-count { font-size: 11px; color: var(--ink-dim); margin-left: 6px; }
+.tutorial-toggle { margin-left: auto; background: transparent; border: 1px solid rgba(var(--gold-rgb), 0.3); border-radius: 4px; color: var(--ink-dim); min-width: 28px; min-height: 24px; cursor: pointer; }
 .tutorial-panel.leaving { opacity: 0; transform: translateX(-12px); }
 
 .tutorial-head {
@@ -4760,6 +4767,8 @@ button.inv-slot {
     bottom: calc(20px + var(--dock-h));
   }
   :root { --dock-h: 336px; } /* .dock-body height in this layer */
+  /* Dock closed (the phone default): the log drops to the bottom edge, clear of the tab column. */
+  :root[data-dock="collapsed"] .hud-log { right: 58px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* A genuinely tiny window (very small phones in landscape): trim further so the
@@ -5190,3 +5199,31 @@ button.inv-slot {
   border: 1px solid var(--panel-edge); border-radius: 12px; background: rgba(0, 0, 0, 0.32); text-align: left; }
 .char-card b { font-family: "Cinzel", serif; font-size: 18px; font-weight: 600; color: var(--gold); letter-spacing: .04em; }
 .char-card span { font-family: "EB Garamond", serif; font-size: 14px; color: var(--ink-dim); }
+
+/* ---------------------------------------------------------------------------
+   V2 interface standard (docs/v2/INTERFACE_STANDARD.md)
+   --------------------------------------------------------------------------- */
+
+/* UI-5: on a short (landscape) phone the dock's tab column runs down the right edge and used to sit
+   on top of the minimap and the HP bars. Move those left of the column. */
+@media (max-height: 540px) {
+  .hud-minimap, .hud-vitals { right: 58px; }
+}
+
+/* UI-10: touch targets of at least 32px for frequent controls on touch or phone-sized screens. */
+@media (pointer: coarse), (max-width: 520px), (max-height: 540px) {
+  .log-filter-btn { min-height: 32px; min-width: 40px; padding: 0 10px; }
+  .log-min-btn { width: 32px; height: 32px; }
+  .tutorial-skip { min-height: 32px; min-width: 40px; padding: 0 8px; }
+  .tutorial-toggle { min-width: 32px; min-height: 32px; }
+  .qb-btn { min-width: 32px; min-height: 34px; }
+  .dock-tab { min-width: 32px; min-height: 32px; }
+}
+
+/* A short portrait phone (e.g. 360x640): with the dock open there is room for the world or for the
+   checklist card, not both. The card waits (it is not dismissed) until the dock closes again. */
+@media (max-width: 520px) and (max-height: 760px) {
+  :root[data-dock="open"] .tutorial-panel { display: none; }
+}
+.tutorial-head-t { white-space: nowrap; }
+.tutorial-panel.compact { width: min(232px, 62vw); }
