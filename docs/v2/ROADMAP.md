@@ -1,6 +1,6 @@
 # Varath World V2 — Roadmap
 
-**As of 2026-12-14.** Status values: `done` · `in progress` · `not started` · `gated` (needs owner approval). Effort figures are **rough estimates in focused work sessions**, not measurements. Rules and the R1–R21 standard: [GOVERNANCE.md](GOVERNANCE.md).
+**As of 2026-12-18.** Status values: `done` · `in progress` · `not started` · `gated` (needs owner approval). Effort figures are **rough estimates in focused work sessions**, not measurements. Rules and the R1–R21 standard: [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Where the game really is (summary; numbers in [generated/counts.md](generated/counts.md))
 
@@ -32,7 +32,7 @@ Not built: random events, diary tiers and perks, faction ranks and rep sinks, fu
 
 Each phase lists: objective · depends on · deliverables · acceptance · verification · risk · effort · rollback · approvals. Requirements (R#) refer to [GOVERNANCE.md](GOVERNANCE.md#3-the-21-requirement-standard-v2-draft).
 
-### Phase 0 — Discovery, audit, baseline, reconciliation · `in progress`
+### Phase 0 — Discovery, audit, baseline, reconciliation · `closure package delivered — awaiting owner gate` (2026-12-18, see [PHASE0_CLOSURE.md](PHASE0_CLOSURE.md))
 - **Objective:** know exactly what exists and what is broken before changing anything.
 - **Done:** build/type/sim baseline; structural audits of quests, skills and weapons (`npm run audit:*`); generated counts; content validator + negative control; 68-shot screenshot tour; V2 plan located and merged (Phase 2 scope); governance and roadmap drafted.
 - **Remaining:** feature inventory with the nine classifications; per-quest audit (49) and quest-dependency run; per-skill time-to-level for 21 skills; combat sims split melee/ranged/magic and per weapon family; item purpose audit (35 orphaned items); first-hour playthrough; perf, memory and save-reliability baselines; TODO triage (46 markers); asset/audio inventory; accessibility audit; Supabase/RLS and trust-boundary review (read-only); external research log with real sources.

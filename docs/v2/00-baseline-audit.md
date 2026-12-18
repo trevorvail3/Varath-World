@@ -239,3 +239,7 @@ Mean death rate across the 40 loadout/target fights per band:
 6. The mocked run also confirms the first-run *write* path: save, name registration, hiscore and telemetry posts fire as designed.
 
 **Not yet done in Phase 0:** a real play session beyond the first minute (first quest through first level-ups); early/mid/late test characters via `?test=1` for UI at each stage; memory/long-session profile; real-device mobile check (needs a physical phone or an unrestricted emulator); accessibility audit; asset inventory is complete (none exist); external research log.
+
+## Update 2026-12-18 (i): Phase 0 remediation and completion
+
+Superseded findings from (h): finding 1-3 (phone layout) **fixed and re-measured**; finding 4 (no offline) **resolved by D-009** (offline had been removed deliberately in `1d3b51a`; restored, isolated); finding 5 (network chatter) **reduced 57-91 %** (`NETWORK_INVENTORY.md`). `tools/firsthour.ts` is now `tools/onboarding-smoke.ts` because it is an onboarding smoke test; progression is assessed by `sims/firsthour.ts` and `FIRST_HOUR_ASSESSMENT.md`. New: soak (`EXTENDED_SESSION.md`), accessibility (`ACCESSIBILITY_AUDIT.md`), research (`RESEARCH_LOG.md`). Everything is summarised, with the risk register and roadmap recommendation, in `PHASE0_CLOSURE.md`.

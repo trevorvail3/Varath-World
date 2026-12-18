@@ -9,6 +9,14 @@
 | [DECISIONS.md](DECISIONS.md) | Dated decision log and open owner questions | Log |
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
 | [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md) | Every system classed (verified / partial / stub / planned …) with sources and V2 treatment | Living; update when a feature changes class |
+| [PHASE0_CLOSURE.md](PHASE0_CLOSURE.md) | Phase 0 closure package: results, risk register, executive assessment, revised roadmap, owner decisions | Current gate document |
+| [INTERFACE_STANDARD.md](INTERFACE_STANDARD.md) | Permanent mobile/interface acceptance requirements (UI-1..UI-11) | Binding |
+| [NETWORK_INVENTORY.md](NETWORK_INVENTORY.md) | Every request, rate before/after, tradeoffs | Update when polling changes |
+| [FIRST_HOUR_ASSESSMENT.md](FIRST_HOUR_ASSESSMENT.md) | Fresh-character progression assessment | Re-run `npm run sim:firsthour` |
+| [EXTENDED_SESSION.md](EXTENDED_SESSION.md) | Soak/stability results, labelled by environment | Re-run `tools/soak.ts` |
+| [ACCESSIBILITY_AUDIT.md](ACCESSIBILITY_AUDIT.md) | axe + manual findings A1-A10 | Re-run `tools/a11y-audit.ts` |
+| [RESEARCH_LOG.md](RESEARCH_LOG.md) | External sources, applicability, limits | Append |
+| [PHYSICAL_DEVICE_CHECKLIST.md](PHYSICAL_DEVICE_CHECKLIST.md) | Owner's 15-minute phone acceptance list (outstanding) | Fill in |
 | [generated/](generated/) | `counts.md`, `quests-audit.md`, `skills-audit.md`, `weapons-audit.md` | **Generated**, never hand-edit |
 
 ## Precedence
