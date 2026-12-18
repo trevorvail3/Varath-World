@@ -1,0 +1,3387 @@
+{
+ "meta": {
+  "generator": "tools/design-pacing.ts",
+  "evidence": "model/sim; NO PLAYER DATA EXISTS; all hours are upper-bound or model figures",
+  "assumptions": {
+   "gatherPerMin": 17,
+   "fFactors": [
+    1,
+    0.6,
+    0.35
+   ],
+   "hoursPerWeek": [
+    3.5,
+    7,
+    14,
+    28
+   ]
+  },
+  "ladder2Present": true
+ },
+ "modelValidation": {
+  "rows": [
+   {
+    "skill": "mining",
+    "L25": {
+     "model": 0.25,
+     "audit": 0.3,
+     "ratio": 0.84
+    },
+    "L50": {
+     "model": 1.14,
+     "audit": 1,
+     "ratio": 1.14
+    },
+    "L75": {
+     "model": 6.12,
+     "audit": 5.1,
+     "ratio": 1.2
+    },
+    "L90": {
+     "model": 16.41,
+     "audit": 12.4,
+     "ratio": 1.32
+    },
+    "L100": {
+     "model": 28.65,
+     "audit": 21.1,
+     "ratio": 1.36
+    }
+   },
+   {
+    "skill": "smithing",
+    "L25": {
+     "model": 0.11,
+     "audit": 0.1,
+     "ratio": 1.11
+    },
+    "L50": {
+     "model": 0.61,
+     "audit": 0.6,
+     "ratio": 1.01
+    },
+    "L75": {
+     "model": 4.04,
+     "audit": 4,
+     "ratio": 1.01
+    },
+    "L90": {
+     "model": 13.29,
+     "audit": 13.3,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 25.63,
+     "audit": 25.6,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "forestry",
+    "L25": {
+     "model": 0.11,
+     "audit": 0.1,
+     "ratio": 1.11
+    },
+    "L50": {
+     "model": 0.63,
+     "audit": 0.5,
+     "ratio": 1.27
+    },
+    "L75": {
+     "model": 3.53,
+     "audit": 2.4,
+     "ratio": 1.47
+    },
+    "L90": {
+     "model": 10.83,
+     "audit": 7.6,
+     "ratio": 1.43
+    },
+    "L100": {
+     "model": 22.5,
+     "audit": 15.9,
+     "ratio": 1.42
+    }
+   },
+   {
+    "skill": "woodcraft",
+    "L25": {
+     "model": 0.06,
+     "audit": 0.1,
+     "ratio": 0.62
+    },
+    "L50": {
+     "model": 0.44,
+     "audit": 0.4,
+     "ratio": 1.11
+    },
+    "L75": {
+     "model": 3.08,
+     "audit": 3.1,
+     "ratio": 0.99
+    },
+    "L90": {
+     "model": 10.15,
+     "audit": 10.1,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 22.05,
+     "audit": 22.1,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "hunter",
+    "L25": {
+     "model": 0.07,
+     "audit": 0.1,
+     "ratio": 0.72
+    },
+    "L50": {
+     "model": 0.36,
+     "audit": 0.4,
+     "ratio": 0.91
+    },
+    "L75": {
+     "model": 2.07,
+     "audit": 2.3,
+     "ratio": 0.9
+    },
+    "L90": {
+     "model": 6.53,
+     "audit": 7.4,
+     "ratio": 0.88
+    },
+    "L100": {
+     "model": 13.46,
+     "audit": 15.3,
+     "ratio": 0.88
+    }
+   },
+   {
+    "skill": "fishing",
+    "L25": {
+     "model": 0.07,
+     "audit": 0.1,
+     "ratio": 0.68
+    },
+    "L50": {
+     "model": 0.33,
+     "audit": 0.4,
+     "ratio": 0.81
+    },
+    "L75": {
+     "model": 1.85,
+     "audit": 2.1,
+     "ratio": 0.88
+    },
+    "L90": {
+     "model": 5.44,
+     "audit": 6.2,
+     "ratio": 0.88
+    },
+    "L100": {
+     "model": 11.53,
+     "audit": 13.1,
+     "ratio": 0.88
+    }
+   },
+   {
+    "skill": "cooking",
+    "L25": {
+     "model": 0.05,
+     "audit": 0,
+     "ratio": null
+    },
+    "L50": {
+     "model": 0.38,
+     "audit": 0.4,
+     "ratio": 0.95
+    },
+    "L75": {
+     "model": 2.75,
+     "audit": 2.7,
+     "ratio": 1.02
+    },
+    "L90": {
+     "model": 9.22,
+     "audit": 9.2,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 20.79,
+     "audit": 20.8,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "farming",
+    "L25": {
+     "model": 0.63,
+     "audit": 0.6,
+     "ratio": 1.05
+    },
+    "L50": {
+     "model": 2.51,
+     "audit": 2.5,
+     "ratio": 1
+    },
+    "L75": {
+     "model": 12.85,
+     "audit": 12.8,
+     "ratio": 1
+    },
+    "L90": {
+     "model": 39.53,
+     "audit": 39.5,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 92.7,
+     "audit": 92.7,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "survivalist",
+    "L25": {
+     "model": 0.07,
+     "audit": 0.1,
+     "ratio": 0.73
+    },
+    "L50": {
+     "model": 0.41,
+     "audit": 0.5,
+     "ratio": 0.82
+    },
+    "L75": {
+     "model": 2.47,
+     "audit": 2.8,
+     "ratio": 0.88
+    },
+    "L90": {
+     "model": 7.56,
+     "audit": 8.6,
+     "ratio": 0.88
+    },
+    "L100": {
+     "model": 14.95,
+     "audit": 16.9,
+     "ratio": 0.88
+    }
+   },
+   {
+    "skill": "herblore",
+    "L25": {
+     "model": 0.11,
+     "audit": 0.1,
+     "ratio": 1.09
+    },
+    "L50": {
+     "model": 0.51,
+     "audit": 0.5,
+     "ratio": 1.03
+    },
+    "L75": {
+     "model": 3.57,
+     "audit": 3.6,
+     "ratio": 0.99
+    },
+    "L90": {
+     "model": 11.89,
+     "audit": 11.9,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 25.92,
+     "audit": 25.9,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "construction",
+    "L25": {
+     "model": 0.11,
+     "audit": 0.1,
+     "ratio": 1.08
+    },
+    "L50": {
+     "model": 0.67,
+     "audit": 0.7,
+     "ratio": 0.96
+    },
+    "L75": {
+     "model": 4.52,
+     "audit": 4.5,
+     "ratio": 1
+    },
+    "L90": {
+     "model": 9.19,
+     "audit": 9.2,
+     "ratio": 1
+    },
+    "L100": {
+     "model": 15.47,
+     "audit": 15.5,
+     "ratio": 1
+    }
+   },
+   {
+    "skill": "crafting",
+    "L25": {
+     "model": 0.09,
+     "audit": 0.1,
+     "ratio": 0.92
+    },
+    "L50": {
+     "model": 0.44,
+     "audit": 0.4,
+     "ratio": 1.11
+    },
+    "L75": {
+     "model": 2.6,
+     "audit": 2.6,
+     "ratio": 1
+    },
+    "L90": {
+     "model": 8.85,
+     "audit": 8.8,
+     "ratio": 1.01
+    },
+    "L100": {
+     "model": 21.51,
+     "audit": 21.5,
+     "ratio": 1
+    }
+   }
+  ],
+  "ratioMin": 0.81,
+  "ratioMax": 1.42,
+  "note": "ratio = this model / the audit anchor. The audit uses per-tool fixture rates for mining/forestry; this model uses a flat 17/min. Used only as a RATIO of scenario to baseline, scaled onto the audit anchor."
+ },
+ "deadLevelRuns": {
+  "skills": {
+   "mining": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     15,
+     30,
+     40,
+     60
+    ],
+    "now": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 6.33,
+     "worstGapByHours": {
+      "from": 76,
+      "to": 87,
+      "len": 12,
+      "hoursInside": 6.33
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 6.33,
+     "worstGapByHours": {
+      "from": 76,
+      "to": 87,
+      "len": 12,
+      "hoursInside": 6.33
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 3.58,
+     "worstGapByHours": {
+      "from": 89,
+      "to": 92,
+      "len": 4,
+      "hoursInside": 3.58
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 3.58,
+     "worstGapByHours": {
+      "from": 89,
+      "to": 92,
+      "len": 4,
+      "hoursInside": 3.58
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 3.58,
+     "worstGapByHours": {
+      "from": 89,
+      "to": 92,
+      "len": 4,
+      "hoursInside": 3.58
+     }
+    }
+   },
+   "smithing": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     45
+    ],
+    "now": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 11,
+     "maxHoursBetweenEvents": 7.44,
+     "worstGapByHours": {
+      "from": 77,
+      "to": 87,
+      "len": 11,
+      "hoursInside": 7.44
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 11,
+     "maxHoursBetweenEvents": 7.44,
+     "worstGapByHours": {
+      "from": 77,
+      "to": 87,
+      "len": 11,
+      "hoursInside": 7.44
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 3.69,
+     "worstGapByHours": {
+      "from": 98,
+      "to": 99,
+      "len": 2,
+      "hoursInside": 3.69
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 3.69,
+     "worstGapByHours": {
+      "from": 98,
+      "to": 99,
+      "len": 2,
+      "hoursInside": 3.69
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 3.69,
+     "worstGapByHours": {
+      "from": 98,
+      "to": 99,
+      "len": 2,
+      "hoursInside": 3.69
+     }
+    }
+   },
+   "forestry": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     20
+    ],
+    "now": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    }
+   },
+   "woodcraft": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     35
+    ],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 12,
+     "maxHoursBetweenEvents": 12,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 12
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 12,
+     "maxHoursBetweenEvents": 12,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 12
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 12,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 12
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 12,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 12
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 12,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 12
+     }
+    }
+   },
+   "hunter": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     20
+    ],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 7.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 7.9
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 7.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 7.9
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 7.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 7.9
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 7.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 7.9
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 7.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 7.9
+     }
+    }
+   },
+   "fishing": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     30,
+     60
+    ],
+    "now": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 6.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 6.9
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 6.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 6.9
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 6.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 6.9
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 6.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 6.9
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 6.9,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 6.9
+     }
+    }
+   },
+   "cooking": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     30,
+     50
+    ],
+    "now": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 9.28,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 9.28
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 9.28,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 9.28
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 9.28,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 9.28
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 9.28,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 9.28
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 9.28,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 9.28
+     }
+    }
+   },
+   "farming": {
+    "modelled": true,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 53.2,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 53.2
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 53.2,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 53.2
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 53.2,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 53.2
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 53.2,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 53.2
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 53.2,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 53.2
+     }
+    }
+   },
+   "survivalist": {
+    "modelled": true,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 14,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.3,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 8.3
+     }
+    }
+   },
+   "herblore": {
+    "modelled": true,
+    "diaryTaskLevels": [
+     25,
+     40
+    ],
+    "now": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 14,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 14
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 2,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 14,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 99,
+      "len": 9,
+      "hoursInside": 14
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.4,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 95,
+      "len": 5,
+      "hoursInside": 8.4
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.4,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 95,
+      "len": 5,
+      "hoursInside": 8.4
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 8.4,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 95,
+      "len": 5,
+      "hoursInside": 8.4
+     }
+    }
+   },
+   "construction": {
+    "modelled": true,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 5,
+     "maxHoursBetweenEvents": 3.15,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 94,
+      "len": 4,
+      "hoursInside": 3.15
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 5,
+     "maxHoursBetweenEvents": 3.15,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 94,
+      "len": 4,
+      "hoursInside": 3.15
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 5,
+     "maxHoursBetweenEvents": 3.15,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 94,
+      "len": 4,
+      "hoursInside": 3.15
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 5,
+     "maxHoursBetweenEvents": 3.15,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 94,
+      "len": 4,
+      "hoursInside": 3.15
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 5,
+     "maxHoursBetweenEvents": 3.15,
+     "worstGapByHours": {
+      "from": 91,
+      "to": 94,
+      "len": 4,
+      "hoursInside": 3.15
+     }
+    }
+   },
+   "crafting": {
+    "modelled": true,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 10.16,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 10.16
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 13,
+     "maxHoursBetweenEvents": 10.16,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 10.16
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 10.16,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 10.16
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 10.16,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 10.16
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 10.16,
+     "worstGapByHours": {
+      "from": 93,
+      "to": 99,
+      "len": 7,
+      "hoursInside": 10.16
+     }
+    }
+   },
+   "bounty": {
+    "modelled": false,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 4,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 2,
+      "len": 1,
+      "hoursInside": null
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 4,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 2,
+      "len": 1,
+      "hoursInside": null
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 4,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 2,
+      "len": 1,
+      "hoursInside": null
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 4,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 2,
+      "len": 1,
+      "hoursInside": null
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 4,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 2,
+      "len": 1,
+      "hoursInside": null
+     }
+    }
+   },
+   "thieving": {
+    "modelled": false,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 40,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 9,
+      "len": 8,
+      "hoursInside": null
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 40,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 9,
+      "len": 8,
+      "hoursInside": null
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 1,
+     "longestRunLevels": 11,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 9,
+      "len": 8,
+      "hoursInside": null
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 9,
+      "len": 8,
+      "hoursInside": null
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 9,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 9,
+      "len": 8,
+      "hoursInside": null
+     }
+    }
+   },
+   "agility": {
+    "modelled": false,
+    "diaryTaskLevels": [],
+    "now": {
+     "runsOverTenLevels": 5,
+     "longestRunLevels": 19,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 14,
+      "len": 13,
+      "hoursInside": null
+     }
+    },
+    "nowPlusDiaryTasks": {
+     "runsOverTenLevels": 5,
+     "longestRunLevels": 19,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 14,
+      "len": 13,
+      "hoursInside": null
+     }
+    },
+    "withDataOnlyProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 5,
+      "len": 4,
+      "hoursInside": null
+     }
+    },
+    "withAllProposals": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 5,
+      "len": 4,
+      "hoursInside": null
+     }
+    },
+    "withAllProposalsPlusDiary": {
+     "runsOverTenLevels": 0,
+     "longestRunLevels": 7,
+     "maxHoursBetweenEvents": 0,
+     "worstGapByHours": {
+      "from": 2,
+      "to": 5,
+      "len": 4,
+      "hoursInside": null
+     }
+    }
+   }
+  },
+  "runsOverTenNow": [
+   {
+    "skill": "herblore",
+    "from": 77,
+    "to": 89,
+    "len": 13,
+    "hoursInside": 7.75
+   },
+   {
+    "skill": "crafting",
+    "from": 79,
+    "to": 91,
+    "len": 13,
+    "hoursInside": 7.5
+   },
+   {
+    "skill": "smithing",
+    "from": 77,
+    "to": 87,
+    "len": 11,
+    "hoursInside": 7.44
+   },
+   {
+    "skill": "farming",
+    "from": 63,
+    "to": 75,
+    "len": 13,
+    "hoursInside": 7.14
+   },
+   {
+    "skill": "mining",
+    "from": 76,
+    "to": 87,
+    "len": 12,
+    "hoursInside": 6.33
+   },
+   {
+    "skill": "woodcraft",
+    "from": 76,
+    "to": 87,
+    "len": 12,
+    "hoursInside": 6.07
+   },
+   {
+    "skill": "hunter",
+    "from": 76,
+    "to": 89,
+    "len": 14,
+    "hoursInside": 5.1
+   },
+   {
+    "skill": "mining",
+    "from": 61,
+    "to": 74,
+    "len": 14,
+    "hoursInside": 2.46
+   },
+   {
+    "skill": "herblore",
+    "from": 63,
+    "to": 75,
+    "len": 13,
+    "hoursInside": 2.17
+   },
+   {
+    "skill": "survivalist",
+    "from": 11,
+    "to": 24,
+    "len": 14,
+    "hoursInside": 0.06
+   },
+   {
+    "skill": "smithing",
+    "from": 9,
+    "to": 19,
+    "len": 11,
+    "hoursInside": 0.05
+   },
+   {
+    "skill": "thieving",
+    "from": 61,
+    "to": 100,
+    "len": 40,
+    "hoursInside": null
+   },
+   {
+    "skill": "agility",
+    "from": 2,
+    "to": 14,
+    "len": 13,
+    "hoursInside": null
+   },
+   {
+    "skill": "agility",
+    "from": 21,
+    "to": 39,
+    "len": 19,
+    "hoursInside": null
+   },
+   {
+    "skill": "agility",
+    "from": 51,
+    "to": 69,
+    "len": 19,
+    "hoursInside": null
+   },
+   {
+    "skill": "agility",
+    "from": 71,
+    "to": 84,
+    "len": 14,
+    "hoursInside": null
+   },
+   {
+    "skill": "agility",
+    "from": 86,
+    "to": 99,
+    "len": 14,
+    "hoursInside": null
+   }
+  ],
+  "summary": {
+   "runsOverTenNow": 17,
+   "skillsAffected": 10,
+   "hoursInsideRuns": {
+    "min": 0.05,
+    "median": 6.07,
+    "max": 7.75
+   }
+  },
+  "evidence": "model: unlock levels and proposals from life-skills.json (verified there); hours from the audit anchors (upper-bound speed, inputs on hand); diary tasks verified from content.diaries"
+ },
+ "hourGaps": {
+  "rows": [
+   {
+    "skill": "farming",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 53.2
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 53.2
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 53.2
+    }
+   },
+   {
+    "skill": "woodcraft",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 12
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 12
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 12
+    }
+   },
+   {
+    "skill": "crafting",
+    "now": {
+     "from": 92,
+     "to": 100,
+     "hours": 10.16
+    },
+    "withAllProposals": {
+     "from": 92,
+     "to": 100,
+     "hours": 10.16
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 92,
+     "to": 100,
+     "hours": 10.16
+    }
+   },
+   {
+    "skill": "cooking",
+    "now": {
+     "from": 92,
+     "to": 100,
+     "hours": 9.28
+    },
+    "withAllProposals": {
+     "from": 92,
+     "to": 100,
+     "hours": 9.28
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 92,
+     "to": 100,
+     "hours": 9.28
+    }
+   },
+   {
+    "skill": "herblore",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 14
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 96,
+     "hours": 8.4
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 96,
+     "hours": 8.4
+    }
+   },
+   {
+    "skill": "forestry",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    }
+   },
+   {
+    "skill": "survivalist",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 8.3
+    }
+   },
+   {
+    "skill": "hunter",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 7.9
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 7.9
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 7.9
+    }
+   },
+   {
+    "skill": "fishing",
+    "now": {
+     "from": 90,
+     "to": 100,
+     "hours": 6.9
+    },
+    "withAllProposals": {
+     "from": 90,
+     "to": 100,
+     "hours": 6.9
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 90,
+     "to": 100,
+     "hours": 6.9
+    }
+   },
+   {
+    "skill": "smithing",
+    "now": {
+     "from": 76,
+     "to": 88,
+     "hours": 7.44
+    },
+    "withAllProposals": {
+     "from": 97,
+     "to": 100,
+     "hours": 3.69
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 97,
+     "to": 100,
+     "hours": 3.69
+    }
+   },
+   {
+    "skill": "mining",
+    "now": {
+     "from": 75,
+     "to": 88,
+     "hours": 6.33
+    },
+    "withAllProposals": {
+     "from": 88,
+     "to": 93,
+     "hours": 3.58
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 88,
+     "to": 93,
+     "hours": 3.58
+    }
+   },
+   {
+    "skill": "construction",
+    "now": {
+     "from": 95,
+     "to": 100,
+     "hours": 3.15
+    },
+    "withAllProposals": {
+     "from": 95,
+     "to": 100,
+     "hours": 3.15
+    },
+    "withAllProposalsPlusDiary": {
+     "from": 95,
+     "to": 100,
+     "hours": 3.15
+    }
+   }
+  ],
+  "note": "Largest model-hours between consecutive accomplishment events (unlocks, optionally proposals and diary tasks), L1 to L100 inclusive. In every skill the final stretch (L90+) dominates: a 10-level standard in LEVELS is not a time standard."
+ },
+ "proposalReview": {
+  "rows": [
+   {
+    "id": "LS-04",
+    "skill": "smithing",
+    "level": 14,
+    "hoursToUnlock": 0.05,
+    "dataOnly": true,
+    "ownedBy": "10-equipment-ladder",
+    "role": "xp"
+   },
+   {
+    "id": "LS-15",
+    "skill": "survivalist",
+    "level": 14,
+    "hoursToUnlock": 0.05,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "xp"
+   },
+   {
+    "id": "LS-16",
+    "skill": "survivalist",
+    "level": 18,
+    "hoursToUnlock": 0.07,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "convenience"
+   },
+   {
+    "id": "LS-17",
+    "skill": "survivalist",
+    "level": 21,
+    "hoursToUnlock": 0.08,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-12",
+    "skill": "herblore",
+    "level": 68,
+    "hoursToUnlock": 2.73,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-01",
+    "skill": "mining",
+    "level": 66,
+    "hoursToUnlock": 3.62,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "profit"
+   },
+   {
+    "id": "LS-02",
+    "skill": "mining",
+    "level": 70,
+    "hoursToUnlock": 4.28,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-08",
+    "skill": "hunter",
+    "level": 82,
+    "hoursToUnlock": 4.68,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-09",
+    "skill": "hunter",
+    "level": 86,
+    "hoursToUnlock": 6.04,
+    "dataOnly": false,
+    "ownedBy": null,
+    "role": "convenience"
+   },
+   {
+    "id": "LS-07",
+    "skill": "woodcraft",
+    "level": 82,
+    "hoursToUnlock": 6.37,
+    "dataOnly": true,
+    "ownedBy": "11-bis-and-horizontal-progression",
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-18",
+    "skill": "crafting",
+    "level": 85,
+    "hoursToUnlock": 6.73,
+    "dataOnly": true,
+    "ownedBy": "10-equipment-ladder",
+    "role": "xp"
+   },
+   {
+    "id": "LS-05",
+    "skill": "smithing",
+    "level": 80,
+    "hoursToUnlock": 7.1,
+    "dataOnly": true,
+    "ownedBy": "10-equipment-ladder",
+    "role": "xp"
+   },
+   {
+    "id": "LS-19",
+    "skill": "crafting",
+    "level": 88,
+    "hoursToUnlock": 7.97,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "prestige"
+   },
+   {
+    "id": "LS-13",
+    "skill": "herblore",
+    "level": 83,
+    "hoursToUnlock": 8.03,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "specialisation"
+   },
+   {
+    "id": "LS-03",
+    "skill": "mining",
+    "level": 82,
+    "hoursToUnlock": 8.51,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "convenience"
+   },
+   {
+    "id": "LS-06",
+    "skill": "smithing",
+    "level": 84,
+    "hoursToUnlock": 9.58,
+    "dataOnly": true,
+    "ownedBy": "10-equipment-ladder",
+    "role": "xp"
+   },
+   {
+    "id": "LS-10",
+    "skill": "farming",
+    "level": 68,
+    "hoursToUnlock": 9.92,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "yield"
+   },
+   {
+    "id": "LS-14",
+    "skill": "herblore",
+    "level": 96,
+    "hoursToUnlock": 20.3,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "prestige"
+   },
+   {
+    "id": "LS-11",
+    "skill": "farming",
+    "level": 80,
+    "hoursToUnlock": 21.7,
+    "dataOnly": true,
+    "ownedBy": null,
+    "role": "yield"
+   }
+  ],
+  "review": [
+   {
+    "id": "LS-04..06 (Smithing 14/80/84: tiers 2, 7, 8)",
+    "finding": "Smithing 9-19 is 0.0-0.1 h at upper-bound speed (a few minutes of play): a 'dead run' in levels but not in time. LS-04 is low priority on pacing grounds. LS-05/06 (80/84) sit in a 4-9 h stretch and matter only if the ore/bar chain exists at that level (see ladder2: mine_voidstone 88, smelt_voidstone 88, mine_hearthite 93, smelt_hearthite 95).",
+    "tag": "model"
+   },
+   {
+    "id": "LS-04 naming",
+    "finding": "Embercite is the existing FLUX ore (smelt recipes consume 2-5 embercite_ore per bar), not a metal tier. A 'tier-2 Embercite' smelt at Smithing 14 would collide with its role. Prefer filling Smithing 9-19 with an existing-item re-tier or accept it as a minutes-long gap.",
+    "tag": "verified (actions.ts smelt recipes)"
+   },
+   {
+    "id": "LS-27..29, LS-31..33, LS-35..37 (Agility shortcuts)",
+    "finding": "Agility is unmodelled in hours (no action table); 9 of the 12 Agility proposals are access shortcuts. They fill level gaps but their time value cannot be priced; keep as low-risk data rows, rank by walking-time saved once measured.",
+    "tag": "outstanding"
+   },
+   {
+    "id": "LS-20..26 (Thieving 66-100)",
+    "finding": "Thieving is unmodelled in hours too (no action table). Seven proposals at 66/72/78/84/90/95/100 are the only content for 40 dead levels; three need engine work (LS-22, LS-26) and one is a copy fix alternative.",
+    "tag": "outstanding"
+   },
+   {
+    "id": "Time standard",
+    "finding": "Replace/augment the 10-level standard with a time standard: no more than about 1-1.5 model hours between accomplishment events through L75, and no more than ~4 hours at L90+ unless the gap carries a non-level marker (mastery star, kill-count milestone, collection-log slot). See `hourGaps`.",
+    "tag": "proposal"
+   }
+  ]
+ },
+ "sessions": {
+  "fFactors": [
+   1,
+   0.6,
+   0.35
+  ],
+  "fMeaning": "ASSUMED fraction of session time spent on the action (walking, banking, inventory, interruptions); 1.0 = the audit's upper bound. No player data.",
+  "rows": [
+   {
+    "skill": "mining",
+    "startLevel": 5,
+    "m5_f1": 9,
+    "m5_f0.6": 6,
+    "m5_f0.35": 4,
+    "m10_f1": 20,
+    "m10_f0.6": 12,
+    "m10_f0.35": 7,
+    "m15_f1": 25,
+    "m15_f0.6": 18,
+    "m15_f0.35": 10,
+    "minutesToNextLevelUpperBound": 0.4,
+    "minutesToNextUnlockUpperBound": 2.3,
+    "nextUnlockLevel": 8
+   },
+   {
+    "skill": "mining",
+    "startLevel": 15,
+    "m5_f1": 10,
+    "m5_f0.6": 7,
+    "m5_f0.35": 4,
+    "m10_f1": 15,
+    "m10_f0.6": 11,
+    "m10_f0.35": 7,
+    "m15_f1": 20,
+    "m15_f0.6": 14,
+    "m15_f0.35": 10,
+    "minutesToNextLevelUpperBound": 0.3,
+    "minutesToNextUnlockUpperBound": 3.7,
+    "nextUnlockLevel": 20
+   },
+   {
+    "skill": "mining",
+    "startLevel": 30,
+    "m5_f1": 5,
+    "m5_f0.6": 3,
+    "m5_f0.35": 2,
+    "m10_f1": 9,
+    "m10_f0.6": 6,
+    "m10_f0.35": 4,
+    "m15_f1": 12,
+    "m15_f0.6": 8,
+    "m15_f0.35": 5,
+    "minutesToNextLevelUpperBound": 0.8,
+    "minutesToNextUnlockUpperBound": 8.4,
+    "nextUnlockLevel": 35
+   },
+   {
+    "skill": "mining",
+    "startLevel": 50,
+    "m5_f1": 1,
+    "m5_f0.6": 1,
+    "m5_f0.35": 0,
+    "m10_f1": 3,
+    "m10_f0.6": 2,
+    "m10_f0.35": 1,
+    "m15_f1": 4,
+    "m15_f0.6": 2,
+    "m15_f0.35": 1,
+    "minutesToNextLevelUpperBound": 2.7,
+    "minutesToNextUnlockUpperBound": 98.4,
+    "nextUnlockLevel": 60
+   },
+   {
+    "skill": "mining",
+    "startLevel": 70,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 1,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 14.4,
+    "minutesToNextUnlockUpperBound": 49.2,
+    "nextUnlockLevel": 75
+   },
+   {
+    "skill": "mining",
+    "startLevel": 90,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 47.8,
+    "minutesToNextUnlockUpperBound": 156.6,
+    "nextUnlockLevel": 93
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 5,
+    "m5_f1": 18,
+    "m5_f0.6": 12,
+    "m5_f0.35": 8,
+    "m10_f1": 27,
+    "m10_f0.6": 20,
+    "m10_f0.35": 14,
+    "m15_f1": 33,
+    "m15_f0.6": 26,
+    "m15_f0.35": 18,
+    "minutesToNextLevelUpperBound": 0.2,
+    "minutesToNextUnlockUpperBound": 0.3,
+    "nextUnlockLevel": 6
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 15,
+    "m5_f1": 12,
+    "m5_f0.6": 8,
+    "m5_f0.35": 5,
+    "m10_f1": 20,
+    "m10_f0.6": 14,
+    "m10_f0.35": 9,
+    "m15_f1": 25,
+    "m15_f0.6": 19,
+    "m15_f0.35": 12,
+    "minutesToNextLevelUpperBound": 0.3,
+    "minutesToNextUnlockUpperBound": 1.2,
+    "nextUnlockLevel": 20
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 30,
+    "m5_f1": 6,
+    "m5_f0.6": 4,
+    "m5_f0.35": 2,
+    "m10_f1": 11,
+    "m10_f0.6": 7,
+    "m10_f0.35": 5,
+    "m15_f1": 14,
+    "m15_f0.6": 10,
+    "m15_f0.35": 7,
+    "minutesToNextLevelUpperBound": 0.5,
+    "minutesToNextUnlockUpperBound": 1.2,
+    "nextUnlockLevel": 31
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 50,
+    "m5_f1": 1,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 2,
+    "m10_f0.6": 1,
+    "m10_f0.35": 1,
+    "m15_f1": 4,
+    "m15_f0.6": 2,
+    "m15_f0.35": 1,
+    "minutesToNextLevelUpperBound": 3.1,
+    "minutesToNextUnlockUpperBound": 16.3,
+    "nextUnlockLevel": 52
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 70,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 1,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 11.8,
+    "minutesToNextUnlockUpperBound": 40.8,
+    "nextUnlockLevel": 75
+   },
+   {
+    "skill": "smithing",
+    "startLevel": 90,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 50.5,
+    "minutesToNextUnlockUpperBound": 73.8,
+    "nextUnlockLevel": 91
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 5,
+    "m5_f1": 24,
+    "m5_f0.6": 18,
+    "m5_f0.35": 12,
+    "m10_f1": 32,
+    "m10_f0.6": 26,
+    "m10_f0.35": 20,
+    "m15_f1": 37,
+    "m15_f0.6": 31,
+    "m15_f0.35": 25,
+    "minutesToNextLevelUpperBound": 0.1,
+    "minutesToNextUnlockUpperBound": 1.3,
+    "nextUnlockLevel": 10
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 15,
+    "m5_f1": 17,
+    "m5_f0.6": 13,
+    "m5_f0.35": 8,
+    "m10_f1": 24,
+    "m10_f0.6": 19,
+    "m10_f0.35": 14,
+    "m15_f1": 28,
+    "m15_f0.6": 23,
+    "m15_f0.35": 18,
+    "minutesToNextLevelUpperBound": 0.2,
+    "minutesToNextUnlockUpperBound": 1.2,
+    "nextUnlockLevel": 20
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 30,
+    "m5_f1": 7,
+    "m5_f0.6": 5,
+    "m5_f0.35": 3,
+    "m10_f1": 12,
+    "m10_f0.6": 9,
+    "m10_f0.35": 6,
+    "m15_f1": 15,
+    "m15_f0.6": 11,
+    "m15_f0.35": 8,
+    "minutesToNextLevelUpperBound": 0.4,
+    "minutesToNextUnlockUpperBound": 3.6,
+    "nextUnlockLevel": 35
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 50,
+    "m5_f1": 2,
+    "m5_f0.6": 1,
+    "m5_f0.35": 0,
+    "m10_f1": 4,
+    "m10_f0.6": 2,
+    "m10_f0.35": 1,
+    "m15_f1": 6,
+    "m15_f0.6": 4,
+    "m15_f0.35": 2,
+    "minutesToNextLevelUpperBound": 1.9,
+    "minutesToNextUnlockUpperBound": 32.4,
+    "nextUnlockLevel": 55
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 70,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 1,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 10.4,
+    "minutesToNextUnlockUpperBound": 32.4,
+    "nextUnlockLevel": 75
+   },
+   {
+    "skill": "woodcraft",
+    "startLevel": 90,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 45.6,
+    "minutesToNextUnlockUpperBound": 720,
+    "nextUnlockLevel": 100
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 5,
+    "m5_f1": 22,
+    "m5_f0.6": 16,
+    "m5_f0.35": 11,
+    "m10_f1": 31,
+    "m10_f0.6": 24,
+    "m10_f0.35": 18,
+    "m15_f1": 36,
+    "m15_f0.6": 29,
+    "m15_f0.35": 22,
+    "minutesToNextLevelUpperBound": 0.1,
+    "minutesToNextUnlockUpperBound": 0.8,
+    "nextUnlockLevel": 8
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 15,
+    "m5_f1": 15,
+    "m5_f0.6": 11,
+    "m5_f0.35": 7,
+    "m10_f1": 23,
+    "m10_f0.6": 17,
+    "m10_f0.35": 12,
+    "m15_f1": 27,
+    "m15_f0.6": 21,
+    "m15_f0.35": 16,
+    "minutesToNextLevelUpperBound": 0.2,
+    "minutesToNextUnlockUpperBound": 0.8,
+    "nextUnlockLevel": 18
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 30,
+    "m5_f1": 7,
+    "m5_f0.6": 5,
+    "m5_f0.35": 3,
+    "m10_f1": 12,
+    "m10_f0.6": 8,
+    "m10_f0.35": 5,
+    "m15_f1": 16,
+    "m15_f0.6": 11,
+    "m15_f0.35": 7,
+    "minutesToNextLevelUpperBound": 0.5,
+    "minutesToNextUnlockUpperBound": 1.9,
+    "nextUnlockLevel": 32
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 50,
+    "m5_f1": 2,
+    "m5_f0.6": 1,
+    "m5_f0.35": 0,
+    "m10_f1": 3,
+    "m10_f0.6": 2,
+    "m10_f0.35": 1,
+    "m15_f1": 5,
+    "m15_f0.6": 3,
+    "m15_f0.35": 2,
+    "minutesToNextLevelUpperBound": 2.4,
+    "minutesToNextUnlockUpperBound": 14.9,
+    "nextUnlockLevel": 52
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 70,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 1,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 12,
+    "minutesToNextUnlockUpperBound": 70.4,
+    "nextUnlockLevel": 76
+   },
+   {
+    "skill": "herblore",
+    "startLevel": 90,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 53.6,
+    "minutesToNextUnlockUpperBound": 840,
+    "nextUnlockLevel": 100
+   },
+   {
+    "skill": "farming",
+    "startLevel": 5,
+    "m5_f1": 3,
+    "m5_f0.6": 2,
+    "m5_f0.35": 1,
+    "m10_f1": 6,
+    "m10_f0.6": 4,
+    "m10_f0.35": 2,
+    "m15_f1": 9,
+    "m15_f0.6": 5,
+    "m15_f0.35": 3,
+    "minutesToNextLevelUpperBound": 1.3,
+    "minutesToNextUnlockUpperBound": 7.5,
+    "nextUnlockLevel": 10
+   },
+   {
+    "skill": "farming",
+    "startLevel": 15,
+    "m5_f1": 3,
+    "m5_f0.6": 2,
+    "m5_f0.35": 1,
+    "m10_f1": 5,
+    "m10_f0.6": 3,
+    "m10_f0.35": 2,
+    "m15_f1": 8,
+    "m15_f0.6": 5,
+    "m15_f0.35": 3,
+    "minutesToNextLevelUpperBound": 1.4,
+    "minutesToNextUnlockUpperBound": 7.5,
+    "nextUnlockLevel": 20
+   },
+   {
+    "skill": "farming",
+    "startLevel": 30,
+    "m5_f1": 1,
+    "m5_f0.6": 1,
+    "m5_f0.35": 0,
+    "m10_f1": 3,
+    "m10_f0.6": 2,
+    "m10_f0.35": 1,
+    "m15_f1": 5,
+    "m15_f0.6": 3,
+    "m15_f0.35": 1,
+    "minutesToNextLevelUpperBound": 2.8,
+    "minutesToNextUnlockUpperBound": 9.1,
+    "nextUnlockLevel": 32
+   },
+   {
+    "skill": "farming",
+    "startLevel": 50,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 1,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 10.3,
+    "minutesToNextUnlockUpperBound": 49.4,
+    "nextUnlockLevel": 52
+   },
+   {
+    "skill": "farming",
+    "startLevel": 70,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 39.3,
+    "minutesToNextUnlockUpperBound": 230.4,
+    "nextUnlockLevel": 76
+   },
+   {
+    "skill": "farming",
+    "startLevel": 90,
+    "m5_f1": 0,
+    "m5_f0.6": 0,
+    "m5_f0.35": 0,
+    "m10_f1": 0,
+    "m10_f0.6": 0,
+    "m10_f0.35": 0,
+    "m15_f1": 0,
+    "m15_f0.6": 0,
+    "m15_f0.35": 0,
+    "minutesToNextLevelUpperBound": 203.2,
+    "minutesToNextUnlockUpperBound": 3192,
+    "nextUnlockLevel": 100
+   }
+  ],
+  "calibrationRatio": {
+   "mining": 1.36,
+   "smithing": 1,
+   "forestry": 1.42,
+   "woodcraft": 1,
+   "hunter": 0.88,
+   "fishing": 0.88,
+   "cooking": 1,
+   "farming": 1,
+   "survivalist": 0.88,
+   "herblore": 1,
+   "construction": 1,
+   "crafting": 1
+  }
+ },
+ "dropSessions": {
+  "bosses": [
+   {
+    "boss": "quartermaster_brann",
+    "level": 23,
+    "pAnyGearPerKill": 0.059,
+    "killsPerHourEntry": 34,
+    "killsPerHourL100": 203.4,
+    "medianHoursFirstPieceEntry": 0.4,
+    "medianHoursFullSetEntry": 1.2,
+    "p90HoursFullSetEntry": 2.9,
+    "killsIn5min": 2.8,
+    "pAnyGearIn5min": 0.16,
+    "killsIn10min": 5.7,
+    "pAnyGearIn10min": 0.29,
+    "killsIn15min": 8.5,
+    "pAnyGearIn15min": 0.4
+   },
+   {
+    "boss": "ashen_widow",
+    "level": 35,
+    "pAnyGearPerKill": 0.098,
+    "killsPerHourEntry": 19.6,
+    "killsPerHourL100": 169,
+    "medianHoursFirstPieceEntry": 0.4,
+    "medianHoursFullSetEntry": 1.3,
+    "p90HoursFullSetEntry": 3,
+    "killsIn5min": 1.6,
+    "pAnyGearIn5min": 0.15,
+    "killsIn10min": 3.3,
+    "pAnyGearIn10min": 0.28,
+    "killsIn15min": 4.9,
+    "pAnyGearIn15min": 0.4
+   },
+   {
+    "boss": "hollow_warden",
+    "level": 38,
+    "pAnyGearPerKill": 0.218,
+    "killsPerHourEntry": 50.5,
+    "killsPerHourL100": 184.6,
+    "medianHoursFirstPieceEntry": 0.1,
+    "medianHoursFullSetEntry": 0.6,
+    "p90HoursFullSetEntry": 1,
+    "killsIn5min": 4.2,
+    "pAnyGearIn5min": 0.64,
+    "killsIn10min": 8.4,
+    "pAnyGearIn10min": 0.87,
+    "killsIn15min": 12.6,
+    "pAnyGearIn15min": 0.96
+   },
+   {
+    "boss": "bog_warden",
+    "level": 42,
+    "pAnyGearPerKill": 0.05,
+    "killsPerHourEntry": 7.2,
+    "killsPerHourL100": 155.8,
+    "medianHoursFirstPieceEntry": 1.9,
+    "medianHoursFullSetEntry": 1.9,
+    "p90HoursFullSetEntry": 6.3,
+    "killsIn5min": 0.6,
+    "pAnyGearIn5min": 0.03,
+    "killsIn10min": 1.2,
+    "pAnyGearIn10min": 0.06,
+    "killsIn15min": 1.8,
+    "pAnyGearIn15min": 0.09
+   },
+   {
+    "boss": "green_baron",
+    "level": 58,
+    "pAnyGearPerKill": 0.185,
+    "killsPerHourEntry": 100.6,
+    "killsPerHourL100": 155.8,
+    "medianHoursFirstPieceEntry": 0,
+    "medianHoursFullSetEntry": 0.5,
+    "p90HoursFullSetEntry": 0.9,
+    "killsIn5min": 8.4,
+    "pAnyGearIn5min": 0.82,
+    "killsIn10min": 16.8,
+    "pAnyGearIn10min": 0.97,
+    "killsIn15min": 25.2,
+    "pAnyGearIn15min": 0.99
+   },
+   {
+    "boss": "spine_warlord",
+    "level": 60,
+    "pAnyGearPerKill": 0.193,
+    "killsPerHourEntry": 24.8,
+    "killsPerHourL100": 169,
+    "medianHoursFirstPieceEntry": 0.2,
+    "medianHoursFullSetEntry": 1.3,
+    "p90HoursFullSetEntry": 2.4,
+    "killsIn5min": 2.1,
+    "pAnyGearIn5min": 0.36,
+    "killsIn10min": 4.1,
+    "pAnyGearIn10min": 0.59,
+    "killsIn15min": 6.2,
+    "pAnyGearIn15min": 0.74
+   },
+   {
+    "boss": "hollow_prophet",
+    "level": 62,
+    "pAnyGearPerKill": 0.185,
+    "killsPerHourEntry": 50.8,
+    "killsPerHourL100": 137.9,
+    "medianHoursFirstPieceEntry": 0.1,
+    "medianHoursFullSetEntry": 1,
+    "p90HoursFullSetEntry": 1.9,
+    "killsIn5min": 4.2,
+    "pAnyGearIn5min": 0.58,
+    "killsIn10min": 8.5,
+    "pAnyGearIn10min": 0.82,
+    "killsIn15min": 12.7,
+    "pAnyGearIn15min": 0.93
+   },
+   {
+    "boss": "boneman",
+    "level": 69,
+    "pAnyGearPerKill": 0.185,
+    "killsPerHourEntry": 43.3,
+    "killsPerHourL100": 134.8,
+    "medianHoursFirstPieceEntry": 0.1,
+    "medianHoursFullSetEntry": 1.2,
+    "p90HoursFullSetEntry": 2.2,
+    "killsIn5min": 3.6,
+    "pAnyGearIn5min": 0.52,
+    "killsIn10min": 7.2,
+    "pAnyGearIn10min": 0.77,
+    "killsIn15min": 10.8,
+    "pAnyGearIn15min": 0.89
+   },
+   {
+    "boss": "marrow_keeper",
+    "level": 72,
+    "pAnyGearPerKill": 0.124,
+    "killsPerHourEntry": 63.5,
+    "killsPerHourL100": 131.9,
+    "medianHoursFirstPieceEntry": 0.1,
+    "medianHoursFullSetEntry": 0.6,
+    "p90HoursFullSetEntry": 1.2,
+    "killsIn5min": 5.3,
+    "pAnyGearIn5min": 0.51,
+    "killsIn10min": 10.6,
+    "pAnyGearIn10min": 0.76,
+    "killsIn15min": 15.9,
+    "pAnyGearIn15min": 0.88
+   },
+   {
+    "boss": "greyback",
+    "level": 88,
+    "pAnyGearPerKill": 0.025,
+    "killsPerHourEntry": 48,
+    "killsPerHourL100": 65.9,
+    "medianHoursFirstPieceEntry": 0.6,
+    "medianHoursFullSetEntry": 0.4,
+    "p90HoursFullSetEntry": 1.2,
+    "killsIn5min": 4,
+    "pAnyGearIn5min": 0.1,
+    "killsIn10min": 8,
+    "pAnyGearIn10min": 0.18,
+    "killsIn15min": 12,
+    "pAnyGearIn15min": 0.26
+   },
+   {
+    "boss": "ashen_wyrm",
+    "level": 90,
+    "pAnyGearPerKill": 0.141,
+    "killsPerHourEntry": 19.2,
+    "killsPerHourL100": 19.2,
+    "medianHoursFirstPieceEntry": 0.3,
+    "medianHoursFullSetEntry": 2.3,
+    "p90HoursFullSetEntry": 4.3,
+    "killsIn5min": 1.6,
+    "pAnyGearIn5min": 0.22,
+    "killsIn10min": 3.2,
+    "pAnyGearIn10min": 0.39,
+    "killsIn15min": 4.8,
+    "pAnyGearIn15min": 0.52
+   },
+   {
+    "boss": "pale_warden",
+    "level": 92,
+    "pAnyGearPerKill": 0.078,
+    "killsPerHourEntry": 58.1,
+    "killsPerHourL100": 58.1,
+    "medianHoursFirstPieceEntry": 0.2,
+    "medianHoursFullSetEntry": 0.5,
+    "p90HoursFullSetEntry": 1.3,
+    "killsIn5min": 4.8,
+    "pAnyGearIn5min": 0.33,
+    "killsIn10min": 9.7,
+    "pAnyGearIn10min": 0.55,
+    "killsIn15min": 14.5,
+    "pAnyGearIn15min": 0.69
+   },
+   {
+    "boss": "delve_horror",
+    "level": 95,
+    "pAnyGearPerKill": 0.04,
+    "killsPerHourEntry": 81.6,
+    "killsPerHourL100": 81.6,
+    "medianHoursFirstPieceEntry": 0.2,
+    "medianHoursFullSetEntry": 0.2,
+    "p90HoursFullSetEntry": 0.5,
+    "killsIn5min": 6.8,
+    "pAnyGearIn5min": 0.24,
+    "killsIn10min": 13.6,
+    "pAnyGearIn10min": 0.43,
+    "killsIn15min": 20.4,
+    "pAnyGearIn15min": 0.57
+   },
+   {
+    "boss": "dread_ferryman",
+    "level": 98,
+    "pAnyGearPerKill": 0.04,
+    "killsPerHourEntry": 55.1,
+    "killsPerHourL100": 106.2,
+    "medianHoursFirstPieceEntry": 0.3,
+    "medianHoursFullSetEntry": 0.3,
+    "p90HoursFullSetEntry": 1,
+    "killsIn5min": 4.6,
+    "pAnyGearIn5min": 0.17,
+    "killsIn10min": 9.2,
+    "pAnyGearIn10min": 0.31,
+    "killsIn15min": 13.8,
+    "pAnyGearIn15min": 0.43
+   },
+   {
+    "boss": "gaunt_below",
+    "level": 110,
+    "pAnyGearPerKill": 0.04,
+    "killsPerHourEntry": 45.8,
+    "killsPerHourL100": 45.8,
+    "medianHoursFirstPieceEntry": 0.4,
+    "medianHoursFullSetEntry": 0.3,
+    "p90HoursFullSetEntry": 0.8,
+    "killsIn5min": 3.8,
+    "pAnyGearIn5min": 0.14,
+    "killsIn10min": 7.6,
+    "pAnyGearIn10min": 0.27,
+    "killsIn15min": 11.5,
+    "pAnyGearIn15min": 0.37
+   },
+   {
+    "boss": "vorlag",
+    "level": 125,
+    "pAnyGearPerKill": 0.083,
+    "killsPerHourEntry": 56.3,
+    "killsPerHourL100": 56.3,
+    "medianHoursFirstPieceEntry": 0.2,
+    "medianHoursFullSetEntry": 0.7,
+    "p90HoursFullSetEntry": 1.3,
+    "killsIn5min": 4.7,
+    "pAnyGearIn5min": 0.33,
+    "killsIn10min": 9.4,
+    "pAnyGearIn10min": 0.55,
+    "killsIn15min": 14.1,
+    "pAnyGearIn15min": 0.7
+   }
+  ],
+  "itemsByClass": [
+   {
+    "id": "pet_mining",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_smithing",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_forestry",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_woodcraft",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_fishing",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_cooking",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_farming",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_survivalist",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_herblore",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_bounty",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_construction",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_crafting",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_hunter",
+    "class": "prestige",
+    "fastestExpectedHours": 150,
+    "band": "extreme (>100 h)"
+   },
+   {
+    "id": "pet_hollow_warden",
+    "class": "chase",
+    "fastestExpectedHours": 1.7,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_bog_warden",
+    "class": "chase",
+    "fastestExpectedHours": 2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_greyback",
+    "class": "chase",
+    "fastestExpectedHours": 2.4,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_spine_warlord",
+    "class": "chase",
+    "fastestExpectedHours": 1.9,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_marrow_keeper",
+    "class": "chase",
+    "fastestExpectedHours": 2.4,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_ashen_wyrm",
+    "class": "chase",
+    "fastestExpectedHours": 32.6,
+    "band": "long (25-100 h)"
+   },
+   {
+    "id": "pet_boneman",
+    "class": "chase",
+    "fastestExpectedHours": 2.3,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_green_baron",
+    "class": "chase",
+    "fastestExpectedHours": 2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_hollow_prophet",
+    "class": "chase",
+    "fastestExpectedHours": 2.3,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_superior",
+    "class": "chase",
+    "fastestExpectedHours": null,
+    "band": "events only"
+   },
+   {
+    "id": "widow_staff",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "watchmans_sallet",
+    "class": "specialist",
+    "fastestExpectedHours": 0.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_brann",
+    "class": "chase",
+    "fastestExpectedHours": 1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "shield_9",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "spear_9",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "dagger_9",
+    "class": "specialist",
+    "fastestExpectedHours": 0.3,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_runemarked",
+    "class": "chase",
+    "fastestExpectedHours": 2.8,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_palecrawler",
+    "class": "chase",
+    "fastestExpectedHours": 1.3,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_deepstrider",
+    "class": "chase",
+    "fastestExpectedHours": 0.8,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_greymane",
+    "class": "chase",
+    "fastestExpectedHours": 0.9,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_ferryman",
+    "class": "chase",
+    "fastestExpectedHours": 1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_deepwing",
+    "class": "chase",
+    "fastestExpectedHours": 1.5,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_wraithsteed",
+    "class": "chase",
+    "fastestExpectedHours": 1.5,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "mount_hollowsteed",
+    "class": "chase",
+    "fastestExpectedHours": 0.7,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "marrow_flail",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "ashward_shield",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "greymail_plate",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "stoneguard_plate",
+    "class": "specialist",
+    "fastestExpectedHours": 0.1,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "wyrm_helm",
+    "class": "specialist",
+    "fastestExpectedHours": 1.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "wyrm_body",
+    "class": "specialist",
+    "fastestExpectedHours": 1.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "wyrm_legs",
+    "class": "specialist",
+    "fastestExpectedHours": 1.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pet_vorlag",
+    "class": "chase",
+    "fastestExpectedHours": 11.1,
+    "band": "medium (5-25 h)"
+   },
+   {
+    "id": "pet_gaunt",
+    "class": "chase",
+    "fastestExpectedHours": 6.9,
+    "band": "medium (5-25 h)"
+   },
+   {
+    "id": "wyrm_blade",
+    "class": "specialist",
+    "fastestExpectedHours": 1.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "bone_helm",
+    "class": "specialist",
+    "fastestExpectedHours": 0.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "bone_legs",
+    "class": "specialist",
+    "fastestExpectedHours": 0.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "baron_longbow",
+    "class": "optional upgrade (general)",
+    "fastestExpectedHours": 0.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "prophet_staff",
+    "class": "optional upgrade (general)",
+    "fastestExpectedHours": 0.2,
+    "band": "short (<5 h)"
+   },
+   {
+    "id": "pale_greaves",
+    "class": "specialist",
+    "fastestExpectedHours": 0.4,
+    "band": "short (<5 h)"
+   }
+  ],
+  "evidence": "model (acquisition-times.json: kill durations sim; overheads assumed; Monte Carlo seed 20261218). Upper-bound kill rate: no travel, no contention, no mistakes."
+ },
+ "weeks": {
+  "hoursPerWeekScenarios": [
+   3.5,
+   7,
+   14,
+   28
+  ],
+  "fFactors": [
+   1,
+   0.6,
+   0.35
+  ],
+  "rows": [
+   {
+    "milestone": "Mining L50",
+    "modelHours": 1,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 0.3,
+    "weeks_3.5h_f0.6": 0.5,
+    "weeks_3.5h_f0.35": 0.8,
+    "weeks_7h_f1": 0.1,
+    "weeks_7h_f0.6": 0.2,
+    "weeks_7h_f0.35": 0.4,
+    "weeks_14h_f1": 0.1,
+    "weeks_14h_f0.6": 0.1,
+    "weeks_14h_f0.35": 0.2,
+    "weeks_28h_f1": 0,
+    "weeks_28h_f0.6": 0.1,
+    "weeks_28h_f0.35": 0.1
+   },
+   {
+    "milestone": "Smithing L75",
+    "modelHours": 4,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 1.1,
+    "weeks_3.5h_f0.6": 1.9,
+    "weeks_3.5h_f0.35": 3.3,
+    "weeks_7h_f1": 0.6,
+    "weeks_7h_f0.6": 1,
+    "weeks_7h_f0.35": 1.6,
+    "weeks_14h_f1": 0.3,
+    "weeks_14h_f0.6": 0.5,
+    "weeks_14h_f0.35": 0.8,
+    "weeks_28h_f1": 0.1,
+    "weeks_28h_f0.6": 0.2,
+    "weeks_28h_f0.35": 0.4
+   },
+   {
+    "milestone": "Smithing L99 approx (L100 anchor)",
+    "modelHours": 25.6,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 7.3,
+    "weeks_3.5h_f0.6": 12.2,
+    "weeks_3.5h_f0.35": 20.9,
+    "weeks_7h_f1": 3.7,
+    "weeks_7h_f0.6": 6.1,
+    "weeks_7h_f0.35": 10.4,
+    "weeks_14h_f1": 1.8,
+    "weeks_14h_f0.6": 3,
+    "weeks_14h_f0.35": 5.2,
+    "weeks_28h_f1": 0.9,
+    "weeks_28h_f0.6": 1.5,
+    "weeks_28h_f0.35": 2.6
+   },
+   {
+    "milestone": "Farming L100",
+    "modelHours": 92.7,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 26.5,
+    "weeks_3.5h_f0.6": 44.1,
+    "weeks_3.5h_f0.35": 75.7,
+    "weeks_7h_f1": 13.2,
+    "weeks_7h_f0.6": 22.1,
+    "weeks_7h_f0.35": 37.8,
+    "weeks_14h_f1": 6.6,
+    "weeks_14h_f0.6": 11,
+    "weeks_14h_f0.35": 18.9,
+    "weeks_28h_f1": 3.3,
+    "weeks_28h_f0.6": 5.5,
+    "weeks_28h_f0.35": 9.5
+   },
+   {
+    "milestone": "Edge L50 (wield for every W50 melee item)",
+    "modelHours": 1.3,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 0.4,
+    "weeks_3.5h_f0.6": 0.6,
+    "weeks_3.5h_f0.35": 1.1,
+    "weeks_7h_f1": 0.2,
+    "weeks_7h_f0.6": 0.3,
+    "weeks_7h_f0.35": 0.5,
+    "weeks_14h_f1": 0.1,
+    "weeks_14h_f0.6": 0.2,
+    "weeks_14h_f0.35": 0.3,
+    "weeks_28h_f1": 0,
+    "weeks_28h_f0.6": 0.1,
+    "weeks_28h_f0.35": 0.1
+   },
+   {
+    "milestone": "Vitality L99 approx",
+    "modelHours": 167.7,
+    "basis": "audit anchor",
+    "weeks_3.5h_f1": 47.9,
+    "weeks_3.5h_f0.6": 79.9,
+    "weeks_3.5h_f0.35": 136.9,
+    "weeks_7h_f1": 24,
+    "weeks_7h_f0.6": 39.9,
+    "weeks_7h_f0.35": 68.4,
+    "weeks_14h_f1": 12,
+    "weeks_14h_f0.6": 20,
+    "weeks_14h_f0.35": 34.2,
+    "weeks_28h_f1": 6,
+    "weeks_28h_f0.6": 10,
+    "weeks_28h_f0.35": 17.1
+   },
+   {
+    "milestone": "Melee kit unlock: W30",
+    "modelHours": 8.4,
+    "basis": "ladder2 model (full chain)",
+    "weeks_3.5h_f1": 2.4,
+    "weeks_3.5h_f0.6": 4,
+    "weeks_3.5h_f0.35": 6.8,
+    "weeks_7h_f1": 1.2,
+    "weeks_7h_f0.6": 2,
+    "weeks_7h_f0.35": 3.4,
+    "weeks_14h_f1": 0.6,
+    "weeks_14h_f0.6": 1,
+    "weeks_14h_f0.35": 1.7,
+    "weeks_28h_f1": 0.3,
+    "weeks_28h_f0.6": 0.5,
+    "weeks_28h_f0.35": 0.9
+   },
+   {
+    "milestone": "Melee kit unlock: W40",
+    "modelHours": 8.4,
+    "basis": "ladder2 model (full chain)",
+    "weeks_3.5h_f1": 2.4,
+    "weeks_3.5h_f0.6": 4,
+    "weeks_3.5h_f0.35": 6.8,
+    "weeks_7h_f1": 1.2,
+    "weeks_7h_f0.6": 2,
+    "weeks_7h_f0.35": 3.4,
+    "weeks_14h_f1": 0.6,
+    "weeks_14h_f0.6": 1,
+    "weeks_14h_f0.35": 1.7,
+    "weeks_28h_f1": 0.3,
+    "weeks_28h_f0.6": 0.5,
+    "weeks_28h_f0.35": 0.9
+   },
+   {
+    "milestone": "Melee kit unlock: W50",
+    "modelHours": 39.5,
+    "basis": "ladder2 model (full chain)",
+    "weeks_3.5h_f1": 11.3,
+    "weeks_3.5h_f0.6": 18.8,
+    "weeks_3.5h_f0.35": 32.3,
+    "weeks_7h_f1": 5.6,
+    "weeks_7h_f0.6": 9.4,
+    "weeks_7h_f0.35": 16.1,
+    "weeks_14h_f1": 2.8,
+    "weeks_14h_f0.6": 4.7,
+    "weeks_14h_f0.35": 8.1,
+    "weeks_28h_f1": 1.4,
+    "weeks_28h_f0.6": 2.4,
+    "weeks_28h_f0.35": 4
+   },
+   {
+    "milestone": "Melee kit unlock: W62",
+    "modelHours": 39.5,
+    "basis": "ladder2 model (full chain)",
+    "weeks_3.5h_f1": 11.3,
+    "weeks_3.5h_f0.6": 18.8,
+    "weeks_3.5h_f0.35": 32.3,
+    "weeks_7h_f1": 5.6,
+    "weeks_7h_f0.6": 9.4,
+    "weeks_7h_f0.35": 16.1,
+    "weeks_14h_f1": 2.8,
+    "weeks_14h_f0.6": 4.7,
+    "weeks_14h_f0.35": 8.1,
+    "weeks_28h_f1": 1.4,
+    "weeks_28h_f0.6": 2.4,
+    "weeks_28h_f0.35": 4
+   },
+   {
+    "milestone": "Melee kit unlock: W78",
+    "modelHours": 39.5,
+    "basis": "ladder2 model (full chain)",
+    "weeks_3.5h_f1": 11.3,
+    "weeks_3.5h_f0.6": 18.8,
+    "weeks_3.5h_f0.35": 32.3,
+    "weeks_7h_f1": 5.6,
+    "weeks_7h_f0.6": 9.4,
+    "weeks_7h_f0.35": 16.1,
+    "weeks_14h_f1": 2.8,
+    "weeks_14h_f0.6": 4.7,
+    "weeks_14h_f0.35": 8.1,
+    "weeks_28h_f1": 1.4,
+    "weeks_28h_f0.6": 2.4,
+    "weeks_28h_f0.35": 4
+   }
+  ],
+  "note": "weeks = model hours / (play hours per week x effective-time factor f). Hours per week and f are ASSUMED scenarios (no telemetry exists); they bracket a casual mobile player (3.5 h) to a heavy one (28 h)."
+ },
+ "categories": {
+  "calibration": {
+   "rows": [
+    {
+     "skill": "mining",
+     "node": "rock_15",
+     "actionXpRaw": 10,
+     "xpRate": 1.9,
+     "itemsPer6minMean": 72.3,
+     "itemsPerMinMean": 12.1,
+     "xpPer6minMean": 1368,
+     "xpPerMinMean": 228,
+     "restartsMean": 9733.7,
+     "perSeed": [
+      {
+       "items": 68,
+       "xp": 1273,
+       "restarts": 11612
+      },
+      {
+       "items": 71,
+       "xp": 1349,
+       "restarts": 8569
+      },
+      {
+       "items": 78,
+       "xp": 1482,
+       "restarts": 9020
+      }
+     ],
+     "modelItemsPerMin": 17,
+     "modelXpPerMin": 323
+    },
+    {
+     "skill": "forestry",
+     "node": "tree_hill_2",
+     "actionXpRaw": 25,
+     "xpRate": 1.9,
+     "itemsPer6minMean": 84,
+     "itemsPerMinMean": 14,
+     "xpPer6minMean": 3689.2,
+     "xpPerMinMean": 614.9,
+     "restartsMean": 8894.3,
+     "perSeed": [
+      {
+       "items": 91,
+       "xp": 3942.5,
+       "restarts": 8155
+      },
+      {
+       "items": 75,
+       "xp": 3467.5,
+       "restarts": 9508
+      },
+      {
+       "items": 86,
+       "xp": 3657.5,
+       "restarts": 9020
+      }
+     ],
+     "modelItemsPerMin": 17,
+     "modelXpPerMin": 807.5
+    }
+   ],
+   "evidence": "sim (real core, 3 seeds, L1 character, nearest Knuckle Hills node, pack emptied every tick, gather restarted when the node depletes). Tests whether the first-hour bot's +19 Mining XP in 6 minutes is a defect or a bot artefact."
+  },
+  "rows": [
+   {
+    "category": "early progression (L1-30, first sessions)",
+    "measured": [
+     {
+      "v": "first quest 0.4 min, first fight won in 23 s, +594 fishing XP in 6 min (bot)",
+      "tag": "sim (docs/v2/generated/first-hour.md)"
+     },
+     {
+      "v": "mining at L1 in the real core: 12.1 ores/min, 228 XP/min (model 17/min, 323 XP/min)",
+      "tag": "sim (6 min, 3 seeds)"
+     },
+     {
+      "v": "L1->L10 in a gathering skill at upper bound: 6.7 min mining, 2.3 min smithing",
+      "tag": "model"
+     },
+     {
+      "v": "Smithing worst dead run (L77-87) costs 7.44 h at upper bound; Smithing 9-19 is only minutes",
+      "tag": "model"
+     }
+    ],
+    "candidateRange": {
+     "firstLevelUp": "<= 2 min",
+     "unlockEventEvery": "3-8 min of play per active skill through L30",
+     "firstNamedGear": "within first 30-120 min",
+     "firstBossSkirmishOptional": "after 60+ min"
+    },
+    "justification": "A mobile session of 5-15 min should usually contain at least one level-up AND one visible new thing; at upper bound L1-L30 is 10-60 min per skill, so a real player (f 0.35-0.6) meets an event every ~3-8 min only if events are dense, which they are (Smithing/Mining/Woodcraft unlock levels 1-8, 20-27, 30-37).",
+    "uncertainty": "high: f, walking time, onboarding friction and reading time are unmeasured; the L1 calibration above shows what the core does when a bot re-targets, not what a human does",
+    "playtest": "timed first hour on a phone with a stopwatch of 'time to first thing that felt like progress'; screen-record 10 players"
+   },
+   {
+    "category": "midgame equipment (wield 30-70)",
+    "measured": [
+     {
+      "v": "melee kit unlock (full chain, sequential model): W30 8.38 h, W40 8.38 h, W50 39.52 h",
+      "tag": "model (ladder2)"
+     },
+     {
+      "v": "same under the recommended ease-only plan (R2): W50 35.94 h; deeper R4: 34.96 h",
+      "tag": "model (ladder2)"
+     }
+    ],
+    "candidateRange": {
+     "stepBetweenOrdinaryKitBands": "x1.4-x2.5 hours (never > x3)",
+     "hoursPerNewOrdinaryKitBand_f1": "2-8 h at upper bound => 6-20 real hours at f 0.35",
+     "upgradeCadence": "a meaningful ordinary upgrade every ~4-10 h of play (about every 1-2 weeks at 3.5-7 h/week)"
+    },
+    "justification": "Existing doc 15 T-7 uses <= 3x; ladder2 shows the x4.3 step at W50 is mostly a Smithing 93-97 recipe gate plus Mining 93/Smithing 95 bar chain, so the cure is re-timing existing recipes rather than adding items",
+    "uncertainty": "medium-high: sequential-skill hours are an upper bound on training speed but ignore gathering time for materials in the base model (ladder2 adds a materials estimate)",
+    "playtest": "players building the W30 and W50 kits unaided; log hours per skill and whether they switched to buying"
+   },
+   {
+    "category": "profession milestones (skills L25/50/75/99, capes)",
+    "measured": [
+     {
+      "v": "mining: L50 1 h, L75 5.1 h, L100 21.1 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "smithing: L50 0.6 h, L75 4 h, L100 25.6 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "forestry: L50 0.5 h, L75 2.4 h, L100 15.9 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "woodcraft: L50 0.4 h, L75 3.1 h, L100 22.1 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "hunter: L50 0.4 h, L75 2.3 h, L100 15.3 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "fishing: L50 0.4 h, L75 2.1 h, L100 13.1 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "cooking: L50 0.4 h, L75 2.7 h, L100 20.8 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "survivalist: L50 0.5 h, L75 2.8 h, L100 16.9 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "herblore: L50 0.5 h, L75 3.6 h, L100 25.9 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "construction: L50 0.7 h, L75 4.5 h, L100 15.5 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "crafting: L50 0.4 h, L75 2.6 h, L100 21.5 h",
+      "tag": "model (audit anchors)"
+     },
+     {
+      "v": "farming: L50 2.5 h, L100 92.7 h (real-time growth bound, passive)",
+      "tag": "model"
+     }
+    ],
+    "candidateRange": {
+     "L50": "0.4-1.5 h upper bound (a few sessions)",
+     "L75": "2-6 h upper bound",
+     "L99_cape": "13-26 h upper bound for active skills; Farming is deliberately longer (passive) but a second milestone path is advisable",
+     "milestoneEventGapAfterL90": "<= 4 h model between accomplishment events"
+    },
+    "justification": "OSRS-inspired feel: the first 50 levels fly, the last 25 take most of the time (cumulative XP at L50 is 0.98% of L100, verified). The finding is the LAST 10 levels: 22-46% of total hours with no unlock events in several skills, so they need non-level markers rather than faster XP",
+    "uncertainty": "high: upper-bound speed. If real f is 0.35, a 26 h skill is ~75 real hours (about 10-20 weeks at 3.5-7 h/week)",
+    "playtest": "retention of the first 5 players to L50 in any one skill; time spent per level band"
+   },
+   {
+    "category": "ordinary boss farming (repeatable boss with ordinary-route kit)",
+    "measured": [
+     {
+      "v": "Brann (entry): 34 kills/h, P(any gear piece) per 10-min session 0.29",
+      "tag": "model"
+     },
+     {
+      "v": "Green Baron (entry): 100.6 kills/h, P(any gear piece in 10 min) 0.97",
+      "tag": "model"
+     },
+     {
+      "v": "Vorlag: 56.3 kills/h, P(any gear piece in 15 min) 0.7",
+      "tag": "model"
+     }
+    ],
+    "candidateRange": {
+     "killCycle": "30-120 s per kill incl. loot (existing 18-110 s)",
+     "sessionOutcome": "a 10-15 min session should contain 3-12 attempts and a visible reward line (coin stack always drops) on every kill",
+     "firstSignatureDropMedian": "within 1-4 sessions (1-4 h at f 0.35)",
+     "p90": "<= 5 h model (existing T-8)"
+    },
+    "justification": "Existing T-8 sets p90 <= 5 h for non-chase gear; measured p90 full-set 1-6.7 h. Kill rates 20-200/h are upper bound (no travel, no contention)",
+    "uncertainty": "high for rate (travel, queue and mistakes), low for the drop maths (Bernoulli, verified)",
+    "playtest": "kills/hour and deaths on 3 bosses by 10 players; compare with the model"
+   },
+   {
+    "category": "optional rare gear (optional upgrade / specialist)",
+    "measured": [
+     {
+      "v": "baron_longbow +39.8% max (exp 25 kills, p90 57), prophet_staff +18.5%, widow_staff +46% (magic L40), spear_9 +57%",
+      "tag": "sim+model (docs 11, 14)"
+     },
+     {
+      "v": "class counts: optional 2, specialist 16 (acquisition-times.json summary)",
+      "tag": "verified"
+     }
+    ],
+    "candidateRange": {
+     "expectedKills": "10-60",
+     "p90Hours": "<= 5 h",
+     "mandatory": "none: the ordinary route must clear every fight except designated gear checks",
+     "deterministicBound": "optional shard route priced at p90 kills (doc 14 option A); never for pets/mounts"
+    },
+    "justification": "No mandatory rare dependence (owner rule). Measured ordinary share of best >= 0.69 in every sampled cell; ladder2 re-timing lifts the ordinary share at L60-80 (spear_9 becomes craftable)",
+    "uncertainty": "medium",
+    "playtest": "players asked whether any item felt required; drop streak sentiment"
+   },
+   {
+    "category": "specialised best-in-slot",
+    "measured": [
+     {
+      "v": "BiS by category is thin for ranged/magic (one winner per stage), richer for armour by incoming type (3-6 winners per stage)",
+      "tag": "sim (doc 11)"
+     },
+     {
+      "v": "ladder2 family-niche matrix: see ladder2.json niche and breakEven",
+      "tag": "sim"
+     }
+    ],
+    "candidateRange": {
+     "timeToFullSpecialistKit": "6-30 model hours across 3-5 sources",
+     "distinctWinnersPerStage": ">= 2 (T-4)",
+     "nicheGain": "+10-50% in niche, -20% or worse outside (S-2)"
+    },
+    "justification": "Horizontal progression needs niches that win somewhere and lose somewhere; existing spear dominance means niches must come from offhand/armour/purpose rather than the weapon family alone",
+    "uncertainty": "high: the sim bot dodges perfectly and never swaps gear mid-fight",
+    "playtest": "gear-swap behaviour logs; do players keep more than one weapon?"
+   },
+   {
+    "category": "pinnacle prestige (pets, mastery gear, capes)",
+    "measured": [
+     {
+      "v": "Ashen Wyrm pet: 32.6 h expected, p99 ~150 h (acquisition-times.json)",
+      "tag": "model"
+     },
+     {
+      "v": "skill pets: 150 h expected per pet (1/150,000 actions)",
+      "tag": "model"
+     },
+     {
+      "v": "Ascendant gear +7.5%/+9.6% over best ordinary (within the +10% prestige band)",
+      "tag": "sim (doc 11)"
+     }
+    ],
+    "candidateRange": {
+     "expectedHours": "30-150 h for a chase; no gear requirement",
+     "visibility": "an account-visible log or title so a long chase has a milestone every 1-2 weeks even with no drop",
+     "bound": "an optional pity only at >= p99 to trim the extreme tail (doc 14)"
+    },
+    "justification": "Prestige is a collection chase; only the extreme tail needs a bound, and only cosmetically",
+    "uncertainty": "high",
+    "playtest": "survey after 4+ weeks: did the chase feel rewarding or punishing?"
+   }
+  ]
+ }
+}

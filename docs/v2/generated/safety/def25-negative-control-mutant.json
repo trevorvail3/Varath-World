@@ -1,0 +1,68 @@
+{
+ "tool": "tools/safety-flash-analyse.ts",
+ "label": "NEGATIVE-CONTROL-mutant-6hz-fullscreen-strobe",
+ "dist": "/tmp/claude-0/s/060766406691/scratchpad/vw-mut/dist",
+ "generated": "2026-12-18T19:06:12.541Z",
+ "disclaimer": "AUTOMATED ANALYSIS IS NOT CERTIFIED PHOTOSENSITIVITY COMPLIANCE. Screening approximation of WCAG 2.x SC 2.3.1 on a downsampled, canvas-only, virtual-clock capture (headless Chromium, software rendering). Thresholds recalled from memory and NOT re-fetched (w3.org refused by the session proxy, 2026-12-18): UNVERIFIED.",
+ "results": [
+  {
+   "id": "storm-night-hills-desktop",
+   "startMsUsed": 11000,
+   "framesUsed": 300,
+   "description": "Heavy rain at night over the hills (95,245), 1024x768. Lightning slot 3 (12.6 s to 16.8 s virtual) is inside the capture.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 11000,
+   "analysis": {
+    "frames": 300,
+    "seconds": 5,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0248,
+     "meanMax": 0.7307,
+     "meanStepMax": 0.7057,
+     "pixelStepP50Max": 0.7511,
+     "pixelStepP95Max": 0.7992,
+     "pixelStepMax": 0.8087,
+     "meanSwingsOver0_02": 60,
+     "meanSwingsPerSecondMax": 13
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 6,
+     "peakFlashesPerSecondAnyPixelConservative": 12,
+     "areaQualifiedFlashesPerSecond": 6,
+     "areaQualifiedFlashesPerSecondConservative": 10,
+     "maxFlashedAreaWindow": 1,
+     "maxFlashedAreaWholeFrame": 1,
+     "maxAreaAboveThreeWholeFrame": 1,
+     "areaQualifiedFlashesPerSecondWholeFrame": 6,
+     "verdict": "EXCEEDS_THRESHOLD",
+     "verdictConservative": "EXCEEDS_THRESHOLD",
+     "verdictWholeFrame": "EXCEEDS_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 12.2
+  }
+ ]
+}

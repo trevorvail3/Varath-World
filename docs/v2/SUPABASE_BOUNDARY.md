@@ -13,7 +13,7 @@ Authority: owner directive 2026-12-18C §5, D-023, D-029 (retain Supabase, zero 
 
 ## 1. What the game uses (from the client source and `server/*.md|sql`)
 
-Project URL and publishable key are hard-coded in `src/client/supabase.ts` (public by design; the secret `service_role` key is never used by the game). The project ref is `iutyspbplhhamedhmvzu` (it ships in every request). There is **no** Realtime, Storage, Edge Function or websocket use (`grep` of `src/`): the game is plain PostgREST plus GoTrue, polled (`NETWORK_INVENTORY.md`).
+Project URL and publishable key are hard-coded in `src/client/supabase.ts` (public by design; the secret `service_role` key is never used by the game). The project ref is `<project ref omitted>` (it ships in every request). There is **no** Realtime, Storage, Edge Function or websocket use (`grep` of `src/`): the game is plain PostgREST plus GoTrue, polled (`NETWORK_INVENTORY.md`).
 
 ### Auth (GoTrue `/auth/v1`)
 `token?grant_type=password` (sign in), `signup`, `token?grant_type=refresh_token`, `user`, `recover?redirect_to=...`. Email and password only; no OAuth provider is referenced. The session is stored in `localStorage` under a key **shared by all three games**, stamped with the project ref (`PROJECT_REF`); a session from another project is discarded. The reset-password flow depends on the dashboard's **Site URL and redirect allow-list** (unverified).
@@ -67,7 +67,7 @@ Dashboard paths are from general knowledge of the Supabase dashboard and may hav
 
 | # | Fact needed | Where to look | Why it matters |
 |---|---|---|---|
-| C-1 | **Organization and project:** which org owns project ref `iutyspbplhhamedhmvzu`; is it the project all three games use; any other project for any of them | Dashboard > project list; Project Settings > General | confirms the single point of failure; August repoint history |
+| C-1 | **Organization and project:** which org owns project ref `<project ref omitted>`; is it the project all three games use; any other project for any of them | Dashboard > project list; Project Settings > General | confirms the single point of failure; August repoint history |
 | C-2 | **Plan tier** of that organization (Free / Pro / Team / other), spend cap on or off, and the next billing date if any | Organization > Billing | Free pauses and has no daily backups (reported); drives the largest operational risk |
 | C-3 | **Backups and recovery:** do Database > Backups show any daily backups (how many, newest date)? Is Point-in-Time Recovery enabled? Do you hold any manual export (`pg_dump`, CSV) and when was it taken? | Project > Database > Backups | decides whether any production change is safe at all |
 | C-4 | **Pause behaviour:** current status (active/paused), any pause warning email, date of the last pause or restore | Project home banner; email from Supabase | a pause removes sign-in for all three games |
@@ -79,7 +79,7 @@ Dashboard paths are from general knowledge of the Supabase dashboard and may hav
 | C-10 | **Auth settings:** email provider enabled; "Confirm email" on or off; sign-ups enabled; other providers enabled; Site URL and redirect allow-list; custom SMTP or the default sender and its rate limit; password policy | Authentication > Providers / URL Configuration / Emails / Rate Limits | reset-password redirect, sign-up abuse, whether new players can verify email |
 | C-11 | **Who has access:** members of the organization and project with roles; any invited or ex-collaborator accounts; which API keys exist (publishable, secret/service_role, legacy anon) and whether the secret key was ever shared or committed anywhere | Organization > Team; Project Settings > API Keys | the secret key bypasses all RLS; a former collaborator could still hold it |
 | C-12 | **Security Advisor and Performance Advisor** findings (screenshot or list) | Project > Advisors | independent RLS and index warnings against the deployed state |
-| C-13 | **Logs retention** and whether anything unusual is visible (spikes, repeated 4xx/5xx, a single user id with huge write counts, `ge_deposit_*` calls) | Project > Logs | detects abuse that already happened (F1-F3 were exploitable) |
+| C-13 | **Logs retention** and whether anything unusual is visible (spikes, repeated 4xx/5xx, a single user id with huge write counts) | Project > Logs | detects abuse that already happened (F1-F3 were exploitable) |
 | C-14 | **Was the Founder SQL ever run** (does `world_entitlements` exist)? Any Stripe/webhook set up? | owner-inventory result; Stripe dashboard | the client reads it at login; no payment code is in the repo |
 | C-15 | **Permission and intent for a scratch project:** is the owner willing for one additional FREE Supabase project (zero spend) to be created for a real-Supabase rehearsal of the trust-fix SQL? Free-plan project count limit per org? | owner decision; Organization > Projects | the local stub cannot prove managed-role behaviour; a throwaway project can, at no cost |
 

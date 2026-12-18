@@ -1,0 +1,545 @@
+{
+ "generator": "tools/combined-budget.ts units",
+ "generated": "2026-12-18T19:22:41.371Z",
+ "tier": "MEASURED-desktop (1x) and EMULATION (CDP CPU throttle 4x), headless Chromium software raster, shared 4-core VM",
+ "load1AtStart": 2.09,
+ "pinnedCpus": "2,3",
+ "method": "each op repeated as a batch, followed by getImageData(0,0,1,1) to force the raster flush; median of 15 blocks after warm-ups, each block repeating the batch R times (R chosen so a block is ~10 ms) with ONE flush at the end, reported per batch; net of an empty-block flush baseline (this lifts the 0.1 ms timer grain); ms are per batch, per1000 scales to 1000 ops",
+ "caveats": [
+  "software rasteriser: GPU-accelerated canvas will change fills/blits/composites (usually cheaper) and readbacks (costlier) in ways not captured",
+  "emulated 4x CPU throttle is not a phone",
+  "a single page, no DOM/HUD, no GC pressure from the game",
+  "net cost can be 0 when below timer resolution (0.1 ms Chromium timer coarsening under isolation: values < 0.1 ms are noise)"
+ ],
+ "profiles": [
+  {
+   "name": "phone-art (R3 engine buffer, 390x844 view)",
+   "w": 225,
+   "h": 487,
+   "k": 1
+  },
+  {
+   "name": "phone-device (production canvas, 390x844@3)",
+   "w": 1170,
+   "h": 2532,
+   "k": 5.2
+  },
+  {
+   "name": "desktop-art (R3 engine buffer, 1280x800 view)",
+   "w": 768,
+   "h": 480,
+   "k": 1
+  },
+  {
+   "name": "desktop-device (production canvas, 1280x800@1)",
+   "w": 1280,
+   "h": 800,
+   "k": 1.67
+  }
+ ],
+ "units": {
+  "phone-art (R3 engine buffer, 390x844 view)": [
+   {
+    "op": "BASELINE (flush only, 1x4 readback)",
+    "n": 1,
+    "ms1x": 0,
+    "ms4x": 0,
+    "per1000_1x": 0,
+    "per1000_4x": 0
+   },
+   {
+    "op": "fillRect 2x2 solid (dust/ember mote)",
+    "n": 400,
+    "ms1x": 0.135,
+    "ms4x": 0.592,
+    "per1000_1x": 0.338,
+    "per1000_4x": 1.479
+   },
+   {
+    "op": "arc fill r=1.5 (mote, individual paths)",
+    "n": 200,
+    "ms1x": 0.186,
+    "ms4x": 0.867,
+    "per1000_1x": 0.931,
+    "per1000_4x": 4.333
+   },
+   {
+    "op": "rain drops in ONE stroked path (110 segments)",
+    "n": 110,
+    "ms1x": 0.127,
+    "ms4x": 0.589,
+    "per1000_1x": 1.152,
+    "per1000_4x": 5.354
+   },
+   {
+    "op": "ellipse fill (splash), 26 individual",
+    "n": 26,
+    "ms1x": 0.035,
+    "ms4x": 0.153,
+    "per1000_1x": 1.346,
+    "per1000_4x": 5.897
+   },
+   {
+    "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+    "n": 100,
+    "ms1x": 0.341,
+    "ms4x": 1.45,
+    "per1000_1x": 3.414,
+    "per1000_4x": 14.5
+   },
+   {
+    "op": "drawImage 56x60 character frame, 24",
+    "n": 24,
+    "ms1x": 0.294,
+    "ms4x": 1.275,
+    "per1000_1x": 12.255,
+    "per1000_4x": 53.125
+   },
+   {
+    "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+    "n": 9,
+    "ms1x": 0.478,
+    "ms4x": 2.1,
+    "per1000_1x": 53.14,
+    "per1000_4x": 233.333
+   },
+   {
+    "op": "full-canvas fillRect alpha (biome/night grade)",
+    "n": 1,
+    "ms1x": 0.025,
+    "ms4x": 0.104,
+    "per1000_1x": 25,
+    "per1000_4x": 104.444
+   },
+   {
+    "op": "full-canvas 'multiply' composite",
+    "n": 1,
+    "ms1x": 0.085,
+    "ms4x": 0.371,
+    "per1000_1x": 85,
+    "per1000_4x": 370.968
+   },
+   {
+    "op": "full-canvas 'lighter' composite (glow)",
+    "n": 1,
+    "ms1x": 0.083,
+    "ms4x": 0.339,
+    "per1000_1x": 83.333,
+    "per1000_4x": 338.71
+   },
+   {
+    "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+    "n": 1,
+    "ms1x": 0.389,
+    "ms4x": 1.614,
+    "per1000_1x": 388.889,
+    "per1000_4x": 1614.286
+   },
+   {
+    "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+    "n": 1,
+    "ms1x": 0.022,
+    "ms4x": 0.1,
+    "per1000_1x": 21.667,
+    "per1000_4x": 100
+   },
+   {
+    "op": "fillText 14px (float number), 12",
+    "n": 12,
+    "ms1x": 0.013,
+    "ms4x": 0.06,
+    "per1000_1x": 1.111,
+    "per1000_4x": 5
+   },
+   {
+    "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+    "n": 100,
+    "ms1x": 0.707,
+    "ms4x": 3.275,
+    "per1000_1x": 7.071,
+    "per1000_4x": 32.75
+   }
+  ],
+  "phone-device (production canvas, 390x844@3)": [
+   {
+    "op": "BASELINE (flush only, 1x4 readback)",
+    "n": 1,
+    "ms1x": 0,
+    "ms4x": 0,
+    "per1000_1x": 0,
+    "per1000_4x": 0
+   },
+   {
+    "op": "fillRect 2x2 solid (dust/ember mote)",
+    "n": 400,
+    "ms1x": 0.265,
+    "ms4x": 1.75,
+    "per1000_1x": 0.663,
+    "per1000_4x": 4.375
+   },
+   {
+    "op": "arc fill r=1.5 (mote, individual paths)",
+    "n": 200,
+    "ms1x": 0.474,
+    "ms4x": 2.775,
+    "per1000_1x": 2.37,
+    "per1000_4x": 13.875
+   },
+   {
+    "op": "rain drops in ONE stroked path (110 segments)",
+    "n": 110,
+    "ms1x": 0.437,
+    "ms4x": 3.667,
+    "per1000_1x": 3.971,
+    "per1000_4x": 33.333
+   },
+   {
+    "op": "ellipse fill (splash), 26 individual",
+    "n": 26,
+    "ms1x": 0.117,
+    "ms4x": 0.775,
+    "per1000_1x": 4.487,
+    "per1000_4x": 29.808
+   },
+   {
+    "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+    "n": 100,
+    "ms1x": 3,
+    "ms4x": 18.2,
+    "per1000_1x": 30,
+    "per1000_4x": 182
+   },
+   {
+    "op": "drawImage 56x60 character frame, 24",
+    "n": 24,
+    "ms1x": 6.25,
+    "ms4x": 30.4,
+    "per1000_1x": 260.417,
+    "per1000_4x": 1266.667
+   },
+   {
+    "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+    "n": 9,
+    "ms1x": 13.8,
+    "ms4x": 65.2,
+    "per1000_1x": 1533.333,
+    "per1000_4x": 7244.444
+   },
+   {
+    "op": "full-canvas fillRect alpha (biome/night grade)",
+    "n": 1,
+    "ms1x": 0.792,
+    "ms4x": 6.8,
+    "per1000_1x": 792.308,
+    "per1000_4x": 6800
+   },
+   {
+    "op": "full-canvas 'multiply' composite",
+    "n": 1,
+    "ms1x": 2.48,
+    "ms4x": 15.2,
+    "per1000_1x": 2480,
+    "per1000_4x": 15200
+   },
+   {
+    "op": "full-canvas 'lighter' composite (glow)",
+    "n": 1,
+    "ms1x": 2.42,
+    "ms4x": 17.1,
+    "per1000_1x": 2420,
+    "per1000_4x": 17100
+   },
+   {
+    "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+    "n": 1,
+    "ms1x": 9.45,
+    "ms4x": 40.8,
+    "per1000_1x": 9450,
+    "per1000_4x": 40800
+   },
+   {
+    "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+    "n": 1,
+    "ms1x": 1.557,
+    "ms4x": 10.2,
+    "per1000_1x": 1557.143,
+    "per1000_4x": 10200
+   },
+   {
+    "op": "fillText 14px (float number), 12",
+    "n": 12,
+    "ms1x": 0.07,
+    "ms4x": 0.382,
+    "per1000_1x": 5.833,
+    "per1000_4x": 31.863
+   },
+   {
+    "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+    "n": 100,
+    "ms1x": 10.6,
+    "ms4x": 33.4,
+    "per1000_1x": 106,
+    "per1000_4x": 334
+   }
+  ],
+  "desktop-art (R3 engine buffer, 1280x800 view)": [
+   {
+    "op": "BASELINE (flush only, 1x4 readback)",
+    "n": 1,
+    "ms1x": 0,
+    "ms4x": 0,
+    "per1000_1x": 0,
+    "per1000_4x": 0
+   },
+   {
+    "op": "fillRect 2x2 solid (dust/ember mote)",
+    "n": 400,
+    "ms1x": 0.16,
+    "ms4x": 0.655,
+    "per1000_1x": 0.4,
+    "per1000_4x": 1.636
+   },
+   {
+    "op": "arc fill r=1.5 (mote, individual paths)",
+    "n": 200,
+    "ms1x": 0.2,
+    "ms4x": 0.873,
+    "per1000_1x": 1,
+    "per1000_4x": 4.364
+   },
+   {
+    "op": "rain drops in ONE stroked path (110 segments)",
+    "n": 110,
+    "ms1x": 0.135,
+    "ms4x": 0.588,
+    "per1000_1x": 1.227,
+    "per1000_4x": 5.341
+   },
+   {
+    "op": "ellipse fill (splash), 26 individual",
+    "n": 26,
+    "ms1x": 0.035,
+    "ms4x": 0.16,
+    "per1000_1x": 1.346,
+    "per1000_4x": 6.154
+   },
+   {
+    "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+    "n": 100,
+    "ms1x": 0.381,
+    "ms4x": 1.8,
+    "per1000_1x": 3.808,
+    "per1000_4x": 18
+   },
+   {
+    "op": "drawImage 56x60 character frame, 24",
+    "n": 24,
+    "ms1x": 0.352,
+    "ms4x": 1.583,
+    "per1000_1x": 14.655,
+    "per1000_4x": 65.972
+   },
+   {
+    "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+    "n": 9,
+    "ms1x": 0.635,
+    "ms4x": 2.9,
+    "per1000_1x": 70.588,
+    "per1000_4x": 322.222
+   },
+   {
+    "op": "full-canvas fillRect alpha (biome/night grade)",
+    "n": 1,
+    "ms1x": 0.085,
+    "ms4x": 0.372,
+    "per1000_1x": 85,
+    "per1000_4x": 372.222
+   },
+   {
+    "op": "full-canvas 'multiply' composite",
+    "n": 1,
+    "ms1x": 0.246,
+    "ms4x": 1.144,
+    "per1000_1x": 245.946,
+    "per1000_4x": 1144.444
+   },
+   {
+    "op": "full-canvas 'lighter' composite (glow)",
+    "n": 1,
+    "ms1x": 0.242,
+    "ms4x": 1.07,
+    "per1000_1x": 242.222,
+    "per1000_4x": 1070
+   },
+   {
+    "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+    "n": 1,
+    "ms1x": 1.08,
+    "ms4x": 4.867,
+    "per1000_1x": 1080,
+    "per1000_4x": 4866.667
+   },
+   {
+    "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+    "n": 1,
+    "ms1x": 0.127,
+    "ms4x": 0.714,
+    "per1000_1x": 126.667,
+    "per1000_4x": 714.286
+   },
+   {
+    "op": "fillText 14px (float number), 12",
+    "n": 12,
+    "ms1x": 0.015,
+    "ms4x": 0.073,
+    "per1000_1x": 1.25,
+    "per1000_4x": 6.111
+   },
+   {
+    "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+    "n": 100,
+    "ms1x": 0.723,
+    "ms4x": 3.9,
+    "per1000_1x": 7.231,
+    "per1000_4x": 39
+   }
+  ],
+  "desktop-device (production canvas, 1280x800@1)": [
+   {
+    "op": "BASELINE (flush only, 1x4 readback)",
+    "n": 1,
+    "ms1x": 0,
+    "ms4x": 0,
+    "per1000_1x": 0,
+    "per1000_4x": 0
+   },
+   {
+    "op": "fillRect 2x2 solid (dust/ember mote)",
+    "n": 400,
+    "ms1x": 0.18,
+    "ms4x": 0.92,
+    "per1000_1x": 0.45,
+    "per1000_4x": 2.3
+   },
+   {
+    "op": "arc fill r=1.5 (mote, individual paths)",
+    "n": 200,
+    "ms1x": 0.233,
+    "ms4x": 1.17,
+    "per1000_1x": 1.167,
+    "per1000_4x": 5.85
+   },
+   {
+    "op": "rain drops in ONE stroked path (110 segments)",
+    "n": 110,
+    "ms1x": 0.2,
+    "ms4x": 1.078,
+    "per1000_1x": 1.818,
+    "per1000_4x": 9.798
+   },
+   {
+    "op": "ellipse fill (splash), 26 individual",
+    "n": 26,
+    "ms1x": 0.053,
+    "ms4x": 0.246,
+    "per1000_1x": 2.051,
+    "per1000_4x": 9.462
+   },
+   {
+    "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+    "n": 100,
+    "ms1x": 0.636,
+    "ms4x": 4.1,
+    "per1000_1x": 6.357,
+    "per1000_4x": 41
+   },
+   {
+    "op": "drawImage 56x60 character frame, 24",
+    "n": 24,
+    "ms1x": 0.854,
+    "ms4x": 4.467,
+    "per1000_1x": 35.577,
+    "per1000_4x": 186.111
+   },
+   {
+    "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+    "n": 9,
+    "ms1x": 1.667,
+    "ms4x": 9.55,
+    "per1000_1x": 185.185,
+    "per1000_4x": 1061.111
+   },
+   {
+    "op": "full-canvas fillRect alpha (biome/night grade)",
+    "n": 1,
+    "ms1x": 0.287,
+    "ms4x": 1.287,
+    "per1000_1x": 287.097,
+    "per1000_4x": 1287.5
+   },
+   {
+    "op": "full-canvas 'multiply' composite",
+    "n": 1,
+    "ms1x": 0.877,
+    "ms4x": 3.933,
+    "per1000_1x": 876.923,
+    "per1000_4x": 3933.333
+   },
+   {
+    "op": "full-canvas 'lighter' composite (glow)",
+    "n": 1,
+    "ms1x": 0.775,
+    "ms4x": 3.367,
+    "per1000_1x": 775,
+    "per1000_4x": 3366.667
+   },
+   {
+    "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+    "n": 1,
+    "ms1x": 2.975,
+    "ms4x": 14.8,
+    "per1000_1x": 2975,
+    "per1000_4x": 14800
+   },
+   {
+    "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+    "n": 1,
+    "ms1x": 0.51,
+    "ms4x": 2.775,
+    "per1000_1x": 510,
+    "per1000_4x": 2775
+   },
+   {
+    "op": "fillText 14px (float number), 12",
+    "n": 12,
+    "ms1x": 0.018,
+    "ms4x": 0.1,
+    "per1000_1x": 1.528,
+    "per1000_4x": 8.333
+   },
+   {
+    "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+    "n": 100,
+    "ms1x": 1.488,
+    "ms4x": 9.1,
+    "per1000_1x": 14.875,
+    "per1000_4x": 91
+   }
+  ]
+ },
+ "audioOffline": {
+  "tier": "MEASURED-desktop, offline render of 8 s of audio; this is audio-thread CPU, not main-thread frame cost; real-time budget is render ms / 8000",
+  "renderMsPer8sAudio": {
+   "empty graph (8 s render), ms": 2.199999999254942,
+   "1 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s": 15.799999998882413,
+   "6 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s": 84.40000000037253,
+   "16 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s": 222.7000000011176,
+   "32 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s": 452.69999999925494,
+   "1 oscillator voices (osc->LP->gain), ms per 8 s": 8.199999999254942,
+   "6 oscillator voices (osc->LP->gain), ms per 8 s": 36.70000000111759,
+   "16 oscillator voices (osc->LP->gain), ms per 8 s": 91.5,
+   "32 oscillator voices (osc->LP->gain), ms per 8 s": 187.09999999962747,
+   "6 beds + 10 osc + convolver reverb (2 s IR) + compressor, ms per 8 s": 240
+  }
+ }
+}

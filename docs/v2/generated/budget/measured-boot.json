@@ -1,0 +1,76 @@
+{
+ "generator": "tools/combined-budget.ts boot",
+ "generated": "2026-12-18T19:37:07.052Z",
+ "tier": "MEASURED-desktop / EMULATION; page.goto(load) to window.__varath present, cached assets on loopback, real clock",
+ "load1": 1.03,
+ "caveats": [
+  "includes JS parse/compile of the 1.57 MB main bundle and procedural asset generation; cannot separate them without a src hook",
+  "loopback network: real devices add download time (not measured)"
+ ],
+ "rows": [
+  {
+   "throttle": "x1",
+   "profile": "desktop",
+   "reps": 5,
+   "navigationToSeamMs": {
+    "n": 5,
+    "mean": 580.4,
+    "median": 577,
+    "p95": 612,
+    "p99": 612,
+    "max": 612
+   },
+   "heapMBAfterBoot": 11.2,
+   "liveCanvasesAfterBoot": 25,
+   "liveCanvasMPxAfterBoot": 9.77
+  },
+  {
+   "throttle": "x1",
+   "profile": "phone",
+   "reps": 5,
+   "navigationToSeamMs": {
+    "n": 5,
+    "mean": 511.2,
+    "median": 512,
+    "p95": 524,
+    "p99": 524,
+    "max": 524
+   },
+   "heapMBAfterBoot": 12.7,
+   "liveCanvasesAfterBoot": 17,
+   "liveCanvasMPxAfterBoot": 5.39
+  },
+  {
+   "throttle": "x4",
+   "profile": "desktop",
+   "reps": 5,
+   "navigationToSeamMs": {
+    "n": 5,
+    "mean": 2006.4,
+    "median": 2028,
+    "p95": 2108,
+    "p99": 2108,
+    "max": 2108
+   },
+   "heapMBAfterBoot": 13.4,
+   "liveCanvasesAfterBoot": 25,
+   "liveCanvasMPxAfterBoot": 9.77
+  },
+  {
+   "throttle": "x4",
+   "profile": "phone",
+   "reps": 5,
+   "navigationToSeamMs": {
+    "n": 5,
+    "mean": 1878,
+    "median": 1883,
+    "p95": 1943,
+    "p99": 1943,
+    "max": 1943
+   },
+   "heapMBAfterBoot": 16.3,
+   "liveCanvasesAfterBoot": 18,
+   "liveCanvasMPxAfterBoot": 5.39
+  }
+ ]
+}

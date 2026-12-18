@@ -103,3 +103,7 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 ## Effort honesty
 
 Total ~95–150 focused sessions across Phases 0–9. That is a multi-month programme for one person plus an AI, not a single push. The brief's scope is credible only because of the vertical-slice gate: if Phase 4 does not clear its bar, Phases 5–7 are re-scoped rather than executed.
+
+
+## Integrated roadmap pointers (2026-12-18)
+One roadmap covers security and authentication, foundational reliability, R3 conversion, equipment and horizontal progression, life skills and economy, animation, environment, living settlements, audio, accessibility, mobile performance and the integrated slice. Consolidated owner package: `PACKAGE_B_DESIGN_AND_G14.md`. Security workstream: `SECURITY_WORKSTREAM.md`. Authentication: `AUTH_ARCHITECTURE.md`. Work-package order: `CONVERSION_PLAN.md` §11.

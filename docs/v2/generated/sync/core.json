@@ -1,0 +1,1951 @@
+{
+ "generator": "tools/sync-core.ts",
+ "directive": "OWNER_DIRECTIVE 2026-12-18 section 3 (test-first investigation)",
+ "seed": "per-test fixed (SimClock seeds 11..141)",
+ "tickMs": 600,
+ "anchors": {
+  "render.STRIKE_MS=460": 130,
+  "render.snapStrike": 133,
+  "render.playerAction.linearFrac": 8645,
+  "render.playerAction.strikeFrac": 8646,
+  "render.playerAction.literal2400": 8649,
+  "render.walkAnim.step=now/110": 6873,
+  "render.weather.window": 2702,
+  "render.weather.lightning": 2727,
+  "render.strikeParticles.strikeT": 2121,
+  "loop.spawnProjectile": 2404,
+  "loop.spawnProjectile.callsite": 1302,
+  "loop.projectileLIFE=170": 2439,
+  "loop.progressRing": 1988,
+  "core.tick.clamp": 5507,
+  "core.tick.MAX_CATCHUP": 79,
+  "core.gatherStep.fishReroll": 6385,
+  "core.startGather.fishInterval": 1671,
+  "core.eat.delay": 3772,
+  "core.move.pursue": 2358,
+  "core.combat.playerSpeed": 7896,
+  "core.wieldGatherTool": 1697,
+  "main.send.wallClock": 383
+ },
+ "results": [
+  {
+   "id": "S1a",
+   "candidate": "S1",
+   "title": "Tick clock falls permanently behind wall clock after any stall > 2 ticks",
+   "hypothesis": "tick() clamps elapsed to 2*TICK_MS per call and drops the backlog; tickNow therefore trails the wall clock by (stall - 1200 ms) and never catches up.",
+   "predicate": "domain offset (lastTickAt - tickNow) < TICK_MS (600 ms) at all times, and stays constant after the stall.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P2 (becomes P1 if intents/visuals mix domains: see S1b-S1e)",
+   "location": "src/core/worldCore.ts:5507 (clamp), :79 (MAX_CATCHUP); src/main.ts:383 (wall-clock intents)",
+   "numbers": {
+    "sweep": [
+     {
+      "stallMs": 0,
+      "domainOffsetAfterMs": 0,
+      "domainOffsetAfter60sMs": 0,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 600,
+      "domainOffsetAfterMs": 0,
+      "domainOffsetAfter60sMs": 0,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 1200,
+      "domainOffsetAfterMs": 0,
+      "domainOffsetAfter60sMs": 0,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 1800,
+      "domainOffsetAfterMs": 600,
+      "domainOffsetAfter60sMs": 600,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 5000,
+      "domainOffsetAfterMs": 3800,
+      "domainOffsetAfter60sMs": 3800,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 20000,
+      "domainOffsetAfterMs": 18800,
+      "domainOffsetAfter60sMs": 18800,
+      "ticksIn60s": 100
+     },
+     {
+      "stallMs": 300000,
+      "domainOffsetAfterMs": 298800,
+      "domainOffsetAfter60sMs": 298800,
+      "ticksIn60s": 100
+     }
+    ],
+    "offsetPersistsAfter60s": true,
+    "healthyUnder1200IsWithinOneTick": true,
+    "closedFormOffset": "stall - 2*TICK_MS (clamped at 0)",
+    "checkClosedForm": [
+     {
+      "stall": 0,
+      "predicted": 0,
+      "measured": 0
+     },
+     {
+      "stall": 600,
+      "predicted": 0,
+      "measured": 0
+     },
+     {
+      "stall": 1200,
+      "predicted": 0,
+      "measured": 0
+     },
+     {
+      "stall": 1800,
+      "predicted": 600,
+      "measured": 600
+     },
+     {
+      "stall": 5000,
+      "predicted": 3800,
+      "measured": 3800
+     },
+     {
+      "stall": 20000,
+      "predicted": 18800,
+      "measured": 18800
+     },
+     {
+      "stall": 300000,
+      "predicted": 298800,
+      "measured": 298800
+     }
+    ]
+   },
+   "notes": "Tick cadence itself is unaffected (ticksIn60s stays ~100): the sim keeps stepping at 600 ms of real time, it just does so in a time domain that is permanently `offset` ms behind the client clock. Any value stamped with the wall clock and later compared with tickNow is therefore off by `offset`. In the browser a backgrounded tab pauses rAF, so the first frame back after N ms delivers elapsed = N: this is a normal event, not a corner case (see sync-browser.ts for the real-client measurement).",
+   "proposal": "Two non-engine-changing options, either is minimal: (A) stamp every intent in the tick domain: `ctxAt(...)` in bridge.send uses `now: state.tickNow` (one line in src/main.ts). (B) rebase: when tick() drops backlog, advance tickNow by the dropped whole ticks AND shift every outstanding absolute schedule by the same amount (riskier: touches all stamped fields; not recommended). Recommend A + C below. Neither changes damage or combat calculations.",
+   "controls": [
+    "PASS S1a predicate flags a 20 s-lag fixture (expected false, got false)",
+    "PASS S1a predicate accepts a healthy 200 ms fixture (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S1b",
+   "candidate": "S1",
+   "title": "First action after a stall is delayed by the full clock offset (gathering)",
+   "hypothesis": "startGather stamps nextActionAt = wall + interval; the tick compares it with tickNow, which trails by the stall offset, so the first XP arrives (offset) later.",
+   "predicate": "time from INTERACT to first XP <= no-stall reference + one tick.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P2 (gameplay-visible: no progress feedback for ~offset seconds; first hit of every activity started after a tab return)",
+   "location": "src/core/worldCore.ts:1677 (nextActionAt = ctx.now + baseInterval), src/main.ts:383",
+   "numbers": {
+    "rows": [
+     {
+      "stallMs": 0,
+      "send": "wall",
+      "delaysMs": [
+       3408,
+       3264,
+       3104,
+       4752
+      ],
+      "mean": 3632,
+      "max": 4752
+     },
+     {
+      "stallMs": 0,
+      "send": "tick",
+      "delaysMs": [
+       2800,
+       2656,
+       2512,
+       2960
+      ],
+      "mean": 2732,
+      "max": 2960
+     },
+     {
+      "stallMs": 20000,
+      "send": "wall",
+      "delaysMs": [
+       20800,
+       20656,
+       20512,
+       20352
+      ],
+      "mean": 20580,
+      "max": 20800
+     },
+     {
+      "stallMs": 20000,
+      "send": "tick",
+      "delaysMs": [
+       2800,
+       2656,
+       2512,
+       1760
+      ],
+      "mean": 2432,
+      "max": 2800
+     }
+    ],
+    "proposalBValidated": true
+   },
+   "notes": "Mining rock_15 with pickaxe_1, level 1. delays are the sim-wall ms from the INTERACT intent to the first XP_GAINED, at four phases of the 600 ms grid. Offset in the stalled+wall row ~ stall - 1200. 'tick' rows stamp the intent with ctx.now = state.tickNow (harness-side, no src change) and show the delay returns to the reference.",
+   "proposal": "src/main.ts bridge.send: `ctxAt(state.tickNow || performance.now())` for ctx.now (epoch/rng unchanged). The core stays authoritative and untouched.",
+   "controls": [
+    "PASS S1b predicate flags the stalled row (expected false, got false)",
+    "PASS S1b predicate accepts the tick-stamped row (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S1c",
+   "candidate": "S1",
+   "title": "Visual strike release leads the damage event by the clock offset (combat)",
+   "hypothesis": "the pose derives from `nextActionAt - performance.now()` (wall) while the core fires the swing when tickNow >= nextActionAt, so visual release and DAMAGE differ by the domain offset every swing.",
+   "predicate": "|damage frame - visual release| <= 600 ms (one tick of legitimate quantisation); strict perceptual target 51 ms is reported separately.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P2",
+   "location": "src/client/render.ts:8646 (strikeFrac uses nextActionAt - now), :133; src/core/worldCore.ts:7896",
+   "numbers": {
+    "rows": [
+     {
+      "scenario": "healthy wall",
+      "swings": 16,
+      "legacyOffsetMs": {
+       "min": 400,
+       "median": 400,
+       "max": 400,
+       "first": 400
+      },
+      "oracleErrMs": {
+       "min": 0,
+       "median": 0,
+       "max": 0
+      }
+     },
+     {
+      "scenario": "healthy wall phase+250",
+      "swings": 16,
+      "legacyOffsetMs": {
+       "min": 160,
+       "median": 160,
+       "max": 160,
+       "first": 160
+      },
+      "oracleErrMs": {
+       "min": 10,
+       "median": 10,
+       "max": 10
+      }
+     },
+     {
+      "scenario": "stall20s wall",
+      "swings": 8,
+      "legacyOffsetMs": {
+       "min": 19008,
+       "median": 19008,
+       "max": 19008,
+       "first": 19008
+      },
+      "oracleErrMs": {
+       "min": 8,
+       "median": 8,
+       "max": 8
+      }
+     },
+     {
+      "scenario": "stall20s tick-stamped",
+      "swings": 16,
+      "legacyOffsetMs": {
+       "min": 18808,
+       "median": 18808,
+       "max": 18808,
+       "first": 18808
+      },
+      "oracleErrMs": {
+       "min": 8,
+       "median": 8,
+       "max": 8
+      }
+     },
+     {
+      "scenario": "stall20s wall (proposal oracle)",
+      "swings": 8,
+      "legacyOffsetMs": {
+       "min": 19008,
+       "median": 19008,
+       "max": 19008,
+       "first": 19008
+      },
+      "oracleErrMs": {
+       "min": 8,
+       "median": 8,
+       "max": 8
+      }
+     }
+    ],
+    "healthyWithinOneTick": true,
+    "healthyWithinPerceptual": false,
+    "stalledWithinOneTick": false,
+    "tickStampedWithinOneTick": false
+   },
+   "notes": "Sword_1 (2400 ms, on-grid). Healthy wall-clock play is within one tick but NOT within the perceptual tolerance when the intent lands off the grid (see S1d for the exact quantisation). After a 20 s stall the visual release leads each hit by ~offset; once the offset exceeds the swing interval (2400 ms) strikeFrac never leaves 0, i.e. the strike animation stops entirely (browser confirmation with the real renderer pixels in sync-browser.ts).",
+   "proposal": "(1) stamp intents in the tick domain (see S1b). (2) Make the renderer derive 'time to impact' from the discrete clock: untilImpact = lastTickAt + k*TICK_MS - now with k = max(1, ceil((nextActionAt - tickNow)/TICK_MS)) (this exact oracle is validated below, error <= 1 frame). No new timing system: it reads existing state fields tickNow/lastTickAt/nextActionAt.",
+   "controls": [
+    "PASS S1c predicate flags the 20 s stalled trace (expected false, got false)",
+    "PASS S1c predicate accepts the healthy trace at one-tick tolerance (expected true, got true)",
+    "PASS S1c strict predicate rejects a desynced fixture [5000,5000] (expected false, got false)"
+   ]
+  },
+  {
+   "id": "S1d",
+   "candidate": "S1/attack-release",
+   "title": "Attack release vs impact: swings off the 600 ms grid land up to 599 ms after the visual release",
+   "hypothesis": "nextActionAt accumulates raw weapon speeds (1600, 1700, 1850, 2000, 2200, 2600 ...) but the damage fires on the first tick boundary at or after it, so release-to-impact jitters in [0, 600) per swing for every speed that is not a multiple of 600.",
+   "predicate": "release-to-impact offset <= 51 ms for every weapon speed in content.",
+   "outcome": "REPRODUCED",
+   "classification": "architectural concern",
+   "severity": "P3 (inherent to a 600 ms tick; becomes visible once weapon-specific strike animations exist)",
+   "location": "src/core/worldCore.ts:7896; src/client/render.ts:133",
+   "numbers": {
+    "speedsInContent": [
+     1600,
+     1700,
+     1800,
+     1850,
+     1900,
+     2000,
+     2200,
+     2400,
+     2600,
+     3000,
+     3200,
+     3400,
+     3500,
+     3600,
+     3800
+    ],
+    "perSpeed": [
+     {
+      "speedMs": 1600,
+      "onGrid": false,
+      "swings": 75,
+      "offsetMs": {
+       "min": 8,
+       "mean": 205.4,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 1700,
+      "onGrid": false,
+      "swings": 70,
+      "offsetMs": {
+       "min": 0,
+       "mean": 256.1,
+       "max": 508
+      }
+     },
+     {
+      "speedMs": 1800,
+      "onGrid": true,
+      "swings": 66,
+      "offsetMs": {
+       "min": 0,
+       "mean": 4.1,
+       "max": 8
+      }
+     },
+     {
+      "speedMs": 1850,
+      "onGrid": false,
+      "swings": 64,
+      "offsetMs": {
+       "min": 0,
+       "mean": 287.3,
+       "max": 558
+      }
+     },
+     {
+      "speedMs": 1900,
+      "onGrid": false,
+      "swings": 63,
+      "offsetMs": {
+       "min": 0,
+       "mean": 257.2,
+       "max": 508
+      }
+     },
+     {
+      "speedMs": 2000,
+      "onGrid": false,
+      "swings": 60,
+      "offsetMs": {
+       "min": 8,
+       "mean": 201.9,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 2200,
+      "onGrid": false,
+      "swings": 54,
+      "offsetMs": {
+       "min": 0,
+       "mean": 203.9,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 2400,
+      "onGrid": true,
+      "swings": 50,
+      "offsetMs": {
+       "min": 8,
+       "mean": 8,
+       "max": 8
+      }
+     },
+     {
+      "speedMs": 2600,
+      "onGrid": false,
+      "swings": 46,
+      "offsetMs": {
+       "min": 0,
+       "mean": 203.9,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 3000,
+      "onGrid": true,
+      "swings": 40,
+      "offsetMs": {
+       "min": 0,
+       "mean": 4.1,
+       "max": 8
+      }
+     },
+     {
+      "speedMs": 3200,
+      "onGrid": false,
+      "swings": 37,
+      "offsetMs": {
+       "min": 8,
+       "mean": 205.3,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 3400,
+      "onGrid": false,
+      "swings": 35,
+      "offsetMs": {
+       "min": 0,
+       "mean": 209.6,
+       "max": 408
+      }
+     },
+     {
+      "speedMs": 3500,
+      "onGrid": false,
+      "swings": 34,
+      "offsetMs": {
+       "min": 0,
+       "mean": 258.4,
+       "max": 508
+      }
+     },
+     {
+      "speedMs": 3600,
+      "onGrid": true,
+      "swings": 33,
+      "offsetMs": {
+       "min": 8,
+       "mean": 8,
+       "max": 8
+      }
+     },
+     {
+      "speedMs": 3800,
+      "onGrid": false,
+      "swings": 31,
+      "offsetMs": {
+       "min": 0,
+       "mean": 204,
+       "max": 408
+      }
+     }
+    ],
+    "onGridSpeeds": [
+     1800,
+     2400,
+     3000,
+     3600
+    ],
+    "offGridCount": 11,
+    "offGridMaxMs": 558
+   },
+   "notes": "Trace taken in the tick domain (tick-stamped intent) on a healthy clock so only grid quantisation remains. This is the faithful OSRS-style tick behaviour of the engine, not a bug in the core; it only becomes a synchronisation defect if the animation promises the blow at the raw nextActionAt. The core must NOT be changed (damage cadence is authoritative).",
+   "proposal": "Animation-side only: aim the strike at the tick on which the blow resolves: tImpact = lastTickAt + max(1, ceil((nextActionAt - tickNow)/TICK_MS))*TICK_MS (validated: see S1c oracleErrMs). A 460 ms strike then ENDS on the damage tick. This reads existing state and does not create a second timing system.",
+   "controls": [
+    "PASS S1d predicate flags a 599 ms jitter fixture (expected false, got false)",
+    "PASS S1d predicate accepts an on-grid fixture (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S1e",
+   "candidate": "S1 (extended)",
+   "title": "Other wall-stamped schedules: eat delay and flee-pursuit window inherit the clock offset",
+   "hypothesis": "eatSlot sets nextActionAt = max(nextActionAt, ctx.now + 1800) and MOVE sets pursueUntil = ctx.now + PURSUE_MS with the wall-clock ctx; both are compared with tickNow, so after a stall they are longer by the offset.",
+   "predicate": "eating costs EAT_DELAY_MS (+/- one tick) regardless of earlier stalls.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P2 (core-visible: it changes how long a food pause lasts; this is a gameplay value, not just a visual)",
+   "location": "src/core/worldCore.ts:3772, :2358",
+   "numbers": {
+    "eat": [
+     {
+      "scenario": "no stall, wall",
+      "msFromEatToNextBlow": 2000,
+      "nextActionAtMinusTickNowAtEat": 0
+     },
+     {
+      "scenario": "20 s stall, wall",
+      "msFromEatToNextBlow": 20608,
+      "nextActionAtMinusTickNowAtEat": 0
+     },
+     {
+      "scenario": "20 s stall, tick-stamped",
+      "msFromEatToNextBlow": 2000,
+      "nextActionAtMinusTickNowAtEat": 0
+     }
+    ],
+    "flee": [
+     {
+      "scenario": "no stall",
+      "pursueUntilMinusTickNowMs": 8200,
+      "monster": "hill_wolf"
+     },
+     {
+      "scenario": "20 s stall",
+      "pursueUntilMinusTickNowMs": 27000,
+      "monster": "hill_wolf"
+     }
+    ],
+    "proposalBValidated": true,
+    "note": "pursueUntil is reported only as the stamped distance ahead of tickNow; whether a pursuer then actually chases longer was not run."
+   },
+   "notes": "This is the strongest reason to treat S1 as more than cosmetic: a ~19 s offset turns the 1.8 s OSRS eat delay into ~21 s with no attack. It is reproducible on the unmodified core by an ordinary client sequence (return to tab, eat). A stall requires nothing exotic: any >1.2 s frame (tab switch, GC pause, OS suspend) creates a permanent offset until reload.",
+   "proposal": "Same single change as S1b (tick-domain intent stamping) fixes all of them at once; no per-field edits in the core.",
+   "controls": [
+    "PASS S1e predicate flags stalled eat (expected false, got false)",
+    "PASS S1e predicate accepts tick-stamped eat (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S1f",
+   "candidate": "S1 (proposal check)",
+   "title": "Discrete-clock impact oracle predicts the damage frame within one display frame (healthy and 20 s-stalled)",
+   "hypothesis": "tImpact = lastTickAt + max(1, ceil((nextActionAt - tickNow)/TICK_MS))*TICK_MS equals the wall time of the frame that carries the DAMAGE event.",
+   "predicate": "max |actual - predicted| <= 17 ms over all swings (tick-stamped intents).",
+   "outcome": "NOT REPRODUCED",
+   "classification": "not a defect",
+   "severity": "n/a (validates the proposed read-only visual derivation)",
+   "location": "oracle: tools/sync-core.ts traceSwings(); inputs are existing state fields tickNow, lastTickAt, activity.nextActionAt",
+   "numbers": {
+    "rows": [
+     {
+      "stall": 0,
+      "maxAbsErr": 8,
+      "swings": 24
+     },
+     {
+      "stall": 20000,
+      "maxAbsErr": 8,
+      "swings": 24
+     }
+    ],
+    "frameMs": 17
+   },
+   "notes": "A NOT REPRODUCED outcome here means the proposal's oracle holds (no residual desync). This validates the proposal in the harness only; the renderer has NOT been changed.",
+   "proposal": "Adopt in CP-5 animation foundations: all activity/combat poses compute progress from this oracle instead of nextActionAt - performance.now().",
+   "controls": [
+    "PASS oracle predicate rejects a 3000 ms error fixture (expected false, got false)",
+    "PASS oracle predicate accepts a 10 ms error fixture (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S2",
+   "candidate": "S2",
+   "title": "Fishing animates a frozen first-cast interval; the core re-rolls every catch",
+   "hypothesis": "activity.actionInterval is written once at cast; every later wait is a fresh fishCatchInterval roll, so the sway/progress ring period is wrong for almost every cast.",
+   "predicate": "|animated interval - real interval| / real <= 5 % for every wait.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P3 (cosmetic mismatch; the XP/catch timing itself is correct)",
+   "location": "src/core/worldCore.ts:1671 (write once), :6385 (re-roll), src/client/render.ts:8645 and src/client/loop.ts:1988 (consumers)",
+   "numbers": {
+    "frozenIntervalMsFirstSeed": 2528,
+    "waitsMeasured": 70,
+    "waitsOutsideFivePercent": 55,
+    "realStepMs": {
+     "min": 2109,
+     "mean": 3125.4,
+     "max": 4067
+    },
+    "meanAbsFracError": 0.079,
+    "meanTimePinnedAtFrac1": 0.066,
+    "maxPoseJumpAtCatch": 0.378
+   },
+   "notes": "Level-30 fisher at the first fishing_spot with rod_1 (rolled steps are 2000+req*40 .. 4000+req*70 ms scaled by speedMult). 'pinned' = fraction of the wait where the visual frac clamps at 1 because the real wait is longer than the frozen interval, so the rod does not move; the jump is the discontinuity of the pose when a shorter/longer wait starts.",
+   "proposal": "Read-only: derive the interval from the schedule itself. progress = 1 - (nextActionAt - simNow)/(nextActionAt - previousCatchAt), where previousCatchAt is recoverable as nextActionAt - the step the core just added. Cleanest minimal engine change (needs separate authorisation, no gameplay change): also write the re-rolled step into activity.actionInterval in gatherStep (one assignment). Visual-only alternative: remember the last observed nextActionAt delta in the client.",
+   "controls": [
+    "PASS S2 predicate flags frozen 3020 vs real 1792 (expected false, got false)",
+    "PASS S2 predicate accepts equal (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S3a",
+   "candidate": "S3",
+   "title": "spawnProjectile is invoked for every DAMAGE event without looking at kind or source (static + core)",
+   "hypothesis": "the DAMAGE handler calls spawnProjectile(ev.targetId, now) unconditionally; DAMAGE with kind poison/venom, boss slam/cleave, recoil and trap damage all reach it.",
+   "predicate": "projectiles are created only for DAMAGE events produced by an attack swing (kind hit|miss from playerSwing/monsterSwing).",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P3 (spurious arrows/bolts; see S3b for the runtime reproduction in the real client)",
+   "location": "src/client/loop.ts:1302; DAMAGE sites in src/core/worldCore.ts: 3893, 5590, 5789, 8045, 8086, 8092, 8234, 8683, 8697, 8958",
+   "numbers": {
+    "damageSites": [
+     {
+      "line": 3893,
+      "kind": "hit",
+      "target": "\"player\""
+     },
+     {
+      "line": 5590,
+      "kind": "bite.kind",
+      "target": "\"player\""
+     },
+     {
+      "line": 5789,
+      "kind": "bite.kind",
+      "target": "def.id"
+     },
+     {
+      "line": 8045,
+      "kind": "hit",
+      "target": "obj.id"
+     },
+     {
+      "line": 8086,
+      "kind": "hit",
+      "target": "\"player\""
+     },
+     {
+      "line": 8092,
+      "kind": "miss",
+      "target": "obj.id"
+     },
+     {
+      "line": 8234,
+      "kind": "hit",
+      "target": "obj.id"
+     },
+     {
+      "line": 8683,
+      "kind": "hit",
+      "target": "\"player\""
+     },
+     {
+      "line": 8697,
+      "kind": "miss",
+      "target": "\"player\""
+     },
+     {
+      "line": 8958,
+      "kind": "hit",
+      "target": "\"player\""
+     }
+    ],
+    "handlerChecksKind": false,
+    "projectileLifeMs": 170,
+    "lifeAnchorLine": 2439
+   },
+   "notes": "Two distinct defects share the call site: (1) wrong events spawn projectiles (S3b); (2) timing: the projectile is born at the frame that carries the DAMAGE event, i.e. AFTER the swing resolved, and flies 170 ms: the hitsplat, hit-pop and hurt sound all fire at the spawn instant, so the arrow arrives 170 ms (10 frames at 60 Hz) after the number it is supposed to cause, plus the 0-599 ms release-to-impact jitter of S1d.",
+   "proposal": "Client-only: gate on `ev.kind === 'hit' || ev.kind === 'miss'` and on the DAMAGE having been produced by the activity target swing; to fix arrival timing, delay the hitsplat/pop/sound for ranged by the flight time (read-only, 170 ms) or start the projectile at tImpact - 170 (oracle S1c). A DAMAGE 'source' field would be cleaner but is a core event change requiring separate authorisation.",
+   "controls": [
+    "PASS S3a control: a handler that checks kind would be detected as not ignoring it (expected false, got false)"
+   ]
+  },
+  {
+   "id": "S4",
+   "candidate": "S4",
+   "title": "Failed gather swings emit no event at all; theft failure and cooking burn emit only text LOGs",
+   "hypothesis": "gatherStep's failed success roll falls through without pushing any event, so the client cannot show a miss; theft failure and burns are visible only as LOG strings.",
+   "predicate": "every elapsed swing/attempt produces at least one typed event that distinguishes success from failure.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P3 (feedback gap; no state divergence)",
+   "location": "src/core/worldCore.ts:6332-6395 (gatherStep, failed roll falls through), attemptTheft ~3844, processCraft ~6470",
+   "numbers": {
+    "mining": {
+     "skill": "mining",
+     "swingsObserved": 80,
+     "successes": 21,
+     "failuresWithZeroEvents": 59,
+     "failureEventTypesSeen": []
+    },
+    "woodcutting": {
+     "skill": "woodcutting",
+     "swingsObserved": 80,
+     "successes": 16,
+     "failuresWithZeroEvents": 64,
+     "failureEventTypesSeen": []
+    },
+    "theft": {
+     "target": "town_child",
+     "failEvents": [
+      "DAMAGE",
+      "LOG(err)"
+     ],
+     "successEvents": [
+      "XP_GAINED",
+      "LOG"
+     ]
+    },
+    "cooking": {
+     "action": "cook_ashfin",
+     "station": "fire_1",
+     "burnEvents": {
+      "events": [
+       "ITEM_GAINED",
+       "LOG"
+      ],
+      "sawXp": false
+     },
+     "successEvents": [
+      "XP_GAINED",
+      "ITEM_GAINED",
+      "LOG"
+     ]
+    }
+   },
+   "notes": "Corrects the audit wording 'craft burns emit no event': a burn DOES emit ITEM_GAINED(burnt_food) and a LOG, just no typed failure event; theft failure emits (DAMAGE when t.damage) + LOG(err). Gathers are the only fully silent case: a failed mining/woodcutting swing consumes a full interval with ZERO events, so a client cannot tell a miss from a delayed swing.",
+   "proposal": "Needs a core event addition (separate authorisation, per DEF-27 closure rule): e.g. { type: 'ACTION_FAILED', skill, objId, reason } pushed at the end of the failed branch of gatherStep and the burn branch of processCraft. No damage/xp change. Interim client-only option: infer 'swing happened' from activity.nextActionAt advancing (observable now, proven by this test) and play a miss pose.",
+   "controls": [
+    "PASS S4 detector: a swing with XP is not silent (expected true, got true)",
+    "PASS S4 detector: a swing with zero events is silent (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S5",
+   "candidate": "S5",
+   "title": "Walk cycle phase is a pure function of the global clock: every walker is in lockstep",
+   "hypothesis": "walkAnim(now) / avatar step use now/110 with no per-actor offset and no relation to tile boundaries, so all moving actors share one phase and footfalls do not align with 600 ms tile steps.",
+   "predicate": "two actors that started walking at different times have different stride phase (for an actor-keyed phase), and a footfall falls on each tile boundary.",
+   "outcome": "REPRODUCED",
+   "classification": "architectural concern",
+   "severity": "P3 (looks mechanical in crowds; not a gameplay desync)",
+   "location": "src/client/render.ts:6873; src/client/avatar.ts:323",
+   "numbers": {
+    "strideHz": 1.447,
+    "footfallPeriodMs": 345.6,
+    "footfallsPerTile600ms": 1.74,
+    "phasesOfFiveActorsAtSameFrame": [
+     2.944,
+     2.944,
+     2.944,
+     2.944,
+     2.944
+    ],
+    "perActorControlPhases": [
+     2.944,
+     1.763,
+     5.591,
+     2.164,
+     1.875
+    ],
+    "lockstep": true
+   },
+   "notes": "Reproduced analytically from the transcribed formula (anchor-checked); the renderer itself was not instrumented because no src change is allowed. 1.74 footfalls per tile means the foot cannot plant on the tile boundary: a visible skate against the 1 tile/tick movement cadence. A pixel check would need two walking NPCs in one frame (not attempted).",
+   "proposal": "Foundations (CP-5): per-actor phase = (tilesWalkedAccumulator + actorHash) with a stride of exactly 1 foot-plant per half tile (2 footfalls per 600 ms at walk, 1 per 300 ms at run, i.e. phase advances by pi per tick-step interpolated by alpha). Driven from the existing step interpolation (stepProgress), so it is slaved to the authoritative tick.",
+   "controls": [
+    "PASS S5 control: per-actor phases are NOT identical (expected false, got false)"
+   ]
+  },
+  {
+   "id": "S6",
+   "candidate": "S6",
+   "title": "Attack option / weapon family never reach the animation",
+   "hypothesis": "SET_ATTACK_OPTION changes the damage type in the core, but the client reads no attack-option state, so animation inputs (kind, tool, frac) are identical for every option.",
+   "predicate": "client animation input differs between attack options of the same weapon.",
+   "outcome": "REPRODUCED",
+   "classification": "architectural concern",
+   "severity": "P3 (design gap for CP-5, not a desync)",
+   "location": "src/client/render.ts:8645-8669 (playerAction); only consumer of SET_ATTACK_OPTION is src/client/hud.ts (2 sites)",
+   "numbers": {
+    "clientFilesScannedExceptHud": 56,
+    "filesReadingAttackOption": [],
+    "hudSites": 2,
+    "armAngleByOption": [
+     {
+      "option": 0,
+      "arm": -0.12,
+      "dmgType": 0
+     },
+     {
+      "option": 1,
+      "arm": -0.12,
+      "dmgType": 1
+     },
+     {
+      "option": 2,
+      "arm": -0.12,
+      "dmgType": 2
+     }
+    ],
+    "identicalAcrossOptions": true,
+    "playerActionInputs": "kind/tool/frac derive from activity.kind, mainhand item and nextActionAt only"
+   },
+   "notes": "Static grep plus a dynamic check using the real exported `actionArmAngle` with the oracle frac. The playerActionanimation uses `wepType` of the mainhand only; stab/slash/crush options are invisible. Not a synchronisation defect, but it is why 'which attack is this' cannot be animated yet.",
+   "proposal": "Expose the chosen option to the renderer read-only (it is already in player state: attackOption / attackOptionByType) and key pose families on weaponStyle x option in CP-5; no core change.",
+   "controls": [
+    "PASS S6 control: a fixture where options differ is detected as NOT identical (expected false, got false)"
+   ]
+  },
+  {
+   "id": "E1",
+   "candidate": "equipment transitions",
+   "title": "After a mid-combat weapon swap, activity.actionInterval stays at the OLD weapon speed; strike particles and any actionInterval consumer desync",
+   "hypothesis": "combat writes actionInterval once at engagement; the swing loop adds playerSpeed(player) (live weapon) to nextActionAt each swing. The renderer's particle burst reads strikeT = nextActionAt - actionInterval, so after a swap the burst is offset by (newSpeed - oldSpeed) from the real hit.",
+   "predicate": "burst start - actual damage frame within one display frame.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P3 (strike spark timing only; the pose uses the live weapon speed and is unaffected)",
+   "location": "src/client/render.ts:2121; src/core/worldCore.ts:7896 (live speed) vs engagement write (4200)",
+   "numbers": {
+    "oldSpeed": 1600,
+    "newWeapon": "hammer_1",
+    "newSpeedMs": 3200,
+    "actionIntervalAfterSwap": 1600,
+    "renderPoseIntervalUsed": 3200,
+    "burstMinusDamageMs": {
+     "min": 1192,
+     "median": 1400,
+     "max": 1592
+    },
+    "swingsAnalysed": 11
+   },
+   "notes": "Dagger_1 (1600) swapped to hammer_1 (3200) through the real EQUIP intent. The pose is NOT affected (it reads the live item speed), the same render also reads core's live playerSpeed so pose and core agree (see E3); only actionInterval consumers drift.",
+   "proposal": "Core one-liner (needs authorisation, no gameplay change): refresh activity.actionInterval = playerSpeed(...) where nextActionAt is advanced in resolveCombat. Visual-only alternative: compute strikeT from the oracle in S1c (impact time) instead of nextActionAt - actionInterval.",
+   "controls": [
+    "PASS E1 predicate flags the stale 1600 ms offset (expected false, got false)",
+    "PASS E1 predicate accepts zero (expected true, got true)"
+   ]
+  },
+  {
+   "id": "E2",
+   "candidate": "equipment transitions (DEF-20)",
+   "title": "Gathering auto-wields the tool and never swaps back; combat then animates a SWORD for a pickaxe",
+   "hypothesis": "wieldGatherTool replaces the mainhand and nothing restores the weapon; playerAction defaults any weapon without wepType to 'sword'.",
+   "predicate": "after mining then engaging, the wielded item is the original weapon, or the combat pose tool matches the wielded item.",
+   "outcome": "REPRODUCED",
+   "classification": "confirmed defect",
+   "severity": "P3 (already DEF-20; this adds a measured visual consequence)",
+   "location": "src/core/worldCore.ts:1697; src/client/render.ts:8650-8653 (wepType || \"sword\")",
+   "numbers": {
+    "mainhandBefore": "sword_1",
+    "mainhandAfterMining": "pickaxe_1",
+    "inventoryHoldsOriginalWeapon": true,
+    "combatEngagedWith": "pickaxe_1",
+    "itemWepType": null,
+    "itemTool": "pickaxe",
+    "combatPoseToolDrawn": "sword",
+    "combatSwingIntervalMs": 2400
+   },
+   "notes": "Core-level, deterministic. The pickaxe fights at the default 2400 ms and the pose draws a sword blade: equipment state and animation disagree. Interacts with S1/E1 only through the interval; no timing desync.",
+   "proposal": "Out of scope for animation (DEF-20 owns the fix: restore the previous weapon on activity end/combat engage). Animation side: key the combat pose on the item's tool kind and fall back to 'unarmed/improvised' rather than 'sword'.",
+   "controls": [
+    "PASS E2 control: a real sword reports 'sword' (expected true, got true)"
+   ]
+  },
+  {
+   "id": "E3",
+   "candidate": "attack release (pose interval)",
+   "title": "Pose interval agrees with the core's playerSpeed for every weapon today (duplicated literal 2400 is a drift risk)",
+   "hypothesis": "render.ts uses items[main].speed || 2400, core uses items[main].speed || COMBAT.playerMeleeSpeed; any change to COMBAT.playerMeleeSpeed would desync the pose.",
+   "predicate": "for every mainhand item, renderer interval == core interval.",
+   "outcome": "NOT REPRODUCED",
+   "classification": "hypothetical risk",
+   "severity": "P4",
+   "location": "src/client/render.ts:8649; src/core/worldCore.ts:409",
+   "numbers": {
+    "weaponsChecked": 86,
+    "mismatches": 0,
+    "coreMeleeSpeed": 2400,
+    "rendererLiteral": 2400
+   },
+   "notes": "No divergence today. Listed so the literal becomes an import (COMBAT.playerMeleeSpeed is not exported; exporting a constant is a trivial core touch needing authorisation) or the oracle in S1c, which reads activity.actionInterval.",
+   "proposal": "Prefer deriving the interval from activity.actionInterval (kept fresh per E1) so there is no duplicate.",
+   "controls": [
+    "PASS E3 control: a changed core constant would be detected (expected true, got true)"
+   ]
+  },
+  {
+   "id": "I1",
+   "candidate": "activity interruptions",
+   "title": "Walk-away from a gather: the action pose ends instantly but the first step starts up to one tick later (idle-pose gap)",
+   "hypothesis": "applyIntent clears the activity immediately (wall time), movement only advances on the next discrete tick, so the avatar has neither the work pose nor motion for up to 600 ms.",
+   "predicate": "time from MOVE intent to first position change <= one display frame (or an equivalent 'anticipation' pose exists).",
+   "outcome": "REPRODUCED",
+   "classification": "architectural concern",
+   "severity": "P4 (inherent to tick-based movement; masked by the interpolation)",
+   "location": "src/core/worldCore.ts:2349-2370 (MOVE), 5502-5520 (tick)",
+   "numbers": {
+    "activityIdleAtIntentCount": "6/6",
+    "intentToFirstStepMs": {
+     "min": 112,
+     "mean": 357.3,
+     "max": 608
+    },
+    "samples": [
+     608,
+     512,
+     400,
+     304,
+     208,
+     112
+    ]
+   },
+   "notes": "Six phases of the grid. This is the standard OSRS-style input latency, not a defect to 'fix' in the core. The renderer cannot show an anticipation pose without a pending-move signal; player.path is non-empty immediately and is readable.",
+   "proposal": "Visual only: while path.length>0 and the player has not yet stepped, hold the last pose for <= one tick or play a 'turn toward path' pose keyed on player.path[0]. No core change.",
+   "controls": [
+    "PASS I1 predicate flags a 450 ms fixture (expected true, got true)"
+   ]
+  },
+  {
+   "id": "I2",
+   "candidate": "activity interruptions",
+   "title": "CANCEL inside the strike window: the swing never lands (visual cut and core agree)",
+   "hypothesis": "cancelling during the 460 ms strike window cuts the pose, and no DAMAGE follows.",
+   "predicate": "zero monster DAMAGE events after CANCEL.",
+   "outcome": "NOT REPRODUCED",
+   "classification": "not a defect",
+   "severity": "n/a",
+   "location": "src/core/worldCore.ts:2387 (CANCEL)",
+   "numbers": {
+    "damageEventsAfterCancel": 0,
+    "simWindowUsedMs": "100-300 ms before impact"
+   },
+   "notes": "The pose is a pure function of activity state, so cutting the activity cuts the pose on the same frame with no stale animation. This is the design the proposal keeps (visual derives from state).",
+   "proposal": "None. Keep pose derivation read-only; do not add animation-owned timers that could outlive the activity.",
+   "controls": [
+    "PASS I2 control: a non-cancelled run does land damage (expected true, got true)"
+   ]
+  },
+  {
+   "id": "I3",
+   "candidate": "activity interruptions",
+   "title": "Node depletion: XP, OBJECT_DEPLETED and the activity ending arrive in the same tick",
+   "hypothesis": "pose end and the depletion visual cannot disagree because both derive from one tick's state.",
+   "predicate": "every OBJECT_DEPLETED tick also carries the final XP_GAINED and leaves the activity idle.",
+   "outcome": "NOT REPRODUCED",
+   "classification": "not a defect",
+   "severity": "n/a",
+   "location": "src/core/worldCore.ts:6360-6370",
+   "numbers": {
+    "depletions": 40,
+    "sameTickConsistent": 40
+   },
+   "notes": "Negative result recorded on purpose: not every candidate is a defect.",
+   "proposal": "None.",
+   "controls": [
+    "PASS I3 control: counting logic catches a mismatch (expected true, got true)"
+   ]
+  },
+  {
+   "id": "S7",
+   "candidate": "S7 / weather timing & per-client consistency",
+   "title": "Rain state is a deterministic function of the device wall clock (epoch ms): clients agree only as well as their clocks; lightning and drop phase are per-page",
+   "hypothesis": "drawWeather derives the 5-minute window from Date.now(); two clients with the same true time agree (no timezone effect), a client whose clock is wrong disagrees; lightning/drop animation uses performance.now (page lifetime) so it differs per client and per reload.",
+   "predicate": "same-instant clients (skew 0) agree on rain presence for every biome and window; lightning flashes co-occur across clients.",
+   "outcome": "REPRODUCED",
+   "classification": "architectural concern",
+   "severity": "P3 (cosmetic; ambient, but breaks 'the same storm for everybody' and multiplayer ghost scenes; photosensitivity of the flash is DEF-25's remit, not assessed here)",
+   "location": "src/client/render.ts:2702 (window from Date.now), :2727 (lightning from page now); src/client/render.ts:2491 and audio.ts:44 (day phase also Date.now)",
+   "numbers": {
+    "seedSource": "none shared: deterministic hash of floor(Date.now()/300000) + per-biome constant",
+    "timeSource": "client Date.now() (UTC epoch ms; no timezone term; NOT server-provided, NOT in core state)",
+    "agreementUnderSkew": [
+     {
+      "skewMs": 0,
+      "disagreePct": 0
+     },
+     {
+      "skewMs": 1000,
+      "disagreePct": 0.16
+     },
+     {
+      "skewMs": 30000,
+      "disagreePct": 4.65
+     },
+     {
+      "skewMs": 120000,
+      "disagreePct": 18.6
+     },
+     {
+      "skewMs": 300000,
+      "disagreePct": 46.51
+     },
+     {
+      "skewMs": 3600000,
+      "disagreePct": 46.29
+     },
+     {
+      "skewMs": 21600000,
+      "disagreePct": 46.08
+     }
+    ],
+    "rainAndHeavyPctByBiome": [
+     {
+      "biome": "city",
+      "rainPct": 37.6,
+      "heavyPct": 14.9
+     },
+     {
+      "biome": "hills",
+      "rainPct": 38.2,
+      "heavyPct": 15.1
+     },
+     {
+      "biome": "greyoak",
+      "rainPct": 38.3,
+      "heavyPct": 14.8
+     },
+     {
+      "biome": "redrun",
+      "rainPct": 37.7,
+      "heavyPct": 14.9
+     },
+     {
+      "biome": "farmland",
+      "rainPct": 38.6,
+      "heavyPct": 15.1
+     },
+     {
+      "biome": "wild",
+      "rainPct": 38.1,
+      "heavyPct": 14.9
+     },
+     {
+      "biome": "moor",
+      "rainPct": 37.7,
+      "heavyPct": 14.9
+     },
+     {
+      "biome": "coast",
+      "rainPct": 37.8,
+      "heavyPct": 15.1
+     }
+    ],
+    "lightning": {
+     "fractionOfTimeOnPct": 7.151,
+     "coincidenceBetweenTwoClientsPct": 0.2904,
+     "expectedIfIndependentPct": 0.5114
+    }
+   },
+   "notes": "Formula transcribed from render.ts (anchor-checked); the real renderer's rain presence versus clock window is confirmed by pixel test in tools/sync-browser.ts. 'Differs per reload' in the audit is NOT right for rain presence: a reload keeps Date.now, so the same window is chosen again; only drop phase and lightning timing change (page clock origin). Disagreement under skew is ~ |skew|/300 s times the window-change rate; clocks within a second agree >99.5 % of the time. Server-side weather does not exist in core, worldCore has no weather state.",
+   "proposal": "Weather as a pure function of an authoritative time source: use `ctx.epoch` (already passed to the core) plus a world seed, evaluated by one shared function in src/core (read-only helper `weatherAt(epoch, biome)`), consumed by renderer and audio. Without a server clock, measure server-offset once at login (single request) and apply it to Date.now(); this is the only way two clients with wrong device clocks agree. Lightning should be derived from the same function (flash schedule from epoch, not from page time) so it co-occurs; this is also where DEF-25's gradual/localised lightning belongs.",
+   "controls": [
+    "PASS S7 control: a 1 h skew fixture disagrees somewhere (expected true, got true)",
+    "PASS S7 control: skew 0 never disagrees (expected true, got true)"
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "name": "S1a predicate flags a 20 s-lag fixture",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1a predicate accepts a healthy 200 ms fixture",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S1b predicate flags the stalled row",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1b predicate accepts the tick-stamped row",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S1c predicate flags the 20 s stalled trace",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1c predicate accepts the healthy trace at one-tick tolerance",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S1c strict predicate rejects a desynced fixture [5000,5000]",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1d predicate flags a 599 ms jitter fixture",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1d predicate accepts an on-grid fixture",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S1e predicate flags stalled eat",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S1e predicate accepts tick-stamped eat",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "oracle predicate rejects a 3000 ms error fixture",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "oracle predicate accepts a 10 ms error fixture",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S2 predicate flags frozen 3020 vs real 1792",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S2 predicate accepts equal",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S3a control: a handler that checks kind would be detected as not ignoring it",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S4 detector: a swing with XP is not silent",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S4 detector: a swing with zero events is silent",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S5 control: per-actor phases are NOT identical",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "S6 control: a fixture where options differ is detected as NOT identical",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "E1 predicate flags the stale 1600 ms offset",
+   "expected": "false",
+   "got": "false",
+   "ok": true
+  },
+  {
+   "name": "E1 predicate accepts zero",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "E2 control: a real sword reports 'sword'",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "E3 control: a changed core constant would be detected",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "I1 predicate flags a 450 ms fixture",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "I2 control: a non-cancelled run does land damage",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "I3 control: counting logic catches a mismatch",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S7 control: a 1 h skew fixture disagrees somewhere",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  },
+  {
+   "name": "S7 control: skew 0 never disagrees",
+   "expected": "true",
+   "got": "true",
+   "ok": true
+  }
+ ],
+ "controlsAllPassed": true,
+ "raw": {
+  "S1a_sweep": [
+   {
+    "stallMs": 0,
+    "domainOffsetAfterMs": 0,
+    "domainOffsetAfter60sMs": 0,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 600,
+    "domainOffsetAfterMs": 0,
+    "domainOffsetAfter60sMs": 0,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 1200,
+    "domainOffsetAfterMs": 0,
+    "domainOffsetAfter60sMs": 0,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 1800,
+    "domainOffsetAfterMs": 600,
+    "domainOffsetAfter60sMs": 600,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 5000,
+    "domainOffsetAfterMs": 3800,
+    "domainOffsetAfter60sMs": 3800,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 20000,
+    "domainOffsetAfterMs": 18800,
+    "domainOffsetAfter60sMs": 18800,
+    "ticksIn60s": 100
+   },
+   {
+    "stallMs": 300000,
+    "domainOffsetAfterMs": 298800,
+    "domainOffsetAfter60sMs": 298800,
+    "ticksIn60s": 100
+   }
+  ],
+  "S1b_firstGatherXp": [
+   {
+    "stallMs": 0,
+    "send": "wall",
+    "delaysMs": [
+     3408,
+     3264,
+     3104,
+     4752
+    ],
+    "mean": 3632,
+    "max": 4752
+   },
+   {
+    "stallMs": 0,
+    "send": "tick",
+    "delaysMs": [
+     2800,
+     2656,
+     2512,
+     2960
+    ],
+    "mean": 2732,
+    "max": 2960
+   },
+   {
+    "stallMs": 20000,
+    "send": "wall",
+    "delaysMs": [
+     20800,
+     20656,
+     20512,
+     20352
+    ],
+    "mean": 20580,
+    "max": 20800
+   },
+   {
+    "stallMs": 20000,
+    "send": "tick",
+    "delaysMs": [
+     2800,
+     2656,
+     2512,
+     1760
+    ],
+    "mean": 2432,
+    "max": 2800
+   }
+  ],
+  "S1c_combat": [
+   {
+    "scenario": "healthy wall",
+    "swings": 16,
+    "legacyOffsetMs": {
+     "min": 400,
+     "median": 400,
+     "max": 400,
+     "first": 400
+    },
+    "oracleErrMs": {
+     "min": 0,
+     "median": 0,
+     "max": 0
+    }
+   },
+   {
+    "scenario": "healthy wall phase+250",
+    "swings": 16,
+    "legacyOffsetMs": {
+     "min": 160,
+     "median": 160,
+     "max": 160,
+     "first": 160
+    },
+    "oracleErrMs": {
+     "min": 10,
+     "median": 10,
+     "max": 10
+    }
+   },
+   {
+    "scenario": "stall20s wall",
+    "swings": 8,
+    "legacyOffsetMs": {
+     "min": 19008,
+     "median": 19008,
+     "max": 19008,
+     "first": 19008
+    },
+    "oracleErrMs": {
+     "min": 8,
+     "median": 8,
+     "max": 8
+    }
+   },
+   {
+    "scenario": "stall20s tick-stamped",
+    "swings": 16,
+    "legacyOffsetMs": {
+     "min": 18808,
+     "median": 18808,
+     "max": 18808,
+     "first": 18808
+    },
+    "oracleErrMs": {
+     "min": 8,
+     "median": 8,
+     "max": 8
+    }
+   },
+   {
+    "scenario": "stall20s wall (proposal oracle)",
+    "swings": 8,
+    "legacyOffsetMs": {
+     "min": 19008,
+     "median": 19008,
+     "max": 19008,
+     "first": 19008
+    },
+    "oracleErrMs": {
+     "min": 8,
+     "median": 8,
+     "max": 8
+    }
+   }
+  ],
+  "S1d_quantisation": [
+   {
+    "speedMs": 1600,
+    "onGrid": false,
+    "swings": 75,
+    "offsetMs": {
+     "min": 8,
+     "mean": 205.4,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 1700,
+    "onGrid": false,
+    "swings": 70,
+    "offsetMs": {
+     "min": 0,
+     "mean": 256.1,
+     "max": 508
+    }
+   },
+   {
+    "speedMs": 1800,
+    "onGrid": true,
+    "swings": 66,
+    "offsetMs": {
+     "min": 0,
+     "mean": 4.1,
+     "max": 8
+    }
+   },
+   {
+    "speedMs": 1850,
+    "onGrid": false,
+    "swings": 64,
+    "offsetMs": {
+     "min": 0,
+     "mean": 287.3,
+     "max": 558
+    }
+   },
+   {
+    "speedMs": 1900,
+    "onGrid": false,
+    "swings": 63,
+    "offsetMs": {
+     "min": 0,
+     "mean": 257.2,
+     "max": 508
+    }
+   },
+   {
+    "speedMs": 2000,
+    "onGrid": false,
+    "swings": 60,
+    "offsetMs": {
+     "min": 8,
+     "mean": 201.9,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 2200,
+    "onGrid": false,
+    "swings": 54,
+    "offsetMs": {
+     "min": 0,
+     "mean": 203.9,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 2400,
+    "onGrid": true,
+    "swings": 50,
+    "offsetMs": {
+     "min": 8,
+     "mean": 8,
+     "max": 8
+    }
+   },
+   {
+    "speedMs": 2600,
+    "onGrid": false,
+    "swings": 46,
+    "offsetMs": {
+     "min": 0,
+     "mean": 203.9,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 3000,
+    "onGrid": true,
+    "swings": 40,
+    "offsetMs": {
+     "min": 0,
+     "mean": 4.1,
+     "max": 8
+    }
+   },
+   {
+    "speedMs": 3200,
+    "onGrid": false,
+    "swings": 37,
+    "offsetMs": {
+     "min": 8,
+     "mean": 205.3,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 3400,
+    "onGrid": false,
+    "swings": 35,
+    "offsetMs": {
+     "min": 0,
+     "mean": 209.6,
+     "max": 408
+    }
+   },
+   {
+    "speedMs": 3500,
+    "onGrid": false,
+    "swings": 34,
+    "offsetMs": {
+     "min": 0,
+     "mean": 258.4,
+     "max": 508
+    }
+   },
+   {
+    "speedMs": 3600,
+    "onGrid": true,
+    "swings": 33,
+    "offsetMs": {
+     "min": 8,
+     "mean": 8,
+     "max": 8
+    }
+   },
+   {
+    "speedMs": 3800,
+    "onGrid": false,
+    "swings": 31,
+    "offsetMs": {
+     "min": 0,
+     "mean": 204,
+     "max": 408
+    }
+   }
+  ],
+  "S1e_eat": [
+   {
+    "scenario": "no stall, wall",
+    "msFromEatToNextBlow": 2000,
+    "nextActionAtMinusTickNowAtEat": 0
+   },
+   {
+    "scenario": "20 s stall, wall",
+    "msFromEatToNextBlow": 20608,
+    "nextActionAtMinusTickNowAtEat": 0
+   },
+   {
+    "scenario": "20 s stall, tick-stamped",
+    "msFromEatToNextBlow": 2000,
+    "nextActionAtMinusTickNowAtEat": 0
+   }
+  ],
+  "S1e_flee": [
+   {
+    "scenario": "no stall",
+    "pursueUntilMinusTickNowMs": 8200,
+    "monster": "hill_wolf"
+   },
+   {
+    "scenario": "20 s stall",
+    "pursueUntilMinusTickNowMs": 27000,
+    "monster": "hill_wolf"
+   }
+  ],
+  "S1f_oracle": [
+   {
+    "stall": 0,
+    "maxAbsErr": 8,
+    "swings": 24
+   },
+   {
+    "stall": 20000,
+    "maxAbsErr": 8,
+    "swings": 24
+   }
+  ],
+  "S2_fishing": {
+   "frozenIntervalMsBySeed": [
+    2528,
+    3050,
+    2209,
+    2785,
+    3591,
+    3978,
+    3518,
+    2259
+   ],
+   "actionIntervalNeverRewritten": true,
+   "steps": {
+    "n": 70,
+    "min": 2109,
+    "mean": 3125.4,
+    "max": 4067
+   }
+  },
+  "S4_failures": {
+   "mining": {
+    "skill": "mining",
+    "swingsObserved": 80,
+    "successes": 21,
+    "failuresWithZeroEvents": 59,
+    "failureEventTypesSeen": []
+   },
+   "woodcutting": {
+    "skill": "woodcutting",
+    "swingsObserved": 80,
+    "successes": 16,
+    "failuresWithZeroEvents": 64,
+    "failureEventTypesSeen": []
+   },
+   "theft": {
+    "target": "town_child",
+    "failEvents": [
+     "DAMAGE",
+     "LOG(err)"
+    ],
+    "successEvents": [
+     "XP_GAINED",
+     "LOG"
+    ]
+   },
+   "cooking": {
+    "action": "cook_ashfin",
+    "station": "fire_1",
+    "burnEvents": {
+     "events": [
+      "ITEM_GAINED",
+      "LOG"
+     ],
+     "sawXp": false
+    },
+    "successEvents": [
+     "XP_GAINED",
+     "ITEM_GAINED",
+     "LOG"
+    ]
+   }
+  },
+  "S7_weather": {
+   "skewTable": [
+    {
+     "clientClockSkewMs": 0,
+     "disagreePct": 0,
+     "perBiomePct": {
+      "city": 0,
+      "hills": 0,
+      "greyoak": 0,
+      "redrun": 0,
+      "farmland": 0,
+      "wild": 0,
+      "moor": 0,
+      "coast": 0
+     }
+    },
+    {
+     "clientClockSkewMs": 1000,
+     "disagreePct": 0.16,
+     "perBiomePct": {
+      "city": 0.16,
+      "hills": 0.15,
+      "greyoak": 0.16,
+      "redrun": 0.15,
+      "farmland": 0.16,
+      "wild": 0.16,
+      "moor": 0.15,
+      "coast": 0.16
+     }
+    },
+    {
+     "clientClockSkewMs": 30000,
+     "disagreePct": 4.65,
+     "perBiomePct": {
+      "city": 4.65,
+      "hills": 4.57,
+      "greyoak": 4.74,
+      "redrun": 4.5,
+      "farmland": 4.78,
+      "wild": 4.65,
+      "moor": 4.63,
+      "coast": 4.68
+     }
+    },
+    {
+     "clientClockSkewMs": 120000,
+     "disagreePct": 18.6,
+     "perBiomePct": {
+      "city": 18.61,
+      "hills": 18.27,
+      "greyoak": 18.95,
+      "redrun": 18.02,
+      "farmland": 19.13,
+      "wild": 18.61,
+      "moor": 18.53,
+      "coast": 18.71
+     }
+    },
+    {
+     "clientClockSkewMs": 300000,
+     "disagreePct": 46.51,
+     "perBiomePct": {
+      "city": 46.53,
+      "hills": 45.68,
+      "greyoak": 47.37,
+      "redrun": 45.04,
+      "farmland": 47.82,
+      "wild": 46.53,
+      "moor": 46.33,
+      "coast": 46.78
+     }
+    },
+    {
+     "clientClockSkewMs": 3600000,
+     "disagreePct": 46.29,
+     "perBiomePct": {
+      "city": 46.63,
+      "hills": 48.46,
+      "greyoak": 46.73,
+      "redrun": 46.43,
+      "farmland": 46.92,
+      "wild": 44.25,
+      "moor": 43.95,
+      "coast": 46.92
+     }
+    },
+    {
+     "clientClockSkewMs": 21600000,
+     "disagreePct": 46.08,
+     "perBiomePct": {
+      "city": 46.73,
+      "hills": 47.22,
+      "greyoak": 44,
+      "redrun": 45.68,
+      "farmland": 45.73,
+      "wild": 44.64,
+      "moor": 45.73,
+      "coast": 48.91
+     }
+    }
+   ],
+   "wetPct": [
+    {
+     "biome": "city",
+     "rainPct": 37.6,
+     "heavyPct": 14.9
+    },
+    {
+     "biome": "hills",
+     "rainPct": 38.2,
+     "heavyPct": 15.1
+    },
+    {
+     "biome": "greyoak",
+     "rainPct": 38.3,
+     "heavyPct": 14.8
+    },
+    {
+     "biome": "redrun",
+     "rainPct": 37.7,
+     "heavyPct": 14.9
+    },
+    {
+     "biome": "farmland",
+     "rainPct": 38.6,
+     "heavyPct": 15.1
+    },
+    {
+     "biome": "wild",
+     "rainPct": 38.1,
+     "heavyPct": 14.9
+    },
+    {
+     "biome": "moor",
+     "rainPct": 37.7,
+     "heavyPct": 14.9
+    },
+    {
+     "biome": "coast",
+     "rainPct": 37.8,
+     "heavyPct": 15.1
+    }
+   ],
+   "lightningOnFractionPct": 7.151,
+   "lightningJointOnPct": 0.2904,
+   "lightningExpectedIfIndependentPct": 0.5114
+  }
+ },
+ "wallStampInventory": {
+  "totalStamps": 60,
+  "byEnclosingFunction": {
+   "applyPoison": [
+    484,
+    490
+   ],
+   "tickPoison": [
+    513,
+    520
+   ],
+   "createWorld": [
+    768
+   ],
+   "ensureShopStock": [
+    916,
+    920,
+    921,
+    936,
+    946,
+    947
+   ],
+   "dropToGround": [
+    974,
+    978
+   ],
+   "beginGather": [
+    1677
+   ],
+   "applyIntent": [
+    2358,
+    2370
+   ],
+   "startCraft": [
+    3677
+   ],
+   "eatSlot": [
+    3738,
+    3772
+   ],
+   "attemptTheft": [
+    3884,
+    3886,
+    3911
+   ],
+   "startInteraction": [
+    4139,
+    4200,
+    4203
+   ],
+   "solveTimed": [
+    4463
+   ],
+   "useFurniture": [
+    4988
+   ],
+   "traverseObstacle": [
+    5309,
+    5338
+   ],
+   "checkAggro": [
+    5473,
+    5476
+   ],
+   "stepTick": [
+    5762
+   ],
+   "moveFishingSpots": [
+    5837,
+    5848
+   ],
+   "wanderCreatures": [
+    5978,
+    6029,
+    6060,
+    6082
+   ],
+   "gatherStep": [
+    6368,
+    6390
+   ],
+   "advanceCraftClock": [
+    6401
+   ],
+   "rollSuperiorRise": [
+    7336,
+    7337
+   ],
+   "resolveCombat": [
+    7851
+   ],
+   "playerSwing": [
+    8040
+   ],
+   "checkKill": [
+    8116,
+    8122
+   ],
+   "castSpell": [
+    8255,
+    8269,
+    8282
+   ],
+   "lightFire": [
+    8440
+   ],
+   "killPlayer": [
+    8467,
+    8524
+   ],
+   "monsterSwing": [
+    8607,
+    8628
+   ],
+   "moveWorldBoss": [
+    8714,
+    8718,
+    8727
+   ],
+   "armDelveWave": [
+    8787
+   ],
+   "standUpFlaggedSpawns": [
+    8810
+   ]
+  },
+  "note": "Every site is a schedule stamped relative to ctx.now. Those reached from applyIntent receive the WALL clock (src/main.ts), those reached from stepTick receive tickNow. Only eat delay and flee pursuit were tested (S1e); the rest are unclassified hypothetical risks until each is traced to an intent path."
+ }
+}

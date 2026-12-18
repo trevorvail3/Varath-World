@@ -1,0 +1,204 @@
+{
+ "generator": "tools/combined-budget.ts scenarios",
+ "generated": "2026-12-18T19:35:49.763Z",
+ "distDir": "/tmp/claude-0/s/060766406691/scratchpad/dist-sync",
+ "rounds": 2,
+ "framesPerRun": 200,
+ "warmFramesDiscarded": 60,
+ "throttles": [
+  1,
+  4
+ ],
+ "tier": "MEASURED-desktop (x1) / EMULATION (x4); production client (legacy renderer), headless Chromium software raster, REAL clock, Date.now offset to select day phase and rain window",
+ "pinnedCpus": "2,3",
+ "loadSamples": [
+  {
+   "when": "phone|ironvale-night-dry|x1 r1",
+   "load1": 1.24
+  },
+  {
+   "when": "phone|ironvale-night-dry|x1 r2",
+   "load1": 1.38
+  },
+  {
+   "when": "phone|ironvale-night-dry|x4 r1",
+   "load1": 1.35
+  },
+  {
+   "when": "phone|ironvale-night-dry|x4 r2",
+   "load1": 1.37
+  },
+  {
+   "when": "phone|ironvale-night-rain-combat|x1 r1",
+   "load1": 1.26
+  },
+  {
+   "when": "phone|ironvale-night-rain-combat|x1 r2",
+   "load1": 1.54
+  },
+  {
+   "when": "phone|ironvale-night-rain-combat|x4 r1",
+   "load1": 1.5
+  },
+  {
+   "when": "phone|ironvale-night-rain-combat|x4 r2",
+   "load1": 1.56
+  }
+ ],
+ "cells": [
+  {
+   "id": "ironvale-night-dry",
+   "x": 193,
+   "y": 199,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "dry",
+   "note": "populated town, night (firelight pools), clear"
+  },
+  {
+   "id": "ironvale-night-rain-combat",
+   "x": 196,
+   "y": 193,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "heavy",
+   "combat": "guard_iv_2",
+   "note": "same, with the player in melee with a town guard (hit pops, splats, strike pose, sfx): closest available to 'night combat in rain near a settlement'"
+  }
+ ],
+ "caveats": [
+  "shared 4-core VM with other jobs running: contention inflates and blurs every number; see loadSamples and roundMeanSdMs",
+  "callbackMs is the game's own rAF callback (update + drawWorld + HUD) as in tools/phase1-perf2.ts; compositor/raster outside the callback is partially included only via canvas flush timing",
+  "CPU throttle emulation is not a phone; no physical device exists in this evidence"
+ ],
+ "rows": [
+  {
+   "profile": "phone",
+   "cell": "ironvale-night-dry",
+   "throttle": "x1",
+   "rounds": 2,
+   "callbackMs": {
+    "n": 400,
+    "mean": 3.97,
+    "median": 3.5,
+    "p95": 6.7,
+    "p99": 12.1,
+    "max": 17.1
+   },
+   "intervalMs": {
+    "n": 398,
+    "mean": 19.09,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 52.4,
+   "jankyPct": 14.6,
+   "roundMeansMs": [
+    3.89,
+    4.04
+   ],
+   "roundMeanSdMs": 0.11,
+   "heapMB": 13.7,
+   "liveCanvases": 24,
+   "liveCanvasMPx": 10.44
+  },
+  {
+   "profile": "phone",
+   "cell": "ironvale-night-dry",
+   "throttle": "x4",
+   "rounds": 2,
+   "callbackMs": {
+    "n": 400,
+    "mean": 12.22,
+    "median": 11.3,
+    "p95": 20.7,
+    "p99": 27,
+    "max": 31.9
+   },
+   "intervalMs": {
+    "n": 398,
+    "mean": 79.44,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 100.1,
+    "max": 116.7
+   },
+   "fps": 12.6,
+   "jankyPct": 0,
+   "roundMeansMs": [
+    12.01,
+    12.42
+   ],
+   "roundMeanSdMs": 0.29,
+   "heapMB": 12.9,
+   "liveCanvases": 24,
+   "liveCanvasMPx": 10.44
+  },
+  {
+   "profile": "phone",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x1",
+   "rounds": 2,
+   "callbackMs": {
+    "n": 400,
+    "mean": 3.82,
+    "median": 3.6,
+    "p95": 5.3,
+    "p99": 8.7,
+    "max": 18.1
+   },
+   "intervalMs": {
+    "n": 398,
+    "mean": 20.31,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 49.2,
+   "jankyPct": 21.9,
+   "roundMeansMs": [
+    3.87,
+    3.78
+   ],
+   "roundMeanSdMs": 0.06,
+   "heapMB": 17.5,
+   "liveCanvases": 25,
+   "liveCanvasMPx": 11.08
+  },
+  {
+   "profile": "phone",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x4",
+   "rounds": 2,
+   "callbackMs": {
+    "n": 400,
+    "mean": 13.48,
+    "median": 12.6,
+    "p95": 24.2,
+    "p99": 28.1,
+    "max": 41
+   },
+   "intervalMs": {
+    "n": 398,
+    "mean": 94.68,
+    "median": 99.9,
+    "p95": 116.7,
+    "p99": 133.4,
+    "max": 149.9
+   },
+   "fps": 10.6,
+   "jankyPct": 0.3,
+   "roundMeansMs": [
+    13.26,
+    13.69
+   ],
+   "roundMeanSdMs": 0.3,
+   "heapMB": 17.6,
+   "liveCanvases": 25,
+   "liveCanvasMPx": 11.08
+  }
+ ]
+}

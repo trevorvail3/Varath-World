@@ -37,4 +37,13 @@ updated: 2026-12-18
 | [38-performance-accessibility-budgets](38-performance-accessibility-budgets.md) | budgets, accessibility (§16–17) |
 | [39-living-world-slice-and-sequence](39-living-world-slice-and-sequence.md) | slice scope, sequence, acceptance (§19–20) |
 
+| [40-ammunition-correction](40-ammunition-correction.md) | arrow data correction (sim) |
+| [41-armour-and-boss-damage](41-armour-and-boss-damage.md) | slam/cleave bypass, armour value (sim) |
+| [42-gather-tool-selection](42-gather-tool-selection.md) | gather-tool selection without weapon-slot use |
+| [43-complete-equipment-ladder](43-complete-equipment-ladder.md) | ladder gaps, wield-50 wall resolution |
+| [44-pacing-targets](44-pacing-targets.md) | dead levels, session pacing (no final numbers) |
+| [45-slice-encounter-and-reward](45-slice-encounter-and-reward.md), [45a](45a-update-pointer.md) | existing slice encounter + named reward |
+| [46-daynight-calibration](46-daynight-calibration.md) | lighting calibration study |
+| [47-combined-performance-budget](47-combined-performance-budget.md) | combined visual budget |
+
 Governance: [IVPF traceability](../ivpf/TRACEABILITY.md), [G14 readiness](../ivpf/G14_READINESS.md), [defect register](../DEFECT_REGISTER.md).

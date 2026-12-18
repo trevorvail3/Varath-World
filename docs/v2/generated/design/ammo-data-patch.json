@@ -1,0 +1,105 @@
+{
+ "status": "DESIGN ARTIFACT - NOT APPLIED",
+ "ids": "all seven item ids preserved; no recipe, shop, drop or save field changes",
+ "patch": [
+  {
+   "file": "src/content/items.ts",
+   "item": "arrow_knucklestone",
+   "remove": [
+    {
+     "field": "acc",
+     "was": 3
+    },
+    {
+     "field": "dmg",
+     "was": 5
+    }
+   ],
+   "set": {
+    "rngAcc": 3,
+    "rngDmg": 5
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "arrow_ashiron",
+   "remove": [
+    {
+     "field": "acc",
+     "was": 8
+    },
+    {
+     "field": "dmg",
+     "was": 10
+    }
+   ],
+   "set": {
+    "rngAcc": 8,
+    "rngDmg": 10
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "arrow_ashiron_resin",
+   "remove": [
+    {
+     "field": "acc",
+     "was": 10
+    },
+    {
+     "field": "dmg",
+     "was": 10
+    }
+   ],
+   "set": {
+    "rngAcc": 10,
+    "rngDmg": 10
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "ribstone_arrow",
+   "remove": [],
+   "set": {
+    "rngAcc": 14,
+    "rngDmg": 12
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "bloodore_arrow",
+   "remove": [],
+   "set": {
+    "rngAcc": 18,
+    "rngDmg": 13
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "voidstone_arrow",
+   "remove": [],
+   "set": {
+    "rngAcc": 23,
+    "rngDmg": 14
+   }
+  },
+  {
+   "file": "src/content/items.ts",
+   "item": "arrow_hearthite",
+   "remove": [
+    {
+     "field": "acc",
+     "was": 28
+    },
+    {
+     "field": "dmg",
+     "was": 16
+    }
+   ],
+   "set": {
+    "rngAcc": 28,
+    "rngDmg": 16
+   }
+  }
+ ]
+}

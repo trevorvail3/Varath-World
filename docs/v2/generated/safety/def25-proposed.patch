@@ -1,0 +1,518 @@
+NOT APPLIED. PROPOSED ONLY. DEF-25 / DEF-26 safety remediation, prepared 2026-12-18 against Varath-World 378c85d.
+Generated with `git diff` in a scratch copy of the repository (never in the working tree). Verified there only:
+tsc --noEmit clean, npm run build exit 0, sims/motion.ts pass, sims/storage.ts pass, rendered-frame analysis run.
+Applying it is a build-stage change to src/. Under IVPF rule C14 that waits for a verified G14 once a roadmap is in
+force, and IVPF has no exception mechanism; see docs/v2/SAFETY_REMEDIATION_DEF25.md section 1 for what the owner must record.
+Apply (only after that authorisation): git apply --check docs/v2/generated/safety/def25-proposed.patch && git apply docs/v2/generated/safety/def25-proposed.patch
+-------------------------------------------------------------------------------------------------------------------
+diff --git a/package.json b/package.json
+index 9119a95..4b6354a 100644
+--- a/package.json
++++ b/package.json
+@@ -27,6 +27,7 @@
+     "sim:feats": "tsx sims/feats.ts",
+     "sim:ironman": "tsx sims/ironman.ts",
+     "sim:mastery": "tsx sims/mastery.ts",
++    "sim:motion": "tsx sims/motion.ts",
+     "sim:quests": "tsx sims/quests.ts",
+     "sim:matrix": "tsx sims/combatMatrix.ts",
+     "sim:rates": "tsx sims/rates.ts",
+diff --git a/sims/motion.ts b/sims/motion.ts
+new file mode 100644
+index 0000000..7740cbe
+--- /dev/null
++++ b/sims/motion.ts
+@@ -0,0 +1,127 @@
++/**
++ * sims/motion.ts
++ * --------------
++ * DEF-25 / DEF-26 regression checks for src/client/motion.ts and its wiring.
++ *
++ *   npx tsx sims/motion.ts
++ *
++ * Pure and deterministic (no browser). It proves properties of the lightning schedule, the screen-shake
++ * levels, the reduce-motion resolution and the source wiring. It is NOT a photosensitivity certification:
++ * rendered-frame analysis is tools/safety-flash-analyse.ts and still needs human/accredited review.
++ */
++import { readFileSync } from "node:fs";
++import {
++  LIGHTNING_PEAK, SHAKE_REDUCED_CAP_PX, hurtFlashShape, lightningAt, lowHpPulse, pulseAlpha,
++  resolveLightning, resolveReduceFlashes, resolveReduceMotion, resolveShake, shakeOffsetFor, u01,
++} from "../src/client/motion.ts";
++
++const fails: string[] = [];
++const check = (ok: boolean, msg: string): void => { if (!ok) fails.push(msg); };
++
++// --- relative luminance of an sRGB composite, to bound the step a glow can cause ------------------
++const lin = (v: number): number => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
++const lum = (r: number, g: number, b: number): number => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
++function worstLuminanceStep(alpha: number): number {
++  let worst = 0;
++  for (let v = 0; v < 256; v += 5) for (const tint of [[v, v, v], [v, Math.round(v * 0.9), Math.round(v * 0.7)], [Math.round(v * 0.6), Math.round(v * 0.8), v]] as const) {
++    const [r, g, b] = tint;
++    const mix = (c: number, w: number): number => c * (1 - alpha) + w * alpha;
++    worst = Math.max(worst, lum(mix(r, 235), mix(g, 240), mix(b, 255)) - lum(r, g, b));
++  }
++  return worst;
++}
++
++// 1. Lightning bounds over 6 virtual hours at 1 kHz sampling.
++const SPAN = 6 * 3600 * 1000;
++for (const mode of ["soft", "dim"] as const) {
++  let peak = 0, events = 0, prevA = 0, maxStep1ms = 0;
++  const risingEdges: number[] = [];
++  let rising = false;
++  for (let t = 0; t < SPAN; t += 7) {
++    const a = lightningAt(t, mode)?.alpha ?? 0;
++    if (a > peak) peak = a;
++    maxStep1ms = Math.max(maxStep1ms, Math.abs(a - prevA) / 7);
++    if (a > 0.004 && !rising) { rising = true; risingEdges.push(t); }
++    if (a <= 0.004 && rising) { rising = false; }
++    prevA = a;
++  }
++  events = risingEdges.length;
++  check(peak <= LIGHTNING_PEAK[mode] + 1e-9, `lightning ${mode}: peak alpha ${peak.toFixed(4)} above ${LIGHTNING_PEAK[mode]}`);
++  check(peak > LIGHTNING_PEAK[mode] * 0.9, `lightning ${mode}: never reaches its peak (${peak.toFixed(4)}), atmosphere lost`);
++  const perMinute = events / (SPAN / 60000);
++  check(perMinute >= 1 && perMinute <= 6, `lightning ${mode}: ${perMinute.toFixed(2)} events per minute outside the 1..6 atmosphere window`);
++  // Rate of change: the largest alpha step per rendered frame at 60 fps and 30 fps.
++  const perFrame60 = maxStep1ms * 16.667, perFrame30 = maxStep1ms * 33.333;
++  check(perFrame60 <= 0.012, `lightning ${mode}: ${perFrame60.toFixed(4)} alpha per 60 fps frame is abrupt`);
++  check(perFrame30 <= 0.024, `lightning ${mode}: ${perFrame30.toFixed(4)} alpha per 30 fps frame is abrupt`);
++  // No more than 2 rising edges in any 1 s window (the WCAG allowance is 3).
++  let worstWindow = 0;
++  for (let i = 0; i < risingEdges.length; i++) { let c = 0; for (let j = i; j < risingEdges.length && risingEdges[j]! - risingEdges[i]! < 1000; j++) c++; worstWindow = Math.max(worstWindow, c); }
++  check(worstWindow <= 2, `lightning ${mode}: ${worstWindow} rising edges inside one second`);
++  console.log(`lightning ${mode}: peak ${peak.toFixed(4)}, ${perMinute.toFixed(2)}/min, max step ${perFrame60.toFixed(4)}/frame@60, rising edges in 1 s <= ${worstWindow}`);
++}
++check(lightningAt(12_000, "off") === null && Array.from({ length: 5000 }, (_, i) => lightningAt(i * 997, "off")).every((b) => b === null), "lightning off must always be null");
++// Localised: centre in the upper part of the view, radius below the larger dimension.
++for (let k = 0; k < 400; k++) {
++  const b = lightningAt(k * 9000 + 4000, "soft");
++  if (b) { check(b.cx >= 0.15 && b.cx <= 0.85 && b.cy >= 0.05 && b.cy <= 0.3 && b.r <= 0.6, `bolt ${k} not localised: ${JSON.stringify(b)}`); }
++}
++// Luminance step bound: the soft/dim peak, composited as the canvas does (gamma-encoded), stays far under 0.10.
++const softStep = worstLuminanceStep(LIGHTNING_PEAK.soft), dimStep = worstLuminanceStep(LIGHTNING_PEAK.dim), oldStep = worstLuminanceStep(0.16);
++check(softStep < 0.05, `soft peak luminance step ${softStep.toFixed(4)} not under 0.05`);
++check(dimStep < softStep, "dim must be dimmer than soft");
++console.log(`worst sRGB-composited luminance step: soft ${softStep.toFixed(4)}, dim ${dimStep.toFixed(4)}, legacy alpha 0.16 ${oldStep.toFixed(4)} (general-flash threshold 0.10)`);
++check(u01(1, 1) !== u01(2, 1) && u01(1, 1) === u01(1, 1), "hash must be deterministic and mix its inputs");
++
++// 2. Screen shake.
++const AGES = Array.from({ length: 600 }, (_, i) => i);
++for (const [mag, dur] of [[6, 440], [9, 500], [8, 280]] as const) {
++  check(AGES.every((a) => { const [x, y] = shakeOffsetFor(a, mag, dur, 2, "off"); return x === 0 && y === 0; }), "shake off must be zero");
++  let peakR = 0;
++  for (const a of AGES) { const [x, y] = shakeOffsetFor(a, mag, dur, 2, "reduced"); peakR = Math.max(peakR, Math.hypot(x, y) / 2); }
++  check(peakR <= SHAKE_REDUCED_CAP_PX * 1.5 + 1e-9, `reduced shake peak ${peakR.toFixed(2)} css px above cap`);
++  // reduced rattle rate: zero crossings of x over the event
++  const xs = AGES.map((a) => shakeOffsetFor(a, mag, dur, 2, "reduced")[0]);
++  let zc = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1]! < 0 && xs[i]! >= 0) || (xs[i - 1]! > 0 && xs[i]! <= 0)) zc++;
++  const hz = (zc / 2) / (dur / 1000);
++  check(hz <= 5, `reduced shake rate ${hz.toFixed(1)} Hz too high`);
++  // full is the legacy formula, bit for bit
++  for (const a of AGES) {
++    if (a >= dur) continue;
++    const decay = 1 - a / dur, amp = mag * decay * 2;
++    const [x, y] = shakeOffsetFor(a, mag, dur, 2, "full");
++    check(x === Math.sin(a / 18) * amp && y === Math.cos(a / 13) * amp, `full shake differs from legacy at age ${a}`);
++  }
++}
++check(shakeOffsetFor(-5, 6, 440, 2, "full").every((v) => v === 0), "negative age must not shake");
++
++// 3. Preference resolution: the OS is a default only.
++check(resolveReduceMotion(null, true) === true && resolveReduceMotion(null, false) === false, "unset follows the OS");
++check(resolveReduceMotion(false, true) === false, "explicit OFF must beat an OS reduce preference");
++check(resolveReduceMotion(true, false) === true, "explicit ON must beat an OS no-preference");
++check(resolveReduceFlashes(null, true, false) === true && resolveReduceFlashes(false, true, false) === true, "reduce-motion implies reduce-flashes");
++check(resolveReduceFlashes(null, false, true) === true && resolveReduceFlashes(false, false, true) === false && resolveReduceFlashes(null, false, false) === false, "reduce-flashes: OS default, explicit wins");
++check(resolveShake(null, false) === "reduced" && resolveShake("full", false) === "full" && resolveShake("full", true) === "off" && resolveShake("bogus", false) === "reduced", "shake resolution");
++check(resolveLightning(true, false) === "off" && resolveLightning(false, true) === "dim" && resolveLightning(false, false) === "soft", "lightning resolution");
++
++// 4. Gameplay information survives without animation.
++check(pulseAlpha(1234, 90, 0.3, 0.22, true) === 0.3, "telegraph keeps a steady fill when motion is reduced");
++check(Math.abs(pulseAlpha(0, 90, 0.3, 0.22, false) - 0.3) < 1e-9 && pulseAlpha(141.37, 90, 0.3, 0.22, false) > 0.3, "telegraph still pulses when motion is not reduced");
++check(lowHpPulse(5000, true) === 0.6, "low-HP danger stays visible as a constant when motion is reduced");
++check(hurtFlashShape(false).peak === 0.5 && hurtFlashShape(true).peak < 0.25 && hurtFlashShape(true).ms > hurtFlashShape(false).ms, "hurt flash: reduced is dimmer and slower, default unchanged");
++
++// 5. Source wiring (so the strobe cannot quietly return and the canvas really reads the settings).
++const read = (f: string): string => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
++const render = read("src/client/render.ts"), loop = read("src/client/loop.ts"), hud = read("src/client/hud.ts");
++check(!/rgba\(235,240,255,0\.16\)/.test(render), "render.ts still contains the legacy 0.16 full-screen lightning wash");
++check(!/Math\.sin\(now \/ 90\) > 0/.test(render), "render.ts still contains the legacy lightning strobe condition");
++check(/lightningAt\(now, lightningMode\(\)\)/.test(render), "render.ts does not use lightningAt");
++check(/shakeOffsetFor\(/.test(loop) && /shakeLevel\(\)/.test(loop), "loop.ts shake is not gated by shakeLevel");
++check(/reduceMotion\(\)/.test(loop) && /reduceMotion\(\)/.test(render), "canvas code does not read reduceMotion()");
++check(!/getReduceMotion/.test(hud), "hud.ts still has its own DOM-only reduce-motion state");
++check(/watchOsMotionPreference\(\)/.test(hud) && /applyMotionClass\(\)/.test(hud), "hud.ts does not apply the OS default");
++check(/Math\.sin\(age \/ 18\)/.test(read("src/client/motion.ts")) && !/Math\.sin\(age \/ 18\)/.test(loop), "shake maths must live only in motion.ts");
++
++if (fails.length) { console.error(`\nFAIL (${fails.length}):`); for (const f of fails) console.error("  " + f); process.exit(1); }
++console.log("motion/flash safety checks OK (not a photosensitivity certification)");
++export {};
+diff --git a/src/client/hud.ts b/src/client/hud.ts
+index 0d28c16..bd0366f 100644
+--- a/src/client/hud.ts
++++ b/src/client/hud.ts
+@@ -29,6 +29,7 @@ import { Portrait } from "./portrait.ts";
+ import { resolveGear } from "./gearLook.ts";
+ import { setPerfMode, setBrightness, getFrameMeter, setFrameMeter } from "./render.ts";
+ import { audio } from "./audio.ts";
++import { applyMotionClass, reduceFlashes, reduceMotion, setReduceFlashes, setReduceMotion, setShakeLevel, shakeStored, watchOsMotionPreference, type ShakeLevel } from "./motion.ts";
+ import { reportBug } from "./ops.ts";
+ import { glyph, iconize } from "./glyph.ts";
+ import { activeAttackOption, bossMilestones, combatLevel, isIronman, masteryRequirement, masteryStars, modeOf, MASTERY_TIERS, totalMasteryStars, compassHint, DAILY_WINDOW_MS, DELVE_FULL_LOCKOUT_MS, equipBonusTotal, equipRequirement, evalAchievement, playerWepType } from "../core/worldCore.ts";
+@@ -76,17 +77,6 @@ function readDockOpens(): number {
+   try { return Math.max(0, Number(localStorage.getItem(DOCK_OPENS_KEY)) || 0); } catch { return 0; }
+ }
+ 
+-/** Reduce-motion accessibility toggle: a root class the stylesheet reacts to,
+- *  persisted on this device and re-applied on boot. */
+-const REDUCE_MOTION_KEY = "varath-reduce-motion";
+-function getReduceMotion(): boolean {
+-  try { return localStorage.getItem(REDUCE_MOTION_KEY) === "1"; } catch { return false; }
+-}
+-function setReduceMotion(on: boolean): void {
+-  try { localStorage.setItem(REDUCE_MOTION_KEY, on ? "1" : "0"); } catch { /* ignore */ }
+-  document.documentElement.classList.toggle("reduce-motion", on);
+-}
+-
+ /** High-contrast accessibility toggle: a root class the stylesheet reacts to
+  *  (opaque panels, stronger borders, brighter text), persisted + re-applied on boot. */
+ const HIGH_CONTRAST_KEY = "varath-high-contrast";
+@@ -112,7 +102,8 @@ function setColorblind(on: boolean): void {
+ 
+ /** Re-apply every persisted accessibility class on boot (called once at startup). */
+ export function applyAccessibilityPrefs(): void {
+-  document.documentElement.classList.toggle("reduce-motion", getReduceMotion());
++  applyMotionClass(); // explicit Settings choice, else the OS prefers-reduced-motion default
++  watchOsMotionPreference();
+   document.documentElement.classList.toggle("high-contrast", getHighContrast());
+   document.documentElement.classList.toggle("colorblind", getColorblind());
+ }
+@@ -1110,8 +1101,18 @@ export class Hud {
+         access.appendChild(item(ts.row, "Scales every panel and letter up or down — the game world itself is unaffected."));
+ 
+         access.appendChild(item(
+-          toggleRow("Reduce motion", getReduceMotion(), setReduceMotion),
+-          "Stills the interface's slides, pulses and fades for anyone who finds motion distracting."));
++          toggleRow("Reduce motion", reduceMotion(), setReduceMotion),
++          "Follows your device's setting until you change it here. Stills the interface's slides and pulses, screen shake, storm lightning and pulsing markers (a boss's danger tiles stay outlined and filled)."));
++
++        access.appendChild(item(
++          toggleRow("Reduce flashes", reduceFlashes(), setReduceFlashes),
++          "Dims storm lightning further and softens the red flash when you are hit. Storms never flash the whole screen either way."));
++
++        const SHAKE_LEVELS: ShakeLevel[] = ["off", "reduced", "full"];
++        const shake = sliderRow("Screen shake", 0, 2, 1, Math.max(0, SHAKE_LEVELS.indexOf(shakeStored())),
++          (v) => (SHAKE_LEVELS[Math.round(v)] === "off" ? "Off" : SHAKE_LEVELS[Math.round(v)] === "full" ? "Full" : "Reduced"),
++          (v) => setShakeLevel(SHAKE_LEVELS[Math.round(v)] ?? "reduced"));
++        access.appendChild(item(shake.row, "How hard the screen rattles on a boss kill, a knock-out or a heavy hit. Off whenever Reduce motion is on."));
+ 
+         access.appendChild(item(
+           toggleRow("High contrast", getHighContrast(), setHighContrast),
+diff --git a/src/client/loop.ts b/src/client/loop.ts
+index 62c1903..6573336 100644
+--- a/src/client/loop.ts
++++ b/src/client/loop.ts
+@@ -55,6 +55,7 @@ import { DUNGEON_TOP, enterableAt, instanceRectAt, INTERIOR_TOP, OVERWORLD_HEIGH
+ import { DecorateUI } from "./decorate.ts";
+ import { objectPos, objectHidden, travelFare, equipRequirement, combatLevel, TICK_MS, NPC_STEP_TICKS } from "../core/worldCore.ts";
+ import { findPath, pathToAdjacent, pathToWithin } from "./pathfinding.ts";
++import { hurtFlashShape, lowHpPulse, pulseAlpha, reduceFlashes, reduceMotion, shakeLevel, shakeOffsetFor } from "./motion.ts";
+ import { getSocial, submitCurrent } from "./social.ts";
+ import { currentUser } from "./supabase.ts";
+ import { clampZoom, DRAW_KEY, DRAW_MAX, DRAW_MIN, LOOT_KEY, readDrawDist, readLootLabels, readPerfMode, readZoom, ZOOM_KEY } from "./prefs.ts";
+@@ -836,12 +837,8 @@ export class Game {
+     if (!this.shake) return [0, 0];
+     const age = now - this.shake.born;
+     if (age >= this.shake.dur) { this.shake = null; return [0, 0]; }
+-    const decay = 1 - age / this.shake.dur;
+-    const amp = this.shake.mag * decay * this.dpr;
+-    // Fast oscillation, phase-shifted per axis, for a sharp rattle.
+-    const ox = Math.sin(age / 18) * amp;
+-    const oy = Math.cos(age / 13) * amp;
+-    return [ox, oy];
++    // Gated by the player's motion settings (off / reduced / full); see motion.ts.
++    return shakeOffsetFor(age, this.shake.mag, this.shake.dur, this.dpr, shakeLevel());
+   }
+ 
+   /** The player's smooth on-screen tile position (same interpolation the renderer
+@@ -1910,7 +1907,7 @@ export class Game {
+       const pos = this.positionOf(targetId);
+       if (pos) {
+         const { x: cx, y: cy } = this.toScreen(pos.x, pos.y);
+-        const pulse = 0.45 + 0.3 * Math.sin(now / 200);
++        const pulse = pulseAlpha(now, 200, 0.45, 0.3, reduceMotion());
+         this.g.globalAlpha = pulse;
+         this.g.strokeStyle = "#d2742c";
+         this.g.lineWidth = 2.5;
+@@ -2015,7 +2012,8 @@ export class Game {
+     // This draws under the zoom transform, so work in logical (world) view px.
+     const W = this.viewW, H = this.viewH;
+     const m = 48; // edge inset
+-    const flash = 0.5 + 0.5 * Math.sin(now / 180); // the "flashing"
++    const still = reduceMotion();
++    const flash = still ? 1 : 0.5 + 0.5 * Math.sin(now / 180); // the "flashing" (steady when motion is reduced)
+     const onScreen = sx >= 0 && sx <= W && sy >= 0 && sy <= H;
+     this.g.save();
+     this.g.globalAlpha = 0.45 + 0.55 * flash;
+@@ -2023,7 +2021,7 @@ export class Game {
+     this.g.strokeStyle = "rgba(0,0,0,0.55)";
+     this.g.lineWidth = 1.5;
+     if (onScreen) {
+-      const bob = Math.sin(now / 240) * 5;
++      const bob = still ? 0 : Math.sin(now / 240) * 5;
+       this.tri(sx, sy - TILE * 0.95 + bob, Math.PI / 2, 13); // points down at it
+     } else {
+       const ang = Math.atan2(sy - H / 2, sx - W / 2);
+@@ -2262,13 +2260,14 @@ export class Game {
+   private drawHurtVignette(now: number): void {
+     const player = this.bridge.state.player;
+     const lowFrac = player.maxHp > 0 ? player.hp / player.maxHp : 1;
+-    const FLASH = 420;
++    // The hit flash is a single fade (never a strobe); with reduced flashes it is dimmer and slower.
++    const shape = hurtFlashShape(reduceFlashes());
+     const flashAge = now - this.hurtFlash;
+-    const flash = flashAge >= 0 && flashAge < FLASH ? 1 - flashAge / FLASH : 0;
+-    // Steady danger pulse below 25% HP (and only while alive).
++    const flash = flashAge >= 0 && flashAge < shape.ms ? 1 - flashAge / shape.ms : 0;
++    // Steady danger pulse below 25% HP (and only while alive); constant when motion is reduced.
+     const low = player.hp > 0 && lowFrac < 0.25 ? (1 - lowFrac / 0.25) : 0;
+-    const pulse = low > 0 ? 0.5 + 0.5 * Math.sin(now / 220) : 0;
+-    const alpha = Math.min(0.6, flash * 0.5 + low * pulse * 0.32);
++    const pulse = low > 0 ? lowHpPulse(now, reduceMotion()) : 0;
++    const alpha = Math.min(0.6, flash * shape.peak + low * pulse * 0.32);
+     if (alpha <= 0.01) return;
+ 
+     const g = this.g;
+diff --git a/src/client/motion.ts b/src/client/motion.ts
+new file mode 100644
+index 0000000..b4fe056
+--- /dev/null
++++ b/src/client/motion.ts
+@@ -0,0 +1,180 @@
++/**
++ * src/client/motion.ts
++ * --------------------
++ * Motion and flash safety for the canvas (DEF-25 lightning, DEF-26 reduce-motion + screen shake).
++ *
++ * The game used to have one "Reduce motion" switch that only the DOM stylesheet read. The canvas
++ * (screen shake, storm lightning, pulsing markers, the hurt vignette) never saw it, and the OS
++ * `prefers-reduced-motion` setting was honoured by CSS only. This module is the single place the
++ * canvas asks "how much motion and flashing is allowed?", and it holds the pure functions that make
++ * those answers testable (sims/motion.ts) without a browser.
++ *
++ * Rules (owner directive 2026-12-18, DEF-25/26):
++ *  - There is NO full-screen, abrupt, high-intensity flash in any mode. Storm lightning is a soft,
++ *    localised glow that rises over ~350 ms and fades over ~900 ms with a peak alpha of at most 0.07
++ *    (0.03 in "dim"), at most about two events a second, and it is absent when motion is reduced.
++ *  - The operating-system preference is only the DEFAULT. Once the player sets "Reduce motion" in
++ *    Settings, their explicit choice wins in both directions.
++ *  - Nothing the player needs to play is carried by animation alone: the boss telegraph keeps its
++ *    outline and fill without the pulse, damage keeps its HP bar, log line and sound.
++ *
++ * This module does not claim photosensitivity certification; see docs/v2/SAFETY_REMEDIATION_DEF25.md.
++ */
++
++export type ShakeLevel = "off" | "reduced" | "full";
++export type LightningMode = "soft" | "dim" | "off";
++
++export const REDUCE_MOTION_KEY = "varath-reduce-motion"; // "1" | "0"; absent = follow the OS
++export const REDUCE_FLASHES_KEY = "varath-reduce-flashes"; // "1" | "0"; absent = follow reduce-motion/OS
++export const SHAKE_KEY = "varath-shake"; // "off" | "reduced" | "full"; absent = "reduced"
++
++// ---- pure resolution (testable) ---------------------------------------------------------------
++
++/** Explicit player choice (true/false) wins; otherwise the OS preference is the default. */
++export function resolveReduceMotion(explicit: boolean | null, os: boolean): boolean {
++  return explicit ?? os;
++}
++/** Reduce-motion implies reduce-flashes. Otherwise an explicit choice wins; otherwise the OS preference. */
++export function resolveReduceFlashes(explicit: boolean | null, reduceMotion: boolean, os: boolean): boolean {
++  return reduceMotion || (explicit ?? os);
++}
++/** Shake level: reduce-motion forces "off"; otherwise the stored level, default "reduced". */
++export function resolveShake(stored: string | null, reduceMotion: boolean): ShakeLevel {
++  if (reduceMotion) return "off";
++  return stored === "off" || stored === "full" || stored === "reduced" ? stored : "reduced";
++}
++export function resolveLightning(reduceMotion: boolean, reduceFlashes: boolean): LightningMode {
++  return reduceMotion ? "off" : reduceFlashes ? "dim" : "soft";
++}
++
++// ---- live state (browser) ---------------------------------------------------------------------
++
++function readStored(key: string): string | null {
++  try { return localStorage.getItem(key); } catch { return null; }
++}
++function readBool(key: string): boolean | null {
++  const v = readStored(key);
++  return v === "1" ? true : v === "0" ? false : null;
++}
++function osReduces(): boolean {
++  try { return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; }
++}
++
++/** Whether motion is reduced right now (explicit Settings choice, else the OS preference). */
++export function reduceMotion(): boolean { return resolveReduceMotion(readBool(REDUCE_MOTION_KEY), osReduces()); }
++/** The explicit choice only (null = never set, so the OS default applies); the Settings checkbox shows `reduceMotion()`. */
++export function reduceMotionExplicit(): boolean | null { return readBool(REDUCE_MOTION_KEY); }
++export function setReduceMotion(on: boolean): void {
++  try { localStorage.setItem(REDUCE_MOTION_KEY, on ? "1" : "0"); } catch { /* ignore */ }
++  applyMotionClass();
++}
++export function reduceFlashes(): boolean { return resolveReduceFlashes(readBool(REDUCE_FLASHES_KEY), reduceMotion(), osReduces()); }
++export function setReduceFlashes(on: boolean): void {
++  try { localStorage.setItem(REDUCE_FLASHES_KEY, on ? "1" : "0"); } catch { /* ignore */ }
++}
++export function shakeLevel(): ShakeLevel { return resolveShake(readStored(SHAKE_KEY), reduceMotion()); }
++/** The level the Settings slider shows (what the player stored, ignoring the reduce-motion override). */
++export function shakeStored(): ShakeLevel { return resolveShake(readStored(SHAKE_KEY), false); }
++export function setShakeLevel(l: ShakeLevel): void {
++  try { localStorage.setItem(SHAKE_KEY, l); } catch { /* ignore */ }
++}
++export function lightningMode(): LightningMode { return resolveLightning(reduceMotion(), reduceFlashes()); }
++
++/** Keep the `.reduce-motion` root class (read by the stylesheet) in step with the resolved value, and follow OS changes. */
++export function applyMotionClass(): void {
++  if (typeof document === "undefined") return;
++  document.documentElement.classList.toggle("reduce-motion", reduceMotion());
++}
++let watching = false;
++export function watchOsMotionPreference(): void {
++  if (watching || typeof window === "undefined") return;
++  watching = true;
++  try {
++    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
++    const on = (): void => applyMotionClass();
++    if (typeof mq.addEventListener === "function") mq.addEventListener("change", on);
++  } catch { /* old browsers: the CSS media query still applies */ }
++}
++
++// ---- storm lightning (pure) --------------------------------------------------------------------
++
++/** Well-mixed integer hash to [0,1). No Math.sin / Math.random, so a schedule is reproducible. */
++export function u01(a: number, b: number): number {
++  let h = Math.imul(a | 0, 0x27d4eb2d) ^ Math.imul(b | 0, 0x165667b1);
++  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
++  h ^= h >>> 13;
++  h = Math.imul(h, 0xc2b2ae35);
++  h ^= h >>> 16;
++  return (h >>> 0) / 4294967296;
++}
++
++export interface Bolt {
++  /** Alpha of the white-blue glow at its centre (0 at the edge of its radius). */
++  alpha: number;
++  /** Centre as a fraction of the view (0..1). */
++  cx: number; cy: number;
++  /** Radius as a fraction of the larger view dimension. */
++  r: number;
++}
++
++export const LIGHTNING_SLOT_MS = 9000;
++export const LIGHTNING_RISE_MS = 350;
++export const LIGHTNING_FALL_MS = 900;
++export const LIGHTNING_PEAK: Record<Exclude<LightningMode, "off">, number> = { soft: 0.07, dim: 0.03 };
++const smooth = (x: number): number => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
++
++/**
++ * The storm-lightning glow at time `nowMs`, or null. A 9 s slot holds at most one event (probability
++ * 0.45) that begins 1 to 6 s into the slot, rises over 350 ms, fades over 900 ms, and about half the
++ * time is followed 700 ms later by a weaker echo (55%). The glow is centred in the upper part of the
++ * view and falls to nothing at its radius, so it is localised and gradual rather than a full-screen strobe.
++ */
++export function lightningAt(nowMs: number, mode: LightningMode): Bolt | null {
++  if (mode === "off") return null;
++  const k = Math.floor(nowMs / LIGHTNING_SLOT_MS);
++  if (u01(k, 1) >= 0.45) return null;
++  const t = nowMs - k * LIGHTNING_SLOT_MS - (1000 + u01(k, 2) * 5000);
++  if (t < 0) return null;
++  const one = (dt: number): number => (dt < 0 ? 0 : dt < LIGHTNING_RISE_MS ? smooth(dt / LIGHTNING_RISE_MS) : dt < LIGHTNING_RISE_MS + LIGHTNING_FALL_MS ? 1 - smooth((dt - LIGHTNING_RISE_MS) / LIGHTNING_FALL_MS) : 0);
++  const echo = u01(k, 3) < 0.5;
++  const env = Math.max(one(t), echo ? 0.55 * one(t - 700) : 0);
++  const alpha = env * LIGHTNING_PEAK[mode];
++  if (alpha < 0.0005) return null;
++  return { alpha, cx: 0.15 + 0.7 * u01(k, 4), cy: 0.05 + 0.25 * u01(k, 5), r: 0.55 };
++}
++
++// ---- screen shake (pure) -----------------------------------------------------------------------
++
++/** Cap on the displacement of "reduced" shake, in CSS px. */
++export const SHAKE_REDUCED_CAP_PX = 4;
++
++/**
++ * Screen-shake translation in DEVICE pixels. "full" is the original formula, unchanged. "reduced"
++ * halves the amplitude, caps it at 4 CSS px and slows the rattle to about 3.5 and 5 Hz (the original is
++ * 8.8 and 12.2 Hz). "off" is always [0, 0].
++ */
++export function shakeOffsetFor(age: number, mag: number, dur: number, dpr: number, level: ShakeLevel): [number, number] {
++  if (level === "off" || age < 0 || age >= dur) return [0, 0];
++  const decay = 1 - age / dur;
++  if (level === "full") {
++    const amp = mag * decay * dpr;
++    return [Math.sin(age / 18) * amp, Math.cos(age / 13) * amp];
++  }
++  const amp = Math.min(mag * 0.5, SHAKE_REDUCED_CAP_PX) * decay * dpr;
++  return [Math.sin(age / 45) * amp, Math.cos(age / 32) * amp];
++}
++
++// ---- hurt vignette (pure) ----------------------------------------------------------------------
++
++/** Peak alpha and duration of the red edge flash when the player is hit. */
++export function hurtFlashShape(reduced: boolean): { peak: number; ms: number } {
++  return reduced ? { peak: 0.22, ms: 900 } : { peak: 0.5, ms: 420 };
++}
++/** Steady low-HP danger pulse: a slow sine, or a constant when motion is reduced. */
++export function lowHpPulse(now: number, reduced: boolean): number {
++  return reduced ? 0.6 : 0.5 + 0.5 * Math.sin(now / 220);
++}
++/** A pulsing alpha for markers: `base + amp * sin(now / period)` or the steady midpoint when motion is reduced. */
++export function pulseAlpha(now: number, period: number, base: number, amp: number, reduced: boolean): number {
++  return reduced ? base : base + amp * Math.sin(now / period);
++}
+diff --git a/src/client/render.ts b/src/client/render.ts
+index 7f6899c..ac88a87 100644
+--- a/src/client/render.ts
++++ b/src/client/render.ts
+@@ -34,6 +34,7 @@ import type { Ghost } from "./presence.ts";
+ import { type GearLook, resolveGear } from "./gearLook.ts";
+ import { itemIconSVG } from "./itemIcon.ts";
+ import { findPath } from "./pathfinding.ts";
++import { lightningAt, lightningMode, pulseAlpha, reduceMotion } from "./motion.ts";
+ import { TERRAIN, darken } from "./palette.ts";
+ import { humanoidKit, type HumanoidKit } from "./monsterKit.ts";
+ import { activeArt, type ObjectDrawReq, type PlayerDrawReq, type TerrainBlitReq } from "./art/provider.ts";
+@@ -1966,7 +1967,7 @@ export function drawWorld(
+       const px = t.x * TILE - cam.x;
+       const py = t.y * TILE - cam.y;
+       if (px < -TILE || py < -TILE || px > w + TILE || py > h + TILE) continue;
+-      const pulse = 0.30 + 0.22 * Math.sin(now / 90);
++      const pulse = pulseAlpha(now, 90, 0.30, 0.22, reduceMotion()); // steady (outline + fill stay) when motion is reduced
+       g.fillStyle = cleave ? `rgba(230, 110, 30, ${pulse.toFixed(3)})` : `rgba(220, 50, 30, ${pulse.toFixed(3)})`;
+       g.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
+       g.strokeStyle = cleave ? `rgba(255, 170, 70, ${(pulse + 0.25).toFixed(3)})` : `rgba(255, 120, 60, ${(pulse + 0.25).toFixed(3)})`;
+@@ -2724,10 +2725,18 @@ function drawWeather(
+         const ph = (now / 260 + i) % 1;
+         g.beginPath(); g.ellipse(x, y, 2 + ph * 3, 0.8 + ph, 0, 0, Math.PI * 2); g.fill();
+       }
+-      // a storm's lightning: a rare frame-long white wash
+-      if (heavy && Math.sin(now / 90) > 0 && frac(Math.floor(now / 4200) * 3.3) > 0.86) {
+-        g.fillStyle = "rgba(235,240,255,0.16)";
+-        g.fillRect(0, 0, w, h);
++      // A storm's lightning: a soft, localised glow that rises and fades over about a second
++      // (never a full-screen flash; absent when motion is reduced). Schedule and limits: motion.ts.
++      if (heavy) {
++        const bolt = lightningAt(now, lightningMode());
++        if (bolt) {
++          const bx = bolt.cx * w, by = bolt.cy * h;
++          const gr = g.createRadialGradient(bx, by, 0, bx, by, bolt.r * Math.max(w, h));
++          gr.addColorStop(0, `rgba(235,240,255,${bolt.alpha.toFixed(3)})`);
++          gr.addColorStop(1, "rgba(235,240,255,0)");
++          g.fillStyle = gr;
++          g.fillRect(0, 0, w, h);
++        }
+       }
+     }
+   }

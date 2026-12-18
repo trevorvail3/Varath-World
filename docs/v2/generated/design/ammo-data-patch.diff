@@ -1,0 +1,32 @@
+# DESIGN ARTIFACT - NOT APPLIED. Intended edit to src/content/items.ts (field-level; line numbers depend on the file at apply time).
+--- a/src/content/items.ts
++++ b/src/content/items.ts
+@@ item "arrow_knucklestone" @@
+-    "acc": 3,
+-    "dmg": 5,
++    "rngAcc": 3,
++    "rngDmg": 5,
+@@ item "arrow_ashiron" @@
+-    "acc": 8,
+-    "dmg": 10,
++    "rngAcc": 8,
++    "rngDmg": 10,
+@@ item "arrow_ashiron_resin" @@
+-    "acc": 10,
+-    "dmg": 10,
++    "rngAcc": 10,
++    "rngDmg": 10,
+@@ item "ribstone_arrow" @@
++    "rngAcc": 14,
++    "rngDmg": 12,
+@@ item "bloodore_arrow" @@
++    "rngAcc": 18,
++    "rngDmg": 13,
+@@ item "voidstone_arrow" @@
++    "rngAcc": 23,
++    "rngDmg": 14,
+@@ item "arrow_hearthite" @@
+-    "acc": 28,
+-    "dmg": 16,
++    "rngAcc": 28,
++    "rngDmg": 16,

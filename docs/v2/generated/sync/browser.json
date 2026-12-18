@@ -1,0 +1,407 @@
+{
+ "generator": "tools/sync-browser.ts",
+ "dist": "/tmp/claude-0/s/060766406691/scratchpad/dist-sync",
+ "engine": "headless Chromium (software GL), manual clock",
+ "caveat": "not a physical device; frame pacing is a 16.67 ms manual stepper",
+ "B1_realClientStall": {
+  "mining/healthy": {
+   "frames": 900,
+   "activeFrames": 110,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 28,
+   "resolvedEvents": 1,
+   "eventTimesMs": [
+    4617
+   ],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 291,
+    "burstFramesSecondHalf": 126,
+    "maxEnergy": 1114
+   },
+   "untilRangeMs": [
+    -333,
+    1483
+   ],
+   "tickLagMs": 0,
+   "resolveVsReleaseOffsetsMs": [
+    350
+   ]
+  },
+  "mining/stall5s-before": {
+   "frames": 900,
+   "activeFrames": 435,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 28,
+   "resolvedEvents": 1,
+   "eventTimesMs": [
+    15033
+   ],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 249,
+    "burstFramesSecondHalf": 108,
+    "maxEnergy": 1113
+   },
+   "untilRangeMs": [
+    -4250,
+    1483
+   ],
+   "tickLagMs": 3817,
+   "resolveVsReleaseOffsetsMs": [
+    5767
+   ]
+  },
+  "mining/stall20s-before": {
+   "frames": 900,
+   "activeFrames": 900,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 27,
+   "resolvedEvents": 0,
+   "eventTimesMs": [],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 182,
+    "burstFramesSecondHalf": 76,
+    "maxEnergy": 1110
+   },
+   "untilRangeMs": [
+    -13500,
+    1483
+   ],
+   "tickLagMs": 18817,
+   "resolveVsReleaseOffsetsMs": []
+  },
+  "mining/stall20s-mid": {
+   "frames": 900,
+   "activeFrames": 110,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 28,
+   "resolvedEvents": 1,
+   "eventTimesMs": [
+    4617
+   ],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 273,
+    "burstFramesSecondHalf": 102,
+    "maxEnergy": 1122
+   },
+   "untilRangeMs": [
+    -333,
+    1483
+   ],
+   "tickLagMs": 18817,
+   "resolveVsReleaseOffsetsMs": [
+    350
+   ]
+  },
+  "combat/healthy": {
+   "frames": 900,
+   "activeFrames": 900,
+   "strikeWindowsEntered": 6,
+   "framesInStrikeWindow": 166,
+   "resolvedEvents": 6,
+   "eventTimesMs": [
+    5200,
+    7600,
+    10017,
+    12417,
+    14817,
+    17217
+   ],
+   "pixelMotionEnergy": {
+    "median": 1,
+    "threshold": 8,
+    "burstFrames": 351,
+    "burstFramesSecondHalf": 196,
+    "maxEnergy": 531
+   },
+   "untilRangeMs": [
+    -33,
+    2383
+   ],
+   "tickLagMs": 0,
+   "resolveVsReleaseOffsetsMs": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ]
+  },
+  "combat/stall5s-before": {
+   "frames": 900,
+   "activeFrames": 900,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 28,
+   "resolvedEvents": 4,
+   "eventTimesMs": [
+    14433,
+    16833,
+    19233,
+    21617
+   ],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 200,
+    "burstFramesSecondHalf": 112,
+    "maxEnergy": 479
+   },
+   "untilRangeMs": [
+    -4250,
+    2383
+   ],
+   "tickLagMs": 3817,
+   "resolveVsReleaseOffsetsMs": [
+    4267,
+    6667,
+    9067,
+    11450
+   ]
+  },
+  "combat/stall20s-before": {
+   "frames": 900,
+   "activeFrames": 900,
+   "strikeWindowsEntered": 1,
+   "framesInStrikeWindow": 27,
+   "resolvedEvents": 0,
+   "eventTimesMs": [],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 70,
+    "burstFramesSecondHalf": 25,
+    "maxEnergy": 60
+   },
+   "untilRangeMs": [
+    -12600,
+    2383
+   ],
+   "tickLagMs": 18817,
+   "resolveVsReleaseOffsetsMs": []
+  },
+  "combat/stall20s-mid": {
+   "frames": 900,
+   "activeFrames": 900,
+   "strikeWindowsEntered": 2,
+   "framesInStrikeWindow": 54,
+   "resolvedEvents": 6,
+   "eventTimesMs": [
+    5200,
+    7600,
+    28817,
+    31217,
+    33617,
+    36033
+   ],
+   "pixelMotionEnergy": {
+    "median": 0,
+    "threshold": 8,
+    "burstFrames": 270,
+    "burstFramesSecondHalf": 141,
+    "maxEnergy": 544
+   },
+   "untilRangeMs": [
+    -18850,
+    2383
+   ],
+   "tickLagMs": 18817,
+   "resolveVsReleaseOffsetsMs": [
+    50,
+    50,
+    21050,
+    23450,
+    25850,
+    28267
+   ]
+  }
+ },
+ "B2B3_projectiles": {
+  "bowHit": {
+   "damageEventsByKind": {
+    "monster/miss": 1,
+    "player/miss": 3,
+    "monster/hit": 3
+   },
+   "spawnCalls": 7,
+   "projectilesPushed": 4,
+   "projectilesFromNonAttackDamage": 0,
+   "illegitimateKinds": [],
+   "floatsBornAtSameInstantAsProjectile": 3,
+   "projectileLifeMs": {
+    "n": 4,
+    "median": 183.33333333333667,
+    "min": 183.33333333332666,
+    "max": 183.33333333333667
+   },
+   "firstPushed": [
+    {
+     "frame": 151,
+     "victim": "rat_1",
+     "dkind": "miss",
+     "floatsAtEvent": 0
+    },
+    {
+     "frame": 295,
+     "victim": "rat_1",
+     "dkind": "hit",
+     "floatsAtEvent": 0
+    },
+    {
+     "frame": 440,
+     "victim": "rat_1",
+     "dkind": "hit",
+     "floatsAtEvent": 0
+    }
+   ]
+  },
+  "meleeHit": {
+   "damageEventsByKind": {
+    "monster/miss": 1,
+    "player/miss": 3,
+    "monster/hit": 3
+   },
+   "spawnCalls": 7,
+   "projectilesPushed": 0,
+   "projectilesFromNonAttackDamage": 0,
+   "illegitimateKinds": [],
+   "floatsBornAtSameInstantAsProjectile": 0,
+   "projectileLifeMs": {
+    "n": 0,
+    "median": null,
+    "min": null,
+    "max": null
+   },
+   "firstPushed": []
+  },
+  "poisonedMonsterBow": {
+   "damageEventsByKind": {
+    "monster/poison": 1
+   },
+   "spawnCalls": 1,
+   "projectilesPushed": 1,
+   "projectilesFromNonAttackDamage": 1,
+   "illegitimateKinds": [
+    "poison"
+   ],
+   "floatsBornAtSameInstantAsProjectile": 0,
+   "projectileLifeMs": {
+    "n": 1,
+    "median": 183.33333333333167,
+    "min": 183.33333333333167,
+    "max": 183.33333333333167
+   },
+   "firstPushed": [
+    {
+     "frame": 8,
+     "victim": "rat_1",
+     "dkind": "poison",
+     "floatsAtEvent": 3
+    }
+   ]
+  },
+  "poisonedPlayerVsArcher": {
+   "damageEventsByKind": {
+    "player/poison": 1,
+    "monster/miss": 3,
+    "monster/hit": 1
+   },
+   "spawnCalls": 5,
+   "projectilesPushed": 1,
+   "projectilesFromNonAttackDamage": 1,
+   "illegitimateKinds": [
+    "poison"
+   ],
+   "floatsBornAtSameInstantAsProjectile": 0,
+   "projectileLifeMs": {
+    "n": 1,
+    "median": 183.33333333333167,
+    "min": 183.33333333333167,
+    "max": 183.33333333333167
+   },
+   "firstPushed": [
+    {
+     "frame": 8,
+     "victim": "player",
+     "dkind": "poison",
+     "floatsAtEvent": 3
+    }
+   ]
+  },
+  "predicateNegativeControl": {
+   "syntheticIllegitimateFlagged": 1,
+   "expected": 1,
+   "ok": true
+  }
+ },
+ "B4_weather": {
+  "windows": {
+   "heavyWindowWet": [
+    0.907,
+    0.94
+   ],
+   "dryWindowWet": [
+    0.165,
+    0.008
+   ],
+   "nextWindowWetAfterHeavy0": 0.633,
+   "lightWindow": 0.743
+  },
+  "pixelDiffCountsOfSampled": {
+   "heavyVsHeavy": 0,
+   "dryVsDry": 0,
+   "heavyVsDry": 89,
+   "heavyVsDry2": 89,
+   "sampledPixelsTotal": 64000
+  },
+  "timezoneDiff": 0,
+  "skew": {
+   "edgeWindowWetNext": 0.633,
+   "trueInstantVsNextWindowCrossing20sFast": 110,
+   "trueInstantVs1sFast": 0
+  },
+  "pageClockOriginDiff_sameEpoch": 523,
+  "lightning": {
+   "clientA": {
+    "pageClockOriginMs": 1000,
+    "flashFramesDetected": 125,
+    "flashFramesPredictedByFormula": 125,
+    "detectedAndPredicted": 125
+   },
+   "clientB": {
+    "pageClockOriginMs": 138000,
+    "flashFramesDetected": 0,
+    "flashFramesPredictedByFormula": 0,
+    "detectedAndPredicted": 0
+   },
+   "sameFrameCoincidenceAB": 0,
+   "note": "same epoch, same true instant; only the page clock origin differs"
+  }
+ },
+ "distMainBundle": [
+  "main-Ds1p7Gr5.js"
+ ],
+ "verdicts": {
+  "B1 combat strike windows: healthy has one per resolved swing, lagged client has none after the lag exceeds the interval": "REPRODUCED",
+  "B1 first gather XP after a 20 s stall is still missing 15 s after the intent (healthy: first XP within 5 s)": "REPRODUCED",
+  "B1 negative control: healthy run has zero tick lag": "PASS",
+  "B2 positive control: every player bow DAMAGE on the monster spawns a projectile": "PASS",
+  "B2 negative control: melee fight spawns none": "PASS",
+  "B2 poisoned monster + idle bow player spawns an arrow": "REPRODUCED",
+  "B2 poisoned player + archer that never fires spawns an arrow from the archer": "REPRODUCED",
+  "B3 hit-splat text is born at the same instant as the projectile; projectile stays 170-200 ms": "REPRODUCED",
+  "B4 controls: same-state windows render identically (heavy/heavy, dry/dry = 0 differing sampled pixels)": "PASS",
+  "B4 rain pixels follow the Date.now() window (heavy vs dry differ)": "REPRODUCED",
+  "B4 timezone has no effect": "REPRODUCED (no effect)",
+  "B4 clock skew across a window boundary changes the sky; 1 s skew inside a window does not": "REPRODUCED",
+  "B4 same epoch, different page-clock origin: different drop phase": "REPRODUCED",
+  "B4 lightning: formula predicts renderer flash frames exactly for client A; client B (shifted origin) flashes at different frames": "REPRODUCED"
+ }
+}

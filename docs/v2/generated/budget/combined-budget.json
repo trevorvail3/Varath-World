@@ -1,0 +1,1466 @@
+{
+ "generator": "tools/combined-budget.ts model",
+ "generated": "2026-12-18T19:37:10.494Z",
+ "evidenceTags": {
+  "measured": "native Chromium (software raster), this repo, this tool",
+  "emulation": "CDP CPU throttle",
+  "sim": "arithmetic from measured unit costs",
+  "assumed": "stated assumption",
+  "cited": "an existing committed measurement",
+  "proposal": "a design value",
+  "physicalDevice": "NONE EXISTS"
+ },
+ "assumptions": [
+  "RESERVE 0.4: 40 % of every frame is left for compositor, GC, input and audio hand-off (assumed, not measured); callback budget = period x 0.6 (10.0 ms at 60 fps, 20.0 ms at 30 fps)",
+  "assumed mobile-class target: a mid-range phone is modelled as 4x (and bracketed by 6x) slower than this runner for single-thread JS and canvas raster; this is an ASSUMPTION, no device was measured, and software raster here is not a phone GPU",
+  "acceptance remains the owner's physical-device run (docs/v2/PHYSICAL_DEVICE_CHECKLIST.md); nothing in this file is a device result"
+ ],
+ "frameBudgets": {
+  "60 fps": {
+   "periodMs": 16.67,
+   "callbackBudgetMs": 10
+  },
+  "30 fps": {
+   "periodMs": 33.33,
+   "callbackBudgetMs": 20
+  }
+ },
+ "cited": {
+  "labR3_night": {
+   "desktop": {
+    "drawMsMean": 2.7,
+    "p95": 4.1,
+    "fps": 60.2
+   },
+   "x4": {
+    "drawMsMean": 9.32,
+    "p95": 14.1,
+    "fps": 52.8
+   },
+   "x6": {
+    "drawMsMean": 13.22,
+    "p95": 20.1,
+    "fps": 39.2
+   },
+   "source": "docs/v2/generated/lab-perf-0_5c-after.json (R3 lab engine only, 390x844@3)",
+   "tag": "cited"
+  },
+  "labR3_day": {
+   "desktop": {
+    "drawMsMean": 2.24
+   },
+   "x4": {
+    "drawMsMean": 5.7,
+    "fps": 59.6
+   }
+  },
+  "drawWeather_net": {
+   "hills": {
+    "x1": 0.71,
+    "x4": 2.99
+   },
+   "hillsHeavyRain": {
+    "x1": 0.93,
+    "x4": 4.11
+   },
+   "heartmoorMist": {
+    "x1": 0.79,
+    "x4": 4.09
+   },
+   "spineSnow": {
+    "x1": 0.13,
+    "x4": 0.51
+   },
+   "source": "docs/v2/generated/living-world/measure-weather-emulation.json (extracted production drawWeather, 1170x2532, software GL)",
+   "tag": "cited"
+  },
+  "lightingBudget": {
+   "jsMsPerFrameMidPhone": 2,
+   "jsMsPerFrameDesktop": 0.5,
+   "maxLightSources": 24,
+   "bufferResolution": "art resolution (~0.1 MP)",
+   "source": "docs/v2/PHASE_0_5C_LIGHTING_PERF.md"
+  },
+  "labMem": {
+   "liveCanvases": 2068,
+   "liveMPix": 3.9,
+   "mbAt4Bpp": 15.6,
+   "source": "docs/v2/generated/lab-mem-0_5c-forcedgc-30cycles-nodispose.json (with dispose)",
+   "tag": "cited"
+  }
+ },
+ "measuredProductionScenarios": [
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.5,
+    "median": 8.9,
+    "p95": 13.9,
+    "p99": 19.9,
+    "max": 23.2
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.09,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 52.4,
+   "jankyPct": 14.4,
+   "roundMeansMs": [
+    9.58,
+    9.28,
+    9.65
+   ],
+   "roundMeanSdMs": 0.2,
+   "heapMB": 13.7,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 31.78,
+    "median": 31.3,
+    "p95": 45.5,
+    "p99": 54,
+    "max": 76.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 76.91,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.6,
+    "max": 150
+   },
+   "fps": 13,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    33.22,
+    31.91,
+    30.2
+   ],
+   "roundMeanSdMs": 1.51,
+   "heapMB": 15.2,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-rain",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.16,
+    "median": 8.7,
+    "p95": 12.9,
+    "p99": 16.2,
+    "max": 20.8
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 18.82,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 53.1,
+   "jankyPct": 12.9,
+   "roundMeansMs": [
+    9.28,
+    9.11,
+    9.08
+   ],
+   "roundMeanSdMs": 0.11,
+   "heapMB": 15.4,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-rain",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 32.78,
+    "median": 32.1,
+    "p95": 47,
+    "p99": 64.9,
+    "max": 73.7
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 80.18,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 133.4
+   },
+   "fps": 12.5,
+   "jankyPct": 0.3,
+   "roundMeansMs": [
+    31.89,
+    33.79,
+    32.68
+   ],
+   "roundMeanSdMs": 0.95,
+   "heapMB": 16.7,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-noon-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.76,
+    "median": 9.3,
+    "p95": 13.8,
+    "p99": 19.6,
+    "max": 25.8
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.96,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 50.1,
+   "jankyPct": 19.6,
+   "roundMeansMs": [
+    10.12,
+    9.31,
+    9.85
+   ],
+   "roundMeanSdMs": 0.41,
+   "heapMB": 16.9,
+   "liveCanvases": 43,
+   "liveCanvasMPx": 22.53
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-noon-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 34.04,
+    "median": 33.2,
+    "p95": 47.3,
+    "p99": 55.9,
+    "max": 90.7
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 82.44,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 149.9
+   },
+   "fps": 12.1,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    34.08,
+    34.78,
+    33.26
+   ],
+   "roundMeanSdMs": 0.76,
+   "heapMB": 14.1,
+   "liveCanvases": 43,
+   "liveCanvasMPx": 22.53
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.43,
+    "median": 9,
+    "p95": 13.6,
+    "p99": 17.7,
+    "max": 23.3
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.29,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.5
+   },
+   "fps": 51.8,
+   "jankyPct": 15.7,
+   "roundMeansMs": [
+    9.92,
+    9.3,
+    9.07
+   ],
+   "roundMeanSdMs": 0.44,
+   "heapMB": 16.5,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 33.35,
+    "median": 32.6,
+    "p95": 47.5,
+    "p99": 54.7,
+    "max": 77.2
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 81.96,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.7,
+    "max": 133.4
+   },
+   "fps": 12.2,
+   "jankyPct": 0.3,
+   "roundMeansMs": [
+    31.68,
+    34.19,
+    34.18
+   ],
+   "roundMeanSdMs": 1.45,
+   "heapMB": 14,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.78,
+    "median": 9.2,
+    "p95": 13.4,
+    "p99": 18.4,
+    "max": 35.6
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 20.32,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50.1
+   },
+   "fps": 49.2,
+   "jankyPct": 21.4,
+   "roundMeansMs": [
+    9.74,
+    9.88,
+    9.72
+   ],
+   "roundMeanSdMs": 0.09,
+   "heapMB": 14.2,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 35.53,
+    "median": 35.2,
+    "p95": 49.9,
+    "p99": 59.5,
+    "max": 73
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 87.57,
+    "median": 83.4,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 133.3
+   },
+   "fps": 11.4,
+   "jankyPct": 0.2,
+   "roundMeansMs": [
+    33.33,
+    36.12,
+    37.13
+   ],
+   "roundMeanSdMs": 1.97,
+   "heapMB": 14.8,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.19,
+    "median": 8.7,
+    "p95": 13.7,
+    "p99": 18.2,
+    "max": 21.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 20.49,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 48.8,
+   "jankyPct": 22.8,
+   "roundMeansMs": [
+    8.84,
+    9.44,
+    9.29
+   ],
+   "roundMeanSdMs": 0.31,
+   "heapMB": 15.4,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 29.58,
+    "median": 28.5,
+    "p95": 42.9,
+    "p99": 48.7,
+    "max": 64.3
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 83.11,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 150
+   },
+   "fps": 12,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    30.24,
+    29.31,
+    29.2
+   ],
+   "roundMeanSdMs": 0.57,
+   "heapMB": 14.5,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-walk",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 8.88,
+    "median": 8.3,
+    "p95": 12.6,
+    "p99": 21,
+    "max": 40.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 17.78,
+    "median": 16.7,
+    "p95": 33.3,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 56.2,
+   "jankyPct": 6.5,
+   "roundMeansMs": [
+    8.92,
+    9.01,
+    8.72
+   ],
+   "roundMeanSdMs": 0.15,
+   "heapMB": 14.9,
+   "liveCanvases": 49,
+   "liveCanvasMPx": 25.69
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-walk",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 32.61,
+    "median": 32.4,
+    "p95": 47.8,
+    "p99": 53.2,
+    "max": 56.6
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 79.06,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.7,
+    "max": 116.7
+   },
+   "fps": 12.6,
+   "jankyPct": 0,
+   "roundMeansMs": [
+    31.77,
+    34.03,
+    32.05
+   ],
+   "roundMeanSdMs": 1.23,
+   "heapMB": 14.2,
+   "liveCanvases": 49,
+   "liveCanvasMPx": 25.69
+  }
+ ],
+ "measuredIncrements": {
+  "rain over night town (night-rain minus night-dry)": {
+   "x1": 0.35,
+   "x4": 2.18
+  },
+  "night over day town (night-dry minus noon-dry)": {
+   "x1": -0.33,
+   "x4": -0.69
+  },
+  "combat on top of night rain town": {
+   "x1": -0.59,
+   "x4": -5.95
+  },
+  "walking camera on top of night rain town": {
+   "x1": -0.9,
+   "x4": -2.92
+  },
+  "heavy rain over open hills (rain minus dry)": {
+   "x1": -0.34,
+   "x4": 1
+  }
+ },
+ "unitCosts": {
+  "tier": "measured/emulation",
+  "profiles": [
+   "phone-art (R3 engine buffer, 390x844 view)",
+   "phone-device (production canvas, 390x844@3)",
+   "desktop-art (R3 engine buffer, 1280x800 view)",
+   "desktop-device (production canvas, 1280x800@1)"
+  ],
+  "table": {
+   "phone-art (R3 engine buffer, 390x844 view)": [
+    {
+     "op": "BASELINE (flush only, 1x4 readback)",
+     "n": 1,
+     "ms1x": 0,
+     "ms4x": 0,
+     "per1000_1x": 0,
+     "per1000_4x": 0
+    },
+    {
+     "op": "fillRect 2x2 solid (dust/ember mote)",
+     "n": 400,
+     "ms1x": 0.135,
+     "ms4x": 0.592,
+     "per1000_1x": 0.338,
+     "per1000_4x": 1.479
+    },
+    {
+     "op": "arc fill r=1.5 (mote, individual paths)",
+     "n": 200,
+     "ms1x": 0.186,
+     "ms4x": 0.867,
+     "per1000_1x": 0.931,
+     "per1000_4x": 4.333
+    },
+    {
+     "op": "rain drops in ONE stroked path (110 segments)",
+     "n": 110,
+     "ms1x": 0.127,
+     "ms4x": 0.589,
+     "per1000_1x": 1.152,
+     "per1000_4x": 5.354
+    },
+    {
+     "op": "ellipse fill (splash), 26 individual",
+     "n": 26,
+     "ms1x": 0.035,
+     "ms4x": 0.153,
+     "per1000_1x": 1.346,
+     "per1000_4x": 5.897
+    },
+    {
+     "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+     "n": 100,
+     "ms1x": 0.341,
+     "ms4x": 1.45,
+     "per1000_1x": 3.414,
+     "per1000_4x": 14.5
+    },
+    {
+     "op": "drawImage 56x60 character frame, 24",
+     "n": 24,
+     "ms1x": 0.294,
+     "ms4x": 1.275,
+     "per1000_1x": 12.255,
+     "per1000_4x": 53.125
+    },
+    {
+     "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+     "n": 9,
+     "ms1x": 0.478,
+     "ms4x": 2.1,
+     "per1000_1x": 53.14,
+     "per1000_4x": 233.333
+    },
+    {
+     "op": "full-canvas fillRect alpha (biome/night grade)",
+     "n": 1,
+     "ms1x": 0.025,
+     "ms4x": 0.104,
+     "per1000_1x": 25,
+     "per1000_4x": 104.444
+    },
+    {
+     "op": "full-canvas 'multiply' composite",
+     "n": 1,
+     "ms1x": 0.085,
+     "ms4x": 0.371,
+     "per1000_1x": 85,
+     "per1000_4x": 370.968
+    },
+    {
+     "op": "full-canvas 'lighter' composite (glow)",
+     "n": 1,
+     "ms1x": 0.083,
+     "ms4x": 0.339,
+     "per1000_1x": 83.333,
+     "per1000_4x": 338.71
+    },
+    {
+     "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+     "n": 1,
+     "ms1x": 0.389,
+     "ms4x": 1.614,
+     "per1000_1x": 388.889,
+     "per1000_4x": 1614.286
+    },
+    {
+     "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+     "n": 1,
+     "ms1x": 0.022,
+     "ms4x": 0.1,
+     "per1000_1x": 21.667,
+     "per1000_4x": 100
+    },
+    {
+     "op": "fillText 14px (float number), 12",
+     "n": 12,
+     "ms1x": 0.013,
+     "ms4x": 0.06,
+     "per1000_1x": 1.111,
+     "per1000_4x": 5
+    },
+    {
+     "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+     "n": 100,
+     "ms1x": 0.707,
+     "ms4x": 3.275,
+     "per1000_1x": 7.071,
+     "per1000_4x": 32.75
+    }
+   ],
+   "phone-device (production canvas, 390x844@3)": [
+    {
+     "op": "BASELINE (flush only, 1x4 readback)",
+     "n": 1,
+     "ms1x": 0,
+     "ms4x": 0,
+     "per1000_1x": 0,
+     "per1000_4x": 0
+    },
+    {
+     "op": "fillRect 2x2 solid (dust/ember mote)",
+     "n": 400,
+     "ms1x": 0.265,
+     "ms4x": 1.75,
+     "per1000_1x": 0.663,
+     "per1000_4x": 4.375
+    },
+    {
+     "op": "arc fill r=1.5 (mote, individual paths)",
+     "n": 200,
+     "ms1x": 0.474,
+     "ms4x": 2.775,
+     "per1000_1x": 2.37,
+     "per1000_4x": 13.875
+    },
+    {
+     "op": "rain drops in ONE stroked path (110 segments)",
+     "n": 110,
+     "ms1x": 0.437,
+     "ms4x": 3.667,
+     "per1000_1x": 3.971,
+     "per1000_4x": 33.333
+    },
+    {
+     "op": "ellipse fill (splash), 26 individual",
+     "n": 26,
+     "ms1x": 0.117,
+     "ms4x": 0.775,
+     "per1000_1x": 4.487,
+     "per1000_4x": 29.808
+    },
+    {
+     "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+     "n": 100,
+     "ms1x": 3,
+     "ms4x": 18.2,
+     "per1000_1x": 30,
+     "per1000_4x": 182
+    },
+    {
+     "op": "drawImage 56x60 character frame, 24",
+     "n": 24,
+     "ms1x": 6.25,
+     "ms4x": 30.4,
+     "per1000_1x": 260.417,
+     "per1000_4x": 1266.667
+    },
+    {
+     "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+     "n": 9,
+     "ms1x": 13.8,
+     "ms4x": 65.2,
+     "per1000_1x": 1533.333,
+     "per1000_4x": 7244.444
+    },
+    {
+     "op": "full-canvas fillRect alpha (biome/night grade)",
+     "n": 1,
+     "ms1x": 0.792,
+     "ms4x": 6.8,
+     "per1000_1x": 792.308,
+     "per1000_4x": 6800
+    },
+    {
+     "op": "full-canvas 'multiply' composite",
+     "n": 1,
+     "ms1x": 2.48,
+     "ms4x": 15.2,
+     "per1000_1x": 2480,
+     "per1000_4x": 15200
+    },
+    {
+     "op": "full-canvas 'lighter' composite (glow)",
+     "n": 1,
+     "ms1x": 2.42,
+     "ms4x": 17.1,
+     "per1000_1x": 2420,
+     "per1000_4x": 17100
+    },
+    {
+     "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+     "n": 1,
+     "ms1x": 9.45,
+     "ms4x": 40.8,
+     "per1000_1x": 9450,
+     "per1000_4x": 40800
+    },
+    {
+     "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+     "n": 1,
+     "ms1x": 1.557,
+     "ms4x": 10.2,
+     "per1000_1x": 1557.143,
+     "per1000_4x": 10200
+    },
+    {
+     "op": "fillText 14px (float number), 12",
+     "n": 12,
+     "ms1x": 0.07,
+     "ms4x": 0.382,
+     "per1000_1x": 5.833,
+     "per1000_4x": 31.863
+    },
+    {
+     "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+     "n": 100,
+     "ms1x": 10.6,
+     "ms4x": 33.4,
+     "per1000_1x": 106,
+     "per1000_4x": 334
+    }
+   ],
+   "desktop-art (R3 engine buffer, 1280x800 view)": [
+    {
+     "op": "BASELINE (flush only, 1x4 readback)",
+     "n": 1,
+     "ms1x": 0,
+     "ms4x": 0,
+     "per1000_1x": 0,
+     "per1000_4x": 0
+    },
+    {
+     "op": "fillRect 2x2 solid (dust/ember mote)",
+     "n": 400,
+     "ms1x": 0.16,
+     "ms4x": 0.655,
+     "per1000_1x": 0.4,
+     "per1000_4x": 1.636
+    },
+    {
+     "op": "arc fill r=1.5 (mote, individual paths)",
+     "n": 200,
+     "ms1x": 0.2,
+     "ms4x": 0.873,
+     "per1000_1x": 1,
+     "per1000_4x": 4.364
+    },
+    {
+     "op": "rain drops in ONE stroked path (110 segments)",
+     "n": 110,
+     "ms1x": 0.135,
+     "ms4x": 0.588,
+     "per1000_1x": 1.227,
+     "per1000_4x": 5.341
+    },
+    {
+     "op": "ellipse fill (splash), 26 individual",
+     "n": 26,
+     "ms1x": 0.035,
+     "ms4x": 0.16,
+     "per1000_1x": 1.346,
+     "per1000_4x": 6.154
+    },
+    {
+     "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+     "n": 100,
+     "ms1x": 0.381,
+     "ms4x": 1.8,
+     "per1000_1x": 3.808,
+     "per1000_4x": 18
+    },
+    {
+     "op": "drawImage 56x60 character frame, 24",
+     "n": 24,
+     "ms1x": 0.352,
+     "ms4x": 1.583,
+     "per1000_1x": 14.655,
+     "per1000_4x": 65.972
+    },
+    {
+     "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+     "n": 9,
+     "ms1x": 0.635,
+     "ms4x": 2.9,
+     "per1000_1x": 70.588,
+     "per1000_4x": 322.222
+    },
+    {
+     "op": "full-canvas fillRect alpha (biome/night grade)",
+     "n": 1,
+     "ms1x": 0.085,
+     "ms4x": 0.372,
+     "per1000_1x": 85,
+     "per1000_4x": 372.222
+    },
+    {
+     "op": "full-canvas 'multiply' composite",
+     "n": 1,
+     "ms1x": 0.246,
+     "ms4x": 1.144,
+     "per1000_1x": 245.946,
+     "per1000_4x": 1144.444
+    },
+    {
+     "op": "full-canvas 'lighter' composite (glow)",
+     "n": 1,
+     "ms1x": 0.242,
+     "ms4x": 1.07,
+     "per1000_1x": 242.222,
+     "per1000_4x": 1070
+    },
+    {
+     "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+     "n": 1,
+     "ms1x": 1.08,
+     "ms4x": 4.867,
+     "per1000_1x": 1080,
+     "per1000_4x": 4866.667
+    },
+    {
+     "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+     "n": 1,
+     "ms1x": 0.127,
+     "ms4x": 0.714,
+     "per1000_1x": 126.667,
+     "per1000_4x": 714.286
+    },
+    {
+     "op": "fillText 14px (float number), 12",
+     "n": 12,
+     "ms1x": 0.015,
+     "ms4x": 0.073,
+     "per1000_1x": 1.25,
+     "per1000_4x": 6.111
+    },
+    {
+     "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+     "n": 100,
+     "ms1x": 0.723,
+     "ms4x": 3.9,
+     "per1000_1x": 7.231,
+     "per1000_4x": 39
+    }
+   ],
+   "desktop-device (production canvas, 1280x800@1)": [
+    {
+     "op": "BASELINE (flush only, 1x4 readback)",
+     "n": 1,
+     "ms1x": 0,
+     "ms4x": 0,
+     "per1000_1x": 0,
+     "per1000_4x": 0
+    },
+    {
+     "op": "fillRect 2x2 solid (dust/ember mote)",
+     "n": 400,
+     "ms1x": 0.18,
+     "ms4x": 0.92,
+     "per1000_1x": 0.45,
+     "per1000_4x": 2.3
+    },
+    {
+     "op": "arc fill r=1.5 (mote, individual paths)",
+     "n": 200,
+     "ms1x": 0.233,
+     "ms4x": 1.17,
+     "per1000_1x": 1.167,
+     "per1000_4x": 5.85
+    },
+    {
+     "op": "rain drops in ONE stroked path (110 segments)",
+     "n": 110,
+     "ms1x": 0.2,
+     "ms4x": 1.078,
+     "per1000_1x": 1.818,
+     "per1000_4x": 9.798
+    },
+    {
+     "op": "ellipse fill (splash), 26 individual",
+     "n": 26,
+     "ms1x": 0.053,
+     "ms4x": 0.246,
+     "per1000_1x": 2.051,
+     "per1000_4x": 9.462
+    },
+    {
+     "op": "drawImage 16x16 sprite (prop/fx frame), 100",
+     "n": 100,
+     "ms1x": 0.636,
+     "ms4x": 4.1,
+     "per1000_1x": 6.357,
+     "per1000_4x": 41
+    },
+    {
+     "op": "drawImage 56x60 character frame, 24",
+     "n": 24,
+     "ms1x": 0.854,
+     "ms4x": 4.467,
+     "per1000_1x": 35.577,
+     "per1000_4x": 186.111
+    },
+    {
+     "op": "drawImage soft 'lighter' sprite ~150 css px, alpha .05, 9 banks",
+     "n": 9,
+     "ms1x": 1.667,
+     "ms4x": 9.55,
+     "per1000_1x": 185.185,
+     "per1000_4x": 1061.111
+    },
+    {
+     "op": "full-canvas fillRect alpha (biome/night grade)",
+     "n": 1,
+     "ms1x": 0.287,
+     "ms4x": 1.287,
+     "per1000_1x": 287.097,
+     "per1000_4x": 1287.5
+    },
+    {
+     "op": "full-canvas 'multiply' composite",
+     "n": 1,
+     "ms1x": 0.877,
+     "ms4x": 3.933,
+     "per1000_1x": 876.923,
+     "per1000_4x": 3933.333
+    },
+    {
+     "op": "full-canvas 'lighter' composite (glow)",
+     "n": 1,
+     "ms1x": 0.775,
+     "ms4x": 3.367,
+     "per1000_1x": 775,
+     "per1000_4x": 3366.667
+    },
+    {
+     "op": "cached fog layer: drawImage 1/3-res layer upscaled to canvas, alpha .5",
+     "n": 1,
+     "ms1x": 2.975,
+     "ms4x": 14.8,
+     "per1000_1x": 2975,
+     "per1000_4x": 14800
+    },
+    {
+     "op": "world->device upscale: drawImage art buffer to full canvas, smoothing off",
+     "n": 1,
+     "ms1x": 0.51,
+     "ms4x": 2.775,
+     "per1000_1x": 510,
+     "per1000_4x": 2775
+    },
+    {
+     "op": "fillText 14px (float number), 12",
+     "n": 12,
+     "ms1x": 0.018,
+     "ms4x": 0.1,
+     "per1000_1x": 1.528,
+     "per1000_4x": 8.333
+    },
+    {
+     "op": "rotated sprite (setTransform+drawImage 16x16), 100",
+     "n": 100,
+     "ms1x": 1.488,
+     "ms4x": 9.1,
+     "per1000_1x": 14.875,
+     "per1000_4x": 91
+    }
+   ]
+  }
+ },
+ "allocation": [
+  {
+   "system": "Character animation (players, NPCs, ghosts)",
+   "cap": "24 animated characters in view; cached frames only",
+   "basis": "24 x 56x60 frame blits on the art buffer",
+   "desktopMs": 0.352,
+   "phone4xMs": 1.275,
+   "tag": "sim",
+   "note": "excludes pose selection (assumed 0.002 ms per actor) and frame generation (see asset generation row)"
+  },
+  {
+   "system": "Creature animation",
+   "cap": "12 animated creatures in view, bosses count 2",
+   "basis": "12 character-sized blits",
+   "desktopMs": 0.176,
+   "phone4xMs": 0.638,
+   "tag": "sim",
+   "note": "20 body classes, 2 have lab frames today; boss animations are CP-6 and wait"
+  },
+  {
+   "system": "Combat fx (hit pops, splats, projectiles, sparks)",
+   "cap": "8 live fx; 6 projectiles; 48 spark primitives; 12 float texts",
+   "basis": "12 fillText + 48 fillRect 2x2 + 8 small sprites",
+   "desktopMs": 0.064,
+   "phone4xMs": 0.247,
+   "tag": "sim",
+   "note": "sum of the three unit rows below at the caps"
+  },
+  {
+   "system": "Environment animation (2-3 frame swaps of cached prop frames)",
+   "cap": "120 animated props in view; frame swap only, no per-frame transform",
+   "basis": "same blit count as static props: incremental cost ~0 by construction",
+   "desktopMs": 0.02,
+   "phone4xMs": 0.08,
+   "tag": "assumed",
+   "note": "frame index selection is O(1) per prop; a rotated-sprite sway costs more (unit row) and is NOT proposed"
+  },
+  {
+   "system": "Wind state",
+   "cap": "1 global scalar field, 60 Hz O(1)",
+   "basis": "doc 34/38",
+   "desktopMs": 0.01,
+   "phone4xMs": 0.05,
+   "tag": "assumed",
+   "note": "design value from doc 38"
+  },
+  {
+   "system": "Rain",
+   "cap": "110 drops (one path) + 26 splashes high; 60/8 low; 0 reduced-motion",
+   "basis": "rain path + 26 ellipses on the art buffer",
+   "desktopMs": 0.17,
+   "phone4xMs": 0.742,
+   "tag": "sim",
+   "note": "production draws rain at DEVICE resolution today; the proposal moves it to the art buffer"
+  },
+  {
+   "system": "Fog / mist",
+   "cap": "ONE cached art-resolution layer, refreshed at most every 2 s, 1 blit/frame",
+   "basis": "cached fog layer unit row",
+   "desktopMs": 1.08,
+   "phone4xMs": 1.614,
+   "tag": "sim",
+   "note": "replaces 9 soft 'lighter' sprites (heartmoor 0.79 ms / 4.09 ms cited at device resolution)"
+  },
+  {
+   "system": "Lighting (EXISTING optimisation, preserved)",
+   "cap": "<= 24 visible light sources; art-resolution buffers; Auto quality tier unchanged",
+   "basis": "docs/v2/PHASE_0_5C_LIGHTING_PERF.md",
+   "desktopMs": 0.5,
+   "phone4xMs": 2,
+   "tag": "cited",
+   "note": "lighting must not be re-implemented at device resolution; do not add per-frame canvas allocation"
+  },
+  {
+   "system": "Particles (embers, smoke, dust, leaves, drips)",
+   "cap": "per-view primitive cap 160 high / 70 low / 0 reduced (doc 38); emitters visible <= 8",
+   "basis": "160 fillRect 2x2 equivalents",
+   "desktopMs": 0.064,
+   "phone4xMs": 0.237,
+   "tag": "sim",
+   "note": "hard-edged primitives only; no soft sprites per particle"
+  },
+  {
+   "system": "Decorative fauna",
+   "cap": "24 high / 10 low; update 60 Hz <8 tiles, 30 Hz to viewport+2, 0 beyond",
+   "basis": "24 x 16x16 blits",
+   "desktopMs": 0.091,
+   "phone4xMs": 0.348,
+   "tag": "sim",
+   "note": ""
+  },
+  {
+   "system": "World->device upscale (one integer upscale of the art buffer)",
+   "cap": "exactly 1 per frame",
+   "basis": "upscale unit row",
+   "desktopMs": 0.51,
+   "phone4xMs": 10.2,
+   "tag": "sim",
+   "note": "fixed cost of the lab architecture, already inside the lab R3 baseline"
+  }
+ ],
+ "allocationTotals": {
+  "desktopMs": 3.037,
+  "phone4xMs": 17.431,
+  "newSystemsOnlyDesktopMs": 2.03,
+  "newSystemsOnlyPhone4xMs": 5.23,
+  "note": "newSystemsOnly excludes upscale and lighting, which are already inside the lab R3 baseline"
+ },
+ "headroom": [
+  {
+   "baseline": "R3 lab engine, night (cited, 4x emulation)",
+   "baselineMs": 9.32,
+   "tag": "cited",
+   "headroom60": 0.68,
+   "headroom30": 10.68
+  },
+  {
+   "baseline": "R3 lab engine, night (cited, desktop)",
+   "baselineMs": 2.7,
+   "tag": "cited",
+   "headroom60": 7.3,
+   "headroom30": 17.3
+  },
+  {
+   "baseline": "PRODUCTION client, ironvale night + heavy rain (measured, desktop 1280x800)",
+   "baselineMs": 9.78,
+   "tag": "measured",
+   "headroom60": 0.22,
+   "headroom30": 10.22
+  },
+  {
+   "baseline": "PRODUCTION client, ironvale night + heavy rain (measured, 4x emulation)",
+   "baselineMs": 35.53,
+   "tag": "emulation",
+   "headroom60": -25.53,
+   "headroom30": -15.53
+  }
+ ],
+ "verdicts": {
+  "allocationFitsInR3LabHeadroom_4x_at30fps": true,
+  "allocationFitsInR3LabHeadroom_4x_at60fps": false,
+  "productionRendererHasHeadroom_4x_at30fps": false,
+  "note": "If the production renderer has no headroom at 4x, NONE of the new systems may ship on top of it: they require the R3 art-resolution composition (or an equal saving) first."
+ },
+ "degradationLadder": [
+  {
+   "tier": "T0 full",
+   "trigger": "start; sustained interval <= 1.2x vsync",
+   "actions": "all systems at High caps",
+   "expectedSavingMs": 0,
+   "tag": "proposal"
+  },
+  {
+   "tier": "T1 shed decoration",
+   "trigger": "interval > 1.2x vsync for 2 s",
+   "actions": "fauna 24->10, leaves/drips off, motes off, emitters <= 12 (doc 38 Low column), glow off (existing lab Low)",
+   "expectedSavingMs": "unit rows: fauna + particles + glow composite",
+   "tag": "proposal"
+  },
+  {
+   "tier": "T2 shed weather and fx",
+   "trigger": "interval > 1.45x vsync for 2 s (existing Auto rule)",
+   "actions": "rain drops 110->60, splashes 26->8, fog refresh 2 s->8 s, combat fx 8->4, character/creature animation to 2 frames per state (idle/walk), props static except nearest 40",
+   "expectedSavingMs": "unit rows",
+   "tag": "proposal"
+  },
+  {
+   "tier": "T3 30 fps cap",
+   "trigger": "T2 for 5 s without recovery",
+   "actions": "cap rAF work to 30 fps (render every second frame; game tick unchanged), all fauna and ambient emitters off, weather -> one fog layer + static grade",
+   "expectedSavingMs": "halves the per-second cost; budget becomes the 30 fps row",
+   "tag": "proposal"
+  },
+  {
+   "tier": "T4 minimal",
+   "trigger": "T3 for 10 s",
+   "actions": "no weather, no emitters, no fauna, animated props static, effects text-only; lighting Low",
+   "expectedSavingMs": "everything above the existing performance mode (varath-perf)",
+   "tag": "proposal"
+  },
+  {
+   "tier": "Recovery",
+   "trigger": "retry one tier up after 8 s (existing lab rule), lock lower tier longer after failed retries",
+   "actions": "as the lab Auto tier does today",
+   "expectedSavingMs": 0,
+   "tag": "cited"
+  }
+ ],
+ "caps": {
+  "maxAnimatedCharactersInView": 24,
+  "maxAnimatedCreaturesInView": 12,
+  "maxBossesAnimated": 2,
+  "maxCombatFx": 8,
+  "maxProjectiles": 6,
+  "maxFloatTexts": 12,
+  "rain": {
+   "drops": {
+    "high": 110,
+    "low": 60,
+    "reduced": 0
+   },
+   "splashes": {
+    "high": 26,
+    "low": 8,
+    "reduced": 0
+   }
+  },
+  "particlesPerView": {
+   "high": 160,
+   "low": 70,
+   "reduced": 0
+  },
+  "decorativeFauna": {
+   "high": 24,
+   "low": 10,
+   "reduced": 0
+  },
+  "animatedPropsInView": {
+   "high": 120,
+   "low": 40,
+   "reduced": 0
+  },
+  "cachedLayerRefresh": {
+   "fog": "<= every 2 s (high), 8 s (low)",
+   "weatherGrade": "on 300 s window change only",
+   "wind": "60 Hz scalar",
+   "ambientLight": "on phase change, <= 4 Hz"
+  },
+  "cullingRules": [
+   "nothing animates beyond viewport + 2 tiles",
+   "fauna 30 Hz between 8 tiles and viewport + 2",
+   "interiors: no weather, no flocks",
+   "tab hidden: stop render loop, audio timers, and weather timers (audio timers are not stopped today)",
+   "off-screen emitters hold state, no draw"
+  ],
+  "audio": {
+   "maxConcurrentVoices": 24,
+   "maxAmbientBeds": 6,
+   "maxOneShotsPerSecond": 12,
+   "note": "main-thread cost is graph construction only; limits are PROPOSAL (assumed) until a device audio test exists"
+  },
+  "assetGeneration": {
+   "maxSynchronousGenerationPerFrameMs": 2,
+   "maxFramesGeneratedPerFrame": 4,
+   "rule": "generate lazily in idle slices (requestIdleCallback or <= 2 ms per frame), never inside the draw call that first needs the frame; show the idle frame until ready",
+   "tag": "proposal"
+  }
+ },
+ "audio": [
+  {
+   "graph": "empty graph (8 s render), ms",
+   "renderMsPer8s": 2.2,
+   "cpuShareOfRealtimeOneCore": 0.0003
+  },
+  {
+   "graph": "1 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s",
+   "renderMsPer8s": 15.8,
+   "cpuShareOfRealtimeOneCore": 0.002
+  },
+  {
+   "graph": "6 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s",
+   "renderMsPer8s": 84.4,
+   "cpuShareOfRealtimeOneCore": 0.0106
+  },
+  {
+   "graph": "16 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s",
+   "renderMsPer8s": 222.7,
+   "cpuShareOfRealtimeOneCore": 0.0278
+  },
+  {
+   "graph": "32 noise-bed voices (noise->HP->LP->gain + LFO), ms per 8 s",
+   "renderMsPer8s": 452.7,
+   "cpuShareOfRealtimeOneCore": 0.0566
+  },
+  {
+   "graph": "1 oscillator voices (osc->LP->gain), ms per 8 s",
+   "renderMsPer8s": 8.2,
+   "cpuShareOfRealtimeOneCore": 0.001
+  },
+  {
+   "graph": "6 oscillator voices (osc->LP->gain), ms per 8 s",
+   "renderMsPer8s": 36.7,
+   "cpuShareOfRealtimeOneCore": 0.0046
+  },
+  {
+   "graph": "16 oscillator voices (osc->LP->gain), ms per 8 s",
+   "renderMsPer8s": 91.5,
+   "cpuShareOfRealtimeOneCore": 0.0114
+  },
+  {
+   "graph": "32 oscillator voices (osc->LP->gain), ms per 8 s",
+   "renderMsPer8s": 187.1,
+   "cpuShareOfRealtimeOneCore": 0.0234
+  },
+  {
+   "graph": "6 beds + 10 osc + convolver reverb (2 s IR) + compressor, ms per 8 s",
+   "renderMsPer8s": 240,
+   "cpuShareOfRealtimeOneCore": 0.03
+  }
+ ],
+ "memory": {
+  "perCharacterSpecFrames": {
+   "frames": "21 animation frames x 3 facings (r mirrored) = 63",
+   "pxPerFrame": "56x60 = 3360",
+   "mbPerSpecAt4Bpp": 0.81,
+   "tag": "sim"
+  },
+  "atlasBudget": {
+   "existing": "15 MB (doc 38)",
+   "proposal": "total animated-sprite cache <= 24 MB at 4 B/px on mobile, <= 48 MB desktop, LRU by spec key; character specs resident <= 24 (6 MB mobile cap for characters)",
+   "residentSpecsMobile": 7,
+   "tag": "proposal"
+  },
+  "labCited": {
+   "liveCanvases": 2068,
+   "liveMPix": 3.9,
+   "mbAt4Bpp": 15.6,
+   "source": "docs/v2/generated/lab-mem-0_5c-forcedgc-30cycles-nodispose.json (with dispose)",
+   "tag": "cited"
+  },
+  "measuredBoot": [
+   {
+    "throttle": "x1",
+    "profile": "desktop",
+    "reps": 5,
+    "navigationToSeamMs": {
+     "n": 5,
+     "mean": 580.4,
+     "median": 577,
+     "p95": 612,
+     "p99": 612,
+     "max": 612
+    },
+    "heapMBAfterBoot": 11.2,
+    "liveCanvasesAfterBoot": 25,
+    "liveCanvasMPxAfterBoot": 9.77
+   },
+   {
+    "throttle": "x1",
+    "profile": "phone",
+    "reps": 5,
+    "navigationToSeamMs": {
+     "n": 5,
+     "mean": 511.2,
+     "median": 512,
+     "p95": 524,
+     "p99": 524,
+     "max": 524
+    },
+    "heapMBAfterBoot": 12.7,
+    "liveCanvasesAfterBoot": 17,
+    "liveCanvasMPxAfterBoot": 5.39
+   },
+   {
+    "throttle": "x4",
+    "profile": "desktop",
+    "reps": 5,
+    "navigationToSeamMs": {
+     "n": 5,
+     "mean": 2006.4,
+     "median": 2028,
+     "p95": 2108,
+     "p99": 2108,
+     "max": 2108
+    },
+    "heapMBAfterBoot": 13.4,
+    "liveCanvasesAfterBoot": 25,
+    "liveCanvasMPxAfterBoot": 9.77
+   },
+   {
+    "throttle": "x4",
+    "profile": "phone",
+    "reps": 5,
+    "navigationToSeamMs": {
+     "n": 5,
+     "mean": 1878,
+     "median": 1883,
+     "p95": 1943,
+     "p99": 1943,
+     "max": 1943
+    },
+    "heapMBAfterBoot": 16.3,
+    "liveCanvasesAfterBoot": 18,
+    "liveCanvasMPxAfterBoot": 5.39
+   }
+  ],
+  "note": "GPU memory is not measured; canvas MB assumes 4 B/px and is an upper bound. No per-frame allocation is allowed: new buffers are created at load or scene change only."
+ },
+ "lab": null
+}

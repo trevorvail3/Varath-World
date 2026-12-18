@@ -1866,7 +1866,7 @@
         "index.html",
         "rpg/index.html"
       ],
-      "iutyspbplhhamedhmvzu.supabase.co": [
+      "<project>.supabase.co": [
         "src/client/supabase.ts"
       ],
       "ivstudios.vercel.app": [
@@ -2024,5 +2024,113 @@
     "If rpg/ ever ships: three.js (MIT) notice",
     "Trademark disclaimer: not affiliated with or endorsed by the owner of RuneScape/Old School RuneScape, if the OSRS-inspired positioning is kept in any public text",
     "Varath Idle / Hearthkeep canon-sharing note (same owner; internal)"
-  ]
+  ],
+  "fontLicences": {
+    "recordedAt": "2026-12-18",
+    "record": "docs/v2/FONT_LICENCES.md",
+    "loadedBy": "index.html lines 31-37 (Google Fonts CSS2 link; also rpg/index.html)",
+    "families": [
+      {
+        "name": "Cinzel",
+        "licence": "OFL-1.1",
+        "copyright": "Copyright 2020 The Cinzel Project Authors",
+        "designer": "Natanael Gama",
+        "reservedFontName": "none declared",
+        "weightsRequested": [
+          500,
+          600,
+          700
+        ],
+        "source": "google/fonts ofl/cinzel (fetched 2026-12-18)",
+        "licenceTextSha256Prefix": "f2b3029aba64c378"
+      },
+      {
+        "name": "EB Garamond",
+        "licence": "OFL-1.1",
+        "copyright": "Copyright 2017 The EB Garamond Project Authors",
+        "designer": "Georg Duffner, Octavio Pardo",
+        "reservedFontName": "none declared",
+        "weightsRequested": [
+          "400",
+          "500",
+          "italic 400"
+        ],
+        "source": "google/fonts ofl/ebgaramond (fetched 2026-12-18)",
+        "licenceTextSha256Prefix": "0985066662eb755e"
+      }
+    ],
+    "notVerified": [
+      "fonts.google.com pages and OFL FAQ unreachable from the session",
+      "privacy statements of the Google Fonts service"
+    ],
+    "docClaimsContradicted": [
+      "REUSE.md",
+      "docs/v2/PHASE_0_5_VISUAL.md",
+      "docs/v2/ivpf/G14_READINESS.md"
+    ],
+    "networkInventoryListsFontHosts": false
+  },
+  "provenance": {
+    "recordedAt": "2026-12-18",
+    "record": "docs/v2/PROVENANCE.md",
+    "historyComplete": true,
+    "commitsAllRefs": 572,
+    "refs": {
+      "branches": 35,
+      "pullHeadRefs": 26,
+      "tags": 0
+    },
+    "commitsByIdentity": {
+      "Claude (AI agent)": 543,
+      "owner GitHub account": 27,
+      "owner name": 2
+    },
+    "githubContributorsRest": {
+      "claude": 508,
+      "owner": 28
+    },
+    "pullRequests": {
+      "total": 26,
+      "merged": 26,
+      "unmergedClosed": 0,
+      "open": 0
+    },
+    "forks": 0,
+    "stars": 0,
+    "watchers": 0,
+    "releases": 0,
+    "coAuthoredByTrailers": 528,
+    "sessionUrlTrailers": 527,
+    "thirdPartyFilesEverCommitted": {
+      "audio": 0,
+      "fonts": 0,
+      "video": 0,
+      "models": 0,
+      "images": "1 svg icon + generated screenshots"
+    },
+    "noticesFileExists": false,
+    "licenceFileExists": false,
+    "portedContent": "Varath Idle canon (items, stats, drops, XP curve) copied per CANON_LEDGER; same owner"
+  },
+  "historyScanMethod": {
+    "tool": "tools/rights-history-scan.mjs",
+    "mode": "read-only; prints counts and paths only",
+    "secretClassesChecked": [
+      "jwt",
+      "supabase publishable/secret/pat",
+      "stripe sk/rk/pk/whsec",
+      "github tokens",
+      "aws access key",
+      "google api key",
+      "slack",
+      "resend",
+      "llm api keys",
+      "private key blocks",
+      "assigned secret literals",
+      "db urls with credentials"
+    ],
+    "result": "no secret-class match other than the browser-public Supabase publishable key and its anon-role JWT (decoded role: anon, 1 match); no private key, no service-role JWT, no credentialed DB URL",
+    "pathsEverCommittedMatchingSecretFilePatterns": 0,
+    "commitsScanned": 572
+  }
 }

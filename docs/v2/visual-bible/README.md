@@ -22,6 +22,7 @@ updated: 2026-12-18
 | [04-characters.md](04-characters.md) | Proportions, body variation, clothing, armour, weapons, attachment, NPCs, creatures, bosses, animation |
 | [05-interface.md](05-interface.md) | The two interface registers, every panel, typography, iconography, touch, accessibility |
 | [06-production.md](06-production.md) | Reusable systems, naming, organisation, generation methods, provenance, licensing, QC, acceptance, approved examples, hero art |
+| [ENTRY_EXPERIENCE.md](ENTRY_EXPERIENCE.md) | Player entry (draft, Directive F): title, Continue Adventure, sign in/create/recover, email verification, characters, offline profile, connection and session states, settings, sign out, delete-account request |
 
 **Approved representative examples** (taken from the lab on 2026-12-18; every rule below cites one): `../generated/0_5c-shots/` — e.g. `varath-gate-dusk.jpg` (buildings, lit windows, lighting), `varath-knuckle-night.jpg` (resources, night readability), `yard-ore-day.jpg` / `yard-trees-day.jpg` / `yard-fish-day.jpg` (resource grammar), `court-ruin-night.jpg` (ruins, forest, player readability), `interior-hall-night.jpg`, `cast.jpg`, `icons.jpg`, `ui-shop.jpg`, `ui-smith.jpg`, `ui-journal.jpg`, `ui-regionmap.jpg`.
 

@@ -1,0 +1,736 @@
+{
+ "generator": "tools/design-gather-tool.ts",
+ "tests": [
+  {
+   "name": "T01 best_usable_tier_from_pack",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T02 level_gate_respected_via_core_equipRequirement",
+   "pass": true,
+   "evidence": "verified"
+  },
+  {
+   "name": "T03 equipped_tool_wins_exact_tie",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T04 equipped_weapon_is_never_a_candidate",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T05 weapon_only_means_no_tool_owned",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T06 noted_tools_ignored",
+   "pass": true,
+   "evidence": "verified"
+  },
+  {
+   "name": "T07 bank_never_read",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T08 toolbelt_ignored_in_option_A",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T09 toolbelt_used_in_option_B",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T10 level_too_low_reports_blocker",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T11 wrong_kind_ignored",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T12 tie_prefers_trophy_when_asked",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T13 selection_never_mutates_inputs_(deep-frozen)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T14 order_independent_total_order_(500_shuffles)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T15 two_handed_weapon_equipped_does_not_block_selection",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T16 starting_kit_selects_tier1_each_kind",
+   "pass": true,
+   "evidence": "verified"
+  },
+  {
+   "name": "T20 interrupt_cancel_move_combat_depleted_death_logout_release_and_equipment_untouched",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T21 stop_when_idle_is_a_noop",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T22 start_without_tool_emits_missing_and_no_state",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T23 tool_dropped_mid_gather_switches_to_next_best_or_releases",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T24 better_tool_picked_up_mid_gather_does_not_flicker",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T25 determinism_same_inputs_same_events",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T30 prototype_requirement_equals_core_equipRequirement_for_all_tools",
+   "pass": true,
+   "evidence": "verified"
+  },
+  {
+   "name": "T31 equivalence_vs_real_core_current_choice_(600_seeded_random_holdings)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T31b equivalence_run_is_not_vacuous_(both_outcomes_and_weapon_displacement_exercised)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T32 DEFECT_REPRODUCED_core_displaces_weapon_and_never_restores_(this is the BEFORE state)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "T33 defect_persists_after_combat_start_(weapon_still_in_pack)",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "NC1 harness_detects_a_selector_that_picks_the_LOWEST_tier",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "NC2 harness_detects_a_mutating_selector",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "NC3 deep_frozen_input_makes_any_mutation_throw",
+   "pass": true,
+   "evidence": "sim"
+  },
+  {
+   "name": "NC4 equivalence_check_would_fail_on_a_wrong_requirement_table",
+   "pass": true,
+   "evidence": "sim"
+  }
+ ],
+ "equivalenceCoverage": {
+  "started": 172,
+  "refused": 428,
+  "displacedWeapon": 81
+ },
+ "audit": {
+  "kinds": {
+   "hatchet": {
+    "skill": "forestry",
+    "items": [
+     {
+      "id": "hatchet_1",
+      "name": "Knucklestone Hatchet",
+      "tier": 1,
+      "wieldLevel": 1,
+      "gatherSpeedMult": 1,
+      "sell": 15,
+      "acquisition": [
+       "monster_drop:uncommon; monster L16",
+       "shop:20g per 1"
+      ],
+      "craft": []
+     },
+     {
+      "id": "hatchet_3",
+      "name": "Ashiron Hatchet",
+      "tier": 3,
+      "wieldLevel": 10,
+      "gatherSpeedMult": 0.86,
+      "sell": 80,
+      "acquisition": [
+       "craft:smithing L21 needs {\"ashiron_bar\":1}",
+       "shop:104g per 1",
+       "shop:320g per 1"
+      ],
+      "craft": [
+       "smithing 21"
+      ]
+     },
+     {
+      "id": "hatchet_4",
+      "name": "Ribstone Hatchet",
+      "tier": 4,
+      "wieldLevel": 20,
+      "gatherSpeedMult": 0.78,
+      "sell": 150,
+      "acquisition": [
+       "craft:smithing L31 needs {\"ribstone_bar\":1}",
+       "shop:950g per 1"
+      ],
+      "craft": [
+       "smithing 31"
+      ]
+     },
+     {
+      "id": "hatchet_5",
+      "name": "Goldbound Hatchet",
+      "tier": 5,
+      "wieldLevel": 25,
+      "gatherSpeedMult": 0.72,
+      "sell": 290,
+      "acquisition": [
+       "craft:smithing L46 needs {\"ribstone_bar\":2,\"gold_bar\":1}"
+      ],
+      "craft": [
+       "smithing 46"
+      ]
+     },
+     {
+      "id": "hatchet_6",
+      "name": "Bloodore Hatchet",
+      "tier": 6,
+      "wieldLevel": 30,
+      "gatherSpeedMult": 0.66,
+      "sell": 420,
+      "acquisition": [
+       "craft:smithing L61 needs {\"bloodore_bar\":2}"
+      ],
+      "craft": [
+       "smithing 61"
+      ]
+     },
+     {
+      "id": "hatchet_7",
+      "name": "Palesteel Hatchet",
+      "tier": 7,
+      "wieldLevel": 35,
+      "gatherSpeedMult": 0.6,
+      "sell": 700,
+      "acquisition": [
+       "craft:smithing L76 needs {\"bloodore_bar\":3}"
+      ],
+      "craft": [
+       "smithing 76"
+      ]
+     },
+     {
+      "id": "hatchet_9",
+      "name": "Voidstone Hatchet",
+      "tier": 9,
+      "wieldLevel": 40,
+      "gatherSpeedMult": 0.5,
+      "sell": 840,
+      "acquisition": [
+       "craft:smithing L89 needs {\"voidstone_bar\":3}"
+      ],
+      "craft": [
+       "smithing 89"
+      ]
+     },
+     {
+      "id": "hatchet_10",
+      "name": "Hearthite Hatchet",
+      "tier": 10,
+      "wieldLevel": 50,
+      "gatherSpeedMult": 0.45,
+      "sell": 1050,
+      "acquisition": [
+       "craft:smithing L91 needs {\"hearthite_bar\":3}"
+      ],
+      "craft": [
+       "smithing 91"
+      ]
+     }
+    ],
+    "tiersPresent": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10
+    ],
+    "tiersMissing": [
+     2,
+     8
+    ]
+   },
+   "pickaxe": {
+    "skill": "mining",
+    "items": [
+     {
+      "id": "pickaxe_1",
+      "name": "Knucklestone Pickaxe",
+      "tier": 1,
+      "wieldLevel": 1,
+      "gatherSpeedMult": 1,
+      "sell": 15,
+      "acquisition": [
+       "shop:20g per 1"
+      ],
+      "craft": []
+     },
+     {
+      "id": "pickaxe_3",
+      "name": "Ashiron Pickaxe",
+      "tier": 3,
+      "wieldLevel": 10,
+      "gatherSpeedMult": 0.86,
+      "sell": 80,
+      "acquisition": [
+       "craft:smithing L22 needs {\"ashiron_bar\":1}",
+       "shop:104g per 1",
+       "shop:320g per 1"
+      ],
+      "craft": [
+       "smithing 22"
+      ]
+     },
+     {
+      "id": "pickaxe_4",
+      "name": "Ribstone Pickaxe",
+      "tier": 4,
+      "wieldLevel": 20,
+      "gatherSpeedMult": 0.78,
+      "sell": 150,
+      "acquisition": [
+       "craft:smithing L32 needs {\"ribstone_bar\":1}",
+       "shop:950g per 1",
+       "shop:950g per 1"
+      ],
+      "craft": [
+       "smithing 32"
+      ]
+     },
+     {
+      "id": "pickaxe_5",
+      "name": "Goldbound Pickaxe",
+      "tier": 5,
+      "wieldLevel": 25,
+      "gatherSpeedMult": 0.72,
+      "sell": 290,
+      "acquisition": [
+       "craft:smithing L45 needs {\"ribstone_bar\":2,\"gold_bar\":1}"
+      ],
+      "craft": [
+       "smithing 45"
+      ]
+     },
+     {
+      "id": "pickaxe_6",
+      "name": "Bloodore Pickaxe",
+      "tier": 6,
+      "wieldLevel": 30,
+      "gatherSpeedMult": 0.66,
+      "sell": 420,
+      "acquisition": [
+       "craft:smithing L62 needs {\"bloodore_bar\":2}",
+       "shop:4200g per 1"
+      ],
+      "craft": [
+       "smithing 62"
+      ]
+     },
+     {
+      "id": "pickaxe_7",
+      "name": "Palesteel Pickaxe",
+      "tier": 7,
+      "wieldLevel": 35,
+      "gatherSpeedMult": 0.6,
+      "sell": 700,
+      "acquisition": [
+       "craft:smithing L75 needs {\"bloodore_bar\":3}"
+      ],
+      "craft": [
+       "smithing 75"
+      ]
+     },
+     {
+      "id": "pickaxe_9",
+      "name": "Voidstone Pickaxe",
+      "tier": 9,
+      "wieldLevel": 40,
+      "gatherSpeedMult": 0.5,
+      "sell": 840,
+      "acquisition": [
+       "craft:smithing L90 needs {\"voidstone_bar\":3}"
+      ],
+      "craft": [
+       "smithing 90"
+      ]
+     },
+     {
+      "id": "pickaxe_10",
+      "name": "Hearthite Pickaxe",
+      "tier": 10,
+      "wieldLevel": 50,
+      "gatherSpeedMult": 0.45,
+      "sell": 1050,
+      "acquisition": [
+       "craft:smithing L92 needs {\"hearthite_bar\":3}"
+      ],
+      "craft": [
+       "smithing 92"
+      ]
+     }
+    ],
+    "tiersPresent": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10
+    ],
+    "tiersMissing": [
+     2,
+     8
+    ]
+   },
+   "rod": {
+    "skill": "fishing",
+    "items": [
+     {
+      "id": "rod_1",
+      "name": "Ashwood Rod",
+      "tier": 1,
+      "wieldLevel": 1,
+      "gatherSpeedMult": 1,
+      "sell": 50,
+      "acquisition": [
+       "craft:woodcraft L5 needs {\"ashwood_log\":1}",
+       "shop:65g per 1"
+      ],
+      "craft": [
+       "woodcraft 5"
+      ]
+     },
+     {
+      "id": "rod_2",
+      "name": "Coldpine Rod",
+      "tier": 3,
+      "wieldLevel": 10,
+      "gatherSpeedMult": 0.86,
+      "sell": 120,
+      "acquisition": [
+       "craft:woodcraft L20 needs {\"coldpine_log\":1}",
+       "shop:130g per 1",
+       "shop:180g per 1",
+       "shop:180g per 1"
+      ],
+      "craft": [
+       "woodcraft 20"
+      ]
+     },
+     {
+      "id": "rod_3",
+      "name": "Ruewood Rod",
+      "tier": 4,
+      "wieldLevel": 20,
+      "gatherSpeedMult": 0.78,
+      "sell": 220,
+      "acquisition": [
+       "craft:woodcraft L40 needs {\"ruewood_log\":1}",
+       "shop:240g per 1",
+       "shop:620g per 1"
+      ],
+      "craft": [
+       "woodcraft 40"
+      ]
+     },
+     {
+      "id": "rod_4",
+      "name": "Reinforced Ashwood Rod",
+      "tier": 6,
+      "wieldLevel": 30,
+      "gatherSpeedMult": 0.66,
+      "sell": 600,
+      "acquisition": [
+       "craft:woodcraft L55 needs {\"ashwood_log\":1,\"ashiron_bar\":1}"
+      ],
+      "craft": [
+       "woodcraft 55"
+      ]
+     },
+     {
+      "id": "rod_5",
+      "name": "Reinforced Coldpine Rod",
+      "tier": 9,
+      "wieldLevel": 40,
+      "gatherSpeedMult": 0.5,
+      "sell": 1000,
+      "acquisition": [
+       "craft:woodcraft L70 needs {\"coldpine_log\":1,\"bloodore_bar\":1}"
+      ],
+      "craft": [
+       "woodcraft 70"
+      ]
+     },
+     {
+      "id": "rod_6",
+      "name": "Reinforced Ruewood Rod",
+      "tier": 10,
+      "wieldLevel": 50,
+      "gatherSpeedMult": 0.45,
+      "sell": 1800,
+      "acquisition": [
+       "craft:woodcraft L90 needs {\"ruewood_log\":1,\"voidstone_bar\":1}"
+      ],
+      "craft": [
+       "woodcraft 90"
+      ]
+     },
+     {
+      "id": "rod_gold",
+      "name": "Golden Rod of Varath",
+      "tier": 10,
+      "wieldLevel": 50,
+      "gatherSpeedMult": 0.45,
+      "sell": 0,
+      "acquisition": [],
+      "craft": []
+     }
+    ],
+    "tiersPresent": [
+     1,
+     3,
+     4,
+     6,
+     9,
+     10,
+     10
+    ],
+    "tiersMissing": [
+     2,
+     5,
+     7,
+     8
+    ]
+   }
+  },
+  "perSkill": [
+   {
+    "skill": "forestry",
+    "toolKind": "hatchet",
+    "actions": 11,
+    "minLevel": 1,
+    "maxLevel": 90,
+    "note": "needs the tool"
+   },
+   {
+    "skill": "mining",
+    "toolKind": "pickaxe",
+    "actions": 14,
+    "minLevel": 1,
+    "maxLevel": 96,
+    "note": "needs the tool"
+   },
+   {
+    "skill": "fishing",
+    "toolKind": "rod",
+    "actions": 14,
+    "minLevel": 1,
+    "maxLevel": 90,
+    "note": "needs the tool"
+   },
+   {
+    "skill": "survivalist",
+    "toolKind": null,
+    "actions": 17,
+    "minLevel": 1,
+    "maxLevel": 90,
+    "note": "no tool (verified: GATHER_TOOL has no entry; beginGather skips the tool step)"
+   },
+   {
+    "skill": "hunter",
+    "toolKind": null,
+    "actions": 11,
+    "minLevel": 1,
+    "maxLevel": 90,
+    "note": "no tool (verified: GATHER_TOOL has no entry; beginGather skips the tool step)"
+   }
+  ],
+  "bestUsableToolByLevel": {
+   "hatchet": [
+    {
+     "fromLevel": 1,
+     "id": "hatchet_1"
+    },
+    {
+     "fromLevel": 10,
+     "id": "hatchet_3"
+    },
+    {
+     "fromLevel": 20,
+     "id": "hatchet_4"
+    },
+    {
+     "fromLevel": 25,
+     "id": "hatchet_5"
+    },
+    {
+     "fromLevel": 30,
+     "id": "hatchet_6"
+    },
+    {
+     "fromLevel": 35,
+     "id": "hatchet_7"
+    },
+    {
+     "fromLevel": 40,
+     "id": "hatchet_9"
+    },
+    {
+     "fromLevel": 50,
+     "id": "hatchet_10"
+    }
+   ],
+   "pickaxe": [
+    {
+     "fromLevel": 1,
+     "id": "pickaxe_1"
+    },
+    {
+     "fromLevel": 10,
+     "id": "pickaxe_3"
+    },
+    {
+     "fromLevel": 20,
+     "id": "pickaxe_4"
+    },
+    {
+     "fromLevel": 25,
+     "id": "pickaxe_5"
+    },
+    {
+     "fromLevel": 30,
+     "id": "pickaxe_6"
+    },
+    {
+     "fromLevel": 35,
+     "id": "pickaxe_7"
+    },
+    {
+     "fromLevel": 40,
+     "id": "pickaxe_9"
+    },
+    {
+     "fromLevel": 50,
+     "id": "pickaxe_10"
+    }
+   ],
+   "rod": [
+    {
+     "fromLevel": 1,
+     "id": "rod_1"
+    },
+    {
+     "fromLevel": 10,
+     "id": "rod_2"
+    },
+    {
+     "fromLevel": 20,
+     "id": "rod_3"
+    },
+    {
+     "fromLevel": 30,
+     "id": "rod_4"
+    },
+    {
+     "fromLevel": 40,
+     "id": "rod_5"
+    },
+    {
+     "fromLevel": 50,
+     "id": "rod_6"
+    }
+   ]
+  },
+  "ladderStalls": [
+   "hatchet: hatchet_10 is the best usable tool for 51 levels (L50-L100)",
+   "pickaxe: pickaxe_10 is the best usable tool for 51 levels (L50-L100)",
+   "rod: rod_6 is the best usable tool for 51 levels (L50-L100)"
+  ],
+  "dataGaps": [
+   "hatchet: no item at tier 2, 8 (TOOL_TIER_REQS and TOOL_TIER_SPEED define those rows, so those speed steps are unreachable)",
+   "pickaxe: no item at tier 2, 8 (TOOL_TIER_REQS and TOOL_TIER_SPEED define those rows, so those speed steps are unreachable)",
+   "rod: ids rod_1..rod_6 carry tiers {1,3,4,6,9,10}; id number is NOT the tier (rod_2 is tier 3, rod_4 tier 6, rod_5 tier 9): anything that parses the id suffix as tier gets it wrong",
+   "rod: no item at tier 2, 5, 7, 8 (TOOL_TIER_REQS and TOOL_TIER_SPEED define those rows, so those speed steps are unreachable)"
+  ],
+  "nonToolItemsInToolsCategory": [
+   "flint",
+   "pestle",
+   "ashforge_hammer",
+   "apprentice_mark_blade"
+  ],
+  "pierSpots": 1,
+  "startingKit": {
+   "equipment": {
+    "mainhand": "hatchet_1"
+   },
+   "pack": [
+    "pickaxe_1",
+    "rod_1"
+   ]
+  },
+  "tierSpeedTable": [
+   1,
+   1,
+   0.93,
+   0.86,
+   0.78,
+   0.72,
+   0.66,
+   0.6,
+   0.55,
+   0.5,
+   0.45
+  ],
+  "noActionRequiresTier": "verified: beginGather (worldCore.ts:1628-1670) checks skill level vs action.levelReq and tool presence only; a tier-1 tool can gather every node, higher tiers only speed it up"
+ },
+ "inventoryItemCount": 375
+}

@@ -1,0 +1,3242 @@
+{
+ "meta": {
+  "generator": "tools/design-slice-encounter.ts",
+  "seeds": [
+   7,
+   19,
+   43,
+   61,
+   97,
+   131,
+   151,
+   173
+  ],
+  "rectangle": {
+   "x0": 142,
+   "x1": 217,
+   "y0": 152,
+   "y1": 214
+  },
+  "spawn": {
+   "x": 160,
+   "y": 163
+  },
+  "marginTiles": 25,
+  "evidence": "see per-section tags; sim = real core, seeded, scripted bot (NOT human play)",
+  "scoring": "0-2 per criterion; weights in `weights`; canon fit is judgement (inferred) driven by quest/bounty linkage"
+ },
+ "startState": {
+  "gold": 30,
+  "equipment": {
+   "mainhand": "hatchet_1"
+  },
+  "inventory": [
+   "pickaxe_1 x1",
+   "rod_1 x1"
+  ],
+  "maxHp": 11,
+  "combatLevels": {
+   "vitality": 1,
+   "edge": 1,
+   "vigour": 1,
+   "ward": 1,
+   "draw": 1,
+   "faith": 1
+  },
+  "pos": {
+   "x": 160,
+   "y": 163
+  },
+  "evidence": "verified (createWorld through sims/harness; the same call the client boot makes before hydratePlayer)"
+ },
+ "candidates": [
+  {
+   "id": "footpad",
+   "kind": "monster",
+   "level": 4,
+   "hp": 25,
+   "maxHit": 2,
+   "speedMs": 2800,
+   "weakness": [
+    "slash",
+    "ranged"
+   ],
+   "attackStyle": "stab",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 4,
+   "spawnsNear": 5,
+   "nearestFromSpawnTiles": 5,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "dagger_1",
+     "chance": 0.06,
+     "slot": "mainhand"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "hill_wolf",
+   "kind": "monster",
+   "level": 5,
+   "hp": 30,
+   "maxHit": 3,
+   "speedMs": 3200,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 4,
+   "spawnsNear": 4,
+   "nearestFromSpawnTiles": 13,
+   "requiresFlag": null,
+   "questsKillingIt": [
+    "q_rooks_wolf"
+   ],
+   "gearDrops": [],
+   "bountyTasks": 2
+  },
+  {
+   "id": "cutpurse",
+   "kind": "monster",
+   "level": 7,
+   "hp": 40,
+   "maxHit": 4,
+   "speedMs": 2700,
+   "weakness": [
+    "slash"
+   ],
+   "attackStyle": "stab",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 3,
+   "nearestFromSpawnTiles": 7,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 1
+  },
+  {
+   "id": "red_deer",
+   "kind": "monster",
+   "level": 8,
+   "hp": 45,
+   "maxHit": 3,
+   "speedMs": 3000,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "stab",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 2,
+   "spawnsNear": 7,
+   "nearestFromSpawnTiles": 23,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 2
+  },
+  {
+   "id": "wild_boar",
+   "kind": "monster",
+   "level": 12,
+   "hp": 60,
+   "maxHit": 5,
+   "speedMs": 3600,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 81,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 2
+  },
+  {
+   "id": "bandit",
+   "kind": "monster",
+   "level": 12,
+   "hp": 65,
+   "maxHit": 5,
+   "speedMs": 2600,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 5,
+   "spawnsNear": 7,
+   "nearestFromSpawnTiles": 10,
+   "requiresFlag": null,
+   "questsKillingIt": [
+    "q_sq_courier"
+   ],
+   "gearDrops": [
+    {
+     "item": "sword_1",
+     "chance": 0.08,
+     "slot": "mainhand"
+    },
+    {
+     "item": "dagger_1",
+     "chance": 0.06,
+     "slot": "mainhand"
+    },
+    {
+     "item": "arrow_knucklestone",
+     "chance": 0.3,
+     "slot": "ammo"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "hired_blade",
+   "kind": "monster",
+   "level": 15,
+   "hp": 48,
+   "maxHit": 5,
+   "speedMs": 2800,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 70,
+   "requiresFlag": "vane_door_open",
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 0
+  },
+  {
+   "id": "poacher",
+   "kind": "monster",
+   "level": 16,
+   "hp": 85,
+   "maxHit": 6,
+   "speedMs": 2500,
+   "weakness": [
+    "crush"
+   ],
+   "attackStyle": "stab",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 66,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "crude_shortbow",
+     "chance": 0.08,
+     "slot": "mainhand"
+    },
+    {
+     "item": "arrow_knucklestone",
+     "chance": 0.4,
+     "slot": "ammo"
+    },
+    {
+     "item": "hatchet_1",
+     "chance": 0.05,
+     "slot": "mainhand"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "field_farmer",
+   "kind": "monster",
+   "level": 18,
+   "hp": 90,
+   "maxHit": 6,
+   "speedMs": 2900,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 4,
+   "nearestFromSpawnTiles": 10,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 0
+  },
+  {
+   "id": "town_guard",
+   "kind": "monster",
+   "level": 21,
+   "hp": 120,
+   "maxHit": 9,
+   "speedMs": 2800,
+   "weakness": [
+    "crush",
+    "magic"
+   ],
+   "attackStyle": "stab",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 3,
+   "spawnsNear": 5,
+   "nearestFromSpawnTiles": 11,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "sword_3",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "helm_3",
+     "chance": 0.04,
+     "slot": "helmet"
+    }
+   ],
+   "bountyTasks": 0
+  },
+  {
+   "id": "highwayman",
+   "kind": "monster",
+   "level": 22,
+   "hp": 115,
+   "maxHit": 11,
+   "speedMs": 2500,
+   "weakness": [
+    "stab",
+    "ranged"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 3,
+   "nearestFromSpawnTiles": 36,
+   "requiresFlag": null,
+   "questsKillingIt": [
+    "q_skritt_partner"
+   ],
+   "gearDrops": [
+    {
+     "item": "sword_3",
+     "chance": 0.06,
+     "slot": "mainhand"
+    },
+    {
+     "item": "spear_1",
+     "chance": 0.06,
+     "slot": "mainhand"
+    },
+    {
+     "item": "arrow_ashiron",
+     "chance": 0.25,
+     "slot": "ammo"
+    },
+    {
+     "item": "ring_1",
+     "chance": 0.03,
+     "slot": "ring"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "forest_bear",
+   "kind": "monster",
+   "level": 22,
+   "hp": 110,
+   "maxHit": 15,
+   "speedMs": 4000,
+   "weakness": [
+    "slash"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 3,
+   "nearestFromSpawnTiles": 35,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 2
+  },
+  {
+   "id": "quartermaster_brann",
+   "kind": "boss",
+   "level": 23,
+   "hp": 190,
+   "maxHit": 8,
+   "speedMs": 3200,
+   "weakness": [
+    "crush"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [
+    "slam",
+    "enrage"
+   ],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 0,
+   "nearestFromSpawnTiles": 215,
+   "requiresFlag": "brann_comes",
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "bloodore_arrow",
+     "chance": 0.35,
+     "slot": "ammo"
+    },
+    {
+     "item": "watchmans_buckler",
+     "chance": 0.03,
+     "slot": "offhand"
+    },
+    {
+     "item": "watchmans_sallet",
+     "chance": 0.03,
+     "slot": "helmet"
+    },
+    {
+     "item": "pet_brann",
+     "chance": 0.003,
+     "slot": "companion"
+    }
+   ],
+   "bountyTasks": 0
+  },
+  {
+   "id": "greymane_boar",
+   "kind": "monster",
+   "level": 25,
+   "hp": 145,
+   "maxHit": 13,
+   "speedMs": 3400,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 4,
+   "nearestFromSpawnTiles": 39,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "spear_4",
+     "chance": 0.03,
+     "slot": "mainhand"
+    },
+    {
+     "item": "mount_greymane",
+     "chance": 0.004,
+     "slot": "mount"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "outlaw_archer",
+   "kind": "monster",
+   "level": 26,
+   "hp": 125,
+   "maxHit": 11,
+   "speedMs": 2300,
+   "weakness": [
+    "crush"
+   ],
+   "attackStyle": "ranged",
+   "mechanics": [],
+   "hasAttackRange": true,
+   "spawnsInRect": 0,
+   "spawnsNear": 2,
+   "nearestFromSpawnTiles": 62,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "shortbow",
+     "chance": 0.06,
+     "slot": "mainhand"
+    },
+    {
+     "item": "arrow_ashiron",
+     "chance": 0.5,
+     "slot": "ammo"
+    },
+    {
+     "item": "arrow_knucklestone",
+     "chance": 0.3,
+     "slot": "ammo"
+    },
+    {
+     "item": "rng_hood_1",
+     "chance": 0.02,
+     "slot": "helmet"
+    },
+    {
+     "item": "rng_legs_1",
+     "chance": 0.02,
+     "slot": "legs"
+    }
+   ],
+   "bountyTasks": 2
+  },
+  {
+   "id": "mountain_lion",
+   "kind": "monster",
+   "level": 26,
+   "hp": 120,
+   "maxHit": 9,
+   "speedMs": 2600,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 4,
+   "spawnsNear": 6,
+   "nearestFromSpawnTiles": 8,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 1
+  },
+  {
+   "id": "cutthroat",
+   "kind": "monster",
+   "level": 32,
+   "hp": 160,
+   "maxHit": 18,
+   "speedMs": 2400,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 2,
+   "spawnsNear": 5,
+   "nearestFromSpawnTiles": 28,
+   "requiresFlag": null,
+   "questsKillingIt": [
+    "q_sq_roost",
+    "q_skritt_runner"
+   ],
+   "gearDrops": [
+    {
+     "item": "sword_4",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "dagger_3",
+     "chance": 0.06,
+     "slot": "mainhand"
+    },
+    {
+     "item": "hammer_3",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "arrow_ashiron",
+     "chance": 0.3,
+     "slot": "ammo"
+    }
+   ],
+   "bountyTasks": 2
+  },
+  {
+   "id": "ironvale_guard",
+   "kind": "monster",
+   "level": 38,
+   "hp": 200,
+   "maxHit": 16,
+   "speedMs": 2600,
+   "weakness": [
+    "stab",
+    "magic"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 3,
+   "spawnsNear": 3,
+   "nearestFromSpawnTiles": 36,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "sword_4",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "helm_3",
+     "chance": 0.05,
+     "slot": "helmet"
+    },
+    {
+     "item": "armor_6",
+     "chance": 0.02,
+     "slot": "armor"
+    },
+    {
+     "item": "ring_3",
+     "chance": 0.05,
+     "slot": "ring"
+    }
+   ],
+   "bountyTasks": 0
+  },
+  {
+   "id": "master_farmer",
+   "kind": "monster",
+   "level": 38,
+   "hp": 155,
+   "maxHit": 12,
+   "speedMs": 2800,
+   "weakness": [
+    "stab"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 71,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [],
+   "bountyTasks": 0
+  },
+  {
+   "id": "hollow_warden",
+   "kind": "boss",
+   "level": 38,
+   "hp": 265,
+   "maxHit": 18,
+   "speedMs": 3000,
+   "weakness": [
+    "crush"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [
+    "slam",
+    "enrage",
+    "wardshift"
+   ],
+   "hasAttackRange": false,
+   "spawnsInRect": 0,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 83,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "pet_hollow_warden",
+     "chance": 0.002,
+     "slot": "companion"
+    },
+    {
+     "item": "blade_of_graves",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "marrow_flail",
+     "chance": 0.05,
+     "slot": "mainhand"
+    },
+    {
+     "item": "ashward_shield",
+     "chance": 0.05,
+     "slot": "offhand"
+    },
+    {
+     "item": "greymail_plate",
+     "chance": 0.04,
+     "slot": "armor"
+    },
+    {
+     "item": "barrow_helm",
+     "chance": 0.05,
+     "slot": "helmet"
+    },
+    {
+     "item": "mount_hollowsteed",
+     "chance": 0.005,
+     "slot": "mount"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "marauder",
+   "kind": "monster",
+   "level": 40,
+   "hp": 210,
+   "maxHit": 15,
+   "speedMs": 2500,
+   "weakness": [
+    "stab",
+    "ranged"
+   ],
+   "attackStyle": "crush",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 2,
+   "nearestFromSpawnTiles": 28,
+   "requiresFlag": null,
+   "questsKillingIt": [],
+   "gearDrops": [
+    {
+     "item": "claymore_3",
+     "chance": 0.04,
+     "slot": "mainhand"
+    },
+    {
+     "item": "hammer_4",
+     "chance": 0.04,
+     "slot": "mainhand"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "outlaw_captain",
+   "kind": "monster",
+   "level": 48,
+   "hp": 310,
+   "maxHit": 18,
+   "speedMs": 2300,
+   "weakness": [
+    "stab",
+    "ranged"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 27,
+   "requiresFlag": null,
+   "questsKillingIt": [
+    "q_sq_roost"
+   ],
+   "gearDrops": [
+    {
+     "item": "sword_6",
+     "chance": 0.03,
+     "slot": "mainhand"
+    },
+    {
+     "item": "claymore_4",
+     "chance": 0.03,
+     "slot": "mainhand"
+    },
+    {
+     "item": "ring_3",
+     "chance": 0.04,
+     "slot": "ring"
+    },
+    {
+     "item": "arrow_ashiron",
+     "chance": 0.5,
+     "slot": "ammo"
+    }
+   ],
+   "bountyTasks": 1
+  },
+  {
+   "id": "boneman",
+   "kind": "boss",
+   "level": 69,
+   "hp": 750,
+   "maxHit": 30,
+   "speedMs": 3600,
+   "weakness": [
+    "crush"
+   ],
+   "attackStyle": "slash",
+   "mechanics": [
+    "slam",
+    "selfheal"
+   ],
+   "hasAttackRange": false,
+   "spawnsInRect": 1,
+   "spawnsNear": 1,
+   "nearestFromSpawnTiles": 46,
+   "requiresFlag": "boneman_revealed",
+   "questsKillingIt": [
+    "q_boneman"
+   ],
+   "gearDrops": [
+    {
+     "item": "pet_boneman",
+     "chance": 0.002,
+     "slot": "companion"
+    },
+    {
+     "item": "bone_helm",
+     "chance": 0.04,
+     "slot": "helmet"
+    },
+    {
+     "item": "bone_body",
+     "chance": 0.04,
+     "slot": "armor"
+    },
+    {
+     "item": "bone_legs",
+     "chance": 0.04,
+     "slot": "legs"
+    },
+    {
+     "item": "bone_shield",
+     "chance": 0.04,
+     "slot": "offhand"
+    },
+    {
+     "item": "bonesaw",
+     "chance": 0.04,
+     "slot": "mainhand"
+    }
+   ],
+   "bountyTasks": 1
+  }
+ ],
+ "entryLevels": {
+  "footpad": {
+   "k0": 1,
+   "k1": 1,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "hill_wolf": {
+   "k0": 1,
+   "k1": 1,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "cutpurse": {
+   "k0": 1,
+   "k1": 1,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "red_deer": {
+   "k0": 1,
+   "k1": 1,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "wild_boar": {
+   "k0": 1,
+   "k1": 3,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "bandit": {
+   "k0": 5,
+   "k1": 3,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "hired_blade": {
+   "k0": 3,
+   "k1": 5,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "poacher": {
+   "k0": 5,
+   "k1": 5,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "field_farmer": {
+   "k0": 5,
+   "k1": 5,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "town_guard": {
+   "k0": 10,
+   "k1": 10,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "highwayman": {
+   "k0": 10,
+   "k1": 8,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "forest_bear": {
+   "k0": 15,
+   "k1": 10,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "quartermaster_brann": {
+   "k0": 25,
+   "k1": 25,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "greymane_boar": {
+   "k0": 10,
+   "k1": 8,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "outlaw_archer": {
+   "k0": 15,
+   "k1": 10,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "mountain_lion": {
+   "k0": 8,
+   "k1": 8,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "cutthroat": {
+   "k0": 20,
+   "k1": 20,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "ironvale_guard": {
+   "k0": 30,
+   "k1": 20,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "master_farmer": {
+   "k0": 15,
+   "k1": 15,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "hollow_warden": {
+   "k0": 50,
+   "k1": 50,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "marauder": {
+   "k0": 25,
+   "k1": 20,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "outlaw_captain": {
+   "k0": 40,
+   "k1": 30,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  },
+  "boneman": {
+   "k0": null,
+   "k1": null,
+   "basis": "sim: all combat skills = L; win >= 5/6 seeds and deaths <= 1; food (20 ordinary) only from L5; K0 = dagger_1 alone, K1 = ordinary kit by level; boss slam stepped out of (dodge off here = harsher)"
+  }
+ },
+ "weights": {
+  "equal": {
+   "exists": 1,
+   "canon": 1,
+   "early": 1,
+   "mechanic": 1,
+   "anim": 1,
+   "horizontal": 1,
+   "reliability": 1
+  },
+  "firstHourFirst": {
+   "exists": 1,
+   "canon": 1,
+   "early": 2,
+   "mechanic": 1,
+   "anim": 1,
+   "horizontal": 1,
+   "reliability": 2
+  },
+  "horizontalFirst": {
+   "exists": 1,
+   "canon": 1,
+   "early": 1,
+   "mechanic": 1,
+   "anim": 0.5,
+   "horizontal": 2.5,
+   "reliability": 1
+  }
+ },
+ "scored": [
+  {
+   "id": "hill_wolf",
+   "kind": "monster",
+   "level": 5,
+   "entryK0": 1,
+   "entryK1": 1,
+   "spreadSingleType": 19.28,
+   "scores": {
+    "exists": 2,
+    "canon": 2,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 13,
+    "firstHourFirst": 17,
+    "horizontalFirst": 15
+   }
+  },
+  {
+   "id": "bandit",
+   "kind": "monster",
+   "level": 12,
+   "entryK0": 5,
+   "entryK1": 3,
+   "spreadSingleType": 3.16,
+   "scores": {
+    "exists": 2,
+    "canon": 2,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 13,
+    "firstHourFirst": 17,
+    "horizontalFirst": 15
+   }
+  },
+  {
+   "id": "highwayman",
+   "kind": "monster",
+   "level": 22,
+   "entryK0": 10,
+   "entryK1": 8,
+   "spreadSingleType": 2.55,
+   "scores": {
+    "exists": 2,
+    "canon": 2,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 12,
+    "firstHourFirst": 15,
+    "horizontalFirst": 14
+   }
+  },
+  {
+   "id": "poacher",
+   "kind": "monster",
+   "level": 16,
+   "entryK0": 5,
+   "entryK1": 5,
+   "spreadSingleType": 1.7,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 1
+   },
+   "totals": {
+    "equal": 11,
+    "firstHourFirst": 14,
+    "horizontalFirst": 13
+   }
+  },
+  {
+   "id": "cutthroat",
+   "kind": "monster",
+   "level": 32,
+   "entryK0": 20,
+   "entryK1": 20,
+   "spreadSingleType": 4.09,
+   "scores": {
+    "exists": 2,
+    "canon": 2,
+    "early": 0,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 11,
+    "firstHourFirst": 13,
+    "horizontalFirst": 13
+   }
+  },
+  {
+   "id": "outlaw_captain",
+   "kind": "monster",
+   "level": 48,
+   "entryK0": 40,
+   "entryK1": 30,
+   "spreadSingleType": 2.59,
+   "scores": {
+    "exists": 2,
+    "canon": 2,
+    "early": 0,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 11,
+    "firstHourFirst": 13,
+    "horizontalFirst": 13
+   }
+  },
+  {
+   "id": "footpad",
+   "kind": "monster",
+   "level": 4,
+   "entryK0": 1,
+   "entryK1": 1,
+   "spreadSingleType": 1.56,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 10,
+    "firstHourFirst": 12,
+    "horizontalFirst": 12
+   }
+  },
+  {
+   "id": "cutpurse",
+   "kind": "monster",
+   "level": 7,
+   "entryK0": 1,
+   "entryK1": 1,
+   "spreadSingleType": 1.66,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 10,
+    "firstHourFirst": 12,
+    "horizontalFirst": 12
+   }
+  },
+  {
+   "id": "red_deer",
+   "kind": "monster",
+   "level": 8,
+   "entryK0": 1,
+   "entryK1": 1,
+   "spreadSingleType": 2.27,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 10,
+    "firstHourFirst": 12,
+    "horizontalFirst": 12
+   }
+  },
+  {
+   "id": "wild_boar",
+   "kind": "monster",
+   "level": 12,
+   "entryK0": 1,
+   "entryK1": 3,
+   "spreadSingleType": 3.83,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 10,
+    "firstHourFirst": 12,
+    "horizontalFirst": 12
+   }
+  },
+  {
+   "id": "hired_blade",
+   "kind": "monster",
+   "level": 15,
+   "entryK0": 3,
+   "entryK1": 5,
+   "spreadSingleType": 7.38,
+   "scores": {
+    "exists": 2,
+    "canon": 0,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 11,
+    "horizontalFirst": 11
+   }
+  },
+  {
+   "id": "field_farmer",
+   "kind": "monster",
+   "level": 18,
+   "entryK0": 5,
+   "entryK1": 5,
+   "spreadSingleType": 6.28,
+   "scores": {
+    "exists": 2,
+    "canon": 0,
+    "early": 2,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 11,
+    "horizontalFirst": 11
+   }
+  },
+  {
+   "id": "forest_bear",
+   "kind": "monster",
+   "level": 22,
+   "entryK0": 15,
+   "entryK1": 10,
+   "spreadSingleType": 4.59,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 10,
+    "horizontalFirst": 11
+   }
+  },
+  {
+   "id": "greymane_boar",
+   "kind": "monster",
+   "level": 25,
+   "entryK0": 10,
+   "entryK1": 8,
+   "spreadSingleType": 3.79,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 10,
+    "horizontalFirst": 11
+   }
+  },
+  {
+   "id": "mountain_lion",
+   "kind": "monster",
+   "level": 26,
+   "entryK0": 8,
+   "entryK1": 8,
+   "spreadSingleType": 2.37,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 10,
+    "horizontalFirst": 11
+   }
+  },
+  {
+   "id": "boneman",
+   "kind": "boss",
+   "level": 69,
+   "entryK0": null,
+   "entryK1": null,
+   "spreadSingleType": 2.71,
+   "scores": {
+    "exists": 1,
+    "canon": 2,
+    "early": 0,
+    "mechanic": 2,
+    "anim": 0,
+    "horizontal": 2,
+    "reliability": 2
+   },
+   "totals": {
+    "equal": 9,
+    "firstHourFirst": 11,
+    "horizontalFirst": 12
+   }
+  },
+  {
+   "id": "outlaw_archer",
+   "kind": "monster",
+   "level": 26,
+   "entryK0": 15,
+   "entryK1": 10,
+   "spreadSingleType": 1.21,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 1,
+    "horizontal": 1,
+    "reliability": 1
+   },
+   "totals": {
+    "equal": 8,
+    "firstHourFirst": 10,
+    "horizontalFirst": 9
+   }
+  },
+  {
+   "id": "master_farmer",
+   "kind": "monster",
+   "level": 38,
+   "entryK0": 15,
+   "entryK1": 15,
+   "spreadSingleType": 3.08,
+   "scores": {
+    "exists": 2,
+    "canon": 0,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 8,
+    "firstHourFirst": 9,
+    "horizontalFirst": 10
+   }
+  },
+  {
+   "id": "marauder",
+   "kind": "monster",
+   "level": 40,
+   "entryK0": 25,
+   "entryK1": 20,
+   "spreadSingleType": 5.67,
+   "scores": {
+    "exists": 2,
+    "canon": 1,
+    "early": 0,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 8,
+    "firstHourFirst": 8,
+    "horizontalFirst": 10
+   }
+  },
+  {
+   "id": "town_guard",
+   "kind": "monster",
+   "level": 21,
+   "entryK0": 10,
+   "entryK1": 10,
+   "spreadSingleType": 1.18,
+   "scores": {
+    "exists": 2,
+    "canon": 0,
+    "early": 1,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 1,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 7,
+    "firstHourFirst": 8,
+    "horizontalFirst": 7.5
+   }
+  },
+  {
+   "id": "quartermaster_brann",
+   "kind": "boss",
+   "level": 23,
+   "entryK0": 25,
+   "entryK1": 25,
+   "spreadSingleType": 2.21,
+   "scores": {
+    "exists": 1,
+    "canon": 1,
+    "early": 0,
+    "mechanic": 2,
+    "anim": 0,
+    "horizontal": 2,
+    "reliability": 1
+   },
+   "totals": {
+    "equal": 7,
+    "firstHourFirst": 8,
+    "horizontalFirst": 10
+   }
+  },
+  {
+   "id": "ironvale_guard",
+   "kind": "monster",
+   "level": 38,
+   "entryK0": 30,
+   "entryK1": 20,
+   "spreadSingleType": 3.25,
+   "scores": {
+    "exists": 2,
+    "canon": 0,
+    "early": 0,
+    "mechanic": 1,
+    "anim": 2,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 7,
+    "firstHourFirst": 7,
+    "horizontalFirst": 9
+   }
+  },
+  {
+   "id": "hollow_warden",
+   "kind": "boss",
+   "level": 38,
+   "entryK0": 50,
+   "entryK1": 50,
+   "spreadSingleType": 1.87,
+   "scores": {
+    "exists": 1,
+    "canon": 1,
+    "early": 0,
+    "mechanic": 2,
+    "anim": 0,
+    "horizontal": 2,
+    "reliability": 0
+   },
+   "totals": {
+    "equal": 6,
+    "firstHourFirst": 6,
+    "horizontalFirst": 9
+   }
+  }
+ ],
+ "topByScheme": {
+  "equal": [
+   "hill_wolf",
+   "bandit",
+   "highwayman"
+  ],
+  "firstHourFirst": [
+   "hill_wolf",
+   "bandit",
+   "highwayman"
+  ],
+  "horizontalFirst": [
+   "hill_wolf",
+   "bandit",
+   "highwayman"
+  ]
+ },
+ "weaknessAtSliceLevel": {
+  "target": "hill_wolf (weak: stab) wearer L1",
+  "rows": [
+   {
+    "weapon": "dagger_1",
+    "type": "stab",
+    "dpsWithWeakness": 3.47,
+    "dpsWithoutWeakness": 1.6,
+    "ratio": 2.17
+   },
+   {
+    "weapon": "sword_1",
+    "type": "slash",
+    "dpsWithWeakness": 1.72,
+    "dpsWithoutWeakness": 1.72,
+    "ratio": 1
+   },
+   {
+    "weapon": "hammer_1",
+    "type": "crush",
+    "dpsWithWeakness": 0.18,
+    "dpsWithoutWeakness": 0.18,
+    "ratio": 1
+   }
+  ],
+  "restoredOk": true,
+  "evidence": "sim (in-memory weakness removal, restored and re-measured identical). Code: exploits => acc x1.5, dmg x1.4 (COMBAT.weaknessAcc/weaknessDmg), no level gate; the off-style PENALTY only applies from ELITE_LEVEL 40 (worldCore.ts:190, 8010)"
+ },
+ "weaponChoiceMatrix": {
+  "firstHour": {
+   "profile": "fresh L1, 11 hp, no food",
+   "wearerCombatLevel": 1,
+   "levelsOverride": null,
+   "rows": [
+    {
+     "target": "hill_wolf",
+     "level": 5,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "slash",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 19.28,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 24.1,
+       "hpLostMean": 2.6,
+       "deaths": 0,
+       "dps": 1.37
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 11.5,
+       "hpLostMean": 1,
+       "deaths": 0,
+       "dps": 3.47
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 24.1,
+       "hpLostMean": 2.6,
+       "deaths": 0,
+       "dps": 1.72
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 10.9,
+       "hpLostMean": 0.5,
+       "deaths": 0,
+       "dps": 4.05
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "6/8",
+       "winRate": 0.75,
+       "ttkMedianS": 35.5,
+       "hpLostMean": 5.9,
+       "deaths": 2,
+       "dps": 0.18
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 24.1,
+       "hpLostMean": 2.6,
+       "deaths": 0,
+       "dps": 1.72
+      }
+     ]
+    },
+    {
+     "target": "footpad",
+     "level": 4,
+     "weakness": [
+      "slash",
+      "ranged"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 1.56,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 19.3,
+       "hpLostMean": 1.9,
+       "deaths": 0,
+       "dps": 1.12
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 8.5,
+       "hpLostMean": 0.5,
+       "deaths": 0,
+       "dps": 1.85
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 9.7,
+       "hpLostMean": 1.4,
+       "deaths": 0,
+       "dps": 2.03
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 5.5,
+       "hpLostMean": 0.8,
+       "deaths": 0,
+       "dps": 4.52
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 19.3,
+       "hpLostMean": 2.1,
+       "deaths": 0,
+       "dps": 1.3
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 9.7,
+       "hpLostMean": 1.4,
+       "deaths": 0,
+       "dps": 2.03
+      }
+     ]
+    },
+    {
+     "target": "cutpurse",
+     "level": 7,
+     "weakness": [
+      "slash"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 1.66,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "5/8",
+       "winRate": 0.63,
+       "ttkMedianS": 36.1,
+       "hpLostMean": 8.3,
+       "deaths": 3,
+       "dps": 1.63
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 19.3,
+       "hpLostMean": 5.5,
+       "deaths": 1,
+       "dps": 2.13
+      },
+      {
+       "weapon": "sword_1",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 19.3,
+       "hpLostMean": 4.4,
+       "deaths": 1,
+       "dps": 2.33
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 12.7,
+       "hpLostMean": 3.1,
+       "deaths": 0,
+       "dps": 3.38
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "5/8",
+       "winRate": 0.63,
+       "ttkMedianS": 38.5,
+       "hpLostMean": 8.3,
+       "deaths": 3,
+       "dps": 1.4
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "6/8",
+       "winRate": 0.75,
+       "ttkMedianS": 31.3,
+       "hpLostMean": 8,
+       "deaths": 2,
+       "dps": 1.63
+      }
+     ]
+    },
+    {
+     "target": "red_deer",
+     "level": 8,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 2.27,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 45.7,
+       "hpLostMean": 7.3,
+       "deaths": 1,
+       "dps": 1.02
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 18.1,
+       "hpLostMean": 4.4,
+       "deaths": 1,
+       "dps": 2.77
+      },
+      {
+       "weapon": "sword_1",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 48.1,
+       "hpLostMean": 6.6,
+       "deaths": 1,
+       "dps": 1.22
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 16.3,
+       "hpLostMean": 3.1,
+       "deaths": 0,
+       "dps": 2.9
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "2/8",
+       "winRate": 0.25,
+       "ttkMedianS": 35.5,
+       "hpLostMean": 9.4,
+       "deaths": 6,
+       "dps": 1.23
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "7/8",
+       "winRate": 0.88,
+       "ttkMedianS": 48.1,
+       "hpLostMean": 6.6,
+       "deaths": 1,
+       "dps": 1.22
+      }
+     ]
+    },
+    {
+     "target": "bandit",
+     "level": 12,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "slash",
+     "bestByTtk": null,
+     "singleTypeDpsSpread": 3.21,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "0/8",
+       "winRate": 0,
+       "ttkMedianS": null,
+       "hpLostMean": 13,
+       "deaths": 8,
+       "dps": 0.83
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "3/8",
+       "winRate": 0.38,
+       "ttkMedianS": 22.9,
+       "hpLostMean": 11.3,
+       "deaths": 5,
+       "dps": 2.57
+      },
+      {
+       "weapon": "sword_1",
+       "win": "0/8",
+       "winRate": 0,
+       "ttkMedianS": null,
+       "hpLostMean": 13,
+       "deaths": 8,
+       "dps": 0.83
+      },
+      {
+       "weapon": "spear_1",
+       "win": "4/8",
+       "winRate": 0.5,
+       "ttkMedianS": 21.7,
+       "hpLostMean": 9.6,
+       "deaths": 4,
+       "dps": 3.08
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "0/8",
+       "winRate": 0,
+       "ttkMedianS": null,
+       "hpLostMean": 11.6,
+       "deaths": 8,
+       "dps": 0.8
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "0/8",
+       "winRate": 0,
+       "ttkMedianS": null,
+       "hpLostMean": 13,
+       "deaths": 8,
+       "dps": 0.83
+      }
+     ]
+    }
+   ],
+   "distinctWinners": [
+    "spear_1"
+   ],
+   "nDistinctWinners": 1
+  },
+  "afterQuestReward": {
+   "profile": "after Rook's reward (vigour/vitality levels from the quest XP)",
+   "wearerCombatLevel": 1,
+   "levelsOverride": {
+    "vigour": 13,
+    "vitality": 8,
+    "edge": 1,
+    "ward": 1,
+    "draw": 1,
+    "faith": 1
+   },
+   "rows": [
+    {
+     "target": "hill_wolf",
+     "level": 5,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "slash",
+     "bestByTtk": "dagger_1",
+     "singleTypeDpsSpread": 19.28,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 12.1,
+       "hpLostMean": 1.1,
+       "deaths": 0,
+       "dps": 1.37
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 6.7,
+       "hpLostMean": 0.5,
+       "deaths": 0,
+       "dps": 3.47
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 12.1,
+       "hpLostMean": 1.1,
+       "deaths": 0,
+       "dps": 1.72
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 7.3,
+       "hpLostMean": 0,
+       "deaths": 0,
+       "dps": 4.05
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 32.5,
+       "hpLostMean": 3.3,
+       "deaths": 0,
+       "dps": 0.18
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 24.1,
+       "hpLostMean": 2.6,
+       "deaths": 0,
+       "dps": 1.72
+      }
+     ]
+    },
+    {
+     "target": "footpad",
+     "level": 4,
+     "weakness": [
+      "slash",
+      "ranged"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "dagger_1",
+     "singleTypeDpsSpread": 1.56,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 9.7,
+       "hpLostMean": 1,
+       "deaths": 0,
+       "dps": 1.12
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 3.7,
+       "hpLostMean": 0.1,
+       "deaths": 0,
+       "dps": 1.85
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 7.3,
+       "hpLostMean": 0.4,
+       "deaths": 0,
+       "dps": 2.03
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 3.7,
+       "hpLostMean": 0.1,
+       "deaths": 0,
+       "dps": 4.52
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 13.3,
+       "hpLostMean": 1.8,
+       "deaths": 0,
+       "dps": 1.3
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 9.7,
+       "hpLostMean": 1.4,
+       "deaths": 0,
+       "dps": 2.03
+      }
+     ]
+    },
+    {
+     "target": "cutpurse",
+     "level": 7,
+     "weakness": [
+      "slash"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 1.66,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 16.9,
+       "hpLostMean": 4,
+       "deaths": 0,
+       "dps": 1.63
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 14.5,
+       "hpLostMean": 2.3,
+       "deaths": 0,
+       "dps": 2.13
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 9.7,
+       "hpLostMean": 2,
+       "deaths": 0,
+       "dps": 2.33
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 7.3,
+       "hpLostMean": 1.4,
+       "deaths": 0,
+       "dps": 3.38
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 35.5,
+       "hpLostMean": 7.3,
+       "deaths": 0,
+       "dps": 1.4
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 36.1,
+       "hpLostMean": 8.8,
+       "deaths": 0,
+       "dps": 1.63
+      }
+     ]
+    },
+    {
+     "target": "red_deer",
+     "level": 8,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "stab",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 2.27,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 26.5,
+       "hpLostMean": 4.4,
+       "deaths": 0,
+       "dps": 1.02
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 11.5,
+       "hpLostMean": 2.4,
+       "deaths": 0,
+       "dps": 2.77
+      },
+      {
+       "weapon": "sword_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 21.7,
+       "hpLostMean": 3.8,
+       "deaths": 0,
+       "dps": 1.22
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 7.3,
+       "hpLostMean": 1.3,
+       "deaths": 0,
+       "dps": 2.9
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 30.1,
+       "hpLostMean": 7.8,
+       "deaths": 0,
+       "dps": 1.23
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 48.1,
+       "hpLostMean": 7.8,
+       "deaths": 0,
+       "dps": 1.22
+      }
+     ]
+    },
+    {
+     "target": "bandit",
+     "level": 12,
+     "weakness": [
+      "stab"
+     ],
+     "attackStyle": "slash",
+     "bestByTtk": "spear_1",
+     "singleTypeDpsSpread": 3.21,
+     "per": [
+      {
+       "weapon": "hatchet_1",
+       "win": "2/8",
+       "winRate": 0.25,
+       "ttkMedianS": 37.3,
+       "hpLostMean": 25.1,
+       "deaths": 6,
+       "dps": 0.83
+      },
+      {
+       "weapon": "dagger_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 14.5,
+       "hpLostMean": 8.9,
+       "deaths": 0,
+       "dps": 2.57
+      },
+      {
+       "weapon": "sword_1",
+       "win": "2/8",
+       "winRate": 0.25,
+       "ttkMedianS": 37.3,
+       "hpLostMean": 25.1,
+       "deaths": 6,
+       "dps": 0.83
+      },
+      {
+       "weapon": "spear_1",
+       "win": "8/8",
+       "winRate": 1,
+       "ttkMedianS": 10.9,
+       "hpLostMean": 5.9,
+       "deaths": 0,
+       "dps": 3.08
+      },
+      {
+       "weapon": "hammer_1",
+       "win": "4/8",
+       "winRate": 0.5,
+       "ttkMedianS": 48.1,
+       "hpLostMean": 19.3,
+       "deaths": 4,
+       "dps": 0.8
+      },
+      {
+       "weapon": "crude_shortbow",
+       "win": "0/8",
+       "winRate": 0,
+       "ttkMedianS": null,
+       "hpLostMean": 26.4,
+       "deaths": 8,
+       "dps": 0.83
+      }
+     ]
+    }
+   ],
+   "distinctWinners": [
+    "dagger_1",
+    "spear_1"
+   ],
+   "nDistinctWinners": 2
+  }
+ },
+ "wolfHuntChain": {
+  "rows": [
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "hatchet_1",
+    "ashfinCooked": 0,
+    "completed": "3/8",
+    "deaths": 5,
+    "medianSeconds": 108.1,
+    "meanLowestHp": 1.1,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "hatchet_1",
+    "ashfinCooked": 2,
+    "completed": "4/8",
+    "deaths": 4,
+    "medianSeconds": 112.9,
+    "meanLowestHp": 2,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "dagger_1",
+    "ashfinCooked": 0,
+    "completed": "5/8",
+    "deaths": 3,
+    "medianSeconds": 44.5,
+    "meanLowestHp": 4.1,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "dagger_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 49.3,
+    "meanLowestHp": 5.9,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "sword_1",
+    "ashfinCooked": 0,
+    "completed": "3/8",
+    "deaths": 5,
+    "medianSeconds": 108.1,
+    "meanLowestHp": 1.1,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "sword_1",
+    "ashfinCooked": 2,
+    "completed": "3/8",
+    "deaths": 5,
+    "medianSeconds": 112.9,
+    "meanLowestHp": 1.5,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "spear_1",
+    "ashfinCooked": 0,
+    "completed": "6/8",
+    "deaths": 2,
+    "medianSeconds": 54.1,
+    "meanLowestHp": 4.9,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "spear_1",
+    "ashfinCooked": 2,
+    "completed": "7/8",
+    "deaths": 1,
+    "medianSeconds": 64.9,
+    "meanLowestHp": 5.9,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "hammer_1",
+    "ashfinCooked": 0,
+    "completed": "1/8",
+    "deaths": 7,
+    "medianSeconds": 118.9,
+    "meanLowestHp": 0.4,
+    "maxHp": 11
+   },
+   {
+    "profile": "fresh L1 (11 hp)",
+    "weapon": "hammer_1",
+    "ashfinCooked": 2,
+    "completed": "2/8",
+    "deaths": 6,
+    "medianSeconds": 125.5,
+    "meanLowestHp": 0.9,
+    "maxHp": 11
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "hatchet_1",
+    "ashfinCooked": 0,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 76.9,
+    "meanLowestHp": 9.8,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "hatchet_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 79.3,
+    "meanLowestHp": 10.9,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "dagger_1",
+    "ashfinCooked": 0,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 28.3,
+    "meanLowestHp": 15.6,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "dagger_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 28.3,
+    "meanLowestHp": 15.6,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "sword_1",
+    "ashfinCooked": 0,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 76.9,
+    "meanLowestHp": 10.9,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "sword_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 79.3,
+    "meanLowestHp": 11.3,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "spear_1",
+    "ashfinCooked": 0,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 28.9,
+    "meanLowestHp": 16.4,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "spear_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 28.9,
+    "meanLowestHp": 16.4,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "hammer_1",
+    "ashfinCooked": 0,
+    "completed": "7/8",
+    "deaths": 1,
+    "medianSeconds": 119.5,
+    "meanLowestHp": 4,
+    "maxHp": 18
+   },
+   {
+    "profile": "after quest reward (xp levels)",
+    "weapon": "hammer_1",
+    "ashfinCooked": 2,
+    "completed": "8/8",
+    "deaths": 0,
+    "medianSeconds": 116.5,
+    "meanLowestHp": 7.1,
+    "maxHp": 18
+   }
+  ],
+  "note": "5 kills of hill_wolf with HP carried between kills, no regeneration modelled beyond food (the sim does not heal otherwise), walking not modelled. `ashfin_cooked` = the 10g food sold next to the quest giver. Kill XP is not fed back into the run."
+ },
+ "namedRewardCandidates": {
+  "times": {
+   "bountyHelm": {
+    "cost": "450 Hunt Marks",
+    "wield": "Ward 30",
+    "hillWolfTask": {
+     "monster": "hill_wolf",
+     "required": 15,
+     "xp": 500,
+     "marks": 20,
+     "minLevel": 5
+    },
+    "tasksOfThisKind": 23,
+    "killsIfOnlyThisTask": 345,
+    "killHoursIfOnlyThisTask": 2.01,
+    "wardHoursToL30Model": 0.5,
+    "note": "model: kill seconds = 9 (sim TTK) + 4 (loot) + 8 (travel, assumed); higher-tier wolf task pays 45 marks per 35 kills, so the real path is shorter; Ward 30 is the binding step. Bounty skill unmodelled."
+   },
+   "markBlade": {
+    "requires": "q_hammer_and_name (Smithing 20) then q_forge_apprentice (Smithing 30, ribstone bars)",
+    "smithingToL30Model": 0.2,
+    "miningToL30ForRibstoneModel": 0.44,
+    "sequentialModelHours": 0.64,
+    "note": "upper-bound training speed with inputs on hand (design-lib hoursToLevel); a real first session is 2x to 4x slower (assumed range, no player data)"
+   },
+   "sword4Roost": {
+    "requires": "q_sq_roost: kill cutthroat (L32) and outlaw_captain (L48)",
+    "note": "entry levels are measured in `entryLevels`"
+   }
+  },
+  "questsInSlice": [
+   {
+    "id": "q_ash_and_knuckle",
+    "giver": "aldric",
+    "items": [
+     {
+      "item": "worn_coin",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_hammer_and_name",
+    "giver": "vorn",
+    "items": [
+     {
+      "item": "ashforge_hammer",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_worn_coin",
+    "giver": "aldric",
+    "items": [
+     {
+      "item": "order_cipher_key",
+      "qty": 1
+     },
+     {
+      "item": "mount_pony",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_forge_apprentice",
+    "giver": "vorn",
+    "items": [
+     {
+      "item": "apprentice_mark_blade",
+      "qty": 1
+     },
+     {
+      "item": "mount_ironboar",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_berric_question",
+    "giver": "vorn",
+    "items": [
+     {
+      "item": "berric_ledger",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_pale_record_open",
+    "giver": "sera",
+    "items": [
+     {
+      "item": "chronicler_seal",
+      "qty": 1
+     },
+     {
+      "item": "order_cipher_key",
+      "qty": 1
+     },
+     {
+      "item": "mount_courier",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_rooks_wolf",
+    "giver": "rook",
+    "items": [
+     {
+      "item": "battle_ration",
+      "qty": 2
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_charburner_fuel",
+    "giver": "charburner",
+    "items": [
+     {
+      "item": "charcoal",
+      "qty": 6
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_sq_roost",
+    "giver": "town_guard",
+    "items": [
+     {
+      "item": "sword_4",
+      "qty": 1
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_boneman",
+    "giver": "town_guard",
+    "items": [
+     {
+      "item": "marrow_shard",
+      "qty": 2
+     }
+    ],
+    "gold": 600,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_sq_courier",
+    "giver": "town_courier",
+    "items": [
+     {
+      "item": "arrow_ashiron",
+      "qty": 30
+     }
+    ],
+    "gold": 150,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_sq_redriver",
+    "giver": "town_fishwife",
+    "items": [
+     {
+      "item": "redrun_chowder",
+      "qty": 2
+     }
+    ],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_sq_drunk",
+    "giver": "town_drunk",
+    "items": [
+     {
+      "item": "cut_gem",
+      "qty": 1
+     }
+    ],
+    "gold": 500,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_skritt_smalltime",
+    "giver": "shop_trader",
+    "items": [],
+    "gold": 0,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_skritt_runner",
+    "giver": "shop_trader",
+    "items": [
+     {
+      "item": "arrow_ashiron",
+      "qty": 40
+     }
+    ],
+    "gold": 150,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_skritt_partner",
+    "giver": "shop_trader",
+    "items": [
+     {
+      "item": "cut_gem",
+      "qty": 2
+     }
+    ],
+    "gold": 400,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_roof_of_your_own",
+    "giver": "drover_tamsin",
+    "items": [
+     {
+      "item": "plank_greyoak",
+      "qty": 6
+     },
+     {
+      "item": "plank_stonewood",
+      "qty": 6
+     },
+     {
+      "item": "timber_frame",
+      "qty": 4
+     },
+     {
+      "item": "mortar_basic",
+      "qty": 4
+     },
+     {
+      "item": "stone_block",
+      "qty": 6
+     },
+     {
+      "item": "ashiron_rivet",
+      "qty": 4
+     }
+    ],
+    "gold": 120,
+    "requiresLevel": {
+     "level": 40
+    }
+   },
+   {
+    "id": "q_pale_script",
+    "giver": "maerwen",
+    "items": [],
+    "gold": 800,
+    "requiresLevel": {
+     "skill": "vitality",
+     "level": 40
+    }
+   },
+   {
+    "id": "q_mountains_ledger",
+    "giver": "maerwen",
+    "items": [],
+    "gold": 1000,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_drowned_verdict",
+    "giver": "maerwen",
+    "items": [],
+    "gold": 1200,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_last_watch",
+    "giver": "maerwen",
+    "items": [
+     {
+      "item": "cut_gem",
+      "qty": 3
+     }
+    ],
+    "gold": 1500,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_undergate",
+    "giver": "maerwen",
+    "items": [
+     {
+      "item": "marrow_shard",
+      "qty": 1
+     }
+    ],
+    "gold": 3000,
+    "requiresLevel": null
+   },
+   {
+    "id": "q_pale_record_r2",
+    "giver": "sera",
+    "items": [
+     {
+      "item": "shard_of_orun",
+      "qty": 1
+     }
+    ],
+    "gold": 500,
+    "requiresLevel": null
+   }
+  ],
+  "markBladeNiche": {
+   "wearerLevel": 25,
+   "targets": [
+    "footpad",
+    "cutpurse",
+    "bandit",
+    "highwayman",
+    "forest_bear",
+    "mountain_lion",
+    "town_guard",
+    "cutthroat"
+   ],
+   "rivals": [
+    {
+     "id": "sword_4",
+     "acc": 14,
+     "dmg": 6,
+     "type": "slash"
+    },
+    {
+     "id": "dagger_4",
+     "acc": 18,
+     "dmg": 6,
+     "speed": 1800,
+     "type": "stab"
+    },
+    {
+     "id": "spear_4",
+     "acc": 23,
+     "dmg": 11,
+     "speed": 1800,
+     "type": "stab"
+    },
+    {
+     "id": "hammer_4",
+     "acc": 10,
+     "dmg": 18,
+     "speed": 3400,
+     "type": "crush"
+    },
+    {
+     "id": "claymore_4",
+     "acc": 12,
+     "dmg": 25,
+     "speed": 3400,
+     "type": "slash"
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A: sword_4 +10% (slash, 1H)",
+     "patch": {
+      "slot": "mainhand",
+      "attackStyle": "slash",
+      "wepType": "sword",
+      "acc": 15,
+      "dmg": 7,
+      "equipLevel": 20,
+      "tier": 4,
+      "cat": "Weapons"
+     },
+     "restoredOk": true,
+     "perTarget": [
+      {
+       "target": "footpad",
+       "blade": 9.8,
+       "bestRival": 15.92,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.62
+      },
+      {
+       "target": "cutpurse",
+       "blade": 8.9,
+       "bestRival": 13.72,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.65
+      },
+      {
+       "target": "bandit",
+       "blade": 6.53,
+       "bestRival": 16.92,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.39
+      },
+      {
+       "target": "highwayman",
+       "blade": 6.4,
+       "bestRival": 11.9,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.54
+      },
+      {
+       "target": "forest_bear",
+       "blade": 9.97,
+       "bestRival": 12.48,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.8
+      },
+      {
+       "target": "mountain_lion",
+       "blade": 6.75,
+       "bestRival": 10.48,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.64
+      },
+      {
+       "target": "town_guard",
+       "blade": 5.92,
+       "bestRival": 7.12,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.83
+      },
+      {
+       "target": "cutthroat",
+       "blade": 4.43,
+       "bestRival": 12.45,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1,
+       "vsBestRival": 0.36
+      }
+     ],
+     "targetsWonVsAllRivals": []
+    },
+    {
+     "variant": "B: sword_4 speed 1600 (slash, 1H, quick)",
+     "patch": {
+      "slot": "mainhand",
+      "attackStyle": "slash",
+      "wepType": "sword",
+      "speed": 1600,
+      "acc": 14,
+      "dmg": 6,
+      "equipLevel": 20,
+      "tier": 4,
+      "cat": "Weapons"
+     },
+     "restoredOk": true,
+     "perTarget": [
+      {
+       "target": "footpad",
+       "blade": 14.03,
+       "bestRival": 15.92,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.43,
+       "vsBestRival": 0.88
+      },
+      {
+       "target": "cutpurse",
+       "blade": 12.15,
+       "bestRival": 13.72,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.37,
+       "vsBestRival": 0.89
+      },
+      {
+       "target": "bandit",
+       "blade": 8.67,
+       "bestRival": 16.92,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.33,
+       "vsBestRival": 0.51
+      },
+      {
+       "target": "highwayman",
+       "blade": 9.27,
+       "bestRival": 11.9,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.45,
+       "vsBestRival": 0.78
+      },
+      {
+       "target": "forest_bear",
+       "blade": 13.85,
+       "bestRival": 12.48,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.39,
+       "vsBestRival": 1.11
+      },
+      {
+       "target": "mountain_lion",
+       "blade": 8.67,
+       "bestRival": 10.48,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.28,
+       "vsBestRival": 0.83
+      },
+      {
+       "target": "town_guard",
+       "blade": 6.22,
+       "bestRival": 7.12,
+       "bestRivalId": "spear_4",
+       "vsSword4": 1.05,
+       "vsBestRival": 0.87
+      },
+      {
+       "target": "cutthroat",
+       "blade": 9.15,
+       "bestRival": 12.45,
+       "bestRivalId": "spear_4",
+       "vsSword4": 2.07,
+       "vsBestRival": 0.73
+      }
+     ],
+     "targetsWonVsAllRivals": [
+      "forest_bear"
+     ]
+    }
+   ],
+   "rivalDps": {
+    "footpad": {
+     "sword_4": 9.8,
+     "dagger_4": 10.2,
+     "spear_4": 15.92,
+     "hammer_4": 6.17,
+     "claymore_4": 9.22
+    },
+    "cutpurse": {
+     "sword_4": 8.9,
+     "dagger_4": 9.93,
+     "spear_4": 13.72,
+     "hammer_4": 4.7,
+     "claymore_4": 6.18
+    },
+    "bandit": {
+     "sword_4": 6.53,
+     "dagger_4": 15.05,
+     "spear_4": 16.92,
+     "hammer_4": 4.12,
+     "claymore_4": 4.45
+    },
+    "highwayman": {
+     "sword_4": 6.4,
+     "dagger_4": 10.62,
+     "spear_4": 11.9,
+     "hammer_4": 4.38,
+     "claymore_4": 4.7
+    },
+    "forest_bear": {
+     "sword_4": 9.97,
+     "dagger_4": 8.63,
+     "spear_4": 12.48,
+     "hammer_4": 3.93,
+     "claymore_4": 5.95
+    },
+    "mountain_lion": {
+     "sword_4": 6.75,
+     "dagger_4": 9.32,
+     "spear_4": 10.48,
+     "hammer_4": 3.9,
+     "claymore_4": 4.2
+    },
+    "town_guard": {
+     "sword_4": 5.92,
+     "dagger_4": 5.13,
+     "spear_4": 7.12,
+     "hammer_4": 7.05,
+     "claymore_4": 5.43
+    },
+    "cutthroat": {
+     "sword_4": 4.43,
+     "dagger_4": 9.93,
+     "spear_4": 12.45,
+     "hammer_4": 5.47,
+     "claymore_4": 5.85
+    }
+   }
+  },
+  "shieldChoice": {
+   "wearerLevel": 25,
+   "rows": [
+    {
+     "target": "footpad",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 1.9,
+     "hpLostMean": 0,
+     "deaths": 0
+    },
+    {
+     "target": "footpad",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 2.5,
+     "hpLostMean": 0,
+     "deaths": 0
+    },
+    {
+     "target": "footpad",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 1.9,
+     "hpLostMean": 0,
+     "deaths": 0
+    },
+    {
+     "target": "footpad",
+     "kit": "hammer_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 7.3,
+     "hpLostMean": 0.5,
+     "deaths": 0
+    },
+    {
+     "target": "bandit",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 3.7,
+     "hpLostMean": 1,
+     "deaths": 0
+    },
+    {
+     "target": "bandit",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 7.3,
+     "hpLostMean": 2.2,
+     "deaths": 0
+    },
+    {
+     "target": "bandit",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 5.5,
+     "hpLostMean": 1,
+     "deaths": 0
+    },
+    {
+     "target": "bandit",
+     "kit": "hammer_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 13.9,
+     "hpLostMean": 1.5,
+     "deaths": 0
+    },
+    {
+     "target": "highwayman",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 10.9,
+     "hpLostMean": 5.8,
+     "deaths": 0
+    },
+    {
+     "target": "highwayman",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 19.3,
+     "hpLostMean": 10,
+     "deaths": 0
+    },
+    {
+     "target": "highwayman",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 10.9,
+     "hpLostMean": 5.8,
+     "deaths": 0
+    },
+    {
+     "target": "highwayman",
+     "kit": "hammer_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 24.1,
+     "hpLostMean": 7.8,
+     "deaths": 0
+    },
+    {
+     "target": "forest_bear",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 9.1,
+     "hpLostMean": 2.7,
+     "deaths": 0
+    },
+    {
+     "target": "forest_bear",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 12.1,
+     "hpLostMean": 3,
+     "deaths": 0
+    },
+    {
+     "target": "forest_bear",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 12.7,
+     "hpLostMean": 3.8,
+     "deaths": 0
+    },
+    {
+     "target": "forest_bear",
+     "kit": "hammer_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 24.1,
+     "hpLostMean": 10.8,
+     "deaths": 0
+    },
+    {
+     "target": "cutthroat",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 10.9,
+     "hpLostMean": 14,
+     "deaths": 0
+    },
+    {
+     "target": "cutthroat",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 24.1,
+     "hpLostMean": 29.8,
+     "deaths": 0
+    },
+    {
+     "target": "cutthroat",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 12.7,
+     "hpLostMean": 22.8,
+     "deaths": 0
+    },
+    {
+     "target": "cutthroat",
+     "kit": "hammer_4 + shield_4",
+     "win": "5/6",
+     "ttkMedianS": 30.7,
+     "hpLostMean": 46.5,
+     "deaths": 1
+    },
+    {
+     "target": "marauder",
+     "kit": "spear_4 (2H, no shield)",
+     "win": "6/6",
+     "ttkMedianS": 12.7,
+     "hpLostMean": 19.8,
+     "deaths": 0
+    },
+    {
+     "target": "marauder",
+     "kit": "sword_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 42.1,
+     "hpLostMean": 68.2,
+     "deaths": 0
+    },
+    {
+     "target": "marauder",
+     "kit": "dagger_4 + shield_4",
+     "win": "6/6",
+     "ttkMedianS": 14.5,
+     "hpLostMean": 13,
+     "deaths": 0
+    },
+    {
+     "target": "marauder",
+     "kit": "hammer_4 + shield_4",
+     "win": "5/6",
+     "ttkMedianS": 54.7,
+     "hpLostMean": 47.8,
+     "deaths": 1
+    }
+   ],
+   "evidence": "sim: real HP, 20 ordinary food, 6 seeds"
+  }
+ },
+ "outstanding": [
+  "human playtest of the wolf hunt (no player data exists)",
+  "whether players read the weakness marker without GD-5 UI",
+  "combat XP feedback loop during the 5 kills is not fed back",
+  "walking time between spawns is not modelled",
+  "Bounty skill is unmodelled in every sim"
+ ]
+}

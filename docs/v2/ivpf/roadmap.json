@@ -207,6 +207,30 @@
       "text": "Conversion Phase 1 rendering seam disposition",
       "acceptance": "Under the one-time owner exception of 2026-12-18 (scope: verify, correct or revert the already implemented seam only), the seam is dispositioned as conditionally accepted, corrected or reverted on recorded evidence: independent review by a reviewer who authored none of it; independent reproduction of pixel equivalence; feature-flag and rollback validation; paired performance measurements in a quiet repeatable environment reporting absolute frame times, relative differences, variability and practical significance against the unchanged 5 percent criterion; existing regression tests; and the production bundle boundary check. An inconclusive result is reported as inconclusive. The exception does not cover later conversion phases, production rollout of R3, new gameplay systems, progression implementation, mass asset conversion or production database changes. Physical-device acceptance stays mandatory before the relevant production rollout.",
       "stage": 5
+    },
+    {
+      "id": "X4",
+      "text": "Exchange security containment (separately authorised)",
+      "acceptance": "PLANNED. No verification claimed. Maps to G7, G12 and G20. Scope: read-only investigation of the player Exchange trust boundary, preparation of reversible containment and its isolated validation, then, only after a separate explicit owner authorisation recorded as a governance approval, application of the narrowest containment and a recorded before-and-after check. This is outside the pre-G14 plan work and is not covered by the Phase 1 exception. No production permission change, migration, deletion or economy reset is made by the authoring agent. Acceptance when worked: the weakness is described in the private record, containment is validated in isolation, the owner's authorisation and the production state before and after are recorded, and an independent review of the security change is attached (docs/v2/GOVERNANCE.md section 2).",
+      "stage": 4
+    },
+    {
+      "id": "X5",
+      "text": "Authentication and account architecture",
+      "acceptance": "PLANNED. No verification claimed. Maps to G6 (privacy and children's data), G7, G12 and G20. Scope: investigation, diagnosis, design and plan only for sign-in, account recovery, the shared studio account, device-local play and what each reveals publicly; no production authentication change, migration or account modification. Acceptance when worked: a written architecture and plan with the user journeys, the data held per account, the options with risks, the decision the owner must make and the isolated validation that would precede any production step.",
+      "stage": 3
+    },
+    {
+      "id": "X6",
+      "text": "Animation and living-world coverage",
+      "acceptance": "PLANNED. No verification claimed. Maps to G10, G12 and G17. Scope: one integrated design and audit package covering animation, atmosphere, weather and wind, ambient non-player characters and wildlife, audio, accessibility and mobile budgets, sized to the vertical slice, inside the V2 Game Design Bible (docs/v2/design-bible chapters 30 to 39) with no duplicate animation or gameplay engine and no implementation before G14. Acceptance when worked: every item has a design, a budget and a slice decision, and it is included in the master plan sequencing.",
+      "stage": 3
+    },
+    {
+      "id": "X7",
+      "text": "Rights and repository visibility assessment",
+      "acceptance": "PLANNED. No verification claimed. Maps to G3 and G16. Scope: the evidence-based rights register and an implications assessment of repository visibility for the proprietary IP decision (D-027), with no change of visibility, licence or reuse right and no legal conclusion presented as fact. Acceptance when worked: the register is dated, every open item is listed for the owner, items needing professional or legal review are marked, and the owner's visibility decision is recorded as his.",
+      "stage": 1
     }
   ],
   "principals": [

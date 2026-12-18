@@ -1,0 +1,720 @@
+{
+ "generator": "tools/combined-budget.ts scenarios",
+ "generated": "2026-12-18T19:33:18.205Z",
+ "distDir": "/tmp/claude-0/s/060766406691/scratchpad/dist-sync",
+ "rounds": 3,
+ "framesPerRun": 200,
+ "warmFramesDiscarded": 60,
+ "throttles": [
+  1,
+  4
+ ],
+ "tier": "MEASURED-desktop (x1) / EMULATION (x4); production client (legacy renderer), headless Chromium software raster, REAL clock, Date.now offset to select day phase and rain window",
+ "pinnedCpus": "2,3",
+ "loadSamples": [
+  {
+   "when": "desktop|hills-noon-dry|x1 r1",
+   "load1": 1.77
+  },
+  {
+   "when": "desktop|hills-noon-dry|x1 r2",
+   "load1": 1.7
+  },
+  {
+   "when": "desktop|hills-noon-dry|x1 r3",
+   "load1": 1.73
+  },
+  {
+   "when": "desktop|hills-noon-dry|x4 r1",
+   "load1": 1.78
+  },
+  {
+   "when": "desktop|hills-noon-dry|x4 r2",
+   "load1": 1.69
+  },
+  {
+   "when": "desktop|hills-noon-dry|x4 r3",
+   "load1": 2.66
+  },
+  {
+   "when": "desktop|hills-noon-rain|x1 r1",
+   "load1": 2.5
+  },
+  {
+   "when": "desktop|hills-noon-rain|x1 r2",
+   "load1": 2.46
+  },
+  {
+   "when": "desktop|hills-noon-rain|x1 r3",
+   "load1": 2.58
+  },
+  {
+   "when": "desktop|hills-noon-rain|x4 r1",
+   "load1": 2.88
+  },
+  {
+   "when": "desktop|hills-noon-rain|x4 r2",
+   "load1": 3.81
+  },
+  {
+   "when": "desktop|hills-noon-rain|x4 r3",
+   "load1": 3.22
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x1 r1",
+   "load1": 2.52
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x1 r2",
+   "load1": 2.4
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x1 r3",
+   "load1": 2.28
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x4 r1",
+   "load1": 2.23
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x4 r2",
+   "load1": 1.96
+  },
+  {
+   "when": "desktop|ironvale-noon-dry|x4 r3",
+   "load1": 1.78
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x1 r1",
+   "load1": 1.51
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x1 r2",
+   "load1": 1.71
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x1 r3",
+   "load1": 1.66
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x4 r1",
+   "load1": 1.92
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x4 r2",
+   "load1": 1.93
+  },
+  {
+   "when": "desktop|ironvale-night-dry|x4 r3",
+   "load1": 1.79
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x1 r1",
+   "load1": 1.76
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x1 r2",
+   "load1": 2.02
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x1 r3",
+   "load1": 1.93
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x4 r1",
+   "load1": 2.16
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x4 r2",
+   "load1": 1.83
+  },
+  {
+   "when": "desktop|ironvale-night-rain|x4 r3",
+   "load1": 1.55
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x1 r1",
+   "load1": 1.36
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x1 r2",
+   "load1": 1.33
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x1 r3",
+   "load1": 1.3
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x4 r1",
+   "load1": 1.55
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x4 r2",
+   "load1": 1.6
+  },
+  {
+   "when": "desktop|ironvale-night-rain-combat|x4 r3",
+   "load1": 2.08
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x1 r1",
+   "load1": 2.58
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x1 r2",
+   "load1": 2.69
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x1 r3",
+   "load1": 2.65
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x4 r1",
+   "load1": 2.52
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x4 r2",
+   "load1": 2.29
+  },
+  {
+   "when": "desktop|ironvale-night-rain-walk|x4 r3",
+   "load1": 1.85
+  }
+ ],
+ "cells": [
+  {
+   "id": "hills-noon-dry",
+   "x": 157,
+   "y": 160,
+   "biome": "hills",
+   "phase": 0.5,
+   "rain": "dry",
+   "note": "open country, day, clear (reference)"
+  },
+  {
+   "id": "hills-noon-rain",
+   "x": 157,
+   "y": 160,
+   "biome": "hills",
+   "phase": 0.5,
+   "rain": "heavy",
+   "note": "open country, day, heavy rain + lightning gate"
+  },
+  {
+   "id": "ironvale-noon-dry",
+   "x": 193,
+   "y": 199,
+   "biome": "city",
+   "phase": 0.5,
+   "rain": "dry",
+   "note": "populated town, day, clear"
+  },
+  {
+   "id": "ironvale-night-dry",
+   "x": 193,
+   "y": 199,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "dry",
+   "note": "populated town, night (firelight pools), clear"
+  },
+  {
+   "id": "ironvale-night-rain",
+   "x": 193,
+   "y": 199,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "heavy",
+   "note": "populated town, night, heavy rain: the owner's 'night + rain + settlement' base case"
+  },
+  {
+   "id": "ironvale-night-rain-combat",
+   "x": 196,
+   "y": 193,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "heavy",
+   "combat": "guard_iv_2",
+   "note": "same, with the player in melee with a town guard (hit pops, splats, strike pose, sfx): closest available to 'night combat in rain near a settlement'"
+  },
+  {
+   "id": "ironvale-night-rain-walk",
+   "x": 193,
+   "y": 199,
+   "biome": "city",
+   "phase": 0.02,
+   "rain": "heavy",
+   "walk": true,
+   "note": "same base case with the camera moving (walking back and forth)"
+  }
+ ],
+ "caveats": [
+  "shared 4-core VM with other jobs running: contention inflates and blurs every number; see loadSamples and roundMeanSdMs",
+  "callbackMs is the game's own rAF callback (update + drawWorld + HUD) as in tools/phase1-perf2.ts; compositor/raster outside the callback is partially included only via canvas flush timing",
+  "CPU throttle emulation is not a phone; no physical device exists in this evidence"
+ ],
+ "rows": [
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.5,
+    "median": 8.9,
+    "p95": 13.9,
+    "p99": 19.9,
+    "max": 23.2
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.09,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 52.4,
+   "jankyPct": 14.4,
+   "roundMeansMs": [
+    9.58,
+    9.28,
+    9.65
+   ],
+   "roundMeanSdMs": 0.2,
+   "heapMB": 13.7,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 31.78,
+    "median": 31.3,
+    "p95": 45.5,
+    "p99": 54,
+    "max": 76.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 76.91,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.6,
+    "max": 150
+   },
+   "fps": 13,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    33.22,
+    31.91,
+    30.2
+   ],
+   "roundMeanSdMs": 1.51,
+   "heapMB": 15.2,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-rain",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.16,
+    "median": 8.7,
+    "p95": 12.9,
+    "p99": 16.2,
+    "max": 20.8
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 18.82,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "fps": 53.1,
+   "jankyPct": 12.9,
+   "roundMeansMs": [
+    9.28,
+    9.11,
+    9.08
+   ],
+   "roundMeanSdMs": 0.11,
+   "heapMB": 15.4,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "hills-noon-rain",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 32.78,
+    "median": 32.1,
+    "p95": 47,
+    "p99": 64.9,
+    "max": 73.7
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 80.18,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 133.4
+   },
+   "fps": 12.5,
+   "jankyPct": 0.3,
+   "roundMeansMs": [
+    31.89,
+    33.79,
+    32.68
+   ],
+   "roundMeanSdMs": 0.95,
+   "heapMB": 16.7,
+   "liveCanvases": 30,
+   "liveCanvasMPx": 14.85
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-noon-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.76,
+    "median": 9.3,
+    "p95": 13.8,
+    "p99": 19.6,
+    "max": 25.8
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.96,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 50.1,
+   "jankyPct": 19.6,
+   "roundMeansMs": [
+    10.12,
+    9.31,
+    9.85
+   ],
+   "roundMeanSdMs": 0.41,
+   "heapMB": 16.9,
+   "liveCanvases": 43,
+   "liveCanvasMPx": 22.53
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-noon-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 34.04,
+    "median": 33.2,
+    "p95": 47.3,
+    "p99": 55.9,
+    "max": 90.7
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 82.44,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 149.9
+   },
+   "fps": 12.1,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    34.08,
+    34.78,
+    33.26
+   ],
+   "roundMeanSdMs": 0.76,
+   "heapMB": 14.1,
+   "liveCanvases": 43,
+   "liveCanvasMPx": 22.53
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-dry",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.43,
+    "median": 9,
+    "p95": 13.6,
+    "p99": 17.7,
+    "max": 23.3
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 19.29,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.5
+   },
+   "fps": 51.8,
+   "jankyPct": 15.7,
+   "roundMeansMs": [
+    9.92,
+    9.3,
+    9.07
+   ],
+   "roundMeanSdMs": 0.44,
+   "heapMB": 16.5,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-dry",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 33.35,
+    "median": 32.6,
+    "p95": 47.5,
+    "p99": 54.7,
+    "max": 77.2
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 81.96,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.7,
+    "max": 133.4
+   },
+   "fps": 12.2,
+   "jankyPct": 0.3,
+   "roundMeansMs": [
+    31.68,
+    34.19,
+    34.18
+   ],
+   "roundMeanSdMs": 1.45,
+   "heapMB": 14,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.78,
+    "median": 9.2,
+    "p95": 13.4,
+    "p99": 18.4,
+    "max": 35.6
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 20.32,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50.1
+   },
+   "fps": 49.2,
+   "jankyPct": 21.4,
+   "roundMeansMs": [
+    9.74,
+    9.88,
+    9.72
+   ],
+   "roundMeanSdMs": 0.09,
+   "heapMB": 14.2,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 35.53,
+    "median": 35.2,
+    "p95": 49.9,
+    "p99": 59.5,
+    "max": 73
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 87.57,
+    "median": 83.4,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 133.3
+   },
+   "fps": 11.4,
+   "jankyPct": 0.2,
+   "roundMeansMs": [
+    33.33,
+    36.12,
+    37.13
+   ],
+   "roundMeanSdMs": 1.97,
+   "heapMB": 14.8,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 9.19,
+    "median": 8.7,
+    "p95": 13.7,
+    "p99": 18.2,
+    "max": 21.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 20.49,
+    "median": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 48.8,
+   "jankyPct": 22.8,
+   "roundMeansMs": [
+    8.84,
+    9.44,
+    9.29
+   ],
+   "roundMeanSdMs": 0.31,
+   "heapMB": 15.4,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-combat",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 29.58,
+    "median": 28.5,
+    "p95": 42.9,
+    "p99": 48.7,
+    "max": 64.3
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 83.11,
+    "median": 83.3,
+    "p95": 100.1,
+    "p99": 116.7,
+    "max": 150
+   },
+   "fps": 12,
+   "jankyPct": 0.5,
+   "roundMeansMs": [
+    30.24,
+    29.31,
+    29.2
+   ],
+   "roundMeanSdMs": 0.57,
+   "heapMB": 14.5,
+   "liveCanvases": 44,
+   "liveCanvasMPx": 22.49
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-walk",
+   "throttle": "x1",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 8.88,
+    "median": 8.3,
+    "p95": 12.6,
+    "p99": 21,
+    "max": 40.4
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 17.78,
+    "median": 16.7,
+    "p95": 33.3,
+    "p99": 33.4,
+    "max": 50
+   },
+   "fps": 56.2,
+   "jankyPct": 6.5,
+   "roundMeansMs": [
+    8.92,
+    9.01,
+    8.72
+   ],
+   "roundMeanSdMs": 0.15,
+   "heapMB": 14.9,
+   "liveCanvases": 49,
+   "liveCanvasMPx": 25.69
+  },
+  {
+   "profile": "desktop",
+   "cell": "ironvale-night-rain-walk",
+   "throttle": "x4",
+   "rounds": 3,
+   "callbackMs": {
+    "n": 600,
+    "mean": 32.61,
+    "median": 32.4,
+    "p95": 47.8,
+    "p99": 53.2,
+    "max": 56.6
+   },
+   "intervalMs": {
+    "n": 597,
+    "mean": 79.06,
+    "median": 83.3,
+    "p95": 100,
+    "p99": 116.7,
+    "max": 116.7
+   },
+   "fps": 12.6,
+   "jankyPct": 0,
+   "roundMeansMs": [
+    31.77,
+    34.03,
+    32.05
+   ],
+   "roundMeanSdMs": 1.23,
+   "heapMB": 14.2,
+   "liveCanvases": 49,
+   "liveCanvasMPx": 25.69
+  }
+ ]
+}

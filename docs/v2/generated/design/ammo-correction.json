@@ -1,0 +1,5216 @@
+{
+ "generated": "tools/design-ammo.ts",
+ "seeds": [
+  7,
+  19,
+  43,
+  61,
+  97,
+  131
+ ],
+ "windowMs": 60000,
+ "chosenProfile": "authored",
+ "evidence": "sim over the real core; patch applied in memory only",
+ "before": {
+  "inertness": [
+   {
+    "id": "arrow_knucklestone",
+    "rawAcc": 3,
+    "rawDmg": 5,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 5,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "arrow_ashiron",
+    "rawAcc": 8,
+    "rawDmg": 10,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 10,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "arrow_ashiron_resin",
+    "rawAcc": 10,
+    "rawDmg": 10,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 10,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "ribstone_arrow",
+    "rawAcc": null,
+    "rawDmg": null,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 0,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "bloodore_arrow",
+    "rawAcc": null,
+    "rawDmg": null,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 0,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "voidstone_arrow",
+    "rawAcc": null,
+    "rawDmg": null,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 0,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   },
+   {
+    "id": "arrow_hearthite",
+    "rawAcc": 28,
+    "rawDmg": 16,
+    "rawRngAcc": null,
+    "rawRngDmg": null,
+    "poison": null,
+    "ranged": false,
+    "derivedARange": 0,
+    "derivedRngStr": 0,
+    "derivedMeleeStr": 16,
+    "coreReadsARange": 0,
+    "coreReadsRngStr": 0,
+    "inert": true,
+    "state": "live"
+   }
+  ],
+  "consumption": "verified worldCore.ts:7922-7928: one arrow per shot, quiver is player.quiver, ammo id in equipment.ammo, slot cleared at 0; no code path adds arrows back after a shot (no recovery)",
+  "equipGate": "verified equipAmmo (worldCore.ts:3495-3498, 3596-3611) returns before equipRequirement: arrows have no wield level; only craft gates exist"
+ },
+ "perStageTargetClass": [
+  {
+   "level": 10,
+   "bow": "shortbow",
+   "bowAcc": 5,
+   "bowDmg": 4,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "cutpurse",
+     "mDef": 5,
+     "mHp": 40,
+     "boss": false,
+     "weak": [
+      "slash"
+     ],
+     "before": {
+      "dps": 3.18,
+      "hitPct": 66.7
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 3.51,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 3.75,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.76,
+        "hitPct": 69.4
+       },
+       "ribstone_arrow": {
+        "dps": 3.64,
+        "hitPct": 66
+       },
+       "bloodore_arrow": {
+        "dps": 3.98,
+        "hitPct": 70.8
+       },
+       "voidstone_arrow": {
+        "dps": 4.06,
+        "hitPct": 75
+       },
+       "arrow_hearthite": {
+        "dps": 4.05,
+        "hitPct": 77.1
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 3.51,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 3.75,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.76,
+        "hitPct": 69.4
+       },
+       "ribstone_arrow": {
+        "dps": 3.75,
+        "hitPct": 66.7
+       },
+       "bloodore_arrow": {
+        "dps": 4.03,
+        "hitPct": 70.8
+       },
+       "voidstone_arrow": {
+        "dps": 4.49,
+        "hitPct": 77.1
+       },
+       "arrow_hearthite": {
+        "dps": 4.05,
+        "hitPct": 77.1
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 3.34,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 3.68,
+        "hitPct": 70.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.68,
+        "hitPct": 70.1
+       },
+       "ribstone_arrow": {
+        "dps": 3.6,
+        "hitPct": 68.8
+       },
+       "bloodore_arrow": {
+        "dps": 3.6,
+        "hitPct": 69.4
+       },
+       "voidstone_arrow": {
+        "dps": 3.46,
+        "hitPct": 66
+       },
+       "arrow_hearthite": {
+        "dps": 3.88,
+        "hitPct": 69.4
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 3.68,
+        "hitPct": 70.1
+       },
+       "arrow_ashiron": {
+        "dps": 3.79,
+        "hitPct": 66.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.99,
+        "hitPct": 68.8
+       },
+       "ribstone_arrow": {
+        "dps": 4.31,
+        "hitPct": 75.7
+       },
+       "bloodore_arrow": {
+        "dps": 4.32,
+        "hitPct": 77.1
+       },
+       "voidstone_arrow": {
+        "dps": 4.28,
+        "hitPct": 78.5
+       },
+       "arrow_hearthite": {
+        "dps": 4.66,
+        "hitPct": 81.3
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "sewer_kobold",
+     "mDef": 12,
+     "mHp": 55,
+     "boss": false,
+     "weak": [
+      "stab"
+     ],
+     "before": {
+      "dps": 2.42,
+      "hitPct": 59
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 2.62,
+        "hitPct": 61.1
+       },
+       "arrow_ashiron": {
+        "dps": 3.06,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.06,
+        "hitPct": 67.4
+       },
+       "ribstone_arrow": {
+        "dps": 3.57,
+        "hitPct": 65.3
+       },
+       "bloodore_arrow": {
+        "dps": 3.98,
+        "hitPct": 69.4
+       },
+       "voidstone_arrow": {
+        "dps": 4.35,
+        "hitPct": 74.3
+       },
+       "arrow_hearthite": {
+        "dps": 4.41,
+        "hitPct": 74.3
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 2.62,
+        "hitPct": 61.1
+       },
+       "arrow_ashiron": {
+        "dps": 3.06,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.06,
+        "hitPct": 67.4
+       },
+       "ribstone_arrow": {
+        "dps": 3.52,
+        "hitPct": 69.4
+       },
+       "bloodore_arrow": {
+        "dps": 4.02,
+        "hitPct": 69.4
+       },
+       "voidstone_arrow": {
+        "dps": 4.7,
+        "hitPct": 74.3
+       },
+       "arrow_hearthite": {
+        "dps": 4.41,
+        "hitPct": 74.3
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 2.49,
+        "hitPct": 61.1
+       },
+       "arrow_ashiron": {
+        "dps": 2.68,
+        "hitPct": 63.2
+       },
+       "arrow_ashiron_resin": {
+        "dps": 2.88,
+        "hitPct": 65.3
+       },
+       "ribstone_arrow": {
+        "dps": 2.96,
+        "hitPct": 66.7
+       },
+       "bloodore_arrow": {
+        "dps": 3.24,
+        "hitPct": 68.1
+       },
+       "voidstone_arrow": {
+        "dps": 3.41,
+        "hitPct": 65.3
+       },
+       "arrow_hearthite": {
+        "dps": 3.82,
+        "hitPct": 68.8
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 2.68,
+        "hitPct": 63.2
+       },
+       "arrow_ashiron": {
+        "dps": 3.66,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 4.02,
+        "hitPct": 68.8
+       },
+       "ribstone_arrow": {
+        "dps": 4.53,
+        "hitPct": 74.3
+       },
+       "bloodore_arrow": {
+        "dps": 4.7,
+        "hitPct": 74.3
+       },
+       "voidstone_arrow": {
+        "dps": 4.79,
+        "hitPct": 77.1
+       },
+       "arrow_hearthite": {
+        "dps": 5.46,
+        "hitPct": 83.3
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "quartermaster_brann",
+     "mDef": 26,
+     "mHp": 190,
+     "boss": true,
+     "weak": [
+      "crush"
+     ],
+     "before": {
+      "dps": 1.24,
+      "hitPct": 45.8
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 1.49,
+        "hitPct": 51.4
+       },
+       "arrow_ashiron": {
+        "dps": 1.43,
+        "hitPct": 48.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 1.57,
+        "hitPct": 52.1
+       },
+       "ribstone_arrow": {
+        "dps": 1.63,
+        "hitPct": 55.6
+       },
+       "bloodore_arrow": {
+        "dps": 1.84,
+        "hitPct": 61.8
+       },
+       "voidstone_arrow": {
+        "dps": 1.75,
+        "hitPct": 61.8
+       },
+       "arrow_hearthite": {
+        "dps": 1.75,
+        "hitPct": 61.8
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 1.49,
+        "hitPct": 51.4
+       },
+       "arrow_ashiron": {
+        "dps": 1.43,
+        "hitPct": 48.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 1.57,
+        "hitPct": 52.1
+       },
+       "ribstone_arrow": {
+        "dps": 1.67,
+        "hitPct": 55.6
+       },
+       "bloodore_arrow": {
+        "dps": 1.84,
+        "hitPct": 61.8
+       },
+       "voidstone_arrow": {
+        "dps": 1.91,
+        "hitPct": 61.8
+       },
+       "arrow_hearthite": {
+        "dps": 1.75,
+        "hitPct": 61.8
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 1.36,
+        "hitPct": 47.9
+       },
+       "arrow_ashiron": {
+        "dps": 1.52,
+        "hitPct": 52.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 1.33,
+        "hitPct": 47.2
+       },
+       "ribstone_arrow": {
+        "dps": 1.39,
+        "hitPct": 48.6
+       },
+       "bloodore_arrow": {
+        "dps": 1.51,
+        "hitPct": 52.1
+       },
+       "voidstone_arrow": {
+        "dps": 1.58,
+        "hitPct": 55.6
+       },
+       "arrow_hearthite": {
+        "dps": 1.76,
+        "hitPct": 59.7
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 1.52,
+        "hitPct": 52.1
+       },
+       "arrow_ashiron": {
+        "dps": 1.67,
+        "hitPct": 55.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 1.83,
+        "hitPct": 58.3
+       },
+       "ribstone_arrow": {
+        "dps": 1.85,
+        "hitPct": 61.8
+       },
+       "bloodore_arrow": {
+        "dps": 1.91,
+        "hitPct": 61.8
+       },
+       "voidstone_arrow": {
+        "dps": 1.98,
+        "hitPct": 60.4
+       },
+       "arrow_hearthite": {
+        "dps": 2.59,
+        "hitPct": 70.1
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "footpad",
+     "mDef": 3,
+     "mHp": 25,
+     "boss": false,
+     "weak": [
+      "slash",
+      "ranged"
+     ],
+     "before": {
+      "dps": 5.42,
+      "hitPct": 86.8
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron": {
+        "dps": 6.54,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron_resin": {
+        "dps": 6.82,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 6.87,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 6.96,
+        "hitPct": 90.3
+       },
+       "voidstone_arrow": {
+        "dps": 7.34,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 7.51,
+        "hitPct": 94.4
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron": {
+        "dps": 6.54,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron_resin": {
+        "dps": 6.82,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 6.96,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 7.11,
+        "hitPct": 90.3
+       },
+       "voidstone_arrow": {
+        "dps": 8.01,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 7.51,
+        "hitPct": 94.4
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 6.03,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron_resin": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "ribstone_arrow": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "bloodore_arrow": {
+        "dps": 6.57,
+        "hitPct": 90.3
+       },
+       "voidstone_arrow": {
+        "dps": 6.45,
+        "hitPct": 90.3
+       },
+       "arrow_hearthite": {
+        "dps": 6.7,
+        "hitPct": 90.3
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 6.3,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron": {
+        "dps": 7.11,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 7.11,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 7.29,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 7.96,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 8.01,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 8.35,
+        "hitPct": 94.4
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "bow": "longbow",
+   "bowAcc": 9,
+   "bowDmg": 8,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "forest_bear",
+     "mDef": 16,
+     "mHp": 110,
+     "boss": false,
+     "weak": [
+      "slash"
+     ],
+     "before": {
+      "dps": 5.29,
+      "hitPct": 73.6
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 5.49,
+        "hitPct": 73.6
+       },
+       "arrow_ashiron": {
+        "dps": 5.97,
+        "hitPct": 74.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.97,
+        "hitPct": 74.3
+       },
+       "ribstone_arrow": {
+        "dps": 5.97,
+        "hitPct": 74.3
+       },
+       "bloodore_arrow": {
+        "dps": 6.35,
+        "hitPct": 77.1
+       },
+       "voidstone_arrow": {
+        "dps": 6.35,
+        "hitPct": 77.1
+       },
+       "arrow_hearthite": {
+        "dps": 6.53,
+        "hitPct": 78.5
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 5.49,
+        "hitPct": 73.6
+       },
+       "arrow_ashiron": {
+        "dps": 5.97,
+        "hitPct": 74.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.97,
+        "hitPct": 74.3
+       },
+       "ribstone_arrow": {
+        "dps": 6.12,
+        "hitPct": 74.3
+       },
+       "bloodore_arrow": {
+        "dps": 6.51,
+        "hitPct": 77.1
+       },
+       "voidstone_arrow": {
+        "dps": 6.99,
+        "hitPct": 77.8
+       },
+       "arrow_hearthite": {
+        "dps": 6.53,
+        "hitPct": 78.5
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 5.49,
+        "hitPct": 73.6
+       },
+       "arrow_ashiron": {
+        "dps": 5.65,
+        "hitPct": 73.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.65,
+        "hitPct": 73.6
+       },
+       "ribstone_arrow": {
+        "dps": 5.65,
+        "hitPct": 73.6
+       },
+       "bloodore_arrow": {
+        "dps": 5.8,
+        "hitPct": 73.6
+       },
+       "voidstone_arrow": {
+        "dps": 5.8,
+        "hitPct": 73.6
+       },
+       "arrow_hearthite": {
+        "dps": 6.35,
+        "hitPct": 77.1
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 5.8,
+        "hitPct": 73.6
+       },
+       "arrow_ashiron": {
+        "dps": 6.26,
+        "hitPct": 74.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 6.67,
+        "hitPct": 76.4
+       },
+       "ribstone_arrow": {
+        "dps": 6.66,
+        "hitPct": 77.1
+       },
+       "bloodore_arrow": {
+        "dps": 6.84,
+        "hitPct": 78.5
+       },
+       "voidstone_arrow": {
+        "dps": 7.04,
+        "hitPct": 79.9
+       },
+       "arrow_hearthite": {
+        "dps": 7.37,
+        "hitPct": 81.3
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "town_guard",
+     "mDef": 26,
+     "mHp": 120,
+     "boss": false,
+     "weak": [
+      "crush",
+      "magic"
+     ],
+     "before": {
+      "dps": 4.46,
+      "hitPct": 66.7
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 4.68,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 5.27,
+        "hitPct": 69.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.24,
+        "hitPct": 68.1
+       },
+       "ribstone_arrow": {
+        "dps": 5.62,
+        "hitPct": 71.5
+       },
+       "bloodore_arrow": {
+        "dps": 5.65,
+        "hitPct": 70.8
+       },
+       "voidstone_arrow": {
+        "dps": 5.86,
+        "hitPct": 72.2
+       },
+       "arrow_hearthite": {
+        "dps": 5.8,
+        "hitPct": 71.5
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 4.68,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 5.27,
+        "hitPct": 69.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.24,
+        "hitPct": 68.1
+       },
+       "ribstone_arrow": {
+        "dps": 5.26,
+        "hitPct": 68.1
+       },
+       "bloodore_arrow": {
+        "dps": 5.76,
+        "hitPct": 70.8
+       },
+       "voidstone_arrow": {
+        "dps": 6.22,
+        "hitPct": 71.5
+       },
+       "arrow_hearthite": {
+        "dps": 5.8,
+        "hitPct": 71.5
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 4.68,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 5,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5,
+        "hitPct": 68.8
+       },
+       "ribstone_arrow": {
+        "dps": 5,
+        "hitPct": 68.8
+       },
+       "bloodore_arrow": {
+        "dps": 4.98,
+        "hitPct": 67.4
+       },
+       "voidstone_arrow": {
+        "dps": 5.48,
+        "hitPct": 70.8
+       },
+       "arrow_hearthite": {
+        "dps": 5.49,
+        "hitPct": 70.8
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 5.13,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron": {
+        "dps": 5.39,
+        "hitPct": 68.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 5.76,
+        "hitPct": 70.8
+       },
+       "ribstone_arrow": {
+        "dps": 6.17,
+        "hitPct": 72.2
+       },
+       "bloodore_arrow": {
+        "dps": 6.11,
+        "hitPct": 71.5
+       },
+       "voidstone_arrow": {
+        "dps": 6.66,
+        "hitPct": 75
+       },
+       "arrow_hearthite": {
+        "dps": 6.9,
+        "hitPct": 75.7
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "quartermaster_brann",
+     "mDef": 26,
+     "mHp": 190,
+     "boss": true,
+     "weak": [
+      "crush"
+     ],
+     "before": {
+      "dps": 2.66,
+      "hitPct": 61.8
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 3.01,
+        "hitPct": 66.7
+       },
+       "arrow_ashiron": {
+        "dps": 3.36,
+        "hitPct": 68.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.42,
+        "hitPct": 68.8
+       },
+       "ribstone_arrow": {
+        "dps": 3.33,
+        "hitPct": 68.1
+       },
+       "bloodore_arrow": {
+        "dps": 3.42,
+        "hitPct": 68.1
+       },
+       "voidstone_arrow": {
+        "dps": 3.43,
+        "hitPct": 70.1
+       },
+       "arrow_hearthite": {
+        "dps": 3.78,
+        "hitPct": 72.9
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 3.01,
+        "hitPct": 66.7
+       },
+       "arrow_ashiron": {
+        "dps": 3.36,
+        "hitPct": 68.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.42,
+        "hitPct": 68.8
+       },
+       "ribstone_arrow": {
+        "dps": 3.51,
+        "hitPct": 68.8
+       },
+       "bloodore_arrow": {
+        "dps": 3.52,
+        "hitPct": 68.1
+       },
+       "voidstone_arrow": {
+        "dps": 4.02,
+        "hitPct": 71.5
+       },
+       "arrow_hearthite": {
+        "dps": 3.78,
+        "hitPct": 72.9
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 3.01,
+        "hitPct": 66.7
+       },
+       "arrow_ashiron": {
+        "dps": 3.12,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.19,
+        "hitPct": 68.1
+       },
+       "ribstone_arrow": {
+        "dps": 3.19,
+        "hitPct": 68.1
+       },
+       "bloodore_arrow": {
+        "dps": 3.34,
+        "hitPct": 68.8
+       },
+       "voidstone_arrow": {
+        "dps": 3.26,
+        "hitPct": 68.1
+       },
+       "arrow_hearthite": {
+        "dps": 3.33,
+        "hitPct": 68.1
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 3.21,
+        "hitPct": 67.4
+       },
+       "arrow_ashiron": {
+        "dps": 3.61,
+        "hitPct": 68.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 3.52,
+        "hitPct": 68.1
+       },
+       "ribstone_arrow": {
+        "dps": 3.61,
+        "hitPct": 70.1
+       },
+       "bloodore_arrow": {
+        "dps": 3.88,
+        "hitPct": 75
+       },
+       "voidstone_arrow": {
+        "dps": 3.96,
+        "hitPct": 75
+       },
+       "arrow_hearthite": {
+        "dps": 3.96,
+        "hitPct": 75
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "highwayman",
+     "mDef": 16,
+     "mHp": 115,
+     "boss": false,
+     "weak": [
+      "stab",
+      "ranged"
+     ],
+     "before": {
+      "dps": 7.66,
+      "hitPct": 75.7
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 8.45,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron": {
+        "dps": 9.23,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 10.04,
+        "hitPct": 80.6
+       },
+       "ribstone_arrow": {
+        "dps": 10.31,
+        "hitPct": 80.6
+       },
+       "bloodore_arrow": {
+        "dps": 10.37,
+        "hitPct": 82.6
+       },
+       "voidstone_arrow": {
+        "dps": 10.75,
+        "hitPct": 86.1
+       },
+       "arrow_hearthite": {
+        "dps": 10.45,
+        "hitPct": 84.7
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 8.45,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron": {
+        "dps": 9.23,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 10.04,
+        "hitPct": 80.6
+       },
+       "ribstone_arrow": {
+        "dps": 10.21,
+        "hitPct": 80.6
+       },
+       "bloodore_arrow": {
+        "dps": 10.61,
+        "hitPct": 82.6
+       },
+       "voidstone_arrow": {
+        "dps": 11.91,
+        "hitPct": 86.1
+       },
+       "arrow_hearthite": {
+        "dps": 10.45,
+        "hitPct": 84.7
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 8.41,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron": {
+        "dps": 8.73,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 8.73,
+        "hitPct": 77.1
+       },
+       "ribstone_arrow": {
+        "dps": 8.73,
+        "hitPct": 77.1
+       },
+       "bloodore_arrow": {
+        "dps": 9.29,
+        "hitPct": 79.9
+       },
+       "voidstone_arrow": {
+        "dps": 9.94,
+        "hitPct": 80.6
+       },
+       "arrow_hearthite": {
+        "dps": 10.19,
+        "hitPct": 82.6
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 8.93,
+        "hitPct": 77.1
+       },
+       "arrow_ashiron": {
+        "dps": 10.45,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 10.61,
+        "hitPct": 82.6
+       },
+       "ribstone_arrow": {
+        "dps": 11.21,
+        "hitPct": 84
+       },
+       "bloodore_arrow": {
+        "dps": 11.07,
+        "hitPct": 84.7
+       },
+       "voidstone_arrow": {
+        "dps": 11.05,
+        "hitPct": 83.3
+       },
+       "arrow_hearthite": {
+        "dps": 11.94,
+        "hitPct": 86.1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "level": 40,
+   "bow": "ruewood_shortbow",
+   "bowAcc": 24,
+   "bowDmg": 22,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "mountain_troll",
+     "mDef": 22,
+     "mHp": 200,
+     "boss": false,
+     "weak": [
+      "stab",
+      "ranged",
+      "magic"
+     ],
+     "before": {
+      "dps": 17.91,
+      "hitPct": 93.1
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 18.87,
+        "hitPct": 93.1
+       },
+       "arrow_ashiron": {
+        "dps": 20.58,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 20.58,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 20.99,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 21.25,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 21.64,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 23.1,
+        "hitPct": 95.8
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 18.87,
+        "hitPct": 93.1
+       },
+       "arrow_ashiron": {
+        "dps": 20.58,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 20.58,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 21.38,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 22.23,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 23.25,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 23.1,
+        "hitPct": 95.8
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 18.49,
+        "hitPct": 93.1
+       },
+       "arrow_ashiron": {
+        "dps": 18.87,
+        "hitPct": 93.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 18.87,
+        "hitPct": 93.1
+       },
+       "ribstone_arrow": {
+        "dps": 19.99,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 20.18,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 20.18,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 20.83,
+        "hitPct": 94.4
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 19.44,
+        "hitPct": 93.1
+       },
+       "arrow_ashiron": {
+        "dps": 21.96,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 22.23,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 22.64,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 23.94,
+        "hitPct": 95.8
+       },
+       "voidstone_arrow": {
+        "dps": 24.16,
+        "hitPct": 95.8
+       },
+       "arrow_hearthite": {
+        "dps": 25.01,
+        "hitPct": 95.8
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "ironvale_guard",
+     "mDef": 40,
+     "mHp": 200,
+     "boss": false,
+     "weak": [
+      "stab",
+      "magic"
+     ],
+     "before": {
+      "dps": 11.04,
+      "hitPct": 81.3
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 11.08,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron": {
+        "dps": 11.53,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 11.53,
+        "hitPct": 80.6
+       },
+       "ribstone_arrow": {
+        "dps": 12.14,
+        "hitPct": 82.6
+       },
+       "bloodore_arrow": {
+        "dps": 11.97,
+        "hitPct": 83.3
+       },
+       "voidstone_arrow": {
+        "dps": 12.06,
+        "hitPct": 84.7
+       },
+       "arrow_hearthite": {
+        "dps": 12.74,
+        "hitPct": 83.3
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 11.08,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron": {
+        "dps": 11.53,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 11.53,
+        "hitPct": 80.6
+       },
+       "ribstone_arrow": {
+        "dps": 12.02,
+        "hitPct": 80.6
+       },
+       "bloodore_arrow": {
+        "dps": 12.45,
+        "hitPct": 83.3
+       },
+       "voidstone_arrow": {
+        "dps": 13,
+        "hitPct": 84.7
+       },
+       "arrow_hearthite": {
+        "dps": 12.74,
+        "hitPct": 83.3
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 10.77,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron": {
+        "dps": 11.08,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 11.08,
+        "hitPct": 80.6
+       },
+       "ribstone_arrow": {
+        "dps": 11.22,
+        "hitPct": 80.6
+       },
+       "bloodore_arrow": {
+        "dps": 11.4,
+        "hitPct": 80.6
+       },
+       "voidstone_arrow": {
+        "dps": 11.66,
+        "hitPct": 82.6
+       },
+       "arrow_hearthite": {
+        "dps": 11.69,
+        "hitPct": 81.9
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 11.4,
+        "hitPct": 80.6
+       },
+       "arrow_ashiron": {
+        "dps": 12.62,
+        "hitPct": 82.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 12.5,
+        "hitPct": 81.9
+       },
+       "ribstone_arrow": {
+        "dps": 12.69,
+        "hitPct": 84.7
+       },
+       "bloodore_arrow": {
+        "dps": 13.22,
+        "hitPct": 83.3
+       },
+       "voidstone_arrow": {
+        "dps": 13.33,
+        "hitPct": 84
+       },
+       "arrow_hearthite": {
+        "dps": 13.81,
+        "hitPct": 84
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "bog_warden",
+     "mDef": 38,
+     "mHp": 485,
+     "boss": true,
+     "weak": [
+      "crush"
+     ],
+     "before": {
+      "dps": 6.9,
+      "hitPct": 85.4
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 7.37,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron": {
+        "dps": 7.68,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 7.89,
+        "hitPct": 88.2
+       },
+       "ribstone_arrow": {
+        "dps": 8.1,
+        "hitPct": 88.2
+       },
+       "bloodore_arrow": {
+        "dps": 8.1,
+        "hitPct": 88.2
+       },
+       "voidstone_arrow": {
+        "dps": 8.14,
+        "hitPct": 88.9
+       },
+       "arrow_hearthite": {
+        "dps": 8.35,
+        "hitPct": 89.6
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 7.37,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron": {
+        "dps": 7.68,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 7.89,
+        "hitPct": 88.2
+       },
+       "ribstone_arrow": {
+        "dps": 8.23,
+        "hitPct": 88.2
+       },
+       "bloodore_arrow": {
+        "dps": 8.43,
+        "hitPct": 88.2
+       },
+       "voidstone_arrow": {
+        "dps": 8.74,
+        "hitPct": 88.9
+       },
+       "arrow_hearthite": {
+        "dps": 8.35,
+        "hitPct": 89.6
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 7.09,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 7.37,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 7.37,
+        "hitPct": 86.8
+       },
+       "ribstone_arrow": {
+        "dps": 7.49,
+        "hitPct": 86.8
+       },
+       "bloodore_arrow": {
+        "dps": 7.77,
+        "hitPct": 88.2
+       },
+       "voidstone_arrow": {
+        "dps": 7.77,
+        "hitPct": 88.2
+       },
+       "arrow_hearthite": {
+        "dps": 7.89,
+        "hitPct": 88.2
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 7.56,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron": {
+        "dps": 8.43,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron_resin": {
+        "dps": 8.43,
+        "hitPct": 88.2
+       },
+       "ribstone_arrow": {
+        "dps": 8.55,
+        "hitPct": 88.9
+       },
+       "bloodore_arrow": {
+        "dps": 8.67,
+        "hitPct": 89.6
+       },
+       "voidstone_arrow": {
+        "dps": 8.74,
+        "hitPct": 89.6
+       },
+       "arrow_hearthite": {
+        "dps": 9.21,
+        "hitPct": 91
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "marauder",
+     "mDef": 30,
+     "mHp": 210,
+     "boss": false,
+     "weak": [
+      "stab",
+      "ranged"
+     ],
+     "before": {
+      "dps": 16.31,
+      "hitPct": 87.5
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 17.15,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 18.02,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 18.42,
+        "hitPct": 86.8
+       },
+       "ribstone_arrow": {
+        "dps": 18.78,
+        "hitPct": 86.8
+       },
+       "bloodore_arrow": {
+        "dps": 18.78,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 19.14,
+        "hitPct": 86.8
+       },
+       "arrow_hearthite": {
+        "dps": 19.64,
+        "hitPct": 86.8
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 17.15,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 18.02,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 18.42,
+        "hitPct": 86.8
+       },
+       "ribstone_arrow": {
+        "dps": 19.14,
+        "hitPct": 86.8
+       },
+       "bloodore_arrow": {
+        "dps": 19.64,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 20.54,
+        "hitPct": 86.8
+       },
+       "arrow_hearthite": {
+        "dps": 19.64,
+        "hitPct": 86.8
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 16.96,
+        "hitPct": 86.1
+       },
+       "arrow_ashiron": {
+        "dps": 17.15,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 17.15,
+        "hitPct": 85.4
+       },
+       "ribstone_arrow": {
+        "dps": 17.5,
+        "hitPct": 85.4
+       },
+       "bloodore_arrow": {
+        "dps": 18.04,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 18.04,
+        "hitPct": 86.8
+       },
+       "arrow_hearthite": {
+        "dps": 18.42,
+        "hitPct": 86.8
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 17.66,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 19.64,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 19.64,
+        "hitPct": 86.8
+       },
+       "ribstone_arrow": {
+        "dps": 20.01,
+        "hitPct": 86.8
+       },
+       "bloodore_arrow": {
+        "dps": 20.36,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 20.9,
+        "hitPct": 88.2
+       },
+       "arrow_hearthite": {
+        "dps": 21.64,
+        "hitPct": 88.2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "level": 60,
+   "bow": "deeproot_warbow",
+   "bowAcc": 48,
+   "bowDmg": 42,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "barrow_king",
+     "mDef": 26,
+     "mHp": 280,
+     "boss": false,
+     "weak": [
+      "crush",
+      "magic"
+     ],
+     "before": {
+      "dps": 16.54,
+      "hitPct": 90.3
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 17.29,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 17.98,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 17.98,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 19.04,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 20.21,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 20.37,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 19.82,
+        "hitPct": 93.8
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 17.29,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 17.98,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 17.98,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 18.86,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 20.66,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 21.58,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 19.82,
+        "hitPct": 93.8
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 17,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 17.44,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 17.44,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 17.57,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 17.84,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 18.45,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 19.56,
+        "hitPct": 91.7
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 17.7,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 19.14,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 20.66,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 21.14,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 20.55,
+        "hitPct": 93.8
+       },
+       "voidstone_arrow": {
+        "dps": 20.68,
+        "hitPct": 93.8
+       },
+       "arrow_hearthite": {
+        "dps": 21.31,
+        "hitPct": 93.8
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "deep_golem",
+     "mDef": 46,
+     "mHp": 310,
+     "boss": false,
+     "weak": [
+      "crush",
+      "ranged",
+      "magic"
+     ],
+     "before": {
+      "dps": 33.27,
+      "hitPct": 94.4
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 34.72,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 36.16,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 36.16,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 36.78,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 37.39,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 37.59,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 38.21,
+        "hitPct": 94.4
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 34.72,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 36.16,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 36.16,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 37.59,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 38.21,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 40.06,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 38.21,
+        "hitPct": 94.4
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 34.31,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 35.13,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 35.13,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 35.35,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 35.76,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 35.76,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 36.16,
+        "hitPct": 94.4
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 35.76,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 38.21,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 38.21,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 39.04,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 39.66,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 40.06,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 41.1,
+        "hitPct": 94.4
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "spine_warlord",
+     "mDef": 45,
+     "mHp": 440,
+     "boss": true,
+     "weak": [
+      "stab"
+     ],
+     "before": {
+      "dps": 13.03,
+      "hitPct": 86.8
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 13.01,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron": {
+        "dps": 13.54,
+        "hitPct": 92.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 13.54,
+        "hitPct": 92.4
+       },
+       "ribstone_arrow": {
+        "dps": 13.74,
+        "hitPct": 92.4
+       },
+       "bloodore_arrow": {
+        "dps": 13.12,
+        "hitPct": 93.1
+       },
+       "voidstone_arrow": {
+        "dps": 13.24,
+        "hitPct": 93.1
+       },
+       "arrow_hearthite": {
+        "dps": 13.57,
+        "hitPct": 94.4
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 13.01,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron": {
+        "dps": 13.54,
+        "hitPct": 92.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 13.54,
+        "hitPct": 92.4
+       },
+       "ribstone_arrow": {
+        "dps": 14.08,
+        "hitPct": 92.4
+       },
+       "bloodore_arrow": {
+        "dps": 13.43,
+        "hitPct": 93.1
+       },
+       "voidstone_arrow": {
+        "dps": 14.18,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 13.57,
+        "hitPct": 94.4
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 13.02,
+        "hitPct": 88.2
+       },
+       "arrow_ashiron": {
+        "dps": 13.08,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 13.08,
+        "hitPct": 89.6
+       },
+       "ribstone_arrow": {
+        "dps": 13.18,
+        "hitPct": 92.4
+       },
+       "bloodore_arrow": {
+        "dps": 13.31,
+        "hitPct": 92.4
+       },
+       "voidstone_arrow": {
+        "dps": 13.31,
+        "hitPct": 92.4
+       },
+       "arrow_hearthite": {
+        "dps": 12.73,
+        "hitPct": 93.1
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 13.32,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron": {
+        "dps": 14.28,
+        "hitPct": 92.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 13.43,
+        "hitPct": 93.1
+       },
+       "ribstone_arrow": {
+        "dps": 13.74,
+        "hitPct": 93.1
+       },
+       "bloodore_arrow": {
+        "dps": 14.08,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 14.18,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 14.6,
+        "hitPct": 94.4
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "marrow_wraith",
+     "mDef": 18,
+     "mHp": 140,
+     "boss": false,
+     "weak": [
+      "crush",
+      "ranged"
+     ],
+     "before": {
+      "dps": 31.29,
+      "hitPct": 95.1
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 32.66,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron": {
+        "dps": 34.39,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 34.39,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 34.97,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 35.57,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 35.76,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 36.34,
+        "hitPct": 96.5
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 32.66,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron": {
+        "dps": 34.39,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 34.39,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 35.76,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 36.34,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 38.11,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 36.34,
+        "hitPct": 96.5
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 32.26,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron": {
+        "dps": 33.05,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 33.42,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 33.62,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 34,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 34,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 34.39,
+        "hitPct": 96.5
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 33.63,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron": {
+        "dps": 36.34,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 36.34,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 37.13,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 37.73,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 38.11,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 39.08,
+        "hitPct": 96.5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "level": 80,
+   "bow": "deeproot_warbow",
+   "bowAcc": 48,
+   "bowDmg": 42,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "storm_herald",
+     "mDef": 34,
+     "mHp": 440,
+     "boss": false,
+     "weak": [
+      "crush",
+      "magic"
+     ],
+     "before": {
+      "dps": 22.26,
+      "hitPct": 90.3
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 23.16,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 24.24,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 24.24,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 24.66,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 25.55,
+        "hitPct": 91
+       },
+       "voidstone_arrow": {
+        "dps": 26.19,
+        "hitPct": 92.4
+       },
+       "arrow_hearthite": {
+        "dps": 26.08,
+        "hitPct": 92.4
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 23.16,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 24.24,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 24.24,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 25.11,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 26.16,
+        "hitPct": 91
+       },
+       "voidstone_arrow": {
+        "dps": 27.47,
+        "hitPct": 92.4
+       },
+       "arrow_hearthite": {
+        "dps": 26.08,
+        "hitPct": 92.4
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 22.86,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 23.46,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 23.46,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 23.63,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 23.92,
+        "hitPct": 90.3
+       },
+       "voidstone_arrow": {
+        "dps": 23.92,
+        "hitPct": 90.3
+       },
+       "arrow_hearthite": {
+        "dps": 24.96,
+        "hitPct": 91
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 23.92,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 25.4,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.16,
+        "hitPct": 91
+       },
+       "ribstone_arrow": {
+        "dps": 26.96,
+        "hitPct": 91
+       },
+       "bloodore_arrow": {
+        "dps": 27.2,
+        "hitPct": 92.4
+       },
+       "voidstone_arrow": {
+        "dps": 27.24,
+        "hitPct": 93.1
+       },
+       "arrow_hearthite": {
+        "dps": 28.38,
+        "hitPct": 93.8
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "warren_shade",
+     "mDef": 68,
+     "mHp": 540,
+     "boss": false,
+     "weak": [
+      "ranged"
+     ],
+     "before": {
+      "dps": 39.81,
+      "hitPct": 90.3
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 41.34,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 43.23,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 43.23,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 43.99,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 44.39,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 44.97,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 45.54,
+        "hitPct": 91.7
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 41.34,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 43.23,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 43.23,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 44.77,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 45.54,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 48.02,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 45.54,
+        "hitPct": 91.7
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 40.76,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 41.89,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 41.89,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 42.09,
+        "hitPct": 90.3
+       },
+       "bloodore_arrow": {
+        "dps": 42.66,
+        "hitPct": 90.3
+       },
+       "voidstone_arrow": {
+        "dps": 42.66,
+        "hitPct": 90.3
+       },
+       "arrow_hearthite": {
+        "dps": 43.44,
+        "hitPct": 91.7
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 42.66,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 45.33,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron_resin": {
+        "dps": 45.33,
+        "hitPct": 90.3
+       },
+       "ribstone_arrow": {
+        "dps": 46.88,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 47.44,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 48.02,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 49.35,
+        "hitPct": 91.7
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "greyback",
+     "mDef": 70,
+     "mHp": 1500,
+     "boss": true,
+     "weak": [
+      "stab"
+     ],
+     "before": {
+      "dps": 17.93,
+      "hitPct": 91.7
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 18.64,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron": {
+        "dps": 19.47,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 19.47,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 19.83,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 20.53,
+        "hitPct": 93.8
+       },
+       "voidstone_arrow": {
+        "dps": 20.37,
+        "hitPct": 93.8
+       },
+       "arrow_hearthite": {
+        "dps": 20.61,
+        "hitPct": 93.8
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 18.64,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron": {
+        "dps": 19.47,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 19.47,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 20.21,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 21.03,
+        "hitPct": 93.8
+       },
+       "voidstone_arrow": {
+        "dps": 21.71,
+        "hitPct": 93.8
+       },
+       "arrow_hearthite": {
+        "dps": 20.61,
+        "hitPct": 93.8
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 18.41,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron": {
+        "dps": 18.88,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 18.88,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 19,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 19.24,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 19.24,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 20.02,
+        "hitPct": 93.8
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 19.24,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron": {
+        "dps": 20.47,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 21.03,
+        "hitPct": 93.8
+       },
+       "ribstone_arrow": {
+        "dps": 21.21,
+        "hitPct": 93.8
+       },
+       "bloodore_arrow": {
+        "dps": 21.49,
+        "hitPct": 93.8
+       },
+       "voidstone_arrow": {
+        "dps": 22.02,
+        "hitPct": 95.1
+       },
+       "arrow_hearthite": {
+        "dps": 22.63,
+        "hitPct": 95.1
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "pale_gatekeeper",
+     "mDef": 32,
+     "mHp": 280,
+     "boss": false,
+     "weak": [
+      "slash"
+     ],
+     "before": {
+      "dps": 24.74,
+      "hitPct": 94.4
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 25.72,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 26.91,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.91,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 27.55,
+        "hitPct": 95.1
+       },
+       "bloodore_arrow": {
+        "dps": 27.72,
+        "hitPct": 95.1
+       },
+       "voidstone_arrow": {
+        "dps": 28.49,
+        "hitPct": 95.1
+       },
+       "arrow_hearthite": {
+        "dps": 28.85,
+        "hitPct": 96.5
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 25.72,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 26.91,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.91,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 28.05,
+        "hitPct": 95.1
+       },
+       "bloodore_arrow": {
+        "dps": 28.38,
+        "hitPct": 95.1
+       },
+       "voidstone_arrow": {
+        "dps": 30.36,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 28.85,
+        "hitPct": 96.5
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 25.39,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 26.06,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.06,
+        "hitPct": 94.4
+       },
+       "ribstone_arrow": {
+        "dps": 26.22,
+        "hitPct": 94.4
+       },
+       "bloodore_arrow": {
+        "dps": 26.56,
+        "hitPct": 94.4
+       },
+       "voidstone_arrow": {
+        "dps": 26.71,
+        "hitPct": 95.1
+       },
+       "arrow_hearthite": {
+        "dps": 27.06,
+        "hitPct": 95.1
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 26.56,
+        "hitPct": 94.4
+       },
+       "arrow_ashiron": {
+        "dps": 28.38,
+        "hitPct": 95.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 28.38,
+        "hitPct": 95.1
+       },
+       "ribstone_arrow": {
+        "dps": 29.69,
+        "hitPct": 95.1
+       },
+       "bloodore_arrow": {
+        "dps": 30.05,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 30.36,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 31.3,
+        "hitPct": 97.2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "level": 100,
+   "bow": "deeproot_warbow",
+   "bowAcc": 48,
+   "bowDmg": 42,
+   "cells": [
+    {
+     "class": "soft",
+     "monster": "pale_wight",
+     "mDef": 26,
+     "mHp": 120,
+     "boss": false,
+     "weak": [
+      "crush"
+     ],
+     "before": {
+      "dps": 31.83,
+      "hitPct": 95.8
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 33.22,
+        "hitPct": 95.8
+       },
+       "arrow_ashiron": {
+        "dps": 34.46,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 34.46,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 35,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 35.36,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 35.77,
+        "hitPct": 97.2
+       },
+       "arrow_hearthite": {
+        "dps": 36.24,
+        "hitPct": 97.2
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 33.22,
+        "hitPct": 95.8
+       },
+       "arrow_ashiron": {
+        "dps": 34.46,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 34.46,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 35.7,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 36.18,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 38.01,
+        "hitPct": 97.2
+       },
+       "arrow_hearthite": {
+        "dps": 36.24,
+        "hitPct": 97.2
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 32.7,
+        "hitPct": 95.8
+       },
+       "arrow_ashiron": {
+        "dps": 33.54,
+        "hitPct": 95.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 33.54,
+        "hitPct": 95.8
+       },
+       "ribstone_arrow": {
+        "dps": 33.62,
+        "hitPct": 96.5
+       },
+       "bloodore_arrow": {
+        "dps": 33.81,
+        "hitPct": 96.5
+       },
+       "voidstone_arrow": {
+        "dps": 33.81,
+        "hitPct": 96.5
+       },
+       "arrow_hearthite": {
+        "dps": 34.46,
+        "hitPct": 96.5
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 34.1,
+        "hitPct": 95.8
+       },
+       "arrow_ashiron": {
+        "dps": 36.18,
+        "hitPct": 96.5
+       },
+       "arrow_ashiron_resin": {
+        "dps": 36.18,
+        "hitPct": 96.5
+       },
+       "ribstone_arrow": {
+        "dps": 37.13,
+        "hitPct": 97.2
+       },
+       "bloodore_arrow": {
+        "dps": 37.65,
+        "hitPct": 97.2
+       },
+       "voidstone_arrow": {
+        "dps": 38.01,
+        "hitPct": 97.2
+       },
+       "arrow_hearthite": {
+        "dps": 39.17,
+        "hitPct": 97.2
+       }
+      }
+     }
+    },
+    {
+     "class": "guarded",
+     "monster": "iron_maw",
+     "mDef": 88,
+     "mHp": 740,
+     "boss": false,
+     "weak": [
+      "stab"
+     ],
+     "before": {
+      "dps": 23.72,
+      "hitPct": 82.6
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 26.09,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 27.93,
+        "hitPct": 86.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 27.79,
+        "hitPct": 86.1
+       },
+       "ribstone_arrow": {
+        "dps": 28.25,
+        "hitPct": 86.8
+       },
+       "bloodore_arrow": {
+        "dps": 28.53,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 29.19,
+        "hitPct": 86.1
+       },
+       "arrow_hearthite": {
+        "dps": 30.75,
+        "hitPct": 87.5
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 26.09,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 27.93,
+        "hitPct": 86.1
+       },
+       "arrow_ashiron_resin": {
+        "dps": 27.79,
+        "hitPct": 86.1
+       },
+       "ribstone_arrow": {
+        "dps": 28.74,
+        "hitPct": 86.1
+       },
+       "bloodore_arrow": {
+        "dps": 29.23,
+        "hitPct": 86.8
+       },
+       "voidstone_arrow": {
+        "dps": 31.04,
+        "hitPct": 86.1
+       },
+       "arrow_hearthite": {
+        "dps": 30.75,
+        "hitPct": 87.5
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 25.01,
+        "hitPct": 84
+       },
+       "arrow_ashiron": {
+        "dps": 26.35,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.35,
+        "hitPct": 85.4
+       },
+       "ribstone_arrow": {
+        "dps": 27.23,
+        "hitPct": 86.1
+       },
+       "bloodore_arrow": {
+        "dps": 27.23,
+        "hitPct": 86.1
+       },
+       "voidstone_arrow": {
+        "dps": 27.29,
+        "hitPct": 86.8
+       },
+       "arrow_hearthite": {
+        "dps": 27.84,
+        "hitPct": 86.8
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 26.79,
+        "hitPct": 85.4
+       },
+       "arrow_ashiron": {
+        "dps": 29.23,
+        "hitPct": 86.8
+       },
+       "arrow_ashiron_resin": {
+        "dps": 29.23,
+        "hitPct": 86.8
+       },
+       "ribstone_arrow": {
+        "dps": 30.34,
+        "hitPct": 86.1
+       },
+       "bloodore_arrow": {
+        "dps": 34.52,
+        "hitPct": 88.9
+       },
+       "voidstone_arrow": {
+        "dps": 35.1,
+        "hitPct": 89.6
+       },
+       "arrow_hearthite": {
+        "dps": 36.29,
+        "hitPct": 90.3
+       }
+      }
+     }
+    },
+    {
+     "class": "boss",
+     "monster": "gaunt_below",
+     "mDef": 84,
+     "mHp": 2000,
+     "boss": true,
+     "weak": [
+      "ranged"
+     ],
+     "before": {
+      "dps": 48.23,
+      "hitPct": 90.3
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 50.3,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 53.56,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 53.56,
+        "hitPct": 89.6
+       },
+       "ribstone_arrow": {
+        "dps": 54.31,
+        "hitPct": 89.6
+       },
+       "bloodore_arrow": {
+        "dps": 54.89,
+        "hitPct": 89.6
+       },
+       "voidstone_arrow": {
+        "dps": 55.46,
+        "hitPct": 89.6
+       },
+       "arrow_hearthite": {
+        "dps": 57.3,
+        "hitPct": 91
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 50.3,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 53.56,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 53.56,
+        "hitPct": 89.6
+       },
+       "ribstone_arrow": {
+        "dps": 55.46,
+        "hitPct": 89.6
+       },
+       "bloodore_arrow": {
+        "dps": 56.21,
+        "hitPct": 89.6
+       },
+       "voidstone_arrow": {
+        "dps": 60.03,
+        "hitPct": 91
+       },
+       "arrow_hearthite": {
+        "dps": 57.3,
+        "hitPct": 91
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 49.54,
+        "hitPct": 90.3
+       },
+       "arrow_ashiron": {
+        "dps": 51.64,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 51.64,
+        "hitPct": 89.6
+       },
+       "ribstone_arrow": {
+        "dps": 52.21,
+        "hitPct": 89.6
+       },
+       "bloodore_arrow": {
+        "dps": 52.38,
+        "hitPct": 89.6
+       },
+       "voidstone_arrow": {
+        "dps": 52.38,
+        "hitPct": 89.6
+       },
+       "arrow_hearthite": {
+        "dps": 53.56,
+        "hitPct": 89.6
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 52.38,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron": {
+        "dps": 56.21,
+        "hitPct": 89.6
+       },
+       "arrow_ashiron_resin": {
+        "dps": 56.21,
+        "hitPct": 89.6
+       },
+       "ribstone_arrow": {
+        "dps": 57.56,
+        "hitPct": 89.6
+       },
+       "bloodore_arrow": {
+        "dps": 59.46,
+        "hitPct": 91
+       },
+       "voidstone_arrow": {
+        "dps": 60.03,
+        "hitPct": 91
+       },
+       "arrow_hearthite": {
+        "dps": 60.58,
+        "hitPct": 94.4
+       }
+      }
+     }
+    },
+    {
+     "class": "rangedWeak",
+     "monster": "ancient_orc",
+     "mDef": 42,
+     "mHp": 280,
+     "boss": false,
+     "weak": [
+      "stab"
+     ],
+     "before": {
+      "dps": 25.56,
+      "hitPct": 91
+     },
+     "afterByProfile": {
+      "authored": {
+       "arrow_knucklestone": {
+        "dps": 26.67,
+        "hitPct": 91
+       },
+       "arrow_ashiron": {
+        "dps": 27.85,
+        "hitPct": 91
+       },
+       "arrow_ashiron_resin": {
+        "dps": 28,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 28.42,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 28.69,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 28.96,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 29.37,
+        "hitPct": 91.7
+       }
+      },
+      "dmglean": {
+       "arrow_knucklestone": {
+        "dps": 26.67,
+        "hitPct": 91
+       },
+       "arrow_ashiron": {
+        "dps": 27.85,
+        "hitPct": 91
+       },
+       "arrow_ashiron_resin": {
+        "dps": 28,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 28.96,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 29.37,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 30.8,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 29.37,
+        "hitPct": 91.7
+       }
+      },
+      "flat": {
+       "arrow_knucklestone": {
+        "dps": 26.24,
+        "hitPct": 91
+       },
+       "arrow_ashiron": {
+        "dps": 26.88,
+        "hitPct": 91
+       },
+       "arrow_ashiron_resin": {
+        "dps": 26.88,
+        "hitPct": 91
+       },
+       "ribstone_arrow": {
+        "dps": 27.16,
+        "hitPct": 91
+       },
+       "bloodore_arrow": {
+        "dps": 27.43,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 27.43,
+        "hitPct": 91.7
+       },
+       "arrow_hearthite": {
+        "dps": 28,
+        "hitPct": 91.7
+       }
+      },
+      "steep": {
+       "arrow_knucklestone": {
+        "dps": 27.29,
+        "hitPct": 91
+       },
+       "arrow_ashiron": {
+        "dps": 29.37,
+        "hitPct": 91.7
+       },
+       "arrow_ashiron_resin": {
+        "dps": 29.37,
+        "hitPct": 91.7
+       },
+       "ribstone_arrow": {
+        "dps": 30.09,
+        "hitPct": 91.7
+       },
+       "bloodore_arrow": {
+        "dps": 30.51,
+        "hitPct": 91.7
+       },
+       "voidstone_arrow": {
+        "dps": 32.09,
+        "hitPct": 94.4
+       },
+       "arrow_hearthite": {
+        "dps": 33.1,
+        "hitPct": 94.4
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "targets": {
+  "10": {
+   "soft": "cutpurse",
+   "guarded": "sewer_kobold",
+   "boss": "quartermaster_brann",
+   "rangedWeak": "footpad"
+  },
+  "20": {
+   "soft": "forest_bear",
+   "guarded": "town_guard",
+   "boss": "quartermaster_brann",
+   "rangedWeak": "highwayman"
+  },
+  "40": {
+   "soft": "mountain_troll",
+   "guarded": "ironvale_guard",
+   "boss": "bog_warden",
+   "rangedWeak": "marauder"
+  },
+  "60": {
+   "soft": "barrow_king",
+   "guarded": "deep_golem",
+   "boss": "spine_warlord",
+   "rangedWeak": "marrow_wraith"
+  },
+  "80": {
+   "soft": "storm_herald",
+   "guarded": "warren_shade",
+   "boss": "greyback",
+   "rangedWeak": "pale_gatekeeper"
+  },
+  "100": {
+   "soft": "pale_wight",
+   "guarded": "iron_maw",
+   "boss": "gaunt_below",
+   "rangedWeak": "ancient_orc"
+  }
+ },
+ "criteria": {
+  "authored": [
+   {
+    "id": "K1",
+    "text": "all 7 arrows carry both a ranged accuracy and a ranged damage term",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "id": "K2",
+    "text": "acc+dmg total strictly rises along craft order",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K3",
+    "text": "hearthite (top tier) is not out-damaged by any lower arrow at L80/L100 (median over 4 target classes, 1% noise band)",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K4",
+    "text": "each tier beats its predecessor by >= 1% (median of 4 classes) at the first stage it can be crafted (resin exempt: its authored edge is +2 accuracy only)",
+    "pass": true,
+    "detail": {
+     "steps": [
+      {
+       "arrow": "arrow_ashiron",
+       "over": "arrow_knucklestone",
+       "stage": 20,
+       "medianRatio": 1.092
+      },
+      {
+       "arrow": "arrow_ashiron_resin",
+       "over": "arrow_ashiron",
+       "stage": 40,
+       "medianRatio": 1
+      },
+      {
+       "arrow": "ribstone_arrow",
+       "over": "arrow_ashiron_resin",
+       "stage": 40,
+       "medianRatio": 1.02
+      },
+      {
+       "arrow": "bloodore_arrow",
+       "over": "ribstone_arrow",
+       "stage": 60,
+       "medianRatio": 1.017
+      },
+      {
+       "arrow": "voidstone_arrow",
+       "over": "bloodore_arrow",
+       "stage": 100,
+       "medianRatio": 1.01
+      },
+      {
+       "arrow": "arrow_hearthite",
+       "over": "voidstone_arrow",
+       "stage": 100,
+       "medianRatio": 1.014
+      }
+     ],
+     "stepFail": []
+    }
+   },
+   {
+    "id": "K5",
+    "text": "best AVAILABLE arrow (ordinary craft/ungated shop) uplift over an inert quiver is <= +30% at every stage and >= +8% at L100 (median of 4 classes)",
+    "pass": true,
+    "detail": [
+     {
+      "level": 10,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.182
+     },
+     {
+      "level": 20,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.182
+     },
+     {
+      "level": 40,
+      "arrow": "ribstone_arrow",
+      "uplift": 1.152
+     },
+     {
+      "level": 60,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.124
+     },
+     {
+      "level": 80,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.12
+     },
+     {
+      "level": 100,
+      "arrow": "arrow_hearthite",
+      "uplift": 1.149
+     }
+    ]
+   }
+  ],
+  "dmglean": [
+   {
+    "id": "K1",
+    "text": "all 7 arrows carry both a ranged accuracy and a ranged damage term",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "id": "K2",
+    "text": "acc+dmg total strictly rises along craft order",
+    "pass": false,
+    "detail": [
+     "arrow_hearthite"
+    ]
+   },
+   {
+    "id": "K3",
+    "text": "hearthite (top tier) is not out-damaged by any lower arrow at L80/L100 (median over 4 target classes, 1% noise band)",
+    "pass": false,
+    "detail": [
+     "L80:voidstone_arrow beats hearthite by 5.3%",
+     "L100:voidstone_arrow beats hearthite by 4.9%"
+    ]
+   },
+   {
+    "id": "K4",
+    "text": "each tier beats its predecessor by >= 1% (median of 4 classes) at the first stage it can be crafted (resin exempt: its authored edge is +2 accuracy only)",
+    "pass": false,
+    "detail": {
+     "steps": [
+      {
+       "arrow": "arrow_ashiron",
+       "over": "arrow_knucklestone",
+       "stage": 20,
+       "medianRatio": 1.092
+      },
+      {
+       "arrow": "arrow_ashiron_resin",
+       "over": "arrow_ashiron",
+       "stage": 40,
+       "medianRatio": 1
+      },
+      {
+       "arrow": "ribstone_arrow",
+       "over": "arrow_ashiron_resin",
+       "stage": 40,
+       "medianRatio": 1.039
+      },
+      {
+       "arrow": "bloodore_arrow",
+       "over": "ribstone_arrow",
+       "stage": 60,
+       "medianRatio": 1.016
+      },
+      {
+       "arrow": "voidstone_arrow",
+       "over": "bloodore_arrow",
+       "stage": 100,
+       "medianRatio": 1.05
+      },
+      {
+       "arrow": "arrow_hearthite",
+       "over": "voidstone_arrow",
+       "stage": 100,
+       "medianRatio": 0.954
+      }
+     ],
+     "stepFail": [
+      "arrow_hearthite over voidstone_arrow at L100 = 0.954"
+     ]
+    }
+   },
+   {
+    "id": "K5",
+    "text": "best AVAILABLE arrow (ordinary craft/ungated shop) uplift over an inert quiver is <= +30% at every stage and >= +8% at L100 (median of 4 classes)",
+    "pass": true,
+    "detail": [
+     {
+      "level": 10,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.182
+     },
+     {
+      "level": 20,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.182
+     },
+     {
+      "level": 40,
+      "arrow": "ribstone_arrow",
+      "uplift": 1.174
+     },
+     {
+      "level": 60,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.148
+     },
+     {
+      "level": 80,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.147
+     },
+     {
+      "level": 100,
+      "arrow": "voidstone_arrow",
+      "uplift": 1.205
+     }
+    ]
+   }
+  ],
+  "flat": [
+   {
+    "id": "K1",
+    "text": "all 7 arrows carry both a ranged accuracy and a ranged damage term",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "id": "K2",
+    "text": "acc+dmg total strictly rises along craft order",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K3",
+    "text": "hearthite (top tier) is not out-damaged by any lower arrow at L80/L100 (median over 4 target classes, 1% noise band)",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K4",
+    "text": "each tier beats its predecessor by >= 1% (median of 4 classes) at the first stage it can be crafted (resin exempt: its authored edge is +2 accuracy only)",
+    "pass": false,
+    "detail": {
+     "steps": [
+      {
+       "arrow": "arrow_ashiron",
+       "over": "arrow_knucklestone",
+       "stage": 20,
+       "medianRatio": 1.034
+      },
+      {
+       "arrow": "arrow_ashiron_resin",
+       "over": "arrow_ashiron",
+       "stage": 40,
+       "medianRatio": 1
+      },
+      {
+       "arrow": "ribstone_arrow",
+       "over": "arrow_ashiron_resin",
+       "stage": 40,
+       "medianRatio": 1.017
+      },
+      {
+       "arrow": "bloodore_arrow",
+       "over": "ribstone_arrow",
+       "stage": 60,
+       "medianRatio": 1.011
+      },
+      {
+       "arrow": "voidstone_arrow",
+       "over": "bloodore_arrow",
+       "stage": 100,
+       "medianRatio": 1
+      },
+      {
+       "arrow": "arrow_hearthite",
+       "over": "voidstone_arrow",
+       "stage": 100,
+       "medianRatio": 1.02
+      }
+     ],
+     "stepFail": [
+      "voidstone_arrow over bloodore_arrow at L100 = 1"
+     ]
+    }
+   },
+   {
+    "id": "K5",
+    "text": "best AVAILABLE arrow (ordinary craft/ungated shop) uplift over an inert quiver is <= +30% at every stage and >= +8% at L100 (median of 4 classes)",
+    "pass": true,
+    "detail": [
+     {
+      "level": 10,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.158
+     },
+     {
+      "level": 20,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.12
+     },
+     {
+      "level": 40,
+      "arrow": "ribstone_arrow",
+      "uplift": 1.073
+     },
+     {
+      "level": 60,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.075
+     },
+     {
+      "level": 80,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.073
+     },
+     {
+      "level": 100,
+      "arrow": "arrow_hearthite",
+      "uplift": 1.095
+     }
+    ]
+   }
+  ],
+  "steep": [
+   {
+    "id": "K1",
+    "text": "all 7 arrows carry both a ranged accuracy and a ranged damage term",
+    "pass": true,
+    "detail": null
+   },
+   {
+    "id": "K2",
+    "text": "acc+dmg total strictly rises along craft order",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K3",
+    "text": "hearthite (top tier) is not out-damaged by any lower arrow at L80/L100 (median over 4 target classes, 1% noise band)",
+    "pass": true,
+    "detail": []
+   },
+   {
+    "id": "K4",
+    "text": "each tier beats its predecessor by >= 1% (median of 4 classes) at the first stage it can be crafted (resin exempt: its authored edge is +2 accuracy only)",
+    "pass": false,
+    "detail": {
+     "steps": [
+      {
+       "arrow": "arrow_ashiron",
+       "over": "arrow_knucklestone",
+       "stage": 20,
+       "medianRatio": 1.08
+      },
+      {
+       "arrow": "arrow_ashiron_resin",
+       "over": "arrow_ashiron",
+       "stage": 40,
+       "medianRatio": 1
+      },
+      {
+       "arrow": "ribstone_arrow",
+       "over": "arrow_ashiron_resin",
+       "stage": 40,
+       "medianRatio": 1.016
+      },
+      {
+       "arrow": "bloodore_arrow",
+       "over": "ribstone_arrow",
+       "stage": 60,
+       "medianRatio": 1.016
+      },
+      {
+       "arrow": "voidstone_arrow",
+       "over": "bloodore_arrow",
+       "stage": 100,
+       "medianRatio": 1.01
+      },
+      {
+       "arrow": "arrow_hearthite",
+       "over": "voidstone_arrow",
+       "stage": 100,
+       "medianRatio": 1.031
+      }
+     ],
+     "stepFail": [
+      "voidstone_arrow over bloodore_arrow at L100 = 1.01"
+     ]
+    }
+   },
+   {
+    "id": "K5",
+    "text": "best AVAILABLE arrow (ordinary craft/ungated shop) uplift over an inert quiver is <= +30% at every stage and >= +8% at L100 (median of 4 classes)",
+    "pass": false,
+    "detail": [
+     {
+      "level": 10,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.312
+     },
+     {
+      "level": 20,
+      "arrow": "arrow_ashiron",
+      "uplift": 1.207
+     },
+     {
+      "level": 40,
+      "arrow": "ribstone_arrow",
+      "uplift": 1.227
+     },
+     {
+      "level": 60,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.192
+     },
+     {
+      "level": 80,
+      "arrow": "bloodore_arrow",
+      "uplift": 1.198
+     },
+     {
+      "level": 100,
+      "arrow": "arrow_hearthite",
+      "uplift": 1.256
+     }
+    ]
+   }
+  ]
+ },
+ "elasticity": [
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "baseDps": 4.57,
+   "plus20Acc": {
+    "dps": 5.12,
+    "pct": 12,
+    "hitPct": 70.8,
+    "baseHitPct": 66.7
+   },
+   "plus20Dmg": {
+    "dps": 5.63,
+    "pct": 23.1
+   },
+   "poison4": {
+    "pct": 0.2
+   },
+   "poison8": {
+    "pct": 0.5
+   }
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "baseDps": 10.52,
+   "plus20Acc": {
+    "dps": 10.65,
+    "pct": 1.2,
+    "hitPct": 84.7,
+    "baseHitPct": 78.5
+   },
+   "plus20Dmg": {
+    "dps": 12.7,
+    "pct": 20.7
+   },
+   "poison4": {
+    "pct": 0
+   },
+   "poison8": {
+    "pct": 0
+   }
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "baseDps": 33.68,
+   "plus20Acc": {
+    "dps": 33.68,
+    "pct": 0,
+    "hitPct": 94.4,
+    "baseHitPct": 94.4
+   },
+   "plus20Dmg": {
+    "dps": 39.66,
+    "pct": 17.7
+   },
+   "poison4": {
+    "pct": 0
+   },
+   "poison8": {
+    "pct": 0
+   }
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "baseDps": 24.61,
+   "plus20Acc": {
+    "dps": 26.1,
+    "pct": 6.1,
+    "hitPct": 86.1,
+    "baseHitPct": 84
+   },
+   "plus20Dmg": {
+    "dps": 29,
+    "pct": 17.9
+   },
+   "poison4": {
+    "pct": 0
+   },
+   "poison8": {
+    "pct": 0
+   }
+  }
+ ],
+ "perBow": [
+  {
+   "bow": "crude_shortbow",
+   "wieldLevel": 1,
+   "bowAcc": 2,
+   "bowDmg": 3,
+   "ordinaryRoute": true,
+   "wearerLevel": 10,
+   "monster": "sewer_kobold",
+   "mDef": 12,
+   "before": 2.36,
+   "after": {
+    "arrow_knucklestone": 2.52,
+    "arrow_ashiron": 2.77,
+    "arrow_ashiron_resin": 3.06,
+    "ribstone_arrow": 3.35,
+    "bloodore_arrow": 3.87,
+    "voidstone_arrow": 3.98,
+    "arrow_hearthite": 4.35
+   },
+   "topUplift": 1.843
+  },
+  {
+   "bow": "shortbow",
+   "wieldLevel": 10,
+   "bowAcc": 5,
+   "bowDmg": 4,
+   "ordinaryRoute": true,
+   "wearerLevel": 10,
+   "monster": "sewer_kobold",
+   "mDef": 12,
+   "before": 2.42,
+   "after": {
+    "arrow_knucklestone": 2.62,
+    "arrow_ashiron": 3.06,
+    "arrow_ashiron_resin": 3.06,
+    "ribstone_arrow": 3.57,
+    "bloodore_arrow": 3.98,
+    "voidstone_arrow": 4.35,
+    "arrow_hearthite": 4.41
+   },
+   "topUplift": 1.822
+  },
+  {
+   "bow": "longbow",
+   "wieldLevel": 20,
+   "bowAcc": 9,
+   "bowDmg": 8,
+   "ordinaryRoute": true,
+   "wearerLevel": 20,
+   "monster": "town_guard",
+   "mDef": 26,
+   "before": 4.46,
+   "after": {
+    "arrow_knucklestone": 4.68,
+    "arrow_ashiron": 5.27,
+    "arrow_ashiron_resin": 5.24,
+    "ribstone_arrow": 5.62,
+    "bloodore_arrow": 5.65,
+    "voidstone_arrow": 5.86,
+    "arrow_hearthite": 5.8
+   },
+   "topUplift": 1.3
+  },
+  {
+   "bow": "greyoak_longbow",
+   "wieldLevel": 30,
+   "bowAcc": 16,
+   "bowDmg": 16,
+   "ordinaryRoute": true,
+   "wearerLevel": 30,
+   "monster": "town_guard",
+   "mDef": 26,
+   "before": 8.13,
+   "after": {
+    "arrow_knucklestone": 8.7,
+    "arrow_ashiron": 9.41,
+    "arrow_ashiron_resin": 9.41,
+    "ribstone_arrow": 9.57,
+    "bloodore_arrow": 9.67,
+    "voidstone_arrow": 9.67,
+    "arrow_hearthite": 9.85
+   },
+   "topUplift": 1.212
+  },
+  {
+   "bow": "ruewood_shortbow",
+   "wieldLevel": 40,
+   "bowAcc": 24,
+   "bowDmg": 22,
+   "ordinaryRoute": true,
+   "wearerLevel": 40,
+   "monster": "ironvale_guard",
+   "mDef": 40,
+   "before": 11.04,
+   "after": {
+    "arrow_knucklestone": 11.08,
+    "arrow_ashiron": 11.53,
+    "arrow_ashiron_resin": 11.53,
+    "ribstone_arrow": 12.14,
+    "bloodore_arrow": 11.97,
+    "voidstone_arrow": 12.06,
+    "arrow_hearthite": 12.74
+   },
+   "topUplift": 1.154
+  },
+  {
+   "bow": "duskwood_warbow",
+   "wieldLevel": 45,
+   "bowAcc": 36,
+   "bowDmg": 32,
+   "ordinaryRoute": true,
+   "wearerLevel": 45,
+   "monster": "ironvale_guard",
+   "mDef": 40,
+   "before": 12.84,
+   "after": {
+    "arrow_knucklestone": 13.45,
+    "arrow_ashiron": 14.87,
+    "arrow_ashiron_resin": 14.87,
+    "ribstone_arrow": 15.21,
+    "bloodore_arrow": 15.38,
+    "voidstone_arrow": 15.82,
+    "arrow_hearthite": 15.97
+   },
+   "topUplift": 1.244
+  },
+  {
+   "bow": "deeproot_warbow",
+   "wieldLevel": 50,
+   "bowAcc": 48,
+   "bowDmg": 42,
+   "ordinaryRoute": true,
+   "wearerLevel": 50,
+   "monster": "ironvale_guard",
+   "mDef": 40,
+   "before": 17.04,
+   "after": {
+    "arrow_knucklestone": 17.89,
+    "arrow_ashiron": 20.27,
+    "arrow_ashiron_resin": 20.27,
+    "ribstone_arrow": 20.62,
+    "bloodore_arrow": 21.54,
+    "voidstone_arrow": 21.76,
+    "arrow_hearthite": 22.45
+   },
+   "topUplift": 1.317
+  },
+  {
+   "bow": "baron_longbow",
+   "wieldLevel": 55,
+   "bowAcc": 52,
+   "bowDmg": 48,
+   "ordinaryRoute": false,
+   "wearerLevel": 55,
+   "monster": "ironvale_guard",
+   "mDef": 40,
+   "before": 21.08,
+   "after": {
+    "arrow_knucklestone": 22.8,
+    "arrow_ashiron": 23.56,
+    "arrow_ashiron_resin": 23.56,
+    "ribstone_arrow": 24.28,
+    "bloodore_arrow": 24.48,
+    "voidstone_arrow": 24.65,
+    "arrow_hearthite": 25.06
+   },
+   "topUplift": 1.189
+  },
+  {
+   "bow": "coldbone_bow",
+   "wieldLevel": 60,
+   "bowAcc": 40,
+   "bowDmg": 44,
+   "ordinaryRoute": false,
+   "wearerLevel": 60,
+   "monster": "deep_golem",
+   "mDef": 46,
+   "before": 33.9,
+   "after": {
+    "arrow_knucklestone": 35.35,
+    "arrow_ashiron": 36.78,
+    "arrow_ashiron_resin": 36.78,
+    "ribstone_arrow": 37.59,
+    "bloodore_arrow": 38.02,
+    "voidstone_arrow": 38.21,
+    "arrow_hearthite": 38.81
+   },
+   "topUplift": 1.145
+  },
+  {
+   "bow": "ascendant_bow",
+   "wieldLevel": 1,
+   "bowAcc": 62,
+   "bowDmg": 58,
+   "ordinaryRoute": false,
+   "wearerLevel": 10,
+   "monster": "sewer_kobold",
+   "mDef": 12,
+   "before": 6.9,
+   "after": {
+    "arrow_knucklestone": 7.19,
+    "arrow_ashiron": 7.38,
+    "arrow_ashiron_resin": 7.38,
+    "ribstone_arrow": 7.57,
+    "bloodore_arrow": 7.57,
+    "voidstone_arrow": 7.61,
+    "arrow_hearthite": 7.82
+   },
+   "topUplift": 1.133
+  }
+ ],
+ "economics": [
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "arrow_knucklestone",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 25.6,
+   "arrowsPerKill": 10.4,
+   "shopGoldPerArrow": 2,
+   "craftProxyGoldPerArrow": 9,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 20.9,
+   "costPerKillCraftProxyGold": 94,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "arrow_ashiron",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 23.4,
+   "arrowsPerKill": 9.6,
+   "shopGoldPerArrow": 6,
+   "craftProxyGoldPerArrow": 42,
+   "bountyMarksPerArrow": 1.67,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 57.3,
+   "costPerKillCraftProxyGold": 401.3,
+   "costPerKillBountyMarks": 16,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "arrow_ashiron_resin",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 22.4,
+   "arrowsPerKill": 9.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 32,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 291.6,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "ribstone_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 20.5,
+   "arrowsPerKill": 8.3,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 77,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 641.7,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "bloodore_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 20.2,
+   "arrowsPerKill": 8.2,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 145,
+   "bountyMarksPerArrow": 4,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1192.2,
+   "costPerKillBountyMarks": 32.9,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "voidstone_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 20,
+   "arrowsPerKill": 8.2,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 242,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1989.8,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 20,
+   "monster": "town_guard",
+   "bow": "longbow",
+   "arrow": "arrow_hearthite",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 20,
+   "arrowsPerKill": 8.2,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 350,
+   "bountyMarksPerArrow": 6.5,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 2877.8,
+   "costPerKillBountyMarks": 53.4,
+   "lootValueGoldPerKill": 326.8
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "arrow_knucklestone",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 24.7,
+   "arrowsPerKill": 9.6,
+   "shopGoldPerArrow": 2,
+   "craftProxyGoldPerArrow": 9,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 19.1,
+   "costPerKillCraftProxyGold": 86,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "arrow_ashiron",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 23.9,
+   "arrowsPerKill": 9.2,
+   "shopGoldPerArrow": 6,
+   "craftProxyGoldPerArrow": 42,
+   "bountyMarksPerArrow": 1.67,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 55.3,
+   "costPerKillCraftProxyGold": 387.3,
+   "costPerKillBountyMarks": 15.4,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "arrow_ashiron_resin",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 23.9,
+   "arrowsPerKill": 9.2,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 32,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 295.1,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "ribstone_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 21.6,
+   "arrowsPerKill": 8.4,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 77,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 650.2,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "bloodore_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 17.6,
+   "arrowsPerKill": 7.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 145,
+   "bountyMarksPerArrow": 4,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1031.1,
+   "costPerKillBountyMarks": 28.4,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "voidstone_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 17.6,
+   "arrowsPerKill": 7.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 242,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1720.9,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 40,
+   "monster": "ironvale_guard",
+   "bow": "ruewood_shortbow",
+   "arrow": "arrow_hearthite",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 17.1,
+   "arrowsPerKill": 7,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 350,
+   "bountyMarksPerArrow": 6.5,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 2450,
+   "costPerKillBountyMarks": 45.5,
+   "lootValueGoldPerKill": 853.7
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_knucklestone",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 12.4,
+   "arrowsPerKill": 4.3,
+   "shopGoldPerArrow": 2,
+   "craftProxyGoldPerArrow": 9,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 8.7,
+   "costPerKillCraftProxyGold": 39,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_ashiron",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": 6,
+   "craftProxyGoldPerArrow": 42,
+   "bountyMarksPerArrow": 1.67,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 24.7,
+   "costPerKillCraftProxyGold": 172.7,
+   "costPerKillBountyMarks": 6.9,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_ashiron_resin",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 32,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 131.6,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "ribstone_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 77,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 316.6,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "bloodore_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 145,
+   "bountyMarksPerArrow": 4,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 596.1,
+   "costPerKillBountyMarks": 16.4,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "voidstone_arrow",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 242,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 994.9,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 60,
+   "monster": "deep_golem",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_hearthite",
+   "craftableAtLevel": false,
+   "kills": 9,
+   "ttkS": 11.8,
+   "arrowsPerKill": 4.1,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 350,
+   "bountyMarksPerArrow": 6.5,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1438.9,
+   "costPerKillBountyMarks": 26.7,
+   "lootValueGoldPerKill": 1476.6
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_knucklestone",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 29,
+   "arrowsPerKill": 10.9,
+   "shopGoldPerArrow": 2,
+   "craftProxyGoldPerArrow": 9,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 21.8,
+   "costPerKillCraftProxyGold": 98,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_ashiron",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 28.2,
+   "arrowsPerKill": 10.7,
+   "shopGoldPerArrow": 6,
+   "craftProxyGoldPerArrow": 42,
+   "bountyMarksPerArrow": 1.67,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": 64,
+   "costPerKillCraftProxyGold": 448,
+   "costPerKillBountyMarks": 17.8,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_ashiron_resin",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 28.2,
+   "arrowsPerKill": 10.7,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 32,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 341.3,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "ribstone_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 27.6,
+   "arrowsPerKill": 10.4,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 77,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 804.2,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "bloodore_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 27.6,
+   "arrowsPerKill": 10.4,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 145,
+   "bountyMarksPerArrow": 4,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 1514.4,
+   "costPerKillBountyMarks": 41.8,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "voidstone_arrow",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 26.9,
+   "arrowsPerKill": 10.2,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 242,
+   "bountyMarksPerArrow": null,
+   "droppedByMonsters": false,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 2473.8,
+   "costPerKillBountyMarks": null,
+   "lootValueGoldPerKill": 2204.2
+  },
+  {
+   "level": 100,
+   "monster": "iron_maw",
+   "bow": "deeproot_warbow",
+   "arrow": "arrow_hearthite",
+   "craftableAtLevel": true,
+   "kills": 9,
+   "ttkS": 25.4,
+   "arrowsPerKill": 9.8,
+   "shopGoldPerArrow": null,
+   "craftProxyGoldPerArrow": 350,
+   "bountyMarksPerArrow": 6.5,
+   "droppedByMonsters": true,
+   "costPerKillShopGold": null,
+   "costPerKillCraftProxyGold": 3422.2,
+   "costPerKillBountyMarks": 63.6,
+   "lootValueGoldPerKill": 2204.2
+  }
+ ],
+ "economicsNote": "arrowsPerKill = mean quiver spent over kills (real core, 6 seeds, real HP + stage food). shopGold = cheapest UNGATED shop line, per unit. craftProxy = shaft + tip `sell` fields (opportunity cost of own-gathered inputs; a tip is 1/10 of a bar batch so tip cost may be overstated; ASSUMED). lootValueGoldPerKill = sum(chance x mean qty x item.sell) of the drop table, an upper bound on NPC value. Gold-per-kill vs loot is an economy signal only, not a balance target.",
+ "regressionMeleeMagic": [
+  {
+   "weapon": "sword_6",
+   "monster": "deep_golem",
+   "level": 60,
+   "before": 427,
+   "after": 427,
+   "identical": true
+  },
+  {
+   "weapon": "sword_10",
+   "monster": "iron_maw",
+   "level": 100,
+   "before": 587,
+   "after": 587,
+   "identical": true
+  },
+  {
+   "weapon": "spear_6",
+   "monster": "deep_golem",
+   "level": 60,
+   "before": 469,
+   "after": 469,
+   "identical": true
+  },
+  {
+   "weapon": "staff_greyoak",
+   "monster": "deep_golem",
+   "level": 60,
+   "before": 1330,
+   "after": 1330,
+   "identical": true
+  },
+  {
+   "weapon": "staff_deeproot",
+   "monster": "iron_maw",
+   "level": 100,
+   "before": 2115,
+   "after": 2115,
+   "identical": true
+  },
+  {
+   "weapon": "hammer_10",
+   "monster": "iron_maw",
+   "level": 100,
+   "before": 775,
+   "after": 775,
+   "identical": true
+  }
+ ],
+ "otherItemsUntouched": {
+  "nonAmmoEquipBonusIdentical": true,
+  "nonAmmoItemDefsIdentical": true,
+  "itemCount": 710,
+  "idsPreserved": true
+ },
+ "economyStatic": [
+  {
+   "id": "arrow_knucklestone",
+   "name": "Knucklestone Arrow",
+   "craftWoodcraft": 1,
+   "craftSmithingTip": 1,
+   "shaft": "ashwood_shaft",
+   "tip": "tip_knucklestone",
+   "materialSellProxyGold": 9,
+   "itemSell": 12,
+   "shopLines": [
+    {
+     "shop": "shop_goblin",
+     "price": 390,
+     "stock": 25,
+     "gated": false
+    },
+    {
+     "shop": "shop_lodgehold",
+     "price": 2,
+     "stock": 50,
+     "gated": false
+    }
+   ],
+   "bountyLines": [],
+   "dropSources": [
+    {
+     "monster": "bandit",
+     "chance": 0.3,
+     "avgQty": 8.5
+    },
+    {
+     "monster": "poacher",
+     "chance": 0.4,
+     "avgQty": 13
+    },
+    {
+     "monster": "outlaw_archer",
+     "chance": 0.3,
+     "avgQty": 17.5
+    }
+   ],
+   "goldPerAcc": 1.13
+  },
+  {
+   "id": "arrow_ashiron",
+   "name": "Ashiron Arrow",
+   "craftWoodcraft": 20,
+   "craftSmithingTip": 20,
+   "shaft": "coldpine_shaft",
+   "tip": "tip_ashiron",
+   "materialSellProxyGold": 42,
+   "itemSell": 40,
+   "shopLines": [
+    {
+     "shop": "shop_lodgehold",
+     "price": 6,
+     "stock": 50,
+     "gated": false
+    }
+   ],
+   "bountyLines": [
+    {
+     "marks": 25,
+     "qty": 15,
+     "perArrow": 1.67
+    }
+   ],
+   "dropSources": [
+    {
+     "monster": "highwayman",
+     "chance": 0.25,
+     "avgQty": 9.5
+    },
+    {
+     "monster": "outlaw_archer",
+     "chance": 0.5,
+     "avgQty": 16
+    },
+    {
+     "monster": "cutthroat",
+     "chance": 0.3,
+     "avgQty": 13
+    },
+    {
+     "monster": "outlaw_captain",
+     "chance": 0.5,
+     "avgQty": 22.5
+    },
+    {
+     "monster": "aerie_harpy",
+     "chance": 0.6,
+     "avgQty": 7
+    },
+    {
+     "monster": "storm_herald",
+     "chance": 1,
+     "avgQty": 15
+    }
+   ],
+   "goldPerAcc": 2.33
+  },
+  {
+   "id": "arrow_ashiron_resin",
+   "name": "Resin Ashiron Arrow",
+   "craftWoodcraft": 28,
+   "craftSmithingTip": 20,
+   "shaft": "resin_shaft",
+   "tip": "tip_ashiron",
+   "materialSellProxyGold": 32,
+   "itemSell": 44,
+   "shopLines": [],
+   "bountyLines": [],
+   "dropSources": [],
+   "goldPerAcc": 1.6
+  },
+  {
+   "id": "ribstone_arrow",
+   "name": "Ribstone Arrow",
+   "craftWoodcraft": 30,
+   "craftSmithingTip": 30,
+   "shaft": "greyoak_shaft",
+   "tip": "tip_ribstone",
+   "materialSellProxyGold": 77,
+   "itemSell": 38,
+   "shopLines": [],
+   "bountyLines": [],
+   "dropSources": [],
+   "goldPerAcc": 2.96
+  },
+  {
+   "id": "bloodore_arrow",
+   "name": "Bloodore Arrow",
+   "craftWoodcraft": 60,
+   "craftSmithingTip": 60,
+   "shaft": "ruewood_shaft",
+   "tip": "tip_bloodore",
+   "materialSellProxyGold": 145,
+   "itemSell": 105,
+   "shopLines": [],
+   "bountyLines": [
+    {
+     "marks": 60,
+     "qty": 15,
+     "perArrow": 4
+    }
+   ],
+   "dropSources": [
+    {
+     "monster": "quartermaster_brann",
+     "chance": 0.35,
+     "avgQty": 10
+    }
+   ],
+   "goldPerAcc": 4.68
+  },
+  {
+   "id": "voidstone_arrow",
+   "name": "Voidstone Arrow",
+   "craftWoodcraft": 88,
+   "craftSmithingTip": 88,
+   "shaft": "deeproot_shaft",
+   "tip": "tip_voidstone",
+   "materialSellProxyGold": 242,
+   "itemSell": 230,
+   "shopLines": [],
+   "bountyLines": [],
+   "dropSources": [],
+   "goldPerAcc": 6.54
+  },
+  {
+   "id": "arrow_hearthite",
+   "name": "Hearthite Arrow",
+   "craftWoodcraft": 90,
+   "craftSmithingTip": 90,
+   "shaft": "deeproot_shaft",
+   "tip": "tip_hearthite",
+   "materialSellProxyGold": 350,
+   "itemSell": 200,
+   "shopLines": [],
+   "bountyLines": [
+    {
+     "marks": 130,
+     "qty": 20,
+     "perArrow": 6.5
+    }
+   ],
+   "dropSources": [
+    {
+     "monster": "deep_bat",
+     "chance": 0.25,
+     "avgQty": 17.5
+    },
+    {
+     "monster": "redrun_brigand",
+     "chance": 0.3,
+     "avgQty": 20
+    },
+    {
+     "monster": "green_baron",
+     "chance": 0.5,
+     "avgQty": 27.5
+    }
+   ],
+   "goldPerAcc": 7.95
+  }
+ ],
+ "profiles": {
+  "authored": {
+   "arrow_knucklestone": {
+    "rngAcc": 3,
+    "rngDmg": 5
+   },
+   "arrow_ashiron": {
+    "rngAcc": 8,
+    "rngDmg": 10
+   },
+   "arrow_ashiron_resin": {
+    "rngAcc": 10,
+    "rngDmg": 10
+   },
+   "ribstone_arrow": {
+    "rngAcc": 14,
+    "rngDmg": 12
+   },
+   "bloodore_arrow": {
+    "rngAcc": 18,
+    "rngDmg": 13
+   },
+   "voidstone_arrow": {
+    "rngAcc": 23,
+    "rngDmg": 14
+   },
+   "arrow_hearthite": {
+    "rngAcc": 28,
+    "rngDmg": 16
+   }
+  },
+  "dmglean": {
+   "arrow_knucklestone": {
+    "rngAcc": 3,
+    "rngDmg": 5
+   },
+   "arrow_ashiron": {
+    "rngAcc": 8,
+    "rngDmg": 10
+   },
+   "arrow_ashiron_resin": {
+    "rngAcc": 10,
+    "rngDmg": 10
+   },
+   "ribstone_arrow": {
+    "rngAcc": 12,
+    "rngDmg": 14
+   },
+   "bloodore_arrow": {
+    "rngAcc": 18,
+    "rngDmg": 16
+   },
+   "voidstone_arrow": {
+    "rngAcc": 24,
+    "rngDmg": 22
+   },
+   "arrow_hearthite": {
+    "rngAcc": 28,
+    "rngDmg": 16
+   }
+  },
+  "flat": {
+   "arrow_knucklestone": {
+    "rngAcc": 2,
+    "rngDmg": 3
+   },
+   "arrow_ashiron": {
+    "rngAcc": 5,
+    "rngDmg": 6
+   },
+   "arrow_ashiron_resin": {
+    "rngAcc": 6,
+    "rngDmg": 6
+   },
+   "ribstone_arrow": {
+    "rngAcc": 8,
+    "rngDmg": 7
+   },
+   "bloodore_arrow": {
+    "rngAcc": 11,
+    "rngDmg": 8
+   },
+   "voidstone_arrow": {
+    "rngAcc": 14,
+    "rngDmg": 8
+   },
+   "arrow_hearthite": {
+    "rngAcc": 17,
+    "rngDmg": 10
+   }
+  },
+  "steep": {
+   "arrow_knucklestone": {
+    "rngAcc": 5,
+    "rngDmg": 8
+   },
+   "arrow_ashiron": {
+    "rngAcc": 13,
+    "rngDmg": 16
+   },
+   "arrow_ashiron_resin": {
+    "rngAcc": 16,
+    "rngDmg": 16
+   },
+   "ribstone_arrow": {
+    "rngAcc": 22,
+    "rngDmg": 19
+   },
+   "bloodore_arrow": {
+    "rngAcc": 29,
+    "rngDmg": 21
+   },
+   "voidstone_arrow": {
+    "rngAcc": 37,
+    "rngDmg": 22
+   },
+   "arrow_hearthite": {
+    "rngAcc": 45,
+    "rngDmg": 26
+   }
+  }
+ },
+ "powerSkip": {
+  "wearerLevel": 50,
+  "monster": "ironvale_guard",
+  "rows": [
+   {
+    "bow": "crude_shortbow",
+    "wield": 1,
+    "before": 10,
+    "after": {
+     "arrow_knucklestone": 10.8,
+     "arrow_ashiron": 11.27,
+     "arrow_ashiron_resin": 11.27,
+     "ribstone_arrow": 11.58,
+     "bloodore_arrow": 12,
+     "voidstone_arrow": 12.71,
+     "arrow_hearthite": 13.06
+    }
+   },
+   {
+    "bow": "shortbow",
+    "wield": 10,
+    "before": 10.16,
+    "after": {
+     "arrow_knucklestone": 11.14,
+     "arrow_ashiron": 11.41,
+     "arrow_ashiron_resin": 11.41,
+     "ribstone_arrow": 11.73,
+     "bloodore_arrow": 12.41,
+     "voidstone_arrow": 12.88,
+     "arrow_hearthite": 13.2
+    }
+   },
+   {
+    "bow": "longbow",
+    "wield": 20,
+    "before": 10.81,
+    "after": {
+     "arrow_knucklestone": 11.27,
+     "arrow_ashiron": 12.03,
+     "arrow_ashiron_resin": 12.03,
+     "ribstone_arrow": 12.91,
+     "bloodore_arrow": 13.39,
+     "voidstone_arrow": 13.38,
+     "arrow_hearthite": 14.09
+    }
+   },
+   {
+    "bow": "greyoak_longbow",
+    "wield": 30,
+    "before": 11.73,
+    "after": {
+     "arrow_knucklestone": 12.52,
+     "arrow_ashiron": 13.71,
+     "arrow_ashiron_resin": 14.04,
+     "ribstone_arrow": 14.37,
+     "bloodore_arrow": 14.95,
+     "voidstone_arrow": 15.12,
+     "arrow_hearthite": 15.29
+    }
+   },
+   {
+    "bow": "ruewood_shortbow",
+    "wield": 40,
+    "before": 13.08,
+    "after": {
+     "arrow_knucklestone": 14.19,
+     "arrow_ashiron": 14.85,
+     "arrow_ashiron_resin": 15.29,
+     "ribstone_arrow": 15.64,
+     "bloodore_arrow": 15.8,
+     "voidstone_arrow": 16.19,
+     "arrow_hearthite": 16.49
+    }
+   },
+   {
+    "bow": "duskwood_warbow",
+    "wield": 45,
+    "before": 15.29,
+    "after": {
+     "arrow_knucklestone": 16.14,
+     "arrow_ashiron": 16.83,
+     "arrow_ashiron_resin": 16.83,
+     "ribstone_arrow": 17.38,
+     "bloodore_arrow": 17.55,
+     "voidstone_arrow": 19.32,
+     "arrow_hearthite": 20.38
+    }
+   },
+   {
+    "bow": "deeproot_warbow",
+    "wield": 50,
+    "before": 17.04,
+    "after": {
+     "arrow_knucklestone": 17.89,
+     "arrow_ashiron": 20.27,
+     "arrow_ashiron_resin": 20.27,
+     "ribstone_arrow": 20.62,
+     "bloodore_arrow": 21.54,
+     "voidstone_arrow": 21.76,
+     "arrow_hearthite": 22.45
+    }
+   }
+  ],
+  "reading": "compare a low bow with the top arrow against the next bows with an inert quiver (before)"
+ }
+}

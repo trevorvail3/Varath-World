@@ -1,0 +1,539 @@
+{
+ "tool": "tools/safety-flash-analyse.ts",
+ "label": "current-HEAD-378c85d",
+ "dist": "dist",
+ "generated": "2026-12-18T18:58:36.489Z",
+ "disclaimer": "AUTOMATED ANALYSIS IS NOT CERTIFIED PHOTOSENSITIVITY COMPLIANCE. Screening approximation of WCAG 2.x SC 2.3.1 on a downsampled, canvas-only, virtual-clock capture (headless Chromium, software rendering). Thresholds recalled from memory and NOT re-fetched (w3.org refused by the session proxy, 2026-12-18): UNVERIFIED.",
+ "results": [
+  {
+   "id": "storm-night-hills-desktop",
+   "description": "Heavy rain at night over the hills (95,245), 1024x768. Lightning slot 3 (12.6 s to 16.8 s virtual) is inside the capture.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 11000,
+   "analysis": {
+    "frames": 540,
+    "seconds": 9,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0248,
+     "meanMax": 0.0666,
+     "meanStepMax": 0.0416,
+     "pixelStepP50Max": 0.0432,
+     "pixelStepP95Max": 0.0491,
+     "pixelStepMax": 0.0776,
+     "meanSwingsOver0_02": 16,
+     "meanSwingsPerSecondMax": 5
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 1,
+     "peakFlashesPerSecondAnyPixelConservative": 1,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0051,
+     "maxFlashedAreaWholeFrame": 0.0006,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 16.8
+  },
+  {
+   "id": "storm-night-hills-phone",
+   "description": "Same storm, 390x844 at DPR 2 (phone portrait).",
+   "viewport": {
+    "w": 390,
+    "h": 844,
+    "dpr": 2
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 11000,
+   "analysis": {
+    "frames": 540,
+    "seconds": 9,
+    "grid": "128x277",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0253,
+     "meanMax": 0.066,
+     "meanStepMax": 0.0403,
+     "pixelStepP50Max": 0.0399,
+     "pixelStepP95Max": 0.051,
+     "pixelStepMax": 0.1387,
+     "meanSwingsOver0_02": 16,
+     "meanSwingsPerSecondMax": 5
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 2,
+     "peakFlashesPerSecondAnyPixelConservative": 3,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0205,
+     "maxFlashedAreaWholeFrame": 0.0045,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 23.8
+  },
+  {
+   "id": "storm-night-city-desktop",
+   "description": "Heavy rain at night in Ironvale (193,199), 1024x768.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766005900000,
+   "startMs": 11000,
+   "analysis": {
+    "frames": 540,
+    "seconds": 9,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0376,
+     "meanMax": 0.0834,
+     "meanStepMax": 0.0454,
+     "pixelStepP50Max": 0.0463,
+     "pixelStepP95Max": 0.0589,
+     "pixelStepMax": 0.1479,
+     "meanSwingsOver0_02": 16,
+     "meanSwingsPerSecondMax": 5
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 2,
+     "peakFlashesPerSecondAnyPixelConservative": 3,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0073,
+     "maxFlashedAreaWholeFrame": 0.002,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 19.1
+  },
+  {
+   "id": "storm-noon-hills-desktop",
+   "description": "Heavy rain at noon over the hills, 1024x768 (brighter base: smaller luminance step).",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766005270000,
+   "startMs": 11000,
+   "analysis": {
+    "frames": 540,
+    "seconds": 9,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0555,
+     "meanMax": 0.1075,
+     "meanStepMax": 0.0519,
+     "pixelStepP50Max": 0.0542,
+     "pixelStepP95Max": 0.0615,
+     "pixelStepMax": 0.0824,
+     "meanSwingsOver0_02": 16,
+     "meanSwingsPerSecondMax": 5
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 1,
+     "peakFlashesPerSecondAnyPixelConservative": 1,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0065,
+     "maxFlashedAreaWholeFrame": 0.0009,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 16.6
+  },
+  {
+   "id": "hurt-single-night-hills",
+   "description": "One player hit (red edge vignette) at night, no storm gate relied on; 1024x768.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 2000,
+   "analysis": {
+    "frames": 180,
+    "seconds": 3,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0254,
+     "meanMax": 0.0268,
+     "meanStepMax": 0.0003,
+     "pixelStepP50Max": 0.0002,
+     "pixelStepP95Max": 0.001,
+     "pixelStepMax": 0.0419,
+     "meanSwingsOver0_02": 0,
+     "meanSwingsPerSecondMax": 0
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 1,
+     "peakFlashesPerSecondAnyPixelConservative": 1,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0036,
+     "maxFlashedAreaWholeFrame": 0.0004,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 6.2
+  },
+  {
+   "id": "hurt-every-tick-night-hills",
+   "description": "Worst realistic red flashing: a hit on every 600 ms game tick for 6 s (1.67 Hz), 1024x768.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 2000,
+   "analysis": {
+    "frames": 360,
+    "seconds": 6,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.025,
+     "meanMax": 0.0268,
+     "meanStepMax": 0.0011,
+     "pixelStepP50Max": 0.0005,
+     "pixelStepP95Max": 0.0064,
+     "pixelStepMax": 0.349,
+     "meanSwingsOver0_02": 0,
+     "meanSwingsPerSecondMax": 0
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 2,
+     "peakFlashesPerSecondAnyPixelConservative": 3,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0036,
+     "maxFlashedAreaWholeFrame": 0.0004,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 10.1
+  },
+  {
+   "id": "lowhp-pulse-night-hills",
+   "description": "Player at 20% HP: the steady danger pulse (sin(now/220)), 1024x768.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 2000,
+   "analysis": {
+    "frames": 300,
+    "seconds": 5,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0252,
+     "meanMax": 0.0259,
+     "meanStepMax": 0.0003,
+     "pixelStepP50Max": 0.0001,
+     "pixelStepP95Max": 0.0011,
+     "pixelStepMax": 0.0299,
+     "meanSwingsOver0_02": 0,
+     "meanSwingsPerSecondMax": 0
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 1,
+     "peakFlashesPerSecondAnyPixelConservative": 1,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0036,
+     "maxFlashedAreaWholeFrame": 0.0004,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 9
+  },
+  {
+   "id": "shake-boss-kill",
+   "description": "Boss-kill screen shake (mag 6, 440 ms) recorded as canvas translation; no flash analysis relevance.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 2000,
+   "analysis": {
+    "frames": 60,
+    "seconds": 1,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0257,
+     "meanMax": 0.026,
+     "meanStepMax": 0.0002,
+     "pixelStepP50Max": 0.0009,
+     "pixelStepP95Max": 0.008,
+     "pixelStepMax": 0.1868,
+     "meanSwingsOver0_02": 0,
+     "meanSwingsPerSecondMax": 0
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 5,
+     "peakFlashesPerSecondAnyPixelConservative": 9,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0065,
+     "maxFlashedAreaWholeFrame": 0.001,
+     "maxAreaAboveThreeWholeFrame": 0.0002,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 2.9,
+   "shake": {
+    "peakDisplacementCssPx": 7.0692,
+    "activeFrames": 26,
+    "activeSeconds": 0.4333,
+    "zeroCrossingsPerSecondX": 9.2308,
+    "zeroCrossingsPerSecondY": 13.8462,
+    "note": "60 fps sampling aliases motion above 30 Hz; the analytic rates from the source (sin(age/18), cos(age/13)) are 8.8 Hz and 12.2 Hz"
+   }
+  },
+  {
+   "id": "shake-player-died",
+   "description": "Player-death screen shake (mag 9, 500 ms) recorded as canvas translation.",
+   "viewport": {
+    "w": 1024,
+    "h": 768,
+    "dpr": 1
+   },
+   "epochAtT0": 1766008840000,
+   "startMs": 2000,
+   "analysis": {
+    "frames": 60,
+    "seconds": 1,
+    "grid": "128x96",
+    "fps": 60,
+    "luminance": {
+     "meanMin": 0.0257,
+     "meanMax": 0.0263,
+     "meanStepMax": 0.0004,
+     "pixelStepP50Max": 0.0011,
+     "pixelStepP95Max": 0.0109,
+     "pixelStepMax": 0.2623,
+     "meanSwingsOver0_02": 0,
+     "meanSwingsPerSecondMax": 0
+    },
+    "general": {
+     "peakFlashesPerSecondAnyPixel": 6,
+     "peakFlashesPerSecondAnyPixelConservative": 11,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0.0094,
+     "maxFlashedAreaWholeFrame": 0.0019,
+     "maxAreaAboveThreeWholeFrame": 0.0004,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    },
+    "red": {
+     "peakFlashesPerSecondAnyPixel": 0,
+     "peakFlashesPerSecondAnyPixelConservative": 0,
+     "areaQualifiedFlashesPerSecond": 0,
+     "areaQualifiedFlashesPerSecondConservative": 0,
+     "maxFlashedAreaWindow": 0,
+     "maxFlashedAreaWholeFrame": 0,
+     "maxAreaAboveThreeWholeFrame": 0,
+     "areaQualifiedFlashesPerSecondWholeFrame": 0,
+     "verdict": "BELOW_THRESHOLD",
+     "verdictConservative": "BELOW_THRESHOLD",
+     "verdictWholeFrame": "BELOW_THRESHOLD",
+     "note": "flashes counted as floor(transitions/2); conservative = transitions-1; area window = 1/3 x 1/3 of frame; whole-frame variant treats the entire frame as one field"
+    }
+   },
+   "pageErrors": [],
+   "wallSeconds": 3,
+   "shake": {
+    "peakDisplacementCssPx": 10.7081,
+    "activeFrames": 30,
+    "activeSeconds": 0.5,
+    "zeroCrossingsPerSecondX": 9,
+    "zeroCrossingsPerSecondY": 13,
+    "note": "60 fps sampling aliases motion above 30 Hz; the analytic rates from the source (sin(age/18), cos(age/13)) are 8.8 Hz and 12.2 Hz"
+   }
+  }
+ ],
+ "note": "shake-* and hurt-single scenarios re-run after correcting the harness (event born at the current virtual time, not 100 ms ahead); others from the first full run with identical harness"
+}

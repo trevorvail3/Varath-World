@@ -7,6 +7,18 @@ updated: 2026-12-18
 ---
 # Conversion Phase 1 exception (owner, 2026-12-18)
 
+## 0. Historical authorisation record (read this first)
+
+**Classification: pre-G14, owner-authorised, not IVPF-verified.**
+
+1. The Conversion Phase 1 rendering seam (commit `29d8386`, 2026-12-18T15:40:29Z) was built under the owner's one-time written exception, given in the chat, before Varath World was registered in IVPF. The authorisation comes from the owner, not from IVPF.
+2. IVPF has no exception or waiver mechanism for the plan gate (section 3). No IVPF approval of this work is claimed and none exists. No IVPF record about it exists yet (the owner's words are not yet logged in `approvals/chat-approvals.json`; section 5 has the draft record, not recorded).
+3. The work sits outside any engine-run milestone. The roadmap `varath-world-v2` carries no `implement` or `remediate` action and no write area outside `docs/v2/**`, so the engine cannot run it. It is tracked as the record-only extra `X3`.
+4. Nothing is backdated. When the owner's words are logged in IVPF, the record carries the time the session logs them (never earlier than the words). Until then, the only dated records are the git commits and `docs/v2/DECISIONS.md` (D-016, D-026, D-030).
+5. Rollback is available now: the seam is behind a default-off flag, so flag-off runs the original code. Revert commit list (verified with `git log 7b17aa5..HEAD -- src/client/art src/client/render.ts src/main.ts sims/artseam.ts`): `29d8386` (the seam; also adds the seam evidence and tools) and `b0c94a7` (a mixed commit; only its one-line `src/main.ts` import-order change belongs to the seam, so revert that hunk, not the commit). No data migration exists. Tools and documents added by either commit need not be reverted.
+6. Disposition is kept in this file and in `docs/v2/PHASE_1_REVIEW.md`; D-030 records "conditionally accepted, unsigned". If IVPF verification requires it (for example the verifying principal will not accept pre-G14 build work), the seam is reverted and re-landed after G14 is verified.
+7. What this record does not do: it does not make the seam IVPF-approved, does not verify any requirement, and does not cover later conversion phases, production rollout of R3, gameplay, progression implementation, mass asset conversion or production database changes.
+
 **Short answer.** IVPF (`trevorvail3/IVPF` main `06e3f9b`) has **no exception or waiver mechanism for the plan gate**. The owner's authorisation can be *recorded* but IVPF cannot *grant* it: no rule reads it. This is a conflict to state, not to paper over. The recommended compliant resolution is in section 4. Nothing here claims the Phase 1 seam is IVPF-approved, and nothing here is backdated.
 
 ## 1. What the owner authorised (verbatim intent, directive 2026-12-18C section 2)

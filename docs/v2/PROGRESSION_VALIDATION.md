@@ -13,20 +13,9 @@ Independent re-derivation of the six preliminary findings in [PROGRESSION_AUDIT.
 - Tools: `tools/progression-sources.ts` (source collector), `tools/progression-sim.ts` (thin driver of the real core), `tools/progression-inventory.ts`, `tools/progression-validate.ts`.
 - Evidence tags used throughout: **verified** (read from code or computed from live content), **sim** (real-core seeded simulation; never human play), **reported** (a figure taken from another document, not re-run), **inferred** (a stated deduction), **assumed**, **outstanding**.
 
-## ESCALATION - Exchange deposit RPCs credit unbacked gold and items (confirmed in the repository schema; production state unverified)
+## Security escalation (sanitised)
 
-This is **not** the shop buy/sell inversion (finding 3 is refuted as an exploit). It is the trust boundary already registered as DEF-15, restated as an exploit because the directive asks that any confirmed economy or security exploit be escalated promptly.
-
-- **verified** `server/SUPABASE.md:253` `ge_deposit_gold(amount)` is `security definer`, callable by any signed-in user, and checks only `amount > 0` before crediting `ge_wallet`. `server/SUPABASE.md:272` `ge_deposit_item(p_item text, p_qty bigint)` credits any item text and quantity with no ownership proof and no check that the id is a real item. The file itself labels the block "the trust boundary: client moves it locally too" (line 252).
-- **verified** the shipped client calls these RPCs directly with the user's token (`src/client/exchange.ts:109-114`), so a modified client or a direct REST call can choose the amount.
-- **verified** `ge_place_order` settles against other players' resting orders, so an unbacked wallet balance can be converted into other players' real gold and items, and `ge_withdraw_*` pays it back out to the local save. The core accepts the matching `GE_MOVE` credit with no validation (run: gold 30 to 1,000,000,030), because the core is client-authoritative by design; the server RPCs are the only enforcement point.
-- **outstanding** whether production has these exact function bodies (SUPABASE.md is the install script), whether any anomalous `ge_wallet` or `ge_items` rows exist, and whether grants already restrict direct execution. No dashboard access was available; nothing was called against production.
-
-Narrow containment recommendation (not applied; owner approval and isolated validation first, consistent with the 2026-12-18 boundary):
-
-1. **Detect first, read-only (owner, SQL editor):** top `ge_wallet.gold` balances; `ge_items` rows whose `item` is not a real item id or whose `qty` is implausible; largest `ge_trades` by `qty*price`. This costs nothing and tells whether this is theoretical or exploited.
-2. **Contain narrowly:** `revoke execute` on `ge_deposit_gold` and `ge_deposit_item` from the client roles only. Effect: no new deposits. Existing orders, cancels and withdrawals keep working; reversible with `grant`. Before applying, prove in the isolated project that Varath Idle and Hearthkeep (shared schema) do not call these two functions (outstanding).
-3. **Do not** attempt to rewrite the Exchange in place; the real fix is the DEF-15 server-custody SQL already being prepared in isolation.
+A server-side validation gap in the shared Exchange backend was identified during this validation and escalated to the owner as DEF-21 / D-031. Specifics, evidence and the containment plan are held in the private security workstream (`docs/v2/SECURITY_WORKSTREAM.md` points to it). Production state is unverified and nothing has been applied. Nothing about it is repeated in this public repository.
 
 ## Verdict summary
 

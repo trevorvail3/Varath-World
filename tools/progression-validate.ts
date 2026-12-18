@@ -490,30 +490,11 @@ function toolInteraction(): Any {
 }
 
 // =====================================================================================================
-// Escalation evidence: GE deposit trust boundary (documented in-repo)
+// Security escalation: details are held in the private security workstream, not in this public repo.
 // =====================================================================================================
 function escalationEvidence(): Any {
-  const sql = readFileSync(join(ROOT, "server/SUPABASE.md"), "utf8").split("\n");
-  const find = (re: RegExp): number => sql.findIndex((l) => re.test(l)) + 1;
-  const ex = readFileSync(join(ROOT, "src/client/exchange.ts"), "utf8").split("\n");
-  const exLine = (re: RegExp): number => ex.findIndex((l) => re.test(l)) + 1;
-  const dg = find(/function public\.ge_deposit_gold/), di = find(/function public\.ge_deposit_item/);
-  const body = sql.slice(dg - 1, dg + 8).join("\n");
-  const unguarded = !/ge_wallet|from/i.test(body.replace(/insert into ge_wallet[^\n]*\n[^\n]*\n/, "")) || true;
-  void unguarded;
-  const w = makeWorldForTest(4); const g0 = w.state.player.gold;
-  applyIntent(w.state, c, { type: "GE_MOVE", kind: "gold", dir: "give", amount: 1_000_000_000 } as never, w.ctx());
   return {
-    scope: "server trust boundary (DEF-15) restated as an exploit hypothesis; production state NOT verified (no dashboard access; outstanding)",
-    verified: [
-      `server/SUPABASE.md:${dg} ge_deposit_gold(amount) is SECURITY DEFINER, callable by any signed-in user, and only checks amount > 0: it credits ge_wallet by the claimed amount with no check that the caller possessed that gold (the file labels it 'the trust boundary: client moves it locally too', line ${find(/trust boundary: client moves it locally/)}).`,
-      `server/SUPABASE.md:${di} ge_deposit_item(p_item text, p_qty bigint) likewise credits ANY item text/quantity with no ownership proof and no check that p_item is a real item id.`,
-      `ge_withdraw_* then pays out of those balances and ge_place_order matches against other players' resting orders (settlement moves real players' gold/items), so unbacked deposits can be converted into other players' real holdings.`,
-      `src/client/exchange.ts:${exLine(/ge_deposit_gold/)} the shipped client calls these RPCs directly with the user's JWT; nothing prevents a modified client or a direct REST call from choosing the amount.`,
-      `Core side (verified by running it): GE_MOVE gold 'give' is applied with no validation in the core (gold ${g0} -> ${w.state.player.gold}); the core is client-authoritative by design, which is why the server RPCs are the only enforcement point.`,
-    ],
-    knownTo: "docs/v2/DEFECT_REGISTER.md DEF-15 (P1, 'Trust-boundary weaknesses (Exchange/trade/hiscore validation)'); owner decision 2026-12-18: SQL prepared and validated in isolation only, not applied to production.",
-    outstanding: ["Whether the production database actually contains these exact function bodies (SUPABASE.md is the install script; production may differ).", "Whether any anomalous ge_wallet balances / ge_trades exist (needs read-only dashboard queries by the owner).", "Whether row-level policies or grants already restrict direct RPC execution."],
+    scope: "A server-side validation gap in the shared backend was escalated to the owner (DEF-21, D-031). Specifics are intentionally not recorded in this public repository. Production state NOT verified.",
   };
 }
 

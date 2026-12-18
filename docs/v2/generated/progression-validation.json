@@ -316,7 +316,7 @@
        "src/content/collectionLog.ts:317"
       ]
      },
-     "description": "Solid gold, awarded to whoever holds the Drowned Pier's heaviest catch. It fishes no better than the finest rod — but everyone knows whose hands it belongs in. Lose your record and it passes to the new champion."
+     "description": "Solid gold, awarded to whoever holds the Drowned Pier's heaviest catch. It fishes no better than the finest rod \u2014 but everyone knows whose hands it belongs in. Lose your record and it passes to the new champion."
     },
     {
      "id": "burnt_food",
@@ -337,7 +337,7 @@
        "src/content/collectionLog.ts:318"
       ]
      },
-     "description": "Charred past saving. A cook's shame — worth nothing, and it won't heal a thing. Train Cooking and you'll burn less, until one day you never do."
+     "description": "Charred past saving. A cook's shame \u2014 worth nothing, and it won't heal a thing. Train Cooking and you'll burn less, until one day you never do."
     },
     {
      "id": "pier_chit",
@@ -365,7 +365,7 @@
        "src/content/shops.ts:452"
       ]
      },
-     "description": "Jacob's tally token, cut for every catch weighed off the Drowned Pier — the heavier the fish, the more chits. Trade them at his fish racks for fresh raw catch."
+     "description": "Jacob's tally token, cut for every catch weighed off the Drowned Pier \u2014 the heavier the fish, the more chits. Trade them at his fish racks for fresh raw catch."
     },
     {
      "id": "agility_mark",
@@ -420,7 +420,7 @@
        "src/content/collectionLog.ts:316"
       ]
      },
-     "description": "A prestige reskin of the Cape of Varath. Carries every benefit of the Cape of Varath — it is the same power, differently dressed. Awarded only to those who have filled the collection log and claimed every achievement."
+     "description": "A prestige reskin of the Cape of Varath. Carries every benefit of the Cape of Varath \u2014 it is the same power, differently dressed. Awarded only to those who have filled the collection log and claimed every achievement."
     },
     {
      "id": "forge_token",
@@ -8092,20 +8092,7 @@
   "designImplication": "Combat gear and professions compete for one slot: a mixed trip (mine, then fight) silently leaves the player fighting with a pickaxe, and a looted weapon swap costs a UI action. Candidate resolutions (not applied, owner decision): (a) dedicated tool slot(s) separate from mainhand; (b) gather without wielding (tool in pack or a tool belt) with speed bonus from pack tool; (c) auto-restore the previous weapon when gathering ends or combat begins. (a)/(b) change the save equipment layout (equipment record keys) and need a migration; (c) is behavioural only."
  },
  "escalationEvidence": {
-  "scope": "server trust boundary (DEF-15) restated as an exploit hypothesis; production state NOT verified (no dashboard access; outstanding)",
-  "verified": [
-   "server/SUPABASE.md:253 ge_deposit_gold(amount) is SECURITY DEFINER, callable by any signed-in user, and only checks amount > 0: it credits ge_wallet by the claimed amount with no check that the caller possessed that gold (the file labels it 'the trust boundary: client moves it locally too', line 252).",
-   "server/SUPABASE.md:272 ge_deposit_item(p_item text, p_qty bigint) likewise credits ANY item text/quantity with no ownership proof and no check that p_item is a real item id.",
-   "ge_withdraw_* then pays out of those balances and ge_place_order matches against other players' resting orders (settlement moves real players' gold/items), so unbacked deposits can be converted into other players' real holdings.",
-   "src/client/exchange.ts:109 the shipped client calls these RPCs directly with the user's JWT; nothing prevents a modified client or a direct REST call from choosing the amount.",
-   "Core side (verified by running it): GE_MOVE gold 'give' is applied with no validation in the core (gold 30 -> 1000000030); the core is client-authoritative by design, which is why the server RPCs are the only enforcement point."
-  ],
-  "knownTo": "docs/v2/DEFECT_REGISTER.md DEF-15 (P1, 'Trust-boundary weaknesses (Exchange/trade/hiscore validation)'); owner decision 2026-12-18: SQL prepared and validated in isolation only, not applied to production.",
-  "outstanding": [
-   "Whether the production database actually contains these exact function bodies (SUPABASE.md is the install script; production may differ).",
-   "Whether any anomalous ge_wallet balances / ge_trades exist (needs read-only dashboard queries by the owner).",
-   "Whether row-level policies or grants already restrict direct RPC execution."
-  ]
+  "scope": "A server-side validation gap in the shared backend was escalated to the owner (DEF-21, D-031). Specifics are intentionally not recorded in this public repository. Production state NOT verified."
  },
  "meta": {
   "seeds": [
