@@ -48,7 +48,7 @@ async function run(scn: Scn, latency: boolean): Promise<Record<string, unknown>>
       expires_at: Math.floor(Date.now()/1000) + 86400, user: { id: "${ME}", email: "m@example.invalid" }, ref: "iutyspbplhhamedhmvzu" }));
   } catch (e) {} })();`);
   const counts: Record<string, number> = {}; let counting = false; let tStart = 0;
-  let tradeOn = false, chatOn = false; let chatAt = 0, tradeAt = 0;
+  let tradeOn = false, chatOn = false; let chatAt = 0, tradeAt = 0; let flipAt = 0;
   await ctx.route("**/*.supabase.co/**", (route) => {
     const rq = route.request(); const u = new URL(rq.url()); const m = rq.method();
     if (counting) { const k = `${m} ${u.pathname.replace("/rest/v1/", "").replace(/rpc\//, "rpc/")}`; counts[k] = (counts[k] ?? 0) + 1; }
@@ -83,10 +83,10 @@ async function run(scn: Scn, latency: boolean): Promise<Record<string, unknown>>
   const end = tStart + SECS * 1000; let nextTap = tStart; let flipped = false;
   while (Date.now() < end) {
     if (scn === "active" || scn === "social") { if (Date.now() >= nextTap) { await page.touchscreen.tap(195 + (Math.random() * 160 - 80), 250 + Math.random() * 120).catch(() => {}); nextTap += 3000; } }
-    if (latency && !flipped && Date.now() - tStart > 8000) { flipped = true; tradeOn = true; chatOn = true; }
+    if (latency && !flipped && Date.now() - tStart > 8000) { flipped = true; tradeOn = true; chatOn = true; flipAt = Date.now(); }
     if (latency && flipped) {
-      if (lat["trade"] === undefined && tradeAt && (await page.locator(".trade-backdrop:not(.hidden)").count().catch(() => 0)) > 0) lat["trade"] = Date.now() - tradeAt;
-      if (lat["chat"] === undefined && chatAt && (await page.locator("text=LATENCYPROBE").count().catch(() => 0)) > 0) lat["chat"] = Date.now() - chatAt;
+      if (lat["trade"] === undefined && tradeAt && (await page.locator(".trade-backdrop:not(.hidden)").count().catch(() => 0)) > 0) lat["trade"] = Date.now() - flipAt;
+      if (lat["chat"] === undefined && chatAt && (await page.locator("text=LATENCYPROBE").count().catch(() => 0)) > 0) lat["chat"] = Date.now() - flipAt;
     }
     await page.waitForTimeout(250);
   }
