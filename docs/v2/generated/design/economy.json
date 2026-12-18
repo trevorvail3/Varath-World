@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "generator": "tools/design-economy.ts",
+    "evidence": "verified (registry, source constants) / estimate (all gold per hour, ASSUME) / reported (kill times, sims/baseline.ttk.json)",
+    "localEconomyOnly": true
+  },
+  "startingGold": {
+    "code": 30,
+    "cite": "worldCore.ts:636",
+    "starterSellBack": {
+      "pickaxe_1": 15,
+      "rod_1": 50,
+      "rawTotal": 65,
+      "afterToll": 64
+    },
+    "cookhouseFishPrice": 10,
+    "status": "code says 30; 95 appears only in docs; not reproducible in a fresh profile; clean-profile reproduction outstanding (PROGRESSION_VALIDATION section 7)"
+  },
+  "assumptions": {
+    "gathersPerMinute": 15,
+    "killOverheadSeconds": 30,
+    "bossGoldPerHourToGathererMax": 5,
+    "thievingGoldPerHourToGathererMax": 1.5,
+    "killDisplacesGatheringMinutesMax": 5
+  },
+  "constants": {
+    "SALE_TAX": 0.02,
+    "DEATH_GOLD_FRACTION": 0.1,
+    "DEATH_SPILL_MIN_VALUE": 200,
+    "RECALL_TITHE_BASE": 150,
+    "RECALL_TITHE_PER_LVL": 12,
+    "WAYFARE_TITHE_BASE": 100,
+    "WAYFARE_TITHE_PER_LVL": 8,
+    "BARBER_FEE": 250,
+    "STARTING_GOLD": 30
+  },
+  "gatherer": {
+    "mining": {
+      "L20": {
+        "action": "mine_ashiron",
+        "goldPerHour": 15876
+      },
+      "L50": {
+        "action": "mine_rough_gem",
+        "goldPerHour": 70560
+      },
+      "L80": {
+        "action": "mine_bloodore_rich",
+        "goldPerHour": 97020
+      },
+      "L100": {
+        "action": "mine_hearthite",
+        "goldPerHour": 246960
+      }
+    },
+    "forestry": {
+      "L20": {
+        "action": "fell_coldpine",
+        "goldPerHour": 22050
+      },
+      "L50": {
+        "action": "fell_greyoak",
+        "goldPerHour": 79380
+      },
+      "L80": {
+        "action": "fell_heartoak",
+        "goldPerHour": 194040
+      },
+      "L100": {
+        "action": "fell_deeproot",
+        "goldPerHour": 348390
+      }
+    },
+    "fishing": {
+      "L20": {
+        "action": "fish_greyfin",
+        "goldPerHour": 8820
+      },
+      "L50": {
+        "action": "fish_marsh_eel",
+        "goldPerHour": 29988
+      },
+      "L80": {
+        "action": "fish_gloomshad",
+        "goldPerHour": 35280
+      },
+      "L100": {
+        "action": "fish_eyeless_pike",
+        "goldPerHour": 110250
+      }
+    },
+    "hunter": {
+      "L20": {
+        "action": "hunt_boar",
+        "goldPerHour": 14112
+      },
+      "L50": {
+        "action": "hunt_bear",
+        "goldPerHour": 26460
+      },
+      "L80": {
+        "action": "hunt_stag",
+        "goldPerHour": 39690
+      },
+      "L100": {
+        "action": "hunt_aurochs",
+        "goldPerHour": 83790
+      }
+    },
+    "any": {
+      "L20": {
+        "action": "fell_coldpine",
+        "goldPerHour": 22050
+      },
+      "L50": {
+        "action": "fell_greyoak",
+        "goldPerHour": 79380
+      },
+      "L80": {
+        "action": "fell_heartoak",
+        "goldPerHour": 194040
+      },
+      "L100": {
+        "action": "fell_deeproot",
+        "goldPerHour": 348390
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "quartermaster_brann",
+      "level": 23,
+      "boss": true,
+      "goldPerKill": 2484,
+      "coinShare": 0.79,
+      "shardShare": 0,
+      "nonCoinGoldPerKill": 524,
+      "ratioAt60sOverhead": 4.3,
+      "ttkSecondsReported": 34.3,
+      "goldPerHourEstimate": 139084,
+      "bestSameLevelGathererGoldPerHour": 22050,
+      "ratioToGatherer": 6.31
+    },
+    {
+      "id": "ashen_widow",
+      "level": 35,
+      "boss": true,
+      "goldPerKill": 4736,
+      "coinShare": 0.87,
+      "shardShare": 0.04,
+      "nonCoinGoldPerKill": 620,
+      "ratioAt60sOverhead": 3.5,
+      "ttkSecondsReported": 50.5,
+      "goldPerHourEstimate": 211796,
+      "bestSameLevelGathererGoldPerHour": 44100,
+      "ratioToGatherer": 4.8
+    },
+    {
+      "id": "hollow_warden",
+      "level": 38,
+      "boss": true,
+      "goldPerKill": 4052,
+      "coinShare": 0.68,
+      "shardShare": 0.12,
+      "nonCoinGoldPerKill": 1308,
+      "ratioAt60sOverhead": 3.45,
+      "ttkSecondsReported": 19.9,
+      "goldPerHourEstimate": 292315,
+      "bestSameLevelGathererGoldPerHour": 52920,
+      "ratioToGatherer": 5.52
+    },
+    {
+      "id": "bog_warden",
+      "level": 42,
+      "boss": true,
+      "goldPerKill": 3099,
+      "coinShare": 0.89,
+      "shardShare": 0.05,
+      "nonCoinGoldPerKill": 355,
+      "ratioAt60sOverhead": 1.24,
+      "ttkSecondsReported": 67.3,
+      "goldPerHourEstimate": 114651,
+      "bestSameLevelGathererGoldPerHour": 70560,
+      "ratioToGatherer": 1.62
+    },
+    {
+      "id": "green_baron",
+      "level": 58,
+      "boss": true,
+      "goldPerKill": 9045,
+      "coinShare": 0.6,
+      "shardShare": 0,
+      "nonCoinGoldPerKill": 3655,
+      "ratioAt60sOverhead": 3.68,
+      "ttkSecondsReported": 23.5,
+      "goldPerHourEstimate": 608623,
+      "bestSameLevelGathererGoldPerHour": 105840,
+      "ratioToGatherer": 5.75
+    },
+    {
+      "id": "spine_warlord",
+      "level": 60,
+      "boss": true,
+      "goldPerKill": 5208,
+      "coinShare": 0.66,
+      "shardShare": 0.08,
+      "nonCoinGoldPerKill": 1778,
+      "ratioAt60sOverhead": 1.93,
+      "ttkSecondsReported": 10.9,
+      "goldPerHourEstimate": 458381,
+      "bestSameLevelGathererGoldPerHour": 136710,
+      "ratioToGatherer": 3.35
+    },
+    {
+      "id": "hollow_prophet",
+      "level": 62,
+      "boss": true,
+      "goldPerKill": 8378,
+      "coinShare": 0.82,
+      "shardShare": 0.05,
+      "nonCoinGoldPerKill": 1518,
+      "ratioAt60sOverhead": 2.25,
+      "ttkSecondsReported": 37.9,
+      "goldPerHourEstimate": 444195,
+      "bestSameLevelGathererGoldPerHour": 136710,
+      "ratioToGatherer": 3.25
+    },
+    {
+      "id": "boneman",
+      "level": 69,
+      "boss": true,
+      "goldPerKill": 8182,
+      "coinShare": 0.84,
+      "shardShare": 0,
+      "nonCoinGoldPerKill": 1322,
+      "ratioAt60sOverhead": 2.2,
+      "ttkSecondsReported": 37.9,
+      "goldPerHourEstimate": 433824,
+      "bestSameLevelGathererGoldPerHour": 136710,
+      "ratioToGatherer": 3.17
+    },
+    {
+      "id": "marrow_keeper",
+      "level": 72,
+      "boss": true,
+      "goldPerKill": 7059,
+      "coinShare": 0.9,
+      "shardShare": 0.03,
+      "nonCoinGoldPerKill": 689,
+      "ratioAt60sOverhead": 1.93,
+      "ttkSecondsReported": 36.1,
+      "goldPerHourEstimate": 384472,
+      "bestSameLevelGathererGoldPerHour": 136710,
+      "ratioToGatherer": 2.81
+    },
+    {
+      "id": "greyback",
+      "level": 88,
+      "boss": true,
+      "goldPerKill": 13836,
+      "coinShare": 0.92,
+      "shardShare": 0.02,
+      "nonCoinGoldPerKill": 1096,
+      "ratioAt60sOverhead": 2.95,
+      "ttkSecondsReported": 27.1,
+      "goldPerHourEstimate": 872330,
+      "bestSameLevelGathererGoldPerHour": 194040,
+      "ratioToGatherer": 4.5
+    },
+    {
+      "id": "ashen_wyrm",
+      "level": 90,
+      "boss": true,
+      "goldPerKill": 23387,
+      "coinShare": 0.88,
+      "shardShare": 0.02,
+      "nonCoinGoldPerKill": 2807,
+      "ratioAt60sOverhead": 3.02,
+      "ttkSecondsReported": 19.9,
+      "goldPerHourEstimate": 1687218,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 4.84
+    },
+    {
+      "id": "pale_warden",
+      "level": 92,
+      "boss": true,
+      "goldPerKill": 14836,
+      "coinShare": 0.92,
+      "shardShare": 0.02,
+      "nonCoinGoldPerKill": 1116,
+      "ratioAt60sOverhead": 1.84,
+      "ttkSecondsReported": 23.5,
+      "goldPerHourEstimate": 998325,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 2.87
+    },
+    {
+      "id": "delve_horror",
+      "level": 95,
+      "boss": true,
+      "goldPerKill": 15190,
+      "coinShare": 0.9,
+      "shardShare": 0.03,
+      "nonCoinGoldPerKill": 1470,
+      "ratioAt60sOverhead": 1.92,
+      "ttkSecondsReported": 21.7,
+      "goldPerHourEstimate": 1057718,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 3.04
+    },
+    {
+      "id": "dread_ferryman",
+      "level": 98,
+      "boss": true,
+      "goldPerKill": 8630,
+      "coinShare": 0.91,
+      "shardShare": 0.02,
+      "nonCoinGoldPerKill": 790,
+      "ratioAt60sOverhead": 1.2,
+      "ttkSecondsReported": 14.5,
+      "goldPerHourEstimate": 698195,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 2
+    },
+    {
+      "id": "gaunt_below",
+      "level": 110,
+      "boss": true,
+      "goldPerKill": 24014,
+      "coinShare": 0.9,
+      "shardShare": 0.02,
+      "nonCoinGoldPerKill": 2454,
+      "ratioAt60sOverhead": 1.99,
+      "ttkSecondsReported": 64.9,
+      "goldPerHourEstimate": 910960,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 2.61
+    },
+    {
+      "id": "vorlag",
+      "level": 125,
+      "boss": true,
+      "goldPerKill": 33344,
+      "coinShare": 0.91,
+      "shardShare": 0.01,
+      "nonCoinGoldPerKill": 2964,
+      "ratioAt60sOverhead": 2.17,
+      "ttkSecondsReported": 99.1,
+      "goldPerHourEstimate": 929796,
+      "bestSameLevelGathererGoldPerHour": 348390,
+      "ratioToGatherer": 2.67
+    }
+  ],
+  "allMonsterRows": 85,
+  "displacementTop": [
+    {
+      "monster": "vorlag",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 1.5,
+      "rawEquivalentUnits": 9,
+      "gatheringMinutesDisplacedPerKill": 0.6
+    },
+    {
+      "monster": "gaunt_below",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 1.5,
+      "rawEquivalentUnits": 9,
+      "gatheringMinutesDisplacedPerKill": 0.6
+    },
+    {
+      "monster": "ashen_wyrm",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 1,
+      "rawEquivalentUnits": 6,
+      "gatheringMinutesDisplacedPerKill": 0.4
+    },
+    {
+      "monster": "pale_warden",
+      "boss": true,
+      "item": "ashiron_bar",
+      "expectedUnitsPerKill": 1.25,
+      "rawEquivalentUnits": 3.75,
+      "gatheringMinutesDisplacedPerKill": 0.25
+    },
+    {
+      "monster": "marrow_keeper",
+      "boss": true,
+      "item": "voidstone_bar",
+      "expectedUnitsPerKill": 0.6,
+      "rawEquivalentUnits": 3.6,
+      "gatheringMinutesDisplacedPerKill": 0.24
+    },
+    {
+      "monster": "dread_ferryman",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 0.6,
+      "rawEquivalentUnits": 3.6,
+      "gatheringMinutesDisplacedPerKill": 0.24
+    },
+    {
+      "monster": "delve_horror",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 0.6,
+      "rawEquivalentUnits": 3.6,
+      "gatheringMinutesDisplacedPerKill": 0.24
+    },
+    {
+      "monster": "greyback",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 0.525,
+      "rawEquivalentUnits": 3.15,
+      "gatheringMinutesDisplacedPerKill": 0.21
+    },
+    {
+      "monster": "bog_warden",
+      "boss": true,
+      "item": "ashiron_bar",
+      "expectedUnitsPerKill": 0.8,
+      "rawEquivalentUnits": 2.4,
+      "gatheringMinutesDisplacedPerKill": 0.16
+    },
+    {
+      "monster": "boneman",
+      "boss": true,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 0.375,
+      "rawEquivalentUnits": 2.25,
+      "gatheringMinutesDisplacedPerKill": 0.15
+    },
+    {
+      "monster": "vault_warden",
+      "boss": false,
+      "item": "ashiron_bar",
+      "expectedUnitsPerKill": 0.6,
+      "rawEquivalentUnits": 1.8,
+      "gatheringMinutesDisplacedPerKill": 0.12
+    },
+    {
+      "monster": "iron_maw",
+      "boss": false,
+      "item": "ashiron_bar",
+      "expectedUnitsPerKill": 0.6,
+      "rawEquivalentUnits": 1.8,
+      "gatheringMinutesDisplacedPerKill": 0.12
+    },
+    {
+      "monster": "iron_maw",
+      "boss": false,
+      "item": "bloodore_bar",
+      "expectedUnitsPerKill": 0.45,
+      "rawEquivalentUnits": 1.8,
+      "gatheringMinutesDisplacedPerKill": 0.12
+    },
+    {
+      "monster": "spine_warlord",
+      "boss": true,
+      "item": "bloodore_bar",
+      "expectedUnitsPerKill": 0.4,
+      "rawEquivalentUnits": 1.6,
+      "gatheringMinutesDisplacedPerKill": 0.11
+    },
+    {
+      "monster": "bog_warden",
+      "boss": true,
+      "item": "ribstone_bar",
+      "expectedUnitsPerKill": 0.5,
+      "rawEquivalentUnits": 1.5,
+      "gatheringMinutesDisplacedPerKill": 0.1
+    },
+    {
+      "monster": "hollow_warden",
+      "boss": true,
+      "item": "ribstone_bar",
+      "expectedUnitsPerKill": 0.4,
+      "rawEquivalentUnits": 1.2,
+      "gatheringMinutesDisplacedPerKill": 0.08
+    },
+    {
+      "monster": "stone_crawler",
+      "boss": false,
+      "item": "knucklestone_ore",
+      "expectedUnitsPerKill": 0.825,
+      "rawEquivalentUnits": 0.825,
+      "gatheringMinutesDisplacedPerKill": 0.06
+    },
+    {
+      "monster": "mountain_troll",
+      "boss": false,
+      "item": "ribstone_ore",
+      "expectedUnitsPerKill": 0.9,
+      "rawEquivalentUnits": 0.9,
+      "gatheringMinutesDisplacedPerKill": 0.06
+    },
+    {
+      "monster": "heartmoor_hound",
+      "boss": false,
+      "item": "raw_wolf_meat",
+      "expectedUnitsPerKill": 0.7,
+      "rawEquivalentUnits": 0.7,
+      "gatheringMinutesDisplacedPerKill": 0.05
+    },
+    {
+      "monster": "deep_golem",
+      "boss": false,
+      "item": "hearthite_bar",
+      "expectedUnitsPerKill": 0.12,
+      "rawEquivalentUnits": 0.72,
+      "gatheringMinutesDisplacedPerKill": 0.05
+    }
+  ],
+  "displacementCount": 82,
+  "thieving": [
+    {
+      "id": "town_child",
+      "kind": "pocket",
+      "level": 1,
+      "respawnSeconds": 12,
+      "avgGold": 6.5,
+      "lootValueEv": 0,
+      "goldPerHourAtSuccessCap": 1853,
+      "bestSameLevelGatherer": 7056
+    },
+    {
+      "id": "town_crier",
+      "kind": "pocket",
+      "level": 10,
+      "respawnSeconds": 15,
+      "avgGold": 24,
+      "lootValueEv": 0,
+      "goldPerHourAtSuccessCap": 5299,
+      "bestSameLevelGatherer": 10584
+    },
+    {
+      "id": "builder_merchant",
+      "kind": "pocket",
+      "level": 25,
+      "respawnSeconds": 18,
+      "avgGold": 60,
+      "lootValueEv": 10,
+      "goldPerHourAtSuccessCap": 12493,
+      "bestSameLevelGatherer": 22050
+    },
+    {
+      "id": "maerwen",
+      "kind": "pocket",
+      "level": 45,
+      "respawnSeconds": 22,
+      "avgGold": 145,
+      "lootValueEv": 10,
+      "goldPerHourAtSuccessCap": 22235,
+      "bestSameLevelGatherer": 79380
+    },
+    {
+      "id": "town_guard",
+      "kind": "pocket",
+      "level": 60,
+      "respawnSeconds": 26,
+      "avgGold": 285,
+      "lootValueEv": 16,
+      "goldPerHourAtSuccessCap": 35388,
+      "bestSameLevelGatherer": 136710
+    },
+    {
+      "id": "stall_produce",
+      "kind": "stall",
+      "level": 1,
+      "respawnSeconds": 9,
+      "avgGold": 6,
+      "lootValueEv": 4,
+      "goldPerHourAtSuccessCap": 3770,
+      "bestSameLevelGatherer": 7056
+    },
+    {
+      "id": "stall_baker",
+      "kind": "stall",
+      "level": 15,
+      "respawnSeconds": 11,
+      "avgGold": 27.5,
+      "lootValueEv": 0,
+      "goldPerHourAtSuccessCap": 8370,
+      "bestSameLevelGatherer": 14112
+    },
+    {
+      "id": "stall_silver",
+      "kind": "stall",
+      "level": 35,
+      "respawnSeconds": 15,
+      "avgGold": 120,
+      "lootValueEv": 12,
+      "goldPerHourAtSuccessCap": 28460,
+      "bestSameLevelGatherer": 44100
+    },
+    {
+      "id": "stall_gem",
+      "kind": "stall",
+      "level": 55,
+      "respawnSeconds": 20,
+      "avgGold": 260,
+      "lootValueEv": 52,
+      "goldPerHourAtSuccessCap": 48696,
+      "bestSameLevelGatherer": 105840
+    }
+  ],
+  "shops": {
+    "invertedLines": 20,
+    "invertedItems": [
+      "glass_vial",
+      "glass_flask",
+      "battle_ration",
+      "sinew",
+      "stone_block",
+      "cooked_meat",
+      "redrun_chowder",
+      "charcoal",
+      "arrow_knucklestone",
+      "arrow_ashiron",
+      "bonemeal"
+    ],
+    "profitableAfterToll": [],
+    "gatheredGoodsOnSale": [
+      {
+        "shop": "shop_general",
+        "item": "embercite_ore",
+        "buyPerUnit": 45,
+        "sellToNpcPerUnit": 14,
+        "spreadMultiple": 3.21,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": 600000,
+        "max": 6
+      },
+      {
+        "shop": "shop_goblin",
+        "item": "cut_gem",
+        "buyPerUnit": 380,
+        "sellToNpcPerUnit": 300,
+        "spreadMultiple": 1.27,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": 1800000,
+        "max": 2
+      },
+      {
+        "shop": "shop_builder",
+        "item": "plank_ashwood",
+        "buyPerUnit": 14,
+        "sellToNpcPerUnit": 8,
+        "spreadMultiple": 1.75,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "plank_stonewood",
+        "buyPerUnit": 110,
+        "sellToNpcPerUnit": 65,
+        "spreadMultiple": 1.69,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "plank_greyoak",
+        "buyPerUnit": 187,
+        "sellToNpcPerUnit": 110,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "plank_ironbark",
+        "buyPerUnit": 247,
+        "sellToNpcPerUnit": 145,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "plank_heartoak",
+        "buyPerUnit": 441.7,
+        "sellToNpcPerUnit": 260,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "stone_block",
+        "buyPerUnit": 26,
+        "sellToNpcPerUnit": 9,
+        "spreadMultiple": 2.89,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "stone_block",
+        "buyPerUnit": 9,
+        "sellToNpcPerUnit": 9,
+        "spreadMultiple": 1,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "timber_frame",
+        "buyPerUnit": 43,
+        "sellToNpcPerUnit": 25,
+        "spreadMultiple": 1.72,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "mortar_basic",
+        "buyPerUnit": 34,
+        "sellToNpcPerUnit": 20,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "mortar_spinite",
+        "buyPerUnit": 153.3,
+        "sellToNpcPerUnit": 90,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "knucklestone_bar",
+        "buyPerUnit": 20,
+        "sellToNpcPerUnit": 12,
+        "spreadMultiple": 1.67,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "ashiron_bar",
+        "buyPerUnit": 102,
+        "sellToNpcPerUnit": 60,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "gold_bar",
+        "buyPerUnit": 204,
+        "sellToNpcPerUnit": 120,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_builder",
+        "item": "cut_gem",
+        "buyPerUnit": 510,
+        "sellToNpcPerUnit": 300,
+        "spreadMultiple": 1.7,
+        "gatherSecondsPerUnitAtAssumedRate": null,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_frostgate",
+        "item": "embercite_ore",
+        "buyPerUnit": 45,
+        "sellToNpcPerUnit": 14,
+        "spreadMultiple": 3.21,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": 600000,
+        "max": 6
+      },
+      {
+        "shop": "shop_emberhearth",
+        "item": "embercite_ore",
+        "buyPerUnit": 45,
+        "sellToNpcPerUnit": 14,
+        "spreadMultiple": 3.21,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": 600000,
+        "max": 6
+      },
+      {
+        "shop": "shop_pier",
+        "item": "copperling_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_pier",
+        "item": "ribperch_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_pier",
+        "item": "bristlepike_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_pier",
+        "item": "redgill_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_pier",
+        "item": "runestout_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      },
+      {
+        "shop": "shop_pier",
+        "item": "deepscale_raw",
+        "buyPerUnit": 0,
+        "sellToNpcPerUnit": 0,
+        "spreadMultiple": null,
+        "gatherSecondsPerUnitAtAssumedRate": 4,
+        "restockMs": null,
+        "max": null
+      }
+    ]
+  },
+  "faucets": [
+    {
+      "source": "sell to shop (marketValue less 2% toll)",
+      "rule": "gold only enters by sale, so every faucet is priced at marketValue",
+      "cite": "worldCore.ts:2139"
+    },
+    {
+      "source": "quest rewards",
+      "oneTimeGold": 16020,
+      "choiceBranchGoldMax": 6600,
+      "cite": "worldCore.ts:6710"
+    },
+    {
+      "source": "thieving purses (not taxed, not market-capped)",
+      "perHour": "see thieving[]",
+      "cite": "worldCore.ts:1359"
+    },
+    {
+      "source": "clue containers (coins)",
+      "tables": [
+        {
+          "id": "bounty_crate",
+          "coins": [
+            20,
+            80
+          ]
+        },
+        {
+          "id": "casket_easy",
+          "coins": [
+            150,
+            400
+          ]
+        },
+        {
+          "id": "casket_medium",
+          "coins": [
+            400,
+            900
+          ]
+        },
+        {
+          "id": "casket_hard",
+          "coins": [
+            900,
+            2000
+          ]
+        }
+      ],
+      "cite": "worldCore.ts:1333"
+    },
+    {
+      "source": "Delve cache (coins, 90-minute full-payout lockout)",
+      "full": "4000-7000",
+      "partial": "800-1500",
+      "cite": "worldCore.ts:8883"
+    },
+    {
+      "source": "fishing pier catches, lore archive, finds",
+      "cite": "worldCore.ts:2464"
+    }
+  ],
+  "sinks": [
+    {
+      "sink": "market toll",
+      "value": "2% of every sale, destroyed",
+      "cite": "worldCore.ts:618"
+    },
+    {
+      "sink": "shop purchases",
+      "note": "gold price lines; stock-limited with restock timers",
+      "cite": "shops.ts"
+    },
+    {
+      "sink": "death",
+      "value": "10% of carried gold",
+      "cite": "worldCore.ts:159"
+    },
+    {
+      "sink": "recall tithe (waived if broke)",
+      "formula": "150 + 12 x combat level",
+      "atCombat50": 750
+    },
+    {
+      "sink": "wayfare tithe (never waived)",
+      "formula": "100 + 8 x level",
+      "atLevel50": 500
+    },
+    {
+      "sink": "barber",
+      "value": 250
+    },
+    {
+      "sink": "house tier upgrades",
+      "note": "Homestead 2,000 / Manor 8,000 / Estate 25,000 gold plus materials",
+      "total": 35000
+    },
+    {
+      "sink": "furniture with a gold price",
+      "pieces": 4,
+      "totalGold": 950000
+    },
+    {
+      "sink": "upkeep, repair, decay",
+      "value": "none exists (verified: no repair/decay/upkeep code path)"
+    },
+    {
+      "sink": "Grand Exchange fee",
+      "value": "none in server/SUPABASE.md (verified: no fee, tax or price band in ge_place_order)"
+    }
+  ],
+  "flags": [
+    {
+      "code": "BOSS_GOLD_DOMINATES_GATHERING",
+      "subject": "hollow_warden",
+      "detail": "5.52x best same-level gatherer (limit 5x)"
+    },
+    {
+      "code": "BOSS_GOLD_DOMINATES_GATHERING",
+      "subject": "quartermaster_brann",
+      "detail": "6.31x best same-level gatherer (limit 5x)"
+    },
+    {
+      "code": "BOSS_GOLD_DOMINATES_GATHERING",
+      "subject": "green_baron",
+      "detail": "5.75x best same-level gatherer (limit 5x)"
+    }
+  ]
+}

@@ -170,3 +170,6 @@ npx tsx tools/progression-inventory.ts --self-test
 npx tsx tools/progression-validate.ts             # about 4 min; writes progression-validation.json
 npx tsc --noEmit                                  # no errors in tools/progression-*.ts
 ```
+
+## Correction (2026-12-18, from design worker B's economy generator)
+Line 100's implication that the 10,000g Shard of Orun dominates boss income is **wrong in magnitude**: boss gold per kill is mostly `worn_coin` (always drops, sells 20g each). For Vorlag about 31,000 of 33,344 gold per kill is coin and about 500 is the shard's expected value. The shard remains a rare 1-in-20..66 reward; it does not drive income. See `design-bible/22-economy-integration.md`.

@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "generator": "tools/design-slice.ts",
+    "rect": {
+      "x0": 142,
+      "x1": 217,
+      "y0": 152,
+      "y1": 214
+    },
+    "gathersPerMinute": 15,
+    "note": "targets are PROPOSALS; times are assumption-based"
+  },
+  "verify": {
+    "missing": [],
+    "collisions": []
+  },
+  "newIds": {
+    "monsters": [
+      "hill_wolf_elder"
+    ],
+    "items": [
+      "apprentice_mark_blade_stats_pending"
+    ],
+    "quests": []
+  },
+  "existing": {
+    "items": [
+      "hatchet_1",
+      "pickaxe_1",
+      "rod_1",
+      "knucklestone_ore",
+      "knucklestone_bar",
+      "dagger_1",
+      "sword_1",
+      "spear_1",
+      "sword_4",
+      "armor_1",
+      "helm_1",
+      "boot_1",
+      "ashfin_cooked",
+      "ashfin_raw",
+      "ashwood_log",
+      "worn_coin",
+      "apprentice_mark_blade",
+      "ashforge_hammer",
+      "silver_wolf_pelt",
+      "crude_shortbow",
+      "tanned_leather",
+      "rng_body_1",
+      "battle_ration",
+      "cape_ashforge"
+    ],
+    "actions": [
+      "smelt_knucklestone",
+      "arms_dagger_1",
+      "arms_sword_1",
+      "forge_spear_1",
+      "arms_armor_1",
+      "forge_helm_1",
+      "forge_boot_1",
+      "cook_ashfin",
+      "fell_ashwood",
+      "fish_ashfin",
+      "wcu_crude",
+      "wc_crude_shortbow",
+      "craft_tan_hide",
+      "cr_rng_body_1"
+    ],
+    "quests": [
+      "q_ash_and_knuckle",
+      "q_hammer_and_name",
+      "q_forge_apprentice",
+      "q_rooks_wolf"
+    ],
+    "monsters": [
+      "hill_wolf",
+      "footpad",
+      "cutpurse",
+      "bandit",
+      "red_deer",
+      "mountain_lion",
+      "quartermaster_brann"
+    ]
+  },
+  "questsGiverInRect": [
+    "q_ash_and_knuckle",
+    "q_hammer_and_name",
+    "q_worn_coin",
+    "q_forge_apprentice",
+    "q_berric_question",
+    "q_pale_record_open",
+    "q_rooks_wolf",
+    "q_charburner_fuel",
+    "q_sq_roost",
+    "q_boneman",
+    "q_sq_courier",
+    "q_sq_redriver",
+    "q_sq_drunk",
+    "q_skritt_smalltime",
+    "q_skritt_runner",
+    "q_skritt_partner",
+    "q_pale_script",
+    "q_mountains_ledger",
+    "q_drowned_verdict",
+    "q_last_watch",
+    "q_undergate",
+    "q_pale_record_r2"
+  ],
+  "smithingLe8": [
+    {
+      "id": "smelt_knucklestone",
+      "level": 1,
+      "xp": 15,
+      "out": "knucklestone_bar"
+    },
+    {
+      "id": "arms_tips_1",
+      "level": 1,
+      "xp": 10,
+      "out": "tip_knucklestone"
+    },
+    {
+      "id": "forge_boot_1",
+      "level": 1,
+      "xp": 17,
+      "out": "boot_1"
+    },
+    {
+      "id": "forge_helm_1",
+      "level": 2,
+      "xp": 24,
+      "out": "helm_1"
+    },
+    {
+      "id": "arms_sword_1",
+      "level": 4,
+      "xp": 26,
+      "out": "sword_1"
+    },
+    {
+      "id": "arms_dagger_1",
+      "level": 3,
+      "xp": 20,
+      "out": "dagger_1"
+    },
+    {
+      "id": "arms_hammer_1",
+      "level": 5,
+      "xp": 30,
+      "out": "hammer_1"
+    },
+    {
+      "id": "arms_claymore_1",
+      "level": 6,
+      "xp": 36,
+      "out": "claymore_1"
+    },
+    {
+      "id": "forge_spear_1",
+      "level": 5,
+      "xp": 24,
+      "out": "spear_1"
+    },
+    {
+      "id": "forge_shld_1",
+      "level": 5,
+      "xp": 22,
+      "out": "shield_1"
+    },
+    {
+      "id": "forge_legs_1",
+      "level": 7,
+      "xp": 30,
+      "out": "legs_1"
+    },
+    {
+      "id": "arms_armor_1",
+      "level": 8,
+      "xp": 85,
+      "out": "armor_1"
+    },
+    {
+      "id": "reforge_melt_all",
+      "level": 1,
+      "xp": 0
+    }
+  ],
+  "weapons": [
+    {
+      "id": "dagger_1",
+      "slot": "mainhand",
+      "acc": 3,
+      "dmg": 1,
+      "style": "stab",
+      "speedMs": 1600,
+      "str": 1
+    },
+    {
+      "id": "spear_1",
+      "slot": "mainhand",
+      "acc": 5,
+      "dmg": 2,
+      "style": "stab",
+      "speedMs": 1800,
+      "str": 2
+    },
+    {
+      "id": "sword_1",
+      "slot": "mainhand",
+      "acc": 2,
+      "dmg": 1,
+      "style": "slash",
+      "str": 1
+    },
+    {
+      "id": "sword_4",
+      "slot": "mainhand",
+      "acc": 14,
+      "dmg": 6,
+      "style": "slash",
+      "str": 6
+    }
+  ],
+  "levelling": [
+    {
+      "skill": "mining",
+      "action": "mine_knucklestone",
+      "level": 2,
+      "xpNeeded": 123,
+      "xpRate": 1.9,
+      "xpPerAction": 19,
+      "actions": 7,
+      "minutesAssumed": 0.5
+    },
+    {
+      "skill": "mining",
+      "action": "mine_knucklestone",
+      "level": 5,
+      "xpNeeded": 573,
+      "xpRate": 1.9,
+      "xpPerAction": 19,
+      "actions": 31,
+      "minutesAssumed": 2.1
+    },
+    {
+      "skill": "mining",
+      "action": "mine_knucklestone",
+      "level": 10,
+      "xpNeeded": 1669,
+      "xpRate": 1.9,
+      "xpPerAction": 19,
+      "actions": 88,
+      "minutesAssumed": 5.9
+    },
+    {
+      "skill": "mining",
+      "action": "mine_knucklestone",
+      "level": 15,
+      "xpNeeded": 3411,
+      "xpRate": 1.9,
+      "xpPerAction": 19,
+      "actions": 180,
+      "minutesAssumed": 12
+    },
+    {
+      "skill": "smithing",
+      "action": "smelt_knucklestone",
+      "level": 2,
+      "xpNeeded": 123,
+      "xpRate": 1.6,
+      "xpPerAction": 24,
+      "actions": 6,
+      "minutesAssumed": 0.4
+    },
+    {
+      "skill": "smithing",
+      "action": "smelt_knucklestone",
+      "level": 5,
+      "xpNeeded": 573,
+      "xpRate": 1.6,
+      "xpPerAction": 24,
+      "actions": 24,
+      "minutesAssumed": 1.6
+    },
+    {
+      "skill": "smithing",
+      "action": "smelt_knucklestone",
+      "level": 10,
+      "xpNeeded": 1669,
+      "xpRate": 1.6,
+      "xpPerAction": 24,
+      "actions": 70,
+      "minutesAssumed": 4.7
+    },
+    {
+      "skill": "smithing",
+      "action": "smelt_knucklestone",
+      "level": 15,
+      "xpNeeded": 3411,
+      "xpRate": 1.6,
+      "xpPerAction": 24,
+      "actions": 143,
+      "minutesAssumed": 9.5
+    },
+    {
+      "skill": "forestry",
+      "action": "fell_ashwood",
+      "level": 2,
+      "xpNeeded": 123,
+      "xpRate": 1.9,
+      "xpPerAction": 47.5,
+      "actions": 3,
+      "minutesAssumed": 0.2
+    },
+    {
+      "skill": "forestry",
+      "action": "fell_ashwood",
+      "level": 5,
+      "xpNeeded": 573,
+      "xpRate": 1.9,
+      "xpPerAction": 47.5,
+      "actions": 13,
+      "minutesAssumed": 0.9
+    },
+    {
+      "skill": "forestry",
+      "action": "fell_ashwood",
+      "level": 10,
+      "xpNeeded": 1669,
+      "xpRate": 1.9,
+      "xpPerAction": 47.5,
+      "actions": 36,
+      "minutesAssumed": 2.4
+    },
+    {
+      "skill": "forestry",
+      "action": "fell_ashwood",
+      "level": 15,
+      "xpNeeded": 3411,
+      "xpRate": 1.9,
+      "xpPerAction": 47.5,
+      "actions": 72,
+      "minutesAssumed": 4.8
+    },
+    {
+      "skill": "fishing",
+      "action": "fish_ashfin",
+      "level": 2,
+      "xpNeeded": 123,
+      "xpRate": 4.4,
+      "xpPerAction": 66,
+      "actions": 2,
+      "minutesAssumed": 0.1
+    },
+    {
+      "skill": "fishing",
+      "action": "fish_ashfin",
+      "level": 5,
+      "xpNeeded": 573,
+      "xpRate": 4.4,
+      "xpPerAction": 66,
+      "actions": 9,
+      "minutesAssumed": 0.6
+    },
+    {
+      "skill": "fishing",
+      "action": "fish_ashfin",
+      "level": 10,
+      "xpNeeded": 1669,
+      "xpRate": 4.4,
+      "xpPerAction": 66,
+      "actions": 26,
+      "minutesAssumed": 1.7
+    },
+    {
+      "skill": "fishing",
+      "action": "fish_ashfin",
+      "level": 15,
+      "xpNeeded": 3411,
+      "xpRate": 4.4,
+      "xpPerAction": 66,
+      "actions": 52,
+      "minutesAssumed": 3.5
+    },
+    {
+      "skill": "cooking",
+      "action": "cook_ashfin",
+      "level": 2,
+      "xpNeeded": 123,
+      "xpRate": 1.6,
+      "xpPerAction": 48,
+      "actions": 3,
+      "minutesAssumed": 0.2
+    },
+    {
+      "skill": "cooking",
+      "action": "cook_ashfin",
+      "level": 5,
+      "xpNeeded": 573,
+      "xpRate": 1.6,
+      "xpPerAction": 48,
+      "actions": 12,
+      "minutesAssumed": 0.8
+    },
+    {
+      "skill": "cooking",
+      "action": "cook_ashfin",
+      "level": 10,
+      "xpNeeded": 1669,
+      "xpRate": 1.6,
+      "xpPerAction": 48,
+      "actions": 35,
+      "minutesAssumed": 2.3
+    },
+    {
+      "skill": "cooking",
+      "action": "cook_ashfin",
+      "level": 15,
+      "xpNeeded": 3411,
+      "xpRate": 1.6,
+      "xpPerAction": 48,
+      "actions": 72,
+      "minutesAssumed": 4.8
+    }
+  ]
+}

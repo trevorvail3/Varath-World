@@ -1,0 +1,3094 @@
+{
+  "meta": {
+    "generator": "tools/design-skills.ts",
+    "evidence": "verified (registry) / estimate (hours, throughput model) / reported (rates fixture) / proposal (PROPOSALS)",
+    "standard": {
+      "maxDeadRun": 10,
+      "note": "PROPOSED standard, not an existing rule"
+    },
+    "proposals": {
+      "total": 38,
+      "ownedByOtherChapters": 5,
+      "noNewSkills": true
+    }
+  },
+  "crossCheck": {
+    "matches": 15,
+    "total": 15,
+    "mismatches": []
+  },
+  "problems": [],
+  "summary": {
+    "mining": {
+      "longestDeadRunNow": {
+        "from": 61,
+        "to": 74,
+        "len": 14
+      },
+      "runsOverStandardNow": 2,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 3
+    },
+    "smithing": {
+      "longestDeadRunNow": {
+        "from": 9,
+        "to": 19,
+        "len": 11
+      },
+      "runsOverStandardNow": 2,
+      "remainingWithUnconditional": 2,
+      "remainingWithAll": 0,
+      "proposals": 3
+    },
+    "forestry": {
+      "longestDeadRunNow": {
+        "from": 61,
+        "to": 69,
+        "len": 9
+      },
+      "runsOverStandardNow": 0,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 0
+    },
+    "woodcraft": {
+      "longestDeadRunNow": {
+        "from": 76,
+        "to": 87,
+        "len": 12
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 1,
+      "remainingWithAll": 0,
+      "proposals": 1
+    },
+    "hunter": {
+      "longestDeadRunNow": {
+        "from": 76,
+        "to": 89,
+        "len": 14
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 2
+    },
+    "fishing": {
+      "longestDeadRunNow": {
+        "from": 91,
+        "to": 99,
+        "len": 9
+      },
+      "runsOverStandardNow": 0,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 0
+    },
+    "cooking": {
+      "longestDeadRunNow": {
+        "from": 93,
+        "to": 99,
+        "len": 7
+      },
+      "runsOverStandardNow": 0,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 0
+    },
+    "farming": {
+      "longestDeadRunNow": {
+        "from": 63,
+        "to": 75,
+        "len": 13
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 2
+    },
+    "survivalist": {
+      "longestDeadRunNow": {
+        "from": 11,
+        "to": 24,
+        "len": 14
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 3
+    },
+    "herblore": {
+      "longestDeadRunNow": {
+        "from": 63,
+        "to": 75,
+        "len": 13
+      },
+      "runsOverStandardNow": 2,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 3
+    },
+    "construction": {
+      "longestDeadRunNow": {
+        "from": 66,
+        "to": 70,
+        "len": 5
+      },
+      "runsOverStandardNow": 0,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 0
+    },
+    "crafting": {
+      "longestDeadRunNow": {
+        "from": 79,
+        "to": 91,
+        "len": 13
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 2
+    },
+    "bounty": {
+      "longestDeadRunNow": {
+        "from": 31,
+        "to": 34,
+        "len": 4
+      },
+      "runsOverStandardNow": 0,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 0
+    },
+    "thieving": {
+      "longestDeadRunNow": {
+        "from": 61,
+        "to": 100,
+        "len": 40
+      },
+      "runsOverStandardNow": 1,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 7
+    },
+    "agility": {
+      "longestDeadRunNow": {
+        "from": 21,
+        "to": 39,
+        "len": 19
+      },
+      "runsOverStandardNow": 5,
+      "remainingWithUnconditional": 0,
+      "remainingWithAll": 0,
+      "proposals": 12
+    }
+  },
+  "skills": {
+    "mining": {
+      "unlockLevels": [
+        1,
+        8,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        36,
+        40,
+        42,
+        50,
+        60,
+        75,
+        88,
+        93,
+        96,
+        100
+      ],
+      "unlockEvents": 22,
+      "longestDeadRun": {
+        "from": 61,
+        "to": 74,
+        "len": 14
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 61,
+          "to": 74,
+          "len": 14
+        },
+        {
+          "from": 76,
+          "to": 87,
+          "len": 12
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 6
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 5,
+          "unlockEvents": 7,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 3,
+          "unlockEvents": 5,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 14
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 4
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.3,
+        "L50": 1,
+        "L75": 5.1,
+        "L90": 12.4,
+        "L100": 21.1
+      },
+      "proposals": [
+        {
+          "id": "LS-01",
+          "skill": "mining",
+          "level": 66,
+          "newId": "mine_gold_deep",
+          "label": "Deep gold seam (2 ore per success)",
+          "role": "profit",
+          "dataOnly": true,
+          "feeds": [
+            "crafting",
+            "construction"
+          ],
+          "why": "Gold is first minable at 42 and never improves; jewellery (Crafting 55-92) is the gold sink. produceQty 2 is an existing field.",
+          "hoursToUnlockEstimate": 2.53
+        },
+        {
+          "id": "LS-02",
+          "skill": "mining",
+          "level": 70,
+          "newId": "mine_geode_pocket",
+          "label": "Geode pocket (rough gems, rare cut gem)",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "crafting"
+          ],
+          "why": "A gem-first route instead of an ore-first route: a different way to spend the same Mining level; gems feed Crafting 30-92.",
+          "hoursToUnlockEstimate": 3.42
+        },
+        {
+          "id": "LS-03",
+          "skill": "mining",
+          "level": 82,
+          "newId": "mine_ember_core",
+          "label": "Embercite core (flux-grade ore)",
+          "role": "convenience",
+          "dataOnly": true,
+          "feeds": [
+            "smithing"
+          ],
+          "why": "Embercite is the smelting flux (quest text, Ashfen Flats) but is only minable to 50; a late flux source removes a bottleneck for Smithing 88-97 batches.",
+          "hoursToUnlockEstimate": 7.31
+        }
+      ]
+    },
+    "smithing": {
+      "unlockLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        50,
+        52,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        75,
+        76,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        100
+      ],
+      "unlockEvents": 95,
+      "longestDeadRun": {
+        "from": 9,
+        "to": 19,
+        "len": 11
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 9,
+          "to": 19,
+          "len": 11
+        },
+        {
+          "from": 77,
+          "to": 87,
+          "len": 11
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [
+        {
+          "from": 9,
+          "to": 19,
+          "len": 11
+        },
+        {
+          "from": 77,
+          "to": 87,
+          "len": 11
+        }
+      ],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 8,
+          "unlockEvents": 13,
+          "longestRun": 11
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 16,
+          "unlockEvents": 29,
+          "longestRun": 2
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 9,
+          "unlockEvents": 10,
+          "longestRun": 7
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 10,
+          "unlockEvents": 16,
+          "longestRun": 7
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 11,
+          "unlockEvents": 27,
+          "longestRun": 2
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.6,
+        "L75": 4,
+        "L90": 13.3,
+        "L100": 25.6
+      },
+      "proposals": [
+        {
+          "id": "LS-04",
+          "skill": "smithing",
+          "level": 14,
+          "newId": "smelt_embercite",
+          "label": "Tier-2 (Embercite) smelt and first pieces",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Tier 2 does not exist (audit); it closes Smithing 9-19, the longest early dead run.",
+          "ownedBy": "10-equipment-ladder",
+          "hoursToUnlockEstimate": 0.03
+        },
+        {
+          "id": "LS-05",
+          "skill": "smithing",
+          "level": 80,
+          "newId": "smelt_tier7",
+          "label": "Tier-7 bar and pieces",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Tier 7 does not exist; Smithing 77-87 has no unlock.",
+          "ownedBy": "10-equipment-ladder",
+          "hoursToUnlockEstimate": 5.82
+        },
+        {
+          "id": "LS-06",
+          "skill": "smithing",
+          "level": 84,
+          "newId": "smelt_tier8",
+          "label": "Tier-8 bar and pieces",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Tier 8 does not exist; halves the 77-87 run.",
+          "ownedBy": "10-equipment-ladder",
+          "hoursToUnlockEstimate": 8.02
+        }
+      ]
+    },
+    "forestry": {
+      "unlockLevels": [
+        1,
+        8,
+        10,
+        14,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "unlockEvents": 19,
+      "longestDeadRun": {
+        "from": 61,
+        "to": 69,
+        "len": 9
+      },
+      "runsOverStandardNow": [],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 6
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 4,
+          "unlockEvents": 6,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 4
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.5,
+        "L75": 2.4,
+        "L90": 7.6,
+        "L100": 15.9
+      },
+      "proposals": []
+    },
+    "woodcraft": {
+      "unlockLevels": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        35,
+        40,
+        45,
+        55,
+        60,
+        70,
+        75,
+        88,
+        90,
+        100
+      ],
+      "unlockEvents": 44,
+      "longestDeadRun": {
+        "from": 76,
+        "to": 87,
+        "len": 12
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 76,
+          "to": 87,
+          "len": 12
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [
+        {
+          "from": 76,
+          "to": 87,
+          "len": 12
+        }
+      ],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 9,
+          "longestRun": 4
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 5,
+          "unlockEvents": 12,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 3,
+          "unlockEvents": 5,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 3,
+          "unlockEvents": 9,
+          "longestRun": 9
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 3,
+          "unlockEvents": 9,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.4,
+        "L75": 3.1,
+        "L90": 10.1,
+        "L100": 22.1
+      },
+      "proposals": [
+        {
+          "id": "LS-07",
+          "skill": "woodcraft",
+          "level": 82,
+          "newId": "wc_heartoak_specialist",
+          "label": "Heartoak specialist bow/staff variants",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "combat",
+            "forestry"
+          ],
+          "why": "Heartoak logs (Forestry 80) have no Woodcraft use; one strung variant per style with a tradeoff closes 76-87.",
+          "ownedBy": "11-bis-and-horizontal-progression",
+          "hoursToUnlockEstimate": 5.22
+        }
+      ]
+    },
+    "hunter": {
+      "unlockLevels": [
+        1,
+        10,
+        20,
+        30,
+        37,
+        45,
+        52,
+        60,
+        67,
+        75,
+        90,
+        100
+      ],
+      "unlockEvents": 12,
+      "longestDeadRun": {
+        "from": 76,
+        "to": 89,
+        "len": 14
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 76,
+          "to": 89,
+          "len": 14
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 7
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 7
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.4,
+        "L75": 2.3,
+        "L90": 7.4,
+        "L100": 15.3
+      },
+      "proposals": [
+        {
+          "id": "LS-08",
+          "skill": "hunter",
+          "level": 82,
+          "newId": "hunt_alpha_stag",
+          "label": "Alpha quarry (greater pelt, long wait)",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "crafting"
+          ],
+          "why": "Pelts feed master leather (Crafting 65-70); a rarer, slower quarry gives Hunter a high-end specialist route.",
+          "hoursToUnlockEstimate": 3.85
+        },
+        {
+          "id": "LS-09",
+          "skill": "hunter",
+          "level": 86,
+          "newId": "hunt_lure_bait",
+          "label": "Cooked-bait lure (raises rare-pelt chance)",
+          "role": "convenience",
+          "dataOnly": false,
+          "feeds": [
+            "cooking",
+            "survivalist"
+          ],
+          "why": "Gives Cooking and Survivalist output a Hunter use; needs one new modifier in the trap roll (engine change).",
+          "hoursToUnlockEstimate": 5.3
+        }
+      ]
+    },
+    "fishing": {
+      "unlockLevels": [
+        1,
+        8,
+        10,
+        15,
+        20,
+        25,
+        30,
+        38,
+        40,
+        45,
+        50,
+        52,
+        60,
+        68,
+        75,
+        82,
+        90,
+        100
+      ],
+      "unlockEvents": 21,
+      "longestDeadRun": {
+        "from": 91,
+        "to": 99,
+        "len": 9
+      },
+      "runsOverStandardNow": [],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 6
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 4,
+          "unlockEvents": 6,
+          "longestRun": 7
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 4,
+          "unlockEvents": 5,
+          "longestRun": 7
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 7
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.4,
+        "L75": 2.1,
+        "L90": 6.2,
+        "L100": 13.1
+      },
+      "proposals": []
+    },
+    "cooking": {
+      "unlockLevels": [
+        1,
+        5,
+        8,
+        10,
+        12,
+        15,
+        18,
+        20,
+        25,
+        28,
+        30,
+        35,
+        38,
+        40,
+        44,
+        45,
+        50,
+        52,
+        55,
+        58,
+        60,
+        62,
+        65,
+        68,
+        72,
+        74,
+        75,
+        80,
+        82,
+        85,
+        90,
+        92,
+        100
+      ],
+      "unlockEvents": 44,
+      "longestDeadRun": {
+        "from": 93,
+        "to": 99,
+        "len": 7
+      },
+      "runsOverStandardNow": [],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 7,
+          "unlockEvents": 10,
+          "longestRun": 3
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 6,
+          "unlockEvents": 10,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 7,
+          "unlockEvents": 8,
+          "longestRun": 4
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 7,
+          "unlockEvents": 9,
+          "longestRun": 4
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 6,
+          "unlockEvents": 7,
+          "longestRun": 7
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0,
+        "L50": 0.4,
+        "L75": 2.7,
+        "L90": 9.2,
+        "L100": 20.8
+      },
+      "proposals": []
+    },
+    "farming": {
+      "unlockLevels": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        32,
+        40,
+        42,
+        52,
+        55,
+        62,
+        76,
+        85,
+        90,
+        100
+      ],
+      "unlockEvents": 19,
+      "longestDeadRun": {
+        "from": 63,
+        "to": 75,
+        "len": 13
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 63,
+          "to": 75,
+          "len": 13
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 5,
+          "longestRun": 4
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 4,
+          "unlockEvents": 5,
+          "longestRun": 7
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 4,
+          "unlockEvents": 4,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 13
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.6,
+        "L50": 2.5,
+        "L75": 12.8,
+        "L90": 39.5,
+        "L100": 92.7
+      },
+      "proposals": [
+        {
+          "id": "LS-10",
+          "skill": "farming",
+          "level": 68,
+          "newId": "tree_ironbark",
+          "label": "Ironbark tree patch",
+          "role": "yield",
+          "dataOnly": true,
+          "feeds": [
+            "forestry",
+            "woodcraft",
+            "construction"
+          ],
+          "why": "Ironbark is gatherable from 55 but not farmable; a tree row (crops.ts shape) fills the 63-75 run.",
+          "hoursToUnlockEstimate": 7.35
+        },
+        {
+          "id": "LS-11",
+          "skill": "farming",
+          "level": 80,
+          "newId": "tree_heartoak",
+          "label": "Heartoak tree patch",
+          "role": "yield",
+          "dataOnly": true,
+          "feeds": [
+            "construction",
+            "woodcraft"
+          ],
+          "why": "Same, for Heartoak (Forestry 80).",
+          "hoursToUnlockEstimate": 18.03
+        }
+      ]
+    },
+    "survivalist": {
+      "unlockLevels": [
+        1,
+        5,
+        8,
+        10,
+        25,
+        30,
+        40,
+        45,
+        55,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "unlockEvents": 18,
+      "longestDeadRun": {
+        "from": 11,
+        "to": 24,
+        "len": 14
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 11,
+          "to": 24,
+          "len": 14
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 4,
+          "unlockEvents": 7,
+          "longestRun": 3
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 2,
+          "unlockEvents": 3,
+          "longestRun": 9
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.5,
+        "L75": 2.8,
+        "L90": 8.6,
+        "L100": 16.9
+      },
+      "proposals": [
+        {
+          "id": "LS-15",
+          "skill": "survivalist",
+          "level": 14,
+          "newId": "surv_burn_birch",
+          "label": "Birch burn (fine ash)",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [
+            "farming"
+          ],
+          "why": "Fills 11-24 with the first fertilizer upgrade path.",
+          "hoursToUnlockEstimate": 0.03
+        },
+        {
+          "id": "LS-16",
+          "skill": "survivalist",
+          "level": 18,
+          "newId": "surv_craft_fert_mid",
+          "label": "Mid fertilizer (between basic L5 and rich L30)",
+          "role": "convenience",
+          "dataOnly": true,
+          "feeds": [
+            "farming"
+          ],
+          "why": "Survivalist feeds Farming only at 5 and 30 today.",
+          "hoursToUnlockEstimate": 0.05
+        },
+        {
+          "id": "LS-17",
+          "skill": "survivalist",
+          "level": 21,
+          "newId": "surv_forage_wildgarlic",
+          "label": "Wild garlic (secondary for a Herblore potion)",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "herblore",
+            "cooking"
+          ],
+          "why": "A forage item with a real consumer.",
+          "hoursToUnlockEstimate": 0.07
+        }
+      ]
+    },
+    "herblore": {
+      "unlockLevels": [
+        1,
+        5,
+        8,
+        10,
+        18,
+        20,
+        24,
+        27,
+        32,
+        35,
+        38,
+        42,
+        45,
+        52,
+        62,
+        76,
+        90,
+        100
+      ],
+      "unlockEvents": 18,
+      "longestDeadRun": {
+        "from": 63,
+        "to": 75,
+        "len": 13
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 63,
+          "to": 75,
+          "len": 13
+        },
+        {
+          "from": 77,
+          "to": 89,
+          "len": 13
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 5,
+          "unlockEvents": 5,
+          "longestRun": 7
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 6,
+          "unlockEvents": 6,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 3,
+          "unlockEvents": 3,
+          "longestRun": 6
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 13
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.5,
+        "L75": 3.6,
+        "L90": 11.9,
+        "L100": 25.9
+      },
+      "proposals": [
+        {
+          "id": "LS-12",
+          "skill": "herblore",
+          "level": 68,
+          "newId": "brew_strong_set",
+          "label": "Strong variants (longer duration, rare secondary)",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Needs a rare secondary from a boss or Hunter drop, which also gives those drops a use (economy chapter).",
+          "hoursToUnlockEstimate": 1.96
+        },
+        {
+          "id": "LS-13",
+          "skill": "herblore",
+          "level": 83,
+          "newId": "brew_prep_elixir",
+          "label": "Boss-preparation elixirs (existing 'mitigate'/'defence' buffs)",
+          "role": "specialisation",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Preparation potions are the Herblore-to-boss link the directive asks for; reuse existing buff kinds.",
+          "hoursToUnlockEstimate": 6.63
+        },
+        {
+          "id": "LS-14",
+          "skill": "herblore",
+          "level": 96,
+          "newId": "brew_master_draught",
+          "label": "Master draught (late, prestige-adjacent)",
+          "role": "prestige",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Last unlock is 90; gives 91-100 a destination.",
+          "hoursToUnlockEstimate": 18.73
+        }
+      ]
+    },
+    "construction": {
+      "unlockLevels": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        10,
+        15,
+        20,
+        21,
+        23,
+        25,
+        29,
+        30,
+        35,
+        40,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        55,
+        60,
+        65,
+        71,
+        75,
+        76,
+        79,
+        80,
+        82,
+        85,
+        86,
+        90,
+        95,
+        100
+      ],
+      "unlockEvents": 559,
+      "longestDeadRun": {
+        "from": 66,
+        "to": 70,
+        "len": 5
+      },
+      "runsOverStandardNow": [],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 7,
+          "unlockEvents": 132,
+          "longestRun": 4
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 7,
+          "unlockEvents": 165,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 8,
+          "unlockEvents": 193,
+          "longestRun": 4
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 6,
+          "unlockEvents": 59,
+          "longestRun": 5
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 7,
+          "unlockEvents": 10,
+          "longestRun": 4
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.7,
+        "L75": 4.5,
+        "L90": 9.2,
+        "L100": 15.5
+      },
+      "proposals": []
+    },
+    "crafting": {
+      "unlockLevels": [
+        1,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        18,
+        20,
+        22,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        42,
+        45,
+        50,
+        55,
+        60,
+        65,
+        68,
+        70,
+        72,
+        78,
+        92,
+        100
+      ],
+      "unlockEvents": 72,
+      "longestDeadRun": {
+        "from": 79,
+        "to": 91,
+        "len": 13
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 79,
+          "to": 91,
+          "len": 13
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 8,
+          "unlockEvents": 20,
+          "longestRun": 3
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 7,
+          "unlockEvents": 17,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 5,
+          "unlockEvents": 16,
+          "longestRun": 4
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 6,
+          "unlockEvents": 17,
+          "longestRun": 5
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 7
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": 0.1,
+        "L50": 0.4,
+        "L75": 2.6,
+        "L90": 8.8,
+        "L100": 21.5
+      },
+      "proposals": [
+        {
+          "id": "LS-18",
+          "skill": "crafting",
+          "level": 85,
+          "newId": "cr_rng_mag_tier5",
+          "label": "Tier-5 ranged and magic armour (step pattern 5/25/45/65/85)",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [
+            "combat"
+          ],
+          "why": "Existing tiers are at 5, 25, 45, 65; the next rung at 85 fits the pattern and closes 79-91.",
+          "ownedBy": "10-equipment-ladder",
+          "hoursToUnlockEstimate": 5.74
+        },
+        {
+          "id": "LS-19",
+          "skill": "crafting",
+          "level": 88,
+          "newId": "craft_crest_greater",
+          "label": "Greater heraldic crest/cape",
+          "role": "prestige",
+          "dataOnly": true,
+          "feeds": [
+            "bounty"
+          ],
+          "why": "Heraldry stops at 70; cosmetics with faction rep tie.",
+          "hoursToUnlockEstimate": 7.4
+        }
+      ]
+    },
+    "bounty": {
+      "unlockLevels": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        18,
+        20,
+        22,
+        24,
+        25,
+        28,
+        30,
+        35,
+        38,
+        40,
+        42,
+        43,
+        45,
+        50,
+        55,
+        58,
+        60,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        72,
+        75,
+        76,
+        78,
+        80,
+        82,
+        83,
+        87,
+        88,
+        90,
+        91,
+        92,
+        95,
+        100
+      ],
+      "unlockEvents": 91,
+      "longestDeadRun": {
+        "from": 31,
+        "to": 34,
+        "len": 4
+      },
+      "runsOverStandardNow": [],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 12,
+          "unlockEvents": 20,
+          "longestRun": 1
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 8,
+          "unlockEvents": 20,
+          "longestRun": 4
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 7,
+          "unlockEvents": 11,
+          "longestRun": 4
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 12,
+          "unlockEvents": 28,
+          "longestRun": 2
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 10,
+          "unlockEvents": 12,
+          "longestRun": 4
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": null,
+        "L50": null,
+        "L75": null,
+        "L90": null,
+        "L100": null
+      },
+      "proposals": []
+    },
+    "thieving": {
+      "unlockLevels": [
+        1,
+        10,
+        15,
+        25,
+        35,
+        45,
+        55,
+        60
+      ],
+      "unlockEvents": 9,
+      "longestDeadRun": {
+        "from": 61,
+        "to": 100,
+        "len": 40
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 61,
+          "to": 100,
+          "len": 40
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 3,
+          "unlockEvents": 4,
+          "longestRun": 8
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 2,
+          "unlockEvents": 2,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 1,
+          "unlockEvents": 1,
+          "longestRun": 0
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 0,
+          "unlockEvents": 0,
+          "longestRun": 0
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": null,
+        "L50": null,
+        "L75": null,
+        "L90": null,
+        "L100": null
+      },
+      "proposals": [
+        {
+          "id": "LS-20",
+          "skill": "thieving",
+          "level": 66,
+          "newId": "pocket_frostgate_trader",
+          "label": "Regional trader pockets (Frostgate)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [
+            "crafting",
+            "cooking"
+          ],
+          "why": "Regional marks tie Thieving to regional play; loot from that region's shop list.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-21",
+          "skill": "thieving",
+          "level": 72,
+          "newId": "stall_relic",
+          "label": "Relic stall (rough/cut gems, lore fragment)",
+          "role": "discovery",
+          "dataOnly": true,
+          "feeds": [
+            "crafting"
+          ],
+          "why": "Stalls are the safe half of the skill (thieving.ts comment); this is the late safe tier.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-22",
+          "skill": "thieving",
+          "level": 78,
+          "newId": "chest_lockpick_1",
+          "label": "Strongbox lock-picking (Thieving gate on clue/world strongboxes)",
+          "role": "specialisation",
+          "dataOnly": false,
+          "feeds": [
+            "bounty"
+          ],
+          "why": "The skill blurb already promises lock-picking; no Thieving gate exists on strongboxes (verified). Needs a gate in OPEN_CONTAINER or a copy fix.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-23",
+          "skill": "thieving",
+          "level": 84,
+          "newId": "pocket_deeplight_trader",
+          "label": "Regional trader pockets (Deeplight)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [
+            "crafting"
+          ],
+          "why": "Second regional mark.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-24",
+          "skill": "thieving",
+          "level": 90,
+          "newId": "pocket_mirehold_trader",
+          "label": "Regional trader pockets (Mirehold)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [
+            "crafting"
+          ],
+          "why": "Third regional mark.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-25",
+          "skill": "thieving",
+          "level": 95,
+          "newId": "stall_vault",
+          "label": "Vault stall (top purse)",
+          "role": "profit",
+          "dataOnly": true,
+          "feeds": [
+            "construction"
+          ],
+          "why": "Late gold target; gold is a Construction input (186 edges, audit).",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-26",
+          "skill": "thieving",
+          "level": 100,
+          "newId": "cape_thieving",
+          "label": "Cape of Thieving (stun time reduced)",
+          "role": "prestige",
+          "dataOnly": false,
+          "feeds": [],
+          "why": "No Thieving cape exists (20 of 21 skills have one, verified); perk needs a hook like miningCapeWorn.",
+          "hoursToUnlockEstimate": null
+        }
+      ]
+    },
+    "agility": {
+      "unlockLevels": [
+        1,
+        15,
+        20,
+        40,
+        50,
+        70,
+        85,
+        100
+      ],
+      "unlockEvents": 36,
+      "longestDeadRun": {
+        "from": 21,
+        "to": 39,
+        "len": 19
+      },
+      "runsOverStandardNow": [
+        {
+          "from": 2,
+          "to": 14,
+          "len": 13
+        },
+        {
+          "from": 21,
+          "to": 39,
+          "len": 19
+        },
+        {
+          "from": 51,
+          "to": 69,
+          "len": 19
+        },
+        {
+          "from": 71,
+          "to": 84,
+          "len": 14
+        },
+        {
+          "from": 86,
+          "to": 99,
+          "len": 14
+        }
+      ],
+      "runsOverStandardWithUnconditionalProposals": [],
+      "runsOverStandardWithAllProposals": [],
+      "bands": [
+        {
+          "levels": "1-19",
+          "unlockLevels": 2,
+          "unlockEvents": 7,
+          "longestRun": 13
+        },
+        {
+          "levels": "20-39",
+          "unlockLevels": 1,
+          "unlockEvents": 5,
+          "longestRun": 19
+        },
+        {
+          "levels": "40-59",
+          "unlockLevels": 2,
+          "unlockEvents": 13,
+          "longestRun": 9
+        },
+        {
+          "levels": "60-79",
+          "unlockLevels": 1,
+          "unlockEvents": 5,
+          "longestRun": 0
+        },
+        {
+          "levels": "80-100",
+          "unlockLevels": 2,
+          "unlockEvents": 6,
+          "longestRun": 14
+        }
+      ],
+      "hoursEstimate": {
+        "label": "ESTIMATE, upper-bound speed (audit model); null = unmodelled",
+        "L25": null,
+        "L50": null,
+        "L75": null,
+        "L90": null,
+        "L100": null
+      },
+      "proposals": [
+        {
+          "id": "LS-27",
+          "skill": "agility",
+          "level": 6,
+          "newId": "shortcut_knuckle_fence",
+          "label": "Knuckle Hills fence hop (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "First shortcut after the yard; saves a walk on the Aldric-Rook-Gallows loop.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-28",
+          "skill": "agility",
+          "level": 10,
+          "newId": "shortcut_gallows_ledge",
+          "label": "Gallows Oak ledge (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Second early route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-29",
+          "skill": "agility",
+          "level": 25,
+          "newId": "shortcut_ironvale_wall",
+          "label": "Ironvale wall climb (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Gate-to-bank/market route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-30",
+          "skill": "agility",
+          "level": 30,
+          "newId": "course_mid_1",
+          "label": "Mid course (laps with Agility Marks)",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Course levels today are 1, 20, 40, 70, 85; a 30 and a 60 course fix the 21-39 and 51-69 gaps.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-31",
+          "skill": "agility",
+          "level": 35,
+          "newId": "shortcut_greyoak_gap",
+          "label": "Greyoak gap (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Wood-to-Lodgehold route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-32",
+          "skill": "agility",
+          "level": 45,
+          "newId": "shortcut_spine_ridge",
+          "label": "Spine ridge traverse (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Spine passes route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-33",
+          "skill": "agility",
+          "level": 56,
+          "newId": "shortcut_heartmoor_stones",
+          "label": "Heartmoor stepping stones (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Bog route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-34",
+          "skill": "agility",
+          "level": 60,
+          "newId": "course_mid_2",
+          "label": "Late-mid course",
+          "role": "xp",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Second added course.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-35",
+          "skill": "agility",
+          "level": 65,
+          "newId": "shortcut_deeps_chasm",
+          "label": "Marrow Deeps chasm (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Dungeon approach.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-36",
+          "skill": "agility",
+          "level": 77,
+          "newId": "shortcut_redrun_ford",
+          "label": "Redrun ford (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Late river route.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-37",
+          "skill": "agility",
+          "level": 92,
+          "newId": "shortcut_old_places",
+          "label": "Old Places crossing (shortcut)",
+          "role": "access",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Far routes.",
+          "hoursToUnlockEstimate": null
+        },
+        {
+          "id": "LS-38",
+          "skill": "agility",
+          "level": 96,
+          "newId": "course_prestige",
+          "label": "Prestige lap (mastery lap)",
+          "role": "prestige",
+          "dataOnly": true,
+          "feeds": [],
+          "why": "Gives 86-100 a destination.",
+          "hoursToUnlockEstimate": null
+        }
+      ]
+    }
+  },
+  "facts": {
+    "tools": {
+      "pickaxe": [
+        {
+          "id": "pickaxe_1",
+          "name": "Knucklestone Pickaxe",
+          "tier": 1,
+          "wieldSkill": "mining",
+          "wieldLevel": 1,
+          "swingMultiplier": 1,
+          "shopPrice": 20,
+          "recipe": null,
+          "sell": 15
+        },
+        {
+          "id": "pickaxe_3",
+          "name": "Ashiron Pickaxe",
+          "tier": 3,
+          "wieldSkill": "mining",
+          "wieldLevel": 10,
+          "swingMultiplier": 0.86,
+          "shopPrice": 104,
+          "recipe": {
+            "action": "forge_pick_3",
+            "skill": "smithing",
+            "level": 22,
+            "requires": {
+              "ashiron_bar": 1
+            }
+          },
+          "sell": 80
+        },
+        {
+          "id": "pickaxe_4",
+          "name": "Ribstone Pickaxe",
+          "tier": 4,
+          "wieldSkill": "mining",
+          "wieldLevel": 20,
+          "swingMultiplier": 0.78,
+          "shopPrice": 950,
+          "recipe": {
+            "action": "forge_pick_4",
+            "skill": "smithing",
+            "level": 32,
+            "requires": {
+              "ribstone_bar": 1
+            }
+          },
+          "sell": 150
+        },
+        {
+          "id": "pickaxe_5",
+          "name": "Goldbound Pickaxe",
+          "tier": 5,
+          "wieldSkill": "mining",
+          "wieldLevel": 25,
+          "swingMultiplier": 0.72,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_pick_5",
+            "skill": "smithing",
+            "level": 45,
+            "requires": {
+              "ribstone_bar": 2,
+              "gold_bar": 1
+            }
+          },
+          "sell": 290
+        },
+        {
+          "id": "pickaxe_6",
+          "name": "Bloodore Pickaxe",
+          "tier": 6,
+          "wieldSkill": "mining",
+          "wieldLevel": 30,
+          "swingMultiplier": 0.66,
+          "shopPrice": 4200,
+          "recipe": {
+            "action": "forge_pick_6",
+            "skill": "smithing",
+            "level": 62,
+            "requires": {
+              "bloodore_bar": 2
+            }
+          },
+          "sell": 420
+        },
+        {
+          "id": "pickaxe_7",
+          "name": "Palesteel Pickaxe",
+          "tier": 7,
+          "wieldSkill": "mining",
+          "wieldLevel": 35,
+          "swingMultiplier": 0.6,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_pick_7",
+            "skill": "smithing",
+            "level": 75,
+            "requires": {
+              "bloodore_bar": 3
+            }
+          },
+          "sell": 700
+        },
+        {
+          "id": "pickaxe_9",
+          "name": "Voidstone Pickaxe",
+          "tier": 9,
+          "wieldSkill": "mining",
+          "wieldLevel": 40,
+          "swingMultiplier": 0.5,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_pick_9",
+            "skill": "smithing",
+            "level": 90,
+            "requires": {
+              "voidstone_bar": 3
+            }
+          },
+          "sell": 840
+        },
+        {
+          "id": "pickaxe_10",
+          "name": "Hearthite Pickaxe",
+          "tier": 10,
+          "wieldSkill": "mining",
+          "wieldLevel": 50,
+          "swingMultiplier": 0.45,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_pick_10",
+            "skill": "smithing",
+            "level": 92,
+            "requires": {
+              "hearthite_bar": 3
+            }
+          },
+          "sell": 1050
+        }
+      ],
+      "hatchet": [
+        {
+          "id": "hatchet_1",
+          "name": "Knucklestone Hatchet",
+          "tier": 1,
+          "wieldSkill": "forestry",
+          "wieldLevel": 1,
+          "swingMultiplier": 1,
+          "shopPrice": 20,
+          "recipe": null,
+          "sell": 15
+        },
+        {
+          "id": "hatchet_3",
+          "name": "Ashiron Hatchet",
+          "tier": 3,
+          "wieldSkill": "forestry",
+          "wieldLevel": 10,
+          "swingMultiplier": 0.86,
+          "shopPrice": 104,
+          "recipe": {
+            "action": "forge_hatch_3",
+            "skill": "smithing",
+            "level": 21,
+            "requires": {
+              "ashiron_bar": 1
+            }
+          },
+          "sell": 80
+        },
+        {
+          "id": "hatchet_4",
+          "name": "Ribstone Hatchet",
+          "tier": 4,
+          "wieldSkill": "forestry",
+          "wieldLevel": 20,
+          "swingMultiplier": 0.78,
+          "shopPrice": 950,
+          "recipe": {
+            "action": "forge_hatch_4",
+            "skill": "smithing",
+            "level": 31,
+            "requires": {
+              "ribstone_bar": 1
+            }
+          },
+          "sell": 150
+        },
+        {
+          "id": "hatchet_5",
+          "name": "Goldbound Hatchet",
+          "tier": 5,
+          "wieldSkill": "forestry",
+          "wieldLevel": 25,
+          "swingMultiplier": 0.72,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_axe_5",
+            "skill": "smithing",
+            "level": 46,
+            "requires": {
+              "ribstone_bar": 2,
+              "gold_bar": 1
+            }
+          },
+          "sell": 290
+        },
+        {
+          "id": "hatchet_6",
+          "name": "Bloodore Hatchet",
+          "tier": 6,
+          "wieldSkill": "forestry",
+          "wieldLevel": 30,
+          "swingMultiplier": 0.66,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_hatch_6",
+            "skill": "smithing",
+            "level": 61,
+            "requires": {
+              "bloodore_bar": 2
+            }
+          },
+          "sell": 420
+        },
+        {
+          "id": "hatchet_7",
+          "name": "Palesteel Hatchet",
+          "tier": 7,
+          "wieldSkill": "forestry",
+          "wieldLevel": 35,
+          "swingMultiplier": 0.6,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_axe_7",
+            "skill": "smithing",
+            "level": 76,
+            "requires": {
+              "bloodore_bar": 3
+            }
+          },
+          "sell": 700
+        },
+        {
+          "id": "hatchet_9",
+          "name": "Voidstone Hatchet",
+          "tier": 9,
+          "wieldSkill": "forestry",
+          "wieldLevel": 40,
+          "swingMultiplier": 0.5,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_hatch_9",
+            "skill": "smithing",
+            "level": 89,
+            "requires": {
+              "voidstone_bar": 3
+            }
+          },
+          "sell": 840
+        },
+        {
+          "id": "hatchet_10",
+          "name": "Hearthite Hatchet",
+          "tier": 10,
+          "wieldSkill": "forestry",
+          "wieldLevel": 50,
+          "swingMultiplier": 0.45,
+          "shopPrice": null,
+          "recipe": {
+            "action": "forge_hatch_10",
+            "skill": "smithing",
+            "level": 91,
+            "requires": {
+              "hearthite_bar": 3
+            }
+          },
+          "sell": 1050
+        }
+      ],
+      "rod": [
+        {
+          "id": "rod_1",
+          "name": "Ashwood Rod",
+          "tier": 1,
+          "wieldSkill": "fishing",
+          "wieldLevel": 1,
+          "swingMultiplier": 1,
+          "shopPrice": 65,
+          "recipe": {
+            "action": "wc_rod_1",
+            "skill": "woodcraft",
+            "level": 5,
+            "requires": {
+              "ashwood_log": 1
+            }
+          },
+          "sell": 50
+        },
+        {
+          "id": "rod_2",
+          "name": "Coldpine Rod",
+          "tier": 3,
+          "wieldSkill": "fishing",
+          "wieldLevel": 10,
+          "swingMultiplier": 0.86,
+          "shopPrice": 130,
+          "recipe": {
+            "action": "wc_rod_2",
+            "skill": "woodcraft",
+            "level": 20,
+            "requires": {
+              "coldpine_log": 1
+            }
+          },
+          "sell": 120
+        },
+        {
+          "id": "rod_3",
+          "name": "Ruewood Rod",
+          "tier": 4,
+          "wieldSkill": "fishing",
+          "wieldLevel": 20,
+          "swingMultiplier": 0.78,
+          "shopPrice": 240,
+          "recipe": {
+            "action": "wc_rod_3",
+            "skill": "woodcraft",
+            "level": 40,
+            "requires": {
+              "ruewood_log": 1
+            }
+          },
+          "sell": 220
+        },
+        {
+          "id": "rod_4",
+          "name": "Reinforced Ashwood Rod",
+          "tier": 6,
+          "wieldSkill": "fishing",
+          "wieldLevel": 30,
+          "swingMultiplier": 0.66,
+          "shopPrice": null,
+          "recipe": {
+            "action": "wc_rod_4",
+            "skill": "woodcraft",
+            "level": 55,
+            "requires": {
+              "ashwood_log": 1,
+              "ashiron_bar": 1
+            }
+          },
+          "sell": 600
+        },
+        {
+          "id": "rod_5",
+          "name": "Reinforced Coldpine Rod",
+          "tier": 9,
+          "wieldSkill": "fishing",
+          "wieldLevel": 40,
+          "swingMultiplier": 0.5,
+          "shopPrice": null,
+          "recipe": {
+            "action": "wc_rod_5",
+            "skill": "woodcraft",
+            "level": 70,
+            "requires": {
+              "coldpine_log": 1,
+              "bloodore_bar": 1
+            }
+          },
+          "sell": 1000
+        },
+        {
+          "id": "rod_6",
+          "name": "Reinforced Ruewood Rod",
+          "tier": 10,
+          "wieldSkill": "fishing",
+          "wieldLevel": 50,
+          "swingMultiplier": 0.45,
+          "shopPrice": null,
+          "recipe": {
+            "action": "wc_rod_6",
+            "skill": "woodcraft",
+            "level": 90,
+            "requires": {
+              "ruewood_log": 1,
+              "voidstone_bar": 1
+            }
+          },
+          "sell": 1800
+        },
+        {
+          "id": "rod_gold",
+          "name": "Golden Rod of Varath",
+          "tier": 10,
+          "wieldSkill": "fishing",
+          "wieldLevel": 50,
+          "swingMultiplier": 0.45,
+          "shopPrice": null,
+          "recipe": null,
+          "sell": 0
+        }
+      ]
+    },
+    "tierReqs": [
+      0,
+      1,
+      5,
+      10,
+      20,
+      25,
+      30,
+      35,
+      40,
+      40,
+      50
+    ],
+    "tierSpeed": [
+      1,
+      1,
+      0.93,
+      0.86,
+      0.78,
+      0.72,
+      0.66,
+      0.6,
+      0.55,
+      0.5,
+      0.45
+    ],
+    "throughputModel": {
+      "mining": {
+        "constants": {
+          "interval": 1500,
+          "success": 0.52,
+          "deplete": 0.25,
+          "respawn": 7000
+        },
+        "rows": [
+          {
+            "success": 0.52,
+            "tier1PerMin": 12.95,
+            "tier10PerMin": 19.68,
+            "tier10OverTier1": 1.52,
+            "respawnShareOfCycleAtTier10": 0.57,
+            "swingSpeedRatio": 2.22
+          },
+          {
+            "success": 0.75,
+            "tier1PerMin": 16,
+            "tier10PerMin": 22.64,
+            "tier10OverTier1": 1.42,
+            "respawnShareOfCycleAtTier10": 0.66,
+            "swingSpeedRatio": 2.22
+          },
+          {
+            "success": 0.95,
+            "tier1PerMin": 18.02,
+            "tier10PerMin": 24.39,
+            "tier10OverTier1": 1.35,
+            "respawnShareOfCycleAtTier10": 0.71,
+            "swingSpeedRatio": 2.22
+          }
+        ]
+      },
+      "forestry": {
+        "constants": {
+          "interval": 1400,
+          "success": 0.5,
+          "deplete": 0.25,
+          "respawn": 7000
+        },
+        "rows": [
+          {
+            "success": 0.52,
+            "tier1PerMin": 13.51,
+            "tier10PerMin": 20.26,
+            "tier10OverTier1": 1.5,
+            "respawnShareOfCycleAtTier10": 0.59,
+            "swingSpeedRatio": 2.22
+          },
+          {
+            "success": 0.75,
+            "tier1PerMin": 16.59,
+            "tier10PerMin": 23.17,
+            "tier10OverTier1": 1.4,
+            "respawnShareOfCycleAtTier10": 0.68,
+            "swingSpeedRatio": 2.22
+          },
+          {
+            "success": 0.95,
+            "tier1PerMin": 18.61,
+            "tier10PerMin": 24.86,
+            "tier10OverTier1": 1.34,
+            "respawnShareOfCycleAtTier10": 0.73,
+            "swingSpeedRatio": 2.22
+          }
+        ]
+      }
+    },
+    "fixtureRatios": {
+      "label": "reported: sims/baseline.rates.json, single node, about +/-10% noise",
+      "mining": {
+        "L50": 1.32,
+        "L100": 1.38
+      },
+      "forestry": {
+        "L50": 1.56,
+        "L100": 1.24
+      }
+    },
+    "rare": [
+      {
+        "skill": "mining",
+        "action": "mine_bloodore",
+        "item": "rough_gem",
+        "chance": 0.04,
+        "expectedActions": 25,
+        "recipeConsumers": 1,
+        "otherUses": [
+          "quest:q_skritt_smalltime",
+          "quest:q_deeplight_blackwater"
+        ],
+        "inAuditNoSink": false,
+        "sell": 80
+      },
+      {
+        "skill": "mining",
+        "action": "mine_voidstone",
+        "item": "rough_gem",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 1,
+        "otherUses": [
+          "quest:q_skritt_smalltime",
+          "quest:q_deeplight_blackwater"
+        ],
+        "inAuditNoSink": false,
+        "sell": 80
+      },
+      {
+        "skill": "mining",
+        "action": "mine_hearthite",
+        "item": "rough_gem",
+        "chance": 0.1,
+        "expectedActions": 10,
+        "recipeConsumers": 1,
+        "otherUses": [
+          "quest:q_skritt_smalltime",
+          "quest:q_deeplight_blackwater"
+        ],
+        "inAuditNoSink": false,
+        "sell": 80
+      },
+      {
+        "skill": "mining",
+        "action": "mine_gemvein",
+        "item": "uncut_emerald",
+        "chance": 0.12,
+        "expectedActions": 8,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 95
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_ashwood",
+        "item": "bird_nest",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 0,
+        "otherUses": [
+          "OPEN_NEST intent"
+        ],
+        "inAuditNoSink": false,
+        "sell": 15
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_alder",
+        "item": "bird_nest",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 0,
+        "otherUses": [
+          "OPEN_NEST intent"
+        ],
+        "inAuditNoSink": false,
+        "sell": 15
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_birch",
+        "item": "bird_nest",
+        "chance": 0.09,
+        "expectedActions": 11,
+        "recipeConsumers": 0,
+        "otherUses": [
+          "OPEN_NEST intent"
+        ],
+        "inAuditNoSink": false,
+        "sell": 15
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_coldpine",
+        "item": "pine_resin",
+        "chance": 0.12,
+        "expectedActions": 8,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 22
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_stonewood",
+        "item": "ironwood_sap",
+        "chance": 0.1,
+        "expectedActions": 10,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 25
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_greyoak",
+        "item": "greyoak_gall",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 2,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 18
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_ironbark",
+        "item": "ironbark_shard",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 40
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_ruewood",
+        "item": "ruewood_splinter",
+        "chance": 0.1,
+        "expectedActions": 10,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 30
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_heartoak",
+        "item": "heartoak_amber",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 120
+      },
+      {
+        "skill": "forestry",
+        "action": "fell_deeproot",
+        "item": "deeproot_chip",
+        "chance": 0.08,
+        "expectedActions": 13,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 45
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_hare",
+        "item": "raw_hide",
+        "chance": 0.1,
+        "expectedActions": 10,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 8
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_boar",
+        "item": "boar_hide",
+        "chance": 0.25,
+        "expectedActions": 4,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 45
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_wolf",
+        "item": "wolf_pelt",
+        "chance": 0.25,
+        "expectedActions": 4,
+        "recipeConsumers": 2,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 30
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_bear",
+        "item": "bear_pelt",
+        "chance": 0.25,
+        "expectedActions": 4,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 75
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_stag",
+        "item": "sinew",
+        "chance": 0.15,
+        "expectedActions": 7,
+        "recipeConsumers": 13,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 65
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_moorhart",
+        "item": "sinew",
+        "chance": 0.18,
+        "expectedActions": 6,
+        "recipeConsumers": 13,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 65
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_aurochs",
+        "item": "thick_hide",
+        "chance": 0.2,
+        "expectedActions": 5,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 140
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_marten",
+        "item": "wolf_pelt",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 2,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 30
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_lynx",
+        "item": "bear_pelt",
+        "chance": 0.1,
+        "expectedActions": 10,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 75
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_ram",
+        "item": "sinew",
+        "chance": 0.12,
+        "expectedActions": 8,
+        "recipeConsumers": 13,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 65
+      },
+      {
+        "skill": "hunter",
+        "action": "hunt_elk",
+        "item": "sinew",
+        "chance": 0.16,
+        "expectedActions": 6,
+        "recipeConsumers": 13,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 65
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_ashfin",
+        "item": "river_stone",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 8
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_greyfin",
+        "item": "river_stone",
+        "chance": 0.05,
+        "expectedActions": 20,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 8
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_ribperch",
+        "item": "waterlogged_coin",
+        "chance": 0.04,
+        "expectedActions": 25,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 20
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_redgill",
+        "item": "waterlogged_coin",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 20
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_deepscale",
+        "item": "redrun_pearl",
+        "chance": 0.03,
+        "expectedActions": 33,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 180
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_eyeless_pike",
+        "item": "eyeless_scale",
+        "chance": 0.2,
+        "expectedActions": 5,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 500
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_silverdart",
+        "item": "river_stone",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 8
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_copperling",
+        "item": "waterlogged_coin",
+        "chance": 0.04,
+        "expectedActions": 25,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 20
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_bristlepike",
+        "item": "old_hook",
+        "chance": 0.05,
+        "expectedActions": 20,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 15
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_runestout",
+        "item": "waterlogged_coin",
+        "chance": 0.06,
+        "expectedActions": 17,
+        "recipeConsumers": 0,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 20
+      },
+      {
+        "skill": "fishing",
+        "action": "fish_frostgill",
+        "item": "redrun_pearl",
+        "chance": 0.03,
+        "expectedActions": 33,
+        "recipeConsumers": 1,
+        "otherUses": [],
+        "inAuditNoSink": false,
+        "sell": 180
+      }
+    ],
+    "deadRareItems": [
+      "ironbark_shard",
+      "ruewood_splinter",
+      "deeproot_chip",
+      "waterlogged_coin",
+      "eyeless_scale",
+      "old_hook"
+    ],
+    "outfits": {
+      "mining": [
+        "prosp_helmet",
+        "prosp_jacket",
+        "prosp_trousers",
+        "prosp_boots"
+      ],
+      "forestry": [
+        "lumber_hat",
+        "lumber_top",
+        "lumber_legs",
+        "lumber_boots"
+      ],
+      "fishing": [
+        "angler_hat",
+        "angler_top",
+        "angler_waders",
+        "angler_boots"
+      ],
+      "farming": [
+        "farmer_hat",
+        "farmer_jacket",
+        "farmer_legs",
+        "farmer_boots"
+      ]
+    },
+    "outfitXpBonusReadByCode": false,
+    "xpPctReaders": [],
+    "pets": [
+      {
+        "id": "pet_mining",
+        "skill": "mining",
+        "bonus": 0.02
+      },
+      {
+        "id": "pet_smithing",
+        "skill": "smithing",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_forestry",
+        "skill": "forestry",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_woodcraft",
+        "skill": "woodcraft",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_fishing",
+        "skill": "fishing",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_cooking",
+        "skill": "cooking",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_farming",
+        "skill": "farming",
+        "bonus": 0.05
+      },
+      {
+        "id": "pet_survivalist",
+        "skill": "survivalist",
+        "bonus": 0.05
+      },
+      {
+        "id": "pet_herblore",
+        "skill": "herblore",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_bounty",
+        "skill": "bounty",
+        "bonus": 0.05
+      },
+      {
+        "id": "pet_construction",
+        "skill": "construction",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_crafting",
+        "skill": "crafting",
+        "bonus": 0.03
+      },
+      {
+        "id": "pet_hunter",
+        "skill": "hunter",
+        "bonus": 0.05
+      }
+    ],
+    "capes": {
+      "count": 22,
+      "withCodePerk": [
+        "fishing",
+        "mining",
+        "varath"
+      ],
+      "skillsWithoutCape": [
+        "thieving"
+      ]
+    },
+    "embers": {
+      "neededForWholeAscendantTier": 25,
+      "mintableIfEverySkillThreeStars": 63
+    },
+    "thieving": {
+      "targetKinds": [
+        "pocket",
+        "stall"
+      ],
+      "blurbPromisesStrongboxes": true
+    },
+    "toolDefectBlastRadius": {
+      "wieldGatherToolCallSites": 3,
+      "mainhandReferencesCore": 17,
+      "mainhandReferencesClient": 13
+    },
+    "startKit": {
+      "mainhand": "hatchet_1",
+      "packTools": [
+        "pickaxe_1",
+        "rod_1"
+      ],
+      "startingGold": 30
+    },
+    "interconnections": {
+      "hunterMaterialsIntoCraftingRecipes": 40,
+      "bossOnlyInputsInAnyRecipe": [
+        {
+          "item": "uncut_emerald",
+          "consumers": 1
+        },
+        {
+          "item": "redrun_pearl",
+          "consumers": 1
+        }
+      ],
+      "jewelleryRecipes": 14,
+      "foodRecipes": 43,
+      "potionRecipes": 16,
+      "ascendantRecipesUsingBossOrRareInput": 0
+    }
+  },
+  "otherSkillsVerifiedFromAudit": {
+    "draw": {
+      "unlockEvents": 33,
+      "levelsWithAnUnlock": 11,
+      "firstUnlock": 10,
+      "lastUnlock": 100,
+      "longestDeadRun": 21,
+      "longestDeadRunFrom": 79,
+      "levelsAfterLastUnlock": 0,
+      "statOnly": false
+    },
+    "faith": {
+      "unlockEvents": 48,
+      "levelsWithAnUnlock": 18,
+      "firstUnlock": 1,
+      "lastUnlock": 100,
+      "longestDeadRun": 21,
+      "longestDeadRunFrom": 79,
+      "levelsAfterLastUnlock": 0,
+      "statOnly": false
+    },
+    "note": "combat-skill dead levels (21 from L79) are verified in the audit; their fix belongs to the combat/equipment chapters, not this tool"
+  }
+}
