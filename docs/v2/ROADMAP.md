@@ -59,6 +59,15 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 ### Phase 2 — Reliability, save integrity, technical foundations · `not started`
 - **Objective:** make the floor solid before building on it.
 - **Candidate work (to be confirmed by Phase 0 evidence):** orphan-item triage; unreachable-monster fix; save round-trip and corruption-recovery tests; storage-blocked boot already fixed (`35920cf`), add regression; bundle code-splitting (1.57 MB single chunk); validator wired into a pre-commit/CI step; client/server trust-boundary write-up.
+- **Offline save durability requirements (2026-12-18; code facts from `src/client/storage.ts`):** today a character is one `localStorage` key per account; `writeSave` swallows every failure (full storage, private mode, blocked storage) so progress can be lost with no sign; an unparseable save reads as "no save", so the next write can overwrite it; there is no backup copy, no export/import and no request for persistent storage. Requirements (each with a test, all keeping `SAVE_VERSION` and item/content ids unchanged):
+  - **SD-1 Failure is visible.** A failed write sets a persistent "not saved" indicator and retries on the next tick; success clears it. Test: sim with a throwing/full store.
+  - **SD-2 Never overwrite what cannot be read.** An unparseable save is quarantined under a separate key (not deleted), the player is told, and a new write never replaces it until the player chooses. Test: corrupt-JSON sim.
+  - **SD-3 Two-slot write.** Write the new save to a rotating backup slot first, then the primary; on boot, if the primary is unreadable load the newest valid slot. Test: kill-between-writes sim.
+  - **SD-4 Export/import.** Player-triggered file export and import of the save with a version and checksum field, validated before it replaces anything (import never overwrites silently). Test: round-trip plus tampered-file rejection.
+  - **SD-5 Ask for persistence.** Request `navigator.storage.persist()` after first meaningful progress and show the result honestly; where unsupported or denied, tell the player storage can be cleared by the browser (first-pass G6 research flags Safari eviction and private-mode loss) and offer SD-4 and cloud save.
+  - **SD-6 Cloud and local reconcile without loss.** Never replace a newer local slot with an older cloud copy or the reverse without a clear choice; keep both until chosen (see DEF-31). Test: both-newer, equal, one-missing cases.
+  - **SD-7 Quota awareness.** Preferences and caches must not starve the save: save keys are written first; a size estimate warns before the quota is reached.
+  - **Not claimed:** none of SD-1..7 is implemented; verification on physical iOS/Android browsers is required before the offline promise is made in any store text.
 - **Acceptance:** R3, R5, R10, R11. **Risk:** medium (save code). **Effort:** ~4–6 sessions. **Rollback:** per-commit revert; no `SAVE_VERSION` bump without approval. **Approvals:** any migration; any Supabase change.
 
 ### Phase 3 — Art direction and interface foundation · `not started`

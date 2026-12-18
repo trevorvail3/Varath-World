@@ -35,7 +35,7 @@ Pick the lowest-numbered row whose status is `ready` and whose dependencies are 
 ## C. V2 roadmap build (all GATE:G14 unless stated; ordering by dependency)
 | ID | Work package | Phase | Deps | Defects / requirements |
 |---|---|---|---|---|
-| C1 | Reliability, save integrity, DEF-30/31 session and save policy | 2 | G14 | R3,R5,R10,R11 |
+| C1 | Reliability, save integrity (SD-1..SD-7 in ROADMAP Phase 2), DEF-30/31 session and save policy; build-tool upgrade patch (vite 6.4.6 + `server.host`, prepared in the Vault) | 2 | G14 | R3,R5,R10,R11 |
 | C2 | Zoom/interface scale/a11y foundations (DEF-13/14/25/26) | 2–3 | C1 | accessibility audit |
 | C3 | Vertical slice: Ironvale + Knuckle Hills, `hill_wolf`, `apprentice_mark_blade`, R3 production port (DEF-01..08,11,12) | 4 | C1,C2 | slice acceptance; M-A phone pass (GATE:OWNER) |
 | C4 | Combat: ammo (DEF-19), gather-tool swap (DEF-20), weapon identity (DEF-33), boss armour/telegraphs (DEF-24), humanoid kit (DEF-28) | 5 | C3 | sim: no dominant loadout |
