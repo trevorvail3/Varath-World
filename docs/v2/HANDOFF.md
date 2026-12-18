@@ -49,6 +49,8 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 **Task 1 (bounded, waits on people):** (a) ChatGPT reviews frozen candidate `a705d93` from the private package; (b) if no blocking issue the candidate is accepted unchanged; if one exists, the exact corrected revision is reviewed; (c) after the repository is private and preview deployments are verified protected, the branch is pushed privately; (d) on the owner's written merge authorization it is merged into the working branch and the checks re-run; (e) deployment needs a separate written authorization. **Do not add refinements to the frozen candidate.** Bridge option C (restrictions on other online surfaces) is prepared and tested in a stand-in only and is not authorised for production.
 **Task 2 (not authorised yet):** DEF-25/26 through the IVPF plan path; DEF-34 and DEF-36 before affected online functionality or the Exchange is restored; DEF-35 after a reproduction. Nothing else before G14.
 
+**Registry:** [TASK_REGISTRY.md](TASK_REGISTRY.md) is the autonomous task list and next-task selector (2026-12-18).
+
 ## 9. Fresh-session continuation
 1. Read the root `CLAUDE.md` of the Vault, then `v2-source-of-truth.md`, then this file.
 2. Confirm `git branch` in both repos; the isolated branch is local only. Do not rewrite history. Do not touch `/home/user/ivpf`.

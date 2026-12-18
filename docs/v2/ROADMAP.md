@@ -107,3 +107,5 @@ Total ~95–150 focused sessions across Phases 0–9. That is a multi-month prog
 
 ## Integrated roadmap pointers (2026-12-18)
 One roadmap covers security and authentication, foundational reliability, R3 conversion, equipment and horizontal progression, life skills and economy, animation, environment, living settlements, audio, accessibility, mobile performance and the integrated slice. Consolidated owner package: `PACKAGE_B_DESIGN_AND_G14.md`. Security workstream: `SECURITY_WORKSTREAM.md`. Authentication: `AUTH_ARCHITECTURE.md`. Work-package order: `CONVERSION_PLAN.md` §11.
+
+**Execution registry (2026-12-18):** status of every work package lives in [TASK_REGISTRY.md](TASK_REGISTRY.md).
