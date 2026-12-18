@@ -1,7 +1,7 @@
 ---
 title: Visual Bible 02 — technical visual standards
 type: spec
-status: draft
+status: active
 created: 2026-12-18
 updated: 2026-12-18
 ---
@@ -30,6 +30,7 @@ Nearest-neighbour only (`image-rendering: pixelated`, `imageSmoothingEnabled=fal
 - Every material is a named **5-step ramp**: index 0 cool-violet shadow → 4 warm cream light. Selective outline uses the darkest ramp tone; no black.
 - All colour is derived from `cfg.pal` (`r-pal.ts`). R3 grade: foliage sat 0.9/val 0.95/hue −3, stone/earth/wood ≈0.92–0.97, cloth 0.9, coolShadow 0.35.
 - **Measured palette size: 418 colours** across all painters including the nine regional architecture sets. The earlier "~130" target in the working spec applied to world ramps and was never tracked; it is **not** met as a total. Proposed cap: 450 total, regional sets counted separately, enforced by `pal.all().length` in a test. (Decision for the owner: accept the cap.)
+- **Palette governance (owner-accepted 2026-12-18):** the **450 cap counts authored colours only** (colours a painter or grade explicitly declares in `cfg.pal`/ramps; 418 today). It does **not** count: *generated shades* (derived by `mixC`/ramp interpolation from authored colours, registered or snapped as below), *transparency* (alpha of overlays and shadows), *lighting* (the light/ambient layer's colour and glow), or *runtime effects* (hit splats, weather, level-up bursts). The cap is a **visual-governance guideline for cohesion and maintainability, not a runtime limit**; exceeding it needs a recorded reason, not a code failure. Priorities: cohesion, readability, maintainability. Do not rework assets merely to approach the original ~130 target.
 - Intermediate blends via `mixC` must be registered in `StyleDef.palette` or snapped to a ramp. Done for terrain; blend-based colours elsewhere are not yet registered (known).
 
 ## 2.5 Lighting

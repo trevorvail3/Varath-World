@@ -39,13 +39,17 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 - **Acceptance:** each remaining item has an evidence entry in `00-baseline-audit.md` (or a successor audit file). R4, R5, R6, R7, R10, R11, R14, R15, R16.
 - **Risk:** low. **Effort:** ~6–8 sessions. **Rollback:** none needed (read-only plus docs/tools). **Approvals:** none.
 
-### Phase 0.5 / 0.5B / 0.5C — Visual identity · `R3 provisionally selected; 0.5C acceptance package delivered — awaiting owner visual acceptance`
+### Phase 0.5 / 0.5B / 0.5C — Visual identity · `ACCEPTED with conditions 2026-12-18 — R3 locked (D-015); closed`
 - **0.5C (2026-12-18):** R3 adopted as provisional baseline (D-014). Done: resource grammar (ore/tree/fishing/forage, tiers, depleted), world/character/icon/UI defect pass, night-lighting optimisation (4× throttle night ~12 → 52–56 fps, look preserved), memory investigation (no leak found), Visual Design Bible, conversion inventory/plan, vertical-slice spec: [PHASE_0_5C_ACCEPTANCE.md](PHASE_0_5C_ACCEPTANCE.md). **Remaining before conversion:** owner acceptance; zoom/tile strategy; player-colour decision; physical-phone check; ore contrast on the Knuckle plateau at dusk; terrain atlas build time; Phase 1 conversion seam only after the gate.
 - **0.5B (2026-12-18):** direction "Medieval Pixel Fantasy" (D base + B lighting + E regional/manuscript + C info layout) realised as R1 Classic / R2 Atmospheric / R3 Premium in the real Varath region; objective visibility audit, sustained perf matrix, quality review, recommendation (R3): [PHASE_0_5B_VISUAL.md](PHASE_0_5B_VISUAL.md). **Open before sign-off:** ore-node contrast, night light-pass cost on a real phone, R2 player visibility (fails), terrain atlas budget, style-switch heap growth.
 - **Objective:** replace the generic vector look with one deliberately designed identity before the design bible or any content expansion. **Done:** [VISUAL_AUDIT.md](VISUAL_AUDIT.md); five playable styles in `lab.html`; comparison, measurements, recommendation in [PHASE_0_5_VISUAL.md](PHASE_0_5_VISUAL.md). **Remaining:** owner selection -> refinement -> approval -> Visual Design Bible -> conversion plan.
 - **Risk:** medium (art pipeline cost, mobile atlas memory). **Rollback:** the lab is isolated; production untouched. **Approvals:** style selection; any paid asset source (not permitted).
 
-### Phase 1 — Design bible, canon reconciliation, expansion planning · `not started`
+### Phase 1 — Design bible, canon reconciliation, expansion planning · `in progress: progression audit + framework (D-020); Conversion Phase 1 running in parallel (D-016)`
+- **2026-12-18 additions (owner):** the **progression, equipment and horizontal-progression architecture is a required chapter of `DESIGN_BIBLE.md`**, not a competing plan. Order: (1) audit existing equipment, skills, bosses, drops, crafting, combat ([PROGRESSION_AUDIT.md](PROGRESSION_AUDIT.md)); (2) design the long-term framework (ladder per style, branching midgame, specialised BiS, boss chain, equipment identities, interconnected skills, builds, collection/mastery, power-creep limits); (3) equipment layering contract (G-EQ); (4) content-count budget (G-CAP). **No mass equipment/boss art before (3) and (4).** The Visual Design Bible is incorporated by reference.
+- **Parallel track — Conversion Phase 1** ([PHASE_1_SEAM.md](PHASE_1_SEAM.md), [CONVERSION_PLAN.md](CONVERSION_PLAN.md) §4/§9): flag-gated, default-off, zero-visual-change seam; isolated from the progression work (no `src/` changes in the audit).
+- **Governance:** [IVPF_RECONCILIATION.md](IVPF_RECONCILIATION.md) maps Varath World to the IVPF game track G1–G23; this phase is where G10/G13/G14 are prepared. **Build-stage phases below wait for G14 or a knowing owner exception.**
+
 - **Objective:** one design bible folded into `docs/v2/` (identity, pillars, loops, progression, skills, combat, economy, items, quests, art, UI, audio, accessibility, scope).
 - **Depends on:** Phase 0 inventory. **Deliverables:** `DESIGN_BIBLE.md` with sections indexed, regional expansion plan, lore timeline, shared-canon change list separated from World-only.
 - **Acceptance:** every claim about current state links to generated data; every shared-canon change is flagged gated (R13). **Risk:** medium (canon sprawl). **Effort:** ~4–6 sessions. **Rollback:** docs only. **Approvals:** any shared-canon change.
@@ -87,6 +91,12 @@ Each phase lists: objective · depends on · deliverables · acceptance · verif
 ### Phase 9 — Controlled release and commercial validation · `gated`
 - **Includes:** staged release to the shared studio origin, rollback drill, telemetry-free feedback collection, a *proposal* (not an implementation) for sustainable monetisation.
 - **Risk:** high (production). **Rollback:** tested revert to prior tag. **Approvals:** production release; any monetisation.
+
+## Cross-cutting registers (2026-12-18)
+- [DEFECT_REGISTER.md](DEFECT_REGISTER.md): every open visual/technical defect with owner role, priority, acceptance criteria and target phase.
+- [ZOOM_ARCHITECTURE.md](ZOOM_ARCHITECTURE.md): integer-scaled zoom decision record.
+- [IVPF_RECONCILIATION.md](IVPF_RECONCILIATION.md): governance mapping and owner actions.
+- **Owner testing milestones (consolidated):** **M-A** = slice preview (one physical-phone pass, [PHYSICAL_DEVICE_CHECKLIST.md](PHYSICAL_DEVICE_CHECKLIST.md)); further milestones only at later acceptance gates.
 
 ## Effort honesty
 

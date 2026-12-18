@@ -1,0 +1,231 @@
+{
+ "note": "geometry only; HUD fraction is an assumption (0.70 portrait, 0.85 landscape/desktop)",
+ "rows": [
+  {
+   "view": "phone-small 360x640 portrait",
+   "cssScale": 1,
+   "devPxPerArtPx": 3,
+   "integerDevicePx": true,
+   "cssTilePx": 24,
+   "tilesAcross": 15,
+   "tilesDown": 18.7
+  },
+  {
+   "view": "phone-small 360x640 portrait",
+   "cssScale": 2,
+   "devPxPerArtPx": 6,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 7.5,
+   "tilesDown": 9.3
+  },
+  {
+   "view": "phone-small 360x640 portrait",
+   "cssScale": 3,
+   "devPxPerArtPx": 9,
+   "integerDevicePx": true,
+   "cssTilePx": 72,
+   "tilesAcross": 5,
+   "tilesDown": 6.2
+  },
+  {
+   "view": "phone 390x844 portrait",
+   "cssScale": 1,
+   "devPxPerArtPx": 3,
+   "integerDevicePx": true,
+   "cssTilePx": 24,
+   "tilesAcross": 16.3,
+   "tilesDown": 24.6
+  },
+  {
+   "view": "phone 390x844 portrait",
+   "cssScale": 2,
+   "devPxPerArtPx": 6,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 8.1,
+   "tilesDown": 12.3
+  },
+  {
+   "view": "phone 390x844 portrait",
+   "cssScale": 3,
+   "devPxPerArtPx": 9,
+   "integerDevicePx": true,
+   "cssTilePx": 72,
+   "tilesAcross": 5.4,
+   "tilesDown": 8.2
+  },
+  {
+   "view": "phone 844x390 landscape",
+   "cssScale": 1,
+   "devPxPerArtPx": 3,
+   "integerDevicePx": true,
+   "cssTilePx": 24,
+   "tilesAcross": 35.2,
+   "tilesDown": 13.8
+  },
+  {
+   "view": "phone 844x390 landscape",
+   "cssScale": 2,
+   "devPxPerArtPx": 6,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 17.6,
+   "tilesDown": 6.9
+  },
+  {
+   "view": "phone 844x390 landscape",
+   "cssScale": 3,
+   "devPxPerArtPx": 9,
+   "integerDevicePx": true,
+   "cssTilePx": 72,
+   "tilesAcross": 11.7,
+   "tilesDown": 4.6
+  },
+  {
+   "view": "android 412x915 dpr2.625",
+   "cssScale": 1,
+   "devPxPerArtPx": 2.625,
+   "integerDevicePx": false,
+   "cssTilePx": 24,
+   "tilesAcross": 17.2,
+   "tilesDown": 26.7
+  },
+  {
+   "view": "android 412x915 dpr2.625",
+   "cssScale": 2,
+   "devPxPerArtPx": 5.25,
+   "integerDevicePx": false,
+   "cssTilePx": 48,
+   "tilesAcross": 8.6,
+   "tilesDown": 13.3
+  },
+  {
+   "view": "android 412x915 dpr2.625",
+   "cssScale": 3,
+   "devPxPerArtPx": 7.875,
+   "integerDevicePx": false,
+   "cssTilePx": 72,
+   "tilesAcross": 5.7,
+   "tilesDown": 8.9
+  },
+  {
+   "view": "tablet 768x1024 dpr2",
+   "cssScale": 1,
+   "devPxPerArtPx": 2,
+   "integerDevicePx": true,
+   "cssTilePx": 24,
+   "tilesAcross": 32,
+   "tilesDown": 29.9
+  },
+  {
+   "view": "tablet 768x1024 dpr2",
+   "cssScale": 2,
+   "devPxPerArtPx": 4,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 16,
+   "tilesDown": 14.9
+  },
+  {
+   "view": "tablet 768x1024 dpr2",
+   "cssScale": 3,
+   "devPxPerArtPx": 6,
+   "integerDevicePx": true,
+   "cssTilePx": 72,
+   "tilesAcross": 10.7,
+   "tilesDown": 10
+  },
+  {
+   "view": "desktop 1440x900 dpr1",
+   "cssScale": 1,
+   "devPxPerArtPx": 1,
+   "integerDevicePx": true,
+   "cssTilePx": 24,
+   "tilesAcross": 60,
+   "tilesDown": 31.9
+  },
+  {
+   "view": "desktop 1440x900 dpr1",
+   "cssScale": 2,
+   "devPxPerArtPx": 2,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 30,
+   "tilesDown": 15.9
+  },
+  {
+   "view": "desktop 1440x900 dpr1",
+   "cssScale": 3,
+   "devPxPerArtPx": 3,
+   "integerDevicePx": true,
+   "cssTilePx": 72,
+   "tilesAcross": 20,
+   "tilesDown": 10.6
+  },
+  {
+   "view": "desktop 1440x900 dpr1.5 (Windows)",
+   "cssScale": 1,
+   "devPxPerArtPx": 1.5,
+   "integerDevicePx": false,
+   "cssTilePx": 24,
+   "tilesAcross": 60,
+   "tilesDown": 31.9
+  },
+  {
+   "view": "desktop 1440x900 dpr1.5 (Windows)",
+   "cssScale": 2,
+   "devPxPerArtPx": 3,
+   "integerDevicePx": true,
+   "cssTilePx": 48,
+   "tilesAcross": 30,
+   "tilesDown": 15.9
+  },
+  {
+   "view": "desktop 1440x900 dpr1.5 (Windows)",
+   "cssScale": 3,
+   "devPxPerArtPx": 4.5,
+   "integerDevicePx": false,
+   "cssTilePx": 72,
+   "tilesAcross": 20,
+   "tilesDown": 10.6
+  }
+ ],
+ "productionAtZoom1": [
+  {
+   "view": "phone-small 360x640 portrait",
+   "tilesAcross": 9,
+   "tilesDown": 11.2
+  },
+  {
+   "view": "phone 390x844 portrait",
+   "tilesAcross": 9.8,
+   "tilesDown": 14.8
+  },
+  {
+   "view": "phone 844x390 landscape",
+   "tilesAcross": 21.1,
+   "tilesDown": 8.3
+  },
+  {
+   "view": "android 412x915 dpr2.625",
+   "tilesAcross": 10.3,
+   "tilesDown": 16
+  },
+  {
+   "view": "tablet 768x1024 dpr2",
+   "tilesAcross": 19.2,
+   "tilesDown": 17.9
+  },
+  {
+   "view": "desktop 1440x900 dpr1",
+   "tilesAcross": 36,
+   "tilesDown": 19.1
+  },
+  {
+   "view": "desktop 1440x900 dpr1.5 (Windows)",
+   "tilesAcross": 36,
+   "tilesDown": 19.1
+  }
+ ]
+}

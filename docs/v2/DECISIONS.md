@@ -21,14 +21,27 @@ One dated line per decision. State lives in ROADMAP.md; history lives here.
 | D-013 | 2026-12-18 | Phase 0.5B: Medieval Pixel Fantasy (Style D base, B lighting, E regional/manuscript, C info layout) taken forward as three grades of one painter set (R1/R2/R3); selection gate before any conversion. Claude recommends R3; R2 fails the player-visibility audit as drawn | Trevor (directive), recorded by Claude |
 | D-014 | 2026-12-18 | R3 adopted as the provisional visual baseline (R1/R2 kept only as historical lab references; no further competing-style rounds). Hero artwork authorised as a future capability: no spend, no mandatory external dependency, consolidated batch approval, provenance required. Visual Design Bible and conversion plan drafted; mass conversion NOT started and needs the approval gate. IVPF originals still not found (D-007), so `GOVERNANCE.md` is the governing document | Trevor (Phase 0.5C directive), recorded by Claude |
 
+| D-015 | 2026-12-18 | **R3 locked as the permanent visual identity** (Phase 0.5C accepted *with conditions*). Visual Design Bible active. All future art conforms; no competing styles or broad experiments without a material reason. Acceptance is **not** production-readiness, physical-device verification, or acceptance of outstanding defects | Trevor (acceptance directive), recorded by Claude |
+| D-016 | 2026-12-18 | **Conversion Phase 1 authorised**: reversible rendering seam behind a feature flag, default off, zero intended visual change; current renderer is the rollback path. Not authority for later conversion phases. (IVPF caveat: build-stage work before G14, see `IVPF_RECONCILIATION.md` §3) | Trevor |
+| D-017 | 2026-12-18 | **Zoom:** integer-scaled pixel art, 1×/2×/3× of 24 px art, 2× provisional default; world zoom and interface scale independent; the page-zoom lock is **temporary** (lift only after a device test); accessible separation to be designed (`ZOOM_ARCHITECTURE.md`) | Trevor |
+| D-018 | 2026-12-18 | **Player customisation:** cobalt+saffron stays the default; approved alternative accents allowed within cohesion/readability limits; visibility never depends only on clothing colour; base / equipment / earned-cosmetic layers separate; no complex cosmetic system | Trevor |
+| D-019 | 2026-12-18 | **Palette:** 450 authored-colour cap accepted as a governance guideline (authored vs generated vs transparency vs lighting vs effects distinguished), not a runtime limit | Trevor |
+| D-020 | 2026-12-18 | **Progression architecture is a required V2 Design Bible workstream** (OSRS-inspired original RPG in the Verothic universe: rapid early progression, standard equipment ladder, branching midgame, specialised BiS, boss-to-boss progression, durable equipment identities, interconnected skills, multiple builds, collection/mastery, limited power creep). Audit existing content first; framework before mass equipment/boss art; runs concurrently with Conversion Phase 1 in isolation | Trevor |
+| D-021 | 2026-12-18 | **Conversion sequencing:** priorities 1 rendering foundation, 2 progression + audit, 3 reliability/security, 4 Knuckle Hills/Ironvale slice, 5 miniature progression ecosystem, 6 controlled expansion; equipment/boss/mount/per-item art waits (`CONVERSION_PLAN.md` §9). Existing gates kept, not renumbered | Trevor |
+| D-022 | 2026-12-18 | Outstanding defects carried into `DEFECT_REGISTER.md`; ore visibility closes before the resource phase is accepted; thresholds never changed to pass; unobstructed contrast and occlusion measured separately; performance judged by sustained fps/frame-time distributions; forced-GC = reclaimability only | Trevor |
+| D-023 | 2026-12-18 | Phase 0 conditions retained: Supabase hosting and zero-spend retained, plan/backup to be verified; **trust-fix SQL authorised for preparation, review and isolated validation only, NOT production**; physical-device checks consolidated into milestones | Trevor |
+| D-024 | 2026-12-18 | **D-007 resolved in part:** authoritative IVPF found (`trevorvail3/IVPF`, game track G1–G23, gate G14). `GOVERNANCE.md` remains interim; **no IVPF compliance is claimed**; Varath World is not registered in IVPF (owner action) | Claude (finding), per owner direction to locate originals |
+
 ## Open owner questions
 
-0. **Visual acceptance** (Phase 0.5C): accept R3 as the permanent baseline; zoom/tile strategy (integer steps); player colour (fixed signature vs chosen accent); palette cap 450; approve conversion Phase 1. See PHASE_0_5C_ACCEPTANCE.md §7.
+0. ~~Visual acceptance~~ — **answered 2026-12-18** (D-015..D-019).
 
 1. **Page zoom lock (A2).** Keep `user-scalable=no` (pinch is the in-game world zoom) or lift it? Recommendation: decide after the physical-phone check; lifting without a device test risks pinch/scroll conflicts.
-2. **Supabase plan** for the shared project: Free plan pauses after ~7 days idle and has no automatic backups (R3, reported, not confirmed for this project). Please confirm the plan; this is the largest single operational risk.
+2. **Supabase plan** (still open; D-023: retained, verify plan/backups) for the shared project: Free plan pauses after ~7 days idle and has no automatic backups (R3, reported, not confirmed for this project). Please confirm the plan; this is the largest single operational risk.
 3. **Physical phone acceptance** (`PHYSICAL_DEVICE_CHECKLIST.md`): needs you or a tester, ~15 minutes.
-4. **Trust-fix package (D-008 follow-up):** additive SQL for Exchange/trade/hiscore validation and an inbox RPC. Authorised under §2a but not applied; say go.
+4. **Trust-fix package (D-008 follow-up):** authorised for preparation + isolated validation only (D-023); production application needs a new explicit go.
+5. **IVPF registration + rights (G3):** see `IVPF_RECONCILIATION.md` §4.
+6. **Progression directive text:** the separate progression/equipment directive was not included in this session; the D-020 bullets were used. Re-send if it has more detail.
 
 ## Not authorised
 

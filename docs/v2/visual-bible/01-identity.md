@@ -1,7 +1,7 @@
 ---
 title: Visual Bible 01 — artistic identity
 type: spec
-status: draft
+status: active
 created: 2026-12-18
 updated: 2026-12-18
 ---

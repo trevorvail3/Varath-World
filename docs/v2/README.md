@@ -10,6 +10,9 @@
 | [00-baseline-audit.md](00-baseline-audit.md) | Phase 0 evidence: commands, counts, findings | Evidence (append-only per audit date) |
 | [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md) | Every system classed (verified / partial / stub / planned …) with sources and V2 treatment | Living; update when a feature changes class |
 | [PHASE_0_5_VISUAL.md](PHASE_0_5_VISUAL.md) | Visual identity: five playable styles, measurements, recommendation, owner selection request (+ [VISUAL_AUDIT.md](VISUAL_AUDIT.md)) | Superseded by 0.5B (direction accepted as exploratory) |
+| [IVPF_RECONCILIATION.md](IVPF_RECONCILIATION.md) | Authoritative IVPF game track (G1–G23) mapped to current evidence; owner actions; D-007 |
+| [DEFECT_REGISTER.md](DEFECT_REGISTER.md) | Outstanding visual/technical defects with criteria and target phases |
+| [ZOOM_ARCHITECTURE.md](ZOOM_ARCHITECTURE.md) | Integer-scale zoom decision record |
 | [PHASE_0_5B_VISUAL.md](PHASE_0_5B_VISUAL.md) | Medieval Pixel Fantasy: R1/R2/R3 interpretations in the real Varath region, visibility audit, perf, quality review, recommendation, owner selection request (+ [R_FAMILY_SPEC.md](R_FAMILY_SPEC.md)) | Superseded by 0.5C (selection made: R3 provisional) |
 | [PHASE_0_5C_ACCEPTANCE.md](PHASE_0_5C_ACCEPTANCE.md) | R3 visual baseline: owner acceptance package (before/after, lighting, memory, visibility, limitations, decisions, phone checklist) (+ [PHASE_0_5C_LIGHTING_PERF.md](PHASE_0_5C_LIGHTING_PERF.md)) | **Current owner gate** |
 | [visual-bible/README.md](visual-bible/README.md) | Visual Design Bible (6 sections): authoritative visual standard on owner acceptance | Draft pending acceptance |

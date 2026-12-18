@@ -7,6 +7,8 @@ updated: 2026-12-18
 ---
 # Phase 0.5C: R3 visual baseline — owner acceptance package
 
+> **OWNER RESPONSE — 2026-12-18: APPROVED WITH CONDITIONS.** R3 locked as the permanent visual identity (D-015); zoom, player customisation, palette cap and Conversion Phase 1 approved with the conditions in D-016..D-019; all outstanding defects carried into [DEFECT_REGISTER.md](DEFECT_REGISTER.md) (D-022). **This acceptance is not production-readiness certification, physical-device verification, or acceptance of the outstanding defects.** Original and revised visibility results are both preserved (`generated/visibility.json`, `generated/visibility-0_5c.json`). Performance numbers remain provisional emulation (lead reproduction retained in `generated/lab-perf-0_5c-lead-repro.json`).
+
 **Gate:** R3 is the *provisional* selected direction pending your visual acceptance. Exploration is closed. No mass conversion has started, nothing in the production game, saves, auth or database changed, no money was spent. R1/R2 remain in the lab as historical references only.
 
 **Preview (lab, default R3):** `<preview-url>/lab.html` — see the hand-off message for the exact URL of this commit's Vercel preview. Verification of reachability is reported there. Tabs: World (scenes: Varath region, Showcase court, Interiors, **Resource yard**), Compare, Cast, Icons, Interface, Info (benchmarks, Quality Auto/High/Low). You do not need any local command.

@@ -5,9 +5,9 @@ status: active
 created: 2026-12-18
 updated: 2026-12-18
 ---
-# Varath World Visual Design Bible (authoritative from owner acceptance of Phase 0.5C)
+# Varath World Visual Design Bible (authoritative; R3 locked 2026-12-18)
 
-**Status:** `draft-pending-acceptance`. It becomes the permanent visual standard when the owner accepts the Phase 0.5C package ([../PHASE_0_5C_ACCEPTANCE.md](../PHASE_0_5C_ACCEPTANCE.md)). Until then R3 is the *provisional* selected direction. As of 2026-12-18.
+**Status:** `active — R3 LOCKED` (owner acceptance with conditions, 2026-12-18, D-015). R3 is the authoritative permanent artistic direction; all future environments, characters, creatures, bosses, equipment, resources, icons, interfaces and effects must conform. Individual assets remain open to quality improvement. **Do not reopen competing styles or run broad visual experiments without a material reason.** The acceptance does *not* certify production readiness, physical-device verification, or acceptance of the outstanding defects ([../DEFECT_REGISTER.md](../DEFECT_REGISTER.md)).
 
 **One authority per topic (no competing requirements):**
 - Interface *behaviour, layout and mobile acceptance* → [../INTERFACE_STANDARD.md](../INTERFACE_STANDARD.md) (UI-1..UI-11) stays authoritative. This Bible governs interface *appearance* (frames, type, icons, registers) and must never contradict it; where they meet, the Interface Standard wins.
@@ -26,3 +26,12 @@ updated: 2026-12-18
 **Approved representative examples** (taken from the lab on 2026-12-18; every rule below cites one): `../generated/0_5c-shots/` — e.g. `varath-gate-dusk.jpg` (buildings, lit windows, lighting), `varath-knuckle-night.jpg` (resources, night readability), `yard-ore-day.jpg` / `yard-trees-day.jpg` / `yard-fish-day.jpg` (resource grammar), `court-ruin-night.jpg` (ruins, forest, player readability), `interior-hall-night.jpg`, `cast.jpg`, `icons.jpg`, `ui-shop.jpg`, `ui-smith.jpg`, `ui-journal.jpg`, `ui-regionmap.jpg`.
 
 **Honest scope note.** The art in these examples is the lab's code-generated R3. Nothing here has been ported to the production renderer yet ([../CONVERSION_PLAN.md](../CONVERSION_PLAN.md)). Where a rule could not be verified (no physical phone, no multi-hour soak) it says so.
+
+## Owner decisions that amend the sections (2026-12-18, D-015..D-019)
+| Decision | Rule | Detail |
+|---|---|---|
+| Zoom | Integer-scaled pixel art; 1×/2×/3× of 24 px art, 2× provisional default; interface scale and world zoom independent; browser accessibility not sacrificed | [../ZOOM_ARCHITECTURE.md](../ZOOM_ARCHITECTURE.md); §02 |
+| Player customisation | Cobalt + saffron stays the signature **default**; players may pick approved alternative accents/colours within cohesion + readability limits; **player visibility must not depend only on clothing colour**; base appearance, worn equipment and earned cosmetic/prestige layers are separate; significant equipment has a recognisable worn identity; no needlessly complex cosmetic system | §04 *Customisation and layering* |
+| Palette | **450 authored-colour cap** is a governance guideline, not a runtime limit; authored ≠ generated shades ≠ transparency ≠ lighting ≠ runtime effects; no rework just to reach the old ~130 target | §02 *Palette governance* |
+| Occlusion | Unobstructed sprite contrast and environmental occlusion are different measures; a restrained foreground-occlusion mitigation is to be evaluated | [../DEFECT_REGISTER.md](../DEFECT_REGISTER.md) DEF-08 |
+| Equipment/boss art | Waits for the progression framework (no mass equipment/boss art ahead of it) | [../CONVERSION_PLAN.md](../CONVERSION_PLAN.md) §9 |

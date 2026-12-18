@@ -1,5 +1,7 @@
 # Varath World V2 — Governance
 
+> **2026-12-18 notice:** the authoritative IVPF originals were located (`trevorvail3/IVPF`; game track G1–G23, gate G14). This document is an **interim local reference**, not a substitute for IVPF. §3's 21-point list is a working checklist superseded by G1–G23. See [IVPF_RECONCILIATION.md](IVPF_RECONCILIATION.md). No IVPF compliance is claimed.
+
 **Status: RATIFIED by Trevor on 2026-12-14, with the waivers in §2a.** Originally drafted by Claude the same day because no prior governance documents could be found (searched: this repo and its branches, `The-Vault`, and `Varath-World` history; not found: IVPF docs, World Bible, Ivy Foundations, the "21-requirement roadmap standard"). These are **not** the original IVPF documents and must not be cited as such. If the originals surface, they supersede this file and §3 must be re-mapped to them.
 
 ## 1. Principles (from the V2 directive)

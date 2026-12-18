@@ -150,3 +150,42 @@ Each phase ends with `npm run typecheck`, `npm run validate`, `npm run test:layo
 
 ## 8. Items with no lab painter yet (flag list)
 Tile kinds: mountain, snow, bog, ash, cave, cave_wall, deep. Regions: Spine, Marrow, Redrun, Ashfen, Heartmoor, Greyoak tilesets and 8 settlement building looks. Creatures: mountain_lion, red_deer, wild_boar/greymane_boar, forest_bear, rats, gutter_spider, oozes, serpents, bats/harpy, wraiths, wisps, crawlers, troll-class beyond golem, dragon, boneman, greyback, delve_horror, vorlag/gaunt_below, all 16 bosses. Resource: 13 of 14 ore types (one generic node), forage spots, traps, birch/alder. Objects: waystone, remains, dungeon gate/lever/chest, boat, deadfall, sawmill, fountain, portal, relic, boards, grand exchange, barber. Effects: hitsplat, weather, cloud shadow, level-up, boss aura. UI: bank, exchange, duel, trade, bounty, hiscores, records, players, creator, minimap, chat, login. Minimap and world map. Housing furniture (535), mounts (25), companions (30). Building: small footprints, towers.
+
+## 9. Sequencing after the progression directive (owner direction, 2026-12-18)
+
+**Status:** supersedes nothing; it *reconciles* §4 with the new progression workstream. §4's phase numbers, exit criteria and rollbacks are unchanged. Reference: [PROGRESSION_AUDIT.md](PROGRESSION_AUDIT.md) (existing-content audit; the long-term framework is still to be designed).
+
+**Principle (owner):** do not convert hundreds of equipment assets and then redesign or retire them. Art that is *independent of what the items and bosses end up being* proceeds; art that depends on the final equipment ladder, boss chain, drop identity or cosmetic layering waits for the progression framework.
+
+### 9.1 Owner priority order mapped to existing gates
+| Owner priority | Work | Conversion / roadmap gate it lives in |
+|---|---|---|
+| 1. Rendering foundation | `ArtProvider` seam, integer scale, flag | **CP-1 (approved 2026-12-18, flag off, zero visual change)** |
+| 2. Progression architecture + existing-content audit | audit now; framework design in RM-1 (V2 Game Design Bible, progression chapter) | RM-1; runs concurrently with CP-1 (isolated: no `src/` changes) |
+| 3. Foundational reliability and security | save round trips, trust-fix SQL (prepare only), storage, soak | RM-2 |
+| 4. Integrated Knuckle Hills + Ironvale slice | art (CP-2) **and** the gameplay slice (RM-4) as one slice | CP-2 / RM-4 |
+| 5. Validate the complete miniature progression ecosystem | slice includes a small, complete ladder: gather → craft → equip → boss → drop → upgrade | RM-4 exit criteria (to add when the framework exists) |
+| 6. Controlled expansion | CP-3..CP-10 | each needs its own gate |
+
+CP-2 (the art slice) **does not start** until the owner confirms the slice scope *after* the progression framework names which equipment/boss/resource items the slice contains (otherwise the slice would convert items that may change). Terrain/building/resource/NPC art in the slice has no such dependency and can be specified now.
+
+### 9.2 Inventory rows: go now vs wait
+| Rows (§2.1) | Verdict | Why |
+|---|---|---|
+| 1 tiles, 2 regions, 3 settlements, 5 buildings, 6 interiors, 18 environmental objects, 21–24 animation / effects / lighting / minimap | **Proceed in order** (CP-1..3, 7, 8, 10) | Independent of items and bosses. |
+| 17 resource nodes | **Proceed**, with a check | 14 ore ids and tier grammar already exist and the progression audit may change *which* ores gate which tiers; art is keyed by existing ids, so only a mapping table could change. Resolve DEF-01 first. |
+| 19 shops, 20 workstations, 25–27 interface and quest presentation | **Proceed for frames, tokens, shared components**; **wait** for equipment, progression/collection/skill-guide screens | Screens that show equipment comparison, collection log, mastery depend on the framework. |
+| 16 skills icons | Proceed (21 skills; no new skills until depth, D-003) | Stable set. |
+| 11 NPCs, 13 humanoid foes | Proceed for roles/kits | Roles are stable; individual quest NPC variants wait for quest changes. |
+| 12 non-humanoid creatures | **Proceed per body class** (about 17 painters), **wait** on per-monster variants and any monster the framework retires or merges | Body painters are reusable. |
+| 8 player character | **Split:** adapter and base appearance (skin/hair/cloth, accent customisation) after the **equipment layering contract** is written; the contract is a progression-framework deliverable | Avoid building layers twice. |
+| **9 equipment on body, 15 per-item icons (710), 14 bosses, 10 mounts and companions** | **WAIT** | Final ladders, best-in-slot identities, boss chain and cosmetic/prestige tiers determine what exists. Generic fallback icons and metal-tier recolours are acceptable placeholders, not conversion. |
+| 7 furniture (535) | Late, unchanged | Cosmetic, no dependency. |
+| 4 dungeons | Wait for the dungeon art language and for the boss chain | Boss rooms depend on the chain. |
+
+### 9.3 New dependency gates added (do not renumber phases)
+- **G-EQ:** the equipment layering contract (base appearance / worn equipment / earned cosmetic and prestige layers; slot render order; silhouette-identity classes so significant equipment is recognisable when worn) is written and owner-approved before CP-5 equipment work and before any boss/equipment sprite production.
+- **G-CAP:** a content-count budget for equipment and bosses (how many *distinct looks* the framework requires) before any mass art generation, to prevent power creep through art volume.
+- **G-DEF01:** DEF-01 (ore visibility) closed before CP-4 is accepted.
+- **G-OCC:** DEF-08 mitigation designed and measured before CP-2 acceptance.
+- **G-IVPF:** see [IVPF_RECONCILIATION.md](IVPF_RECONCILIATION.md) §3: no build-stage phase beyond CP-1 begins without an explicit knowing owner authorisation or a registered roadmap.

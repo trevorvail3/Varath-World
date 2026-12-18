@@ -1,7 +1,7 @@
 ---
 title: Visual Bible 06 — production standards
 type: spec
-status: draft
+status: active
 created: 2026-12-18
 updated: 2026-12-18
 ---
@@ -36,7 +36,7 @@ Every art change must pass, with results attached:
 A change is not accepted on the author's review alone; owner acceptance is by consolidated batch.
 
 ## Approved representative examples
-See the index; the 0.5C shot set is the reference and is **provisional until owner acceptance**.
+See the index; the 0.5C shot set is the reference; owner-accepted 2026-12-18 as the baseline (individual assets stay open to improvement).
 
 ## Hero-art requirements (when produced)
 Palette-compatible (ramps or a documented superset), readable at the sizes it appears (title 16:9, portraits ≥ 64 px source), original, with provenance record, reviewed in a batch against the generic-AI checklist in 01 (glossy gradients, lens flares, anatomy errors, inconsistent lighting).

@@ -1,7 +1,7 @@
 ---
 title: Visual Bible 04 — character and creature artwork
 type: spec
-status: draft
+status: active
 created: 2026-12-18
 updated: 2026-12-18
 ---
@@ -33,3 +33,16 @@ Cobalt + saffron signature (see 01). No permanent outline or glow. Visible via s
 
 ## Animation standards
 See 02 §2.7. Death reads from every facing; hurt flash is brief and never hides the sprite; walk cycle has a scarf/cloak follow-through on the player.
+
+## Customisation and layering (owner-accepted 2026-12-18)
+**Three separate layers, drawn in this order, each independently replaceable:**
+1. **Base appearance**: body, skin, hair, face, plus the player's chosen **accent** (default cobalt + saffron signature).
+2. **Worn equipment**: armour, weapons, tools; significant items have a recognisable **silhouette/shape identity** when worn (not only a recolour). The layering contract (slot render order, silhouette classes) is a progression-framework deliverable (gate **G-EQ**, [../CONVERSION_PLAN.md](../CONVERSION_PLAN.md) §9) and is written *before* equipment art.
+3. **Earned cosmetic and prestige appearances**: achievement/collection rewards; cosmetic only, never required for readability.
+
+**Rules:**
+- Players choose from an **approved set** of accents and character colours. Every approved choice must pass the cohesion check (inside the authored palette ramps) and the readability check (player-sprite visibility audit unchanged thresholds, all times of day).
+- **Player visibility must not rely only on clothing colour:** it is carried by silhouette, contrast against terrain, animation, the night light pool and (where DEF-08 requires) a restrained occlusion cue. A chosen accent that fails the audit is not offered.
+- Free-hex appearance colours in existing saves are **quantised to the nearest approved ramp at render time only**; the saved values are never rewritten (save compatibility).
+- Keep the system small: accent + approved palette choices + layer separation. No per-slot dye studios, no unlockable colour economies, no paid or manipulative cosmetics (no monetisation without approval).
+- Progression coordination: equipment look keys follow item ids (never renamed); cosmetics are tied to the progression framework's collection/mastery goals when it exists.
