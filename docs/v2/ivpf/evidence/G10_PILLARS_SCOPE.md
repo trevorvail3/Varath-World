@@ -37,7 +37,7 @@ The player talks to a quest-giver, gathers raw resources (mining, woodcutting, f
 | # | Feature | Pillar | Evidence trace | WP |
 |---|---|---|---|---|
 | M1 | Reliable local save: visible failure, quarantine, two slots, export/import, persist request, explicit cloud/local reconcile (SD-1..7, DEF-31) | P3 | G4: reviews report connection errors stopping play (2 App Store excerpts, OSRS). G5 rows 10-12 (storage failure feedback gap). G8: none | C1 |
-| M2 | Offline shell (service worker) so the installable PWA works without a connection | P3 | G4 gap statement (no comparable combines mobile-first web with offline); G5 row 20; no service worker present (G12). G8: none | C1, C10 |
+| M2 | Offline-first core (D-061): cold launch with no network, play, save and recovery from damaged/missing saves; service worker, installable manifest, no third-party request at boot (registry C1.15-C1.18) | P3 | G4 gap statement (no comparable combines mobile-first web with offline); G5 row 20; no service worker present (G12). G8: none | C1, C10 |
 | M3 | Phone-usable zoom, interface scale and accessibility floor (integer zoom steps, page-zoom lock lifted, reduce-motion on canvas, no full-screen flash) | P3, P4, P1 | G4: mobile reviews praise touch controls. `generated/zoom-geometry.json`, ACCESSIBILITY_AUDIT. No G8 | C2 |
 | M4 | Vertical slice of Ironvale and Knuckle Hills at R3 quality, with an introductory encounter and a named reward (both absent today per design-bible/25) | P1, P5 | First-hour assessment finding 2 and 3, SIMULATED (G8 none). G4: no direct trace | C3 |
 | M5 | Directed early game: quest chain to a first weapon, first purchase, first sale, visible "what next" | P2 | First-hour verdict, SIMULATED. G4: Melvor reviews praise depth. No G8 | C3 |

@@ -77,3 +77,7 @@ URL errors (host reachable, page 404): apps.apple.com/us/app/old-school-runescap
 - Per-review star ratings and a larger review sample for Question 3; session-length and monetisation complaint themes in volume.
 - Independent player-count or sales data (analytics sites not consulted).
 - A researcher with unrestricted network access should recheck all figures; these are snapshots on 2026-12-18 and the fetch tool summarises pages rather than returning raw text.
+
+## Second advisory pass (added 2026-12-19)
+
+A second advisory pass from ChatGPT (reviewer, not a principal) was merged without changing any row above: see [SECOND_PASS_MERGE.md](SECOND_PASS_MERGE.md), section for G4. Its rows are labelled *VERIFIED (reviewer-reported)*; rows where both passes agree are marked AGREES. Raw files: `raw/CHATGPT_EXTERNAL_RESEARCH_2026-12-18.md`.

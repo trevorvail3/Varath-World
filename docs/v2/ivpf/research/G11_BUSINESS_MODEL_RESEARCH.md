@@ -120,3 +120,9 @@ Note: Auth MAU does not reach any plan quota read at these tiers; the practical 
 - Prices of comparable browser or mobile skill-based MMORPGs on their own pages (only Steam listings and one Steam F2P membership read).
 - Vercel Hobby commercial-use terms; Vercel Fast Data Transfer overage; measured S, B, R, K inputs; owner's plan names and costs, jurisdiction and entity type (`<owner to fill>`); GATES_G4_G6_G8_G11.md section 4.2 was not opened.
 - Any decision on whether a paid option is wanted at all.
+
+## Second advisory pass (added 2026-12-19)
+
+A second advisory pass from ChatGPT (reviewer, not a principal) was merged without changing any row above: see [SECOND_PASS_MERGE.md](SECOND_PASS_MERGE.md), section for G11. Its rows are labelled *VERIFIED (reviewer-reported)*; rows where both passes agree are marked AGREES. Raw files: `raw/CHATGPT_EXTERNAL_RESEARCH_2026-12-18.md`, `raw/CHATGPT_BREAK_EVEN_2026-12-18.md`.
+
+**Break-even method superseded (2026-12-19):** the worked example and formulas in the break-even section above were the first-pass version (labour h = 0). The corrected worksheet, with economic break-even and capacity table, is adopted in SECOND_PASS_MERGE.md 4.1-4.2; its figures were reproduced independently. Inputs remain ESTIMATE.

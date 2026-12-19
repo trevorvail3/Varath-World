@@ -119,3 +119,7 @@ Reachable hosts used: developer.apple.com, developer.android.com, developer.mozi
 - REPORTED 12: rows 13, 14, 15, 16, 20, 21, 25, 26, 37, 38, 39, 51
 - ESTIMATE 4: rows 9, 12, 49, 50
 - UNKNOWN 10: rows 5, 8, 17, 18, 22, 30, 35, 36, 46, 48
+
+## Second advisory pass (added 2026-12-19)
+
+A second advisory pass from ChatGPT (reviewer, not a principal) was merged without changing any row above: see [SECOND_PASS_MERGE.md](SECOND_PASS_MERGE.md), section for G6. Its rows are labelled *VERIFIED (reviewer-reported)*; rows where both passes agree are marked AGREES. Raw files: `raw/CHATGPT_EXTERNAL_RESEARCH_2026-12-18.md`.

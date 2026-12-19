@@ -80,3 +80,32 @@ Interpretation limits: sims and audits exiting 0 means they completed without a 
 ## How to freeze
 
 `git -C /home/user/Varath-World archive --format=tar.gz -o varath-world-6dc96a5.tar.gz 6dc96a513384dd4d6b7d3a9beca96edab3c6e8be` then `sha256sum varath-world-6dc96a5.tar.gz` and record the hash in the IVPF register.
+
+## Timeout investigation (2026-12-19)
+
+Scope: why `npm run test:net` and `npm run perf` hit the 300 s cap (exit 124) in the baseline run. Static reading of `package.json`, `tools/netmeter.ts`, `tools/perf.ts`, then both tools re-run inside an isolated network namespace with only loopback up (`unshare -rn`, `timeout` on every run). No source, tool, or package file was changed. Labels: VERIFIED = run and observed; INFERRED = static reading only.
+
+### `npm run test:net` (`npm run build && tsx tools/netmeter.ts dist current 60`)
+
+- **Cause: not a hang. The run is simply longer than the 300 s cap.** VERIFIED (timing) and INFERRED (extrapolation to 60 s).
+- Evidence: `tools/netmeter.ts` runs four scenarios in sequence (`idle`, `active`, `social`, `background`; line 100). Each one measures for `SECS` seconds (the `60` in `package.json` line 56; loop at lines 84-96) after a fixed setup of about 10 s (waits at lines 77-83 plus the 6 s settle at line 83). Expected total is about 4 x (60 + 10) = 280 s, plus the build (4.65 s in the baseline), Chromium launch, and tsx start-up. That sits at or just over 300 s.
+- VERIFIED: run offline with the measuring window cut to 5 s (`tsx tools/netmeter.ts dist offline 5`), the whole tool finished with exit 0 in 63 s. That is about 10.5 s fixed overhead per scenario, matching the estimate. Output counts were sensible (idle through background all reported request counts, 0 page errors).
+- The recorded `waitForTimeout: Target page, context or browser has been closed` error is a symptom of the `timeout` kill, not a cause.
+- Network: Supabase calls are intercepted by `ctx.route("**/*.supabase.co/**")` (line 55) and answered from canned data, so ordinary HTTP requests do not reach any host. That route does not cover WebSocket traffic. INFERRED: the single rejected proxy connection logged in the baseline was most likely a realtime socket or a request the glob does not match. It did not block the run (VERIFIED offline: no failure with no network at all).
+- **Sandbox-specific or defect:** neither strictly. It is a budget/design issue: the default `60` produces a roughly 5-minute job, so it cannot pass under a 300 s cap. Not a code defect.
+- **Fix / safe invocation:** use a shorter measuring window, for example `tsx tools/netmeter.ts dist current 20` (about 4 x 30 = 2 min), or raise the cap to 600 s for the full 60 s run. Run offline: it needs a built `dist/` and Chromium at `PW_CHROME`; it starts its own local server and needs no external server. For the automated-testing prerequisite, run it inside the fail-closed network-isolated harness so the unmatched-WebSocket path cannot reach a real host. Optional improvement (not applied): add a catch-all `ctx.route` abort for non-loopback hosts and a `routeWebSocket` mock.
+- Offline invocation used (loopback only, no external route): `unshare -rn` with loopback brought up, then `tsx tools/netmeter.ts dist offline 5`. Exit 0. This is a shortened run; the full 60 s run was not executed to completion here, so it is not claimed to pass.
+
+### `npm run perf` (`tsx tools/perf.ts`)
+
+- **Cause: a real defect in the tool, a process that never exits after finishing its work.** Symptom VERIFIED; mechanism INFERRED.
+- VERIFIED: run offline with a 90 s cap, the tool printed all six scene lines (`city` through `region-marrow`, frame costs 11-14 ms) within the first few seconds, then did not return and was killed by the cap (exit 124). The baseline showed the same pattern (last line `region-marrow`, then exit 124). So the measuring work is complete well inside the cap; only process exit is missing.
+- Mechanism (INFERRED): `startServer()` (lines 28-42) spawns `npx vite preview` with piped stdout/stderr. At the end of `main()` (lines 73-74) the tool calls `srv.kill("SIGTERM")`, which signals the `npx` wrapper, not the `vite` child it launched. The child keeps running and keeps the piped handles open, so the Node event loop never drains. There is no `process.exit` after `main()` resolves (line 76 only handles the error path).
+- **Sandbox-specific or defect:** defect (reproduced with no network at all), independent of the sandbox.
+- **Fix (not applied; the tool is outside this task's edit scope):** any of: spawn `vite` directly (`node_modules/.bin/vite preview ...`) or with `detached: true` and kill the process group (`process.kill(-pid)`); or call `process.exit(0)` after `main()` resolves; or `srv.stdout.destroy()`/`srv.stderr.destroy()`/`srv.unref()` after kill.
+- **Safe invocation now (no code change):** run it with a cap just long enough for the six scenes (about 30-40 s) and treat the printed table as the result, for example `timeout 60 tsx tools/perf.ts`; exit 124 is then expected, so do not use the exit code as the verdict. Run inside the network-isolated harness with a local `dist/` built first (it serves `dist/` via `vite preview` on port 4174, loopback only). Check afterwards that no stray `vite preview` process remains.
+- Network: no live backend is needed. The app may attempt backend calls on boot; offline these simply fail, and the perf numbers were still produced.
+
+### Status after this investigation
+
+Neither command is recorded as passing. `test:net` completed with exit 0 offline only in a shortened (5 s window) form; `perf` produced its full output offline but still does not exit by itself. The earlier "cause unknown" entry in the Notes section is superseded by the findings above.

@@ -1,9 +1,11 @@
 # Varath World
 
 A 2D, top-down, tile-based world game with an old-school RuneScape feel:
-tap the ground to walk, tap things to interact. Mobile-first, single-player
-for now — but built so a play-with-friends server can be added later
-**without a rewrite**.
+tap the ground to walk, tap things to interact. Mobile-first. A single-player
+core (local character, deterministic world) with optional online features
+(sign-in, chat, presence, friends, trade, duels, Grand Exchange, hiscores);
+the online surfaces are under review, see `docs/v2/`. A full
+authoritative multiplayer server is not built.
 
 This repository (**World**) holds Varath World only. It is intentionally kept
 separate from any other project.
@@ -26,7 +28,8 @@ diaries, farming, construction and spellcasting.
 **V2 planning, governance, decisions and status live in [`docs/v2/`](docs/v2/README.md).**
 
 Tap the ground to walk. Tap a person, rock, tree or beast to act on it. Hold to
-inspect. It is mobile-first and plays in a browser with no install.
+inspect. It is mobile-first and plays in a browser with no install required. It is not yet installable or
+playable offline from a cold start (no service worker; see `docs/v2/DEFECT_REGISTER.md` DEF-37).
 
 **Sign-in is the same account as the idle game and Hearthkeep** — one Supabase
 project, one `auth.users`. There is a **"Play offline"** door too (restored 2026-12-18; see `docs/v2/DECISIONS.md` D-009): a purely
@@ -37,7 +40,7 @@ local character kept in this browser, which never touches the cloud.
 ## Where it lives
 
 `ivstudios.vercel.app/world/` — proxied in under the studio's one origin, which
-is deliberate: `localStorage` is per-origin, so a shared sign-in only carries
+is deliberate (hosting plan is an open owner decision, `docs/v2/DECISIONS.md` D-059): `localStorage` is per-origin, so a shared sign-in only carries
 between the games if they are served from the same one. See `DEPLOY.md` in the
 `ivstudios` repo.
 
@@ -92,7 +95,7 @@ multiplayer build would fill the same seam with a network connection to the
 
 ## How to run it
 
-You’ll need **Node.js** (v18 or newer). Then, from this folder:
+You’ll need **Node.js** (tested on v22; older versions not tested). Then, from this folder:
 
 ```bash
 npm install      # download the tools (one time)
@@ -109,6 +112,8 @@ npm run typecheck   # check the TypeScript types — should report zero errors
 npm run build       # type-check then produce an optimised /dist folder
 npm run validate    # content validator (references, reachability)
 npm run preview     # serve the built /dist locally to test it
+npm run sim:<name>  # deterministic simulations (see package.json `sim:*`)
+npm run test:onboarding | test:layout | test:cloud   # browser/net tests; run only with network isolation (D-042)
 ```
 
 ---

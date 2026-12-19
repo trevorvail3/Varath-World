@@ -15,7 +15,7 @@
 | [ZOOM_ARCHITECTURE.md](ZOOM_ARCHITECTURE.md) | Integer-scale zoom decision record |
 | [PHASE_0_5B_VISUAL.md](PHASE_0_5B_VISUAL.md) | Medieval Pixel Fantasy: R1/R2/R3 interpretations in the real Varath region, visibility audit, perf, quality review, recommendation, owner selection request (+ [R_FAMILY_SPEC.md](R_FAMILY_SPEC.md)) | Superseded by 0.5C (selection made: R3 provisional) |
 | [PHASE_0_5C_ACCEPTANCE.md](PHASE_0_5C_ACCEPTANCE.md) | R3 visual baseline: owner acceptance package (before/after, lighting, memory, visibility, limitations, decisions, phone checklist) (+ [PHASE_0_5C_LIGHTING_PERF.md](PHASE_0_5C_LIGHTING_PERF.md)) | **Current owner gate** |
-| [visual-bible/README.md](visual-bible/README.md) | Visual Design Bible (6 sections): authoritative visual standard on owner acceptance | Draft pending acceptance |
+| [visual-bible/README.md](visual-bible/README.md) | Visual Design Bible (6 sections): authoritative visual standard on owner acceptance | **Active: R3 locked (D-015, 2026-12-18)** |
 | [CONVERSION_PLAN.md](CONVERSION_PLAN.md), [VERTICAL_SLICE_VISUAL_SPEC.md](VERTICAL_SLICE_VISUAL_SPEC.md) | Production conversion inventory/plan and the Knuckle Hills + Ironvale slice spec (no conversion started) | Planning |
 | [PHASE0_CLOSURE.md](PHASE0_CLOSURE.md) | Phase 0 closure package: results, risk register, executive assessment, revised roadmap, owner decisions | Current gate document |
 | [INTERFACE_STANDARD.md](INTERFACE_STANDARD.md) | Permanent mobile/interface acceptance requirements (UI-1..UI-11) | Binding |

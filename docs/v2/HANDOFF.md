@@ -57,3 +57,5 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 4. Never put project refs, keys, emails, exploit detail or owner directives in this repo.
 5. Review notes are private (Vault); both were model reviews. Act on Task 1 only on the owner's say-so.
 6. Never push the security branch to a public repository or create a PR for it.
+
+**Interim network rule (2026-12-19, D-060):** until registry C0.1 is done, run browser/network-capable tools only under `unshare -rn` (loopback up) or not at all. Offline-first (D-061) is a core requirement: registry C1.15-C1.18. Second advisory research pass merged: `ivpf/research/SECOND_PASS_MERGE.md`. Evidence recording commands for G1-G14: `ivpf/RECORD_COMMANDS.sh`.
