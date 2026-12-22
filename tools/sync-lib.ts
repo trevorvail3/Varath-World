@@ -10,6 +10,7 @@
  *                   rAF stops, then resumes with a much later timestamp).
  *  - `bootPage()`   launch headless Chromium against a built dist and wait for the seam.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer, type Server } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -56,7 +57,7 @@ export function clockInit(epochBase: number, seed = 12345, perfOrigin = 1000): s
 
 export interface Booted { browser: Browser; ctx: BrowserContext; page: Page; close(): Promise<void> }
 export async function bootPage(base: string, epochBase: number, opts: { seed?: number; perfOrigin?: number; viewport?: { width: number; height: number }; dsf?: number; query?: string; reducedMotion?: "reduce" | "no-preference"; browser?: Browser } = {}): Promise<Booted> {
-  const browser = opts.browser ?? await chromium.launch({ executablePath: CHROME });
+  const browser = opts.browser ?? await launchGuarded(chromium, { executablePath: CHROME });
   const ctx = await browser.newContext({ viewport: opts.viewport ?? { width: 1280, height: 800 }, deviceScaleFactor: opts.dsf ?? 1, reducedMotion: opts.reducedMotion ?? "no-preference" });
   await ctx.addInitScript(clockInit(epochBase, opts.seed ?? 12345, opts.perfOrigin ?? 1000));
   await ctx.route((u) => !u.href.startsWith(base), (r) => r.abort());

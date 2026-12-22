@@ -16,6 +16,7 @@
  *
  *   npm run build && npx tsx tools/cloud-test.ts
  */
+import { launchGuarded } from "./net-guard.ts";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -95,7 +96,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise<void>((r) => server.listen(PORT, r));
 
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await launchGuarded(chromium, { executablePath: CHROME });
 let failed = 0;
 for (const c of CASES) {
   const ctx = await browser.newContext();

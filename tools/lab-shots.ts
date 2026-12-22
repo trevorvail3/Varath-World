@@ -3,6 +3,7 @@
  *   npx tsx tools/lab-shots.ts <distDir> <outDir> <styles,comma> [shots,comma] [dpr]
  * Shots: market fight ruin night-market dusk-ruin chars chars-attack info ui-pack ui-gear ui-skills ui-quests ui-dialogue ui-shop ui-smith ui-crafting ui-tooltips ui-toasts ui-settings ui-character land-market land-ui-shop
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { mkdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -14,7 +15,7 @@ mkdirSync(OUT, { recursive: true });
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const server = createServer(async (q, r) => { let p = new URL(q.url ?? "/", "http://x").pathname; if (p.endsWith("/")) p += "index.html"; try { const b = await readFile(join(DIST, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
 await new Promise<void>((r) => server.listen(0, r)); const PORT = (server.address() as { port: number }).port;
-const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
 const errs: string[] = [];
 for (const style of STYLES.split(",")) for (const shot of SHOTS.split(",")) {
   const land = shot.startsWith("land-"); const s = land ? shot.slice(5) : shot;

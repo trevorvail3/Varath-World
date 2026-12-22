@@ -53,7 +53,9 @@
     "test:onboarding": "tsx tools/onboarding-smoke.ts",
     "sim:firsthour": "tsx sims/firsthour.ts",
     "test:layout": "npm run build && tsx tools/layout-check.ts dist current shots/layout-current",
-    "test:net": "npm run build && tsx tools/netmeter.ts dist current 60"
+    "test:net": "npm run build && tsx tools/netmeter.ts dist current 20",
+    "check:net-isolation": "tsx tools/check-net-isolation.ts",
+    "test:net-guard": "tsx tools/net-guard-selftest.ts && tsx tools/check-net-isolation.ts --self-test"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

@@ -15,6 +15,7 @@
  *   npx tsx tools/layout-check.ts <distDir> <label> <outDir>
  * Exit 1 if any hard requirement (UI-3, UI-5 at start) fails.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -86,7 +87,7 @@ async function measure(page: Page): Promise<Meas> {
   }, [PANELS] as const);
 }
 
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await launchGuarded(chromium, { executablePath: CHROME });
 const results: Record<string, unknown>[] = []; let hardFail = 0;
 for (const [name, w, h] of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800, isMobile: w < 800, deviceScaleFactor: 1 });

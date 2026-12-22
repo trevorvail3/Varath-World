@@ -13,6 +13,8 @@
  *
  *   npx tsx tools/onboarding-smoke.ts [outDir] [--landscape]
  */
+import { launchGuarded } from "./net-guard.ts";
+import { stopServer } from "./proc-lib.ts";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
@@ -25,7 +27,7 @@ const LAND = process.argv.includes("--landscape");
 mkdirSync(OUT, { recursive: true });
 
 async function server(): Promise<ChildProcess> {
-  const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
+  const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore", detached: true });
   const end = Date.now() + 60_000;
   for (;;) {
     if (Date.now() > end) throw new Error("preview never came up");
@@ -39,7 +41,7 @@ const note = (s: string): void => { log.push(s); console.log(s); };
 
 async function main(): Promise<void> {
   const srv = await server();
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const vp = LAND ? { width: 844, height: 390 } : { width: 390, height: 844 };
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   const REF = "iutyspbplhhamedhmvzu";
@@ -114,6 +116,6 @@ async function main(): Promise<void> {
   note("VISIBLE TEXT: " + txt);
   note(`errors (${errors.length}): ` + errors.slice(0, 8).join(" || "));
   note("supabase calls: " + JSON.stringify(calls));
-  await browser.close(); srv.kill();
+  await browser.close(); stopServer(srv);
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });

@@ -12,6 +12,7 @@
  * "proposal"; every number about the existing game is "verified" (read from code/registry) or "sim"/"emulation".
  * Browser measurements are headless Chromium with software GL and CDP CPU throttle: NEVER physical-device numbers.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -739,7 +740,7 @@ async function measureWeather(): Promise<void> {
   const rainSeedSrc = /const RAIN_SEED:[\s\S]*?\};\nconst RAINS_ON = new Set<Biome>\(Object\.keys\(RAIN_SEED\) as Biome\[\]\);/.exec(src)?.[0]; if (!rainSeedSrc) throw new Error("RAIN_SEED/RAINS_ON block not found");
   const prelude = `${fracSrc}\nconst DISC_SPRITES=new Map();\n${discSrc}\n${stripTs(rainSeedSrc)}\nfunction darkFactor(){return 1;}\n`;
   const weatherJs = stripTs(fnW.text); void fnF;
-  const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" }); const out: Any[] = [];
+  const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" }); const out: Any[] = [];
   const cases = [{ biome: "none", label: "BASELINE (no biome case: clear + 1 px readback only)", wet: 0 }, { biome: "hills", label: "hills fine (22 pollen motes + 4 mist banks; dry window)", wet: 0 }, { biome: "hills", label: "hills heavy rain (110 drops + 26 splashes + 22 motes + 4 banks)", wet: 1 }, { biome: "spine", label: "spine snow (80 flakes)", wet: 0 }, { biome: "ashfen", label: "ashfen embers (46)", wet: 0 }, { biome: "heartmoor", label: "heartmoor mist (9 banks)", wet: 0 }, { biome: "highland", label: "highland grit (44)", wet: 0 }, { biome: "city", label: "city dust (16)", wet: 0 }];
   const raw: Any[] = []; const REPS = 3;
   for (const throttle of [1, 4]) {
@@ -779,7 +780,7 @@ async function measureVisibility(dist: string): Promise<void> {
   const server = createServer(async (q, r) => { let p = new URL(q.url ?? "/", "http://x").pathname; if (p.endsWith("/")) p += "index.html"; try { const bb = await readFile(join(dist, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(bb); } catch { r.writeHead(404); r.end(); } });
   await new Promise<void>((res) => server.listen(0, res)); const PORT = (server.address() as { port: number }).port;
   const lv = read("tools/lab-visibility.ts"); const analyse = /const analyse = `([\s\S]*?)`;\n/.exec(lv)![1]!;
-  const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+  const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
   const SCN = [
     { scene: "varath", spot: "spawn", tod: "day", subjects: ["player-sprite", "ore_node:active"] }, { scene: "varath", spot: "knuckle", tod: "dusk", subjects: ["player-sprite", "ore_node:active"] }, { scene: "varath", spot: "gallows", tod: "day", subjects: ["player-sprite", "enemies"] },
     { scene: "varath", spot: "gallows", tod: "dusk", subjects: ["player-sprite", "enemies"] }, { scene: "varath", spot: "pool", tod: "night", subjects: ["player-sprite"] }, { scene: "court", spot: "market", tod: "day", subjects: ["player-sprite"] }, { scene: "court", spot: "ruin", tod: "night", subjects: ["player-sprite"] },

@@ -5,6 +5,9 @@ status: draft
 created: 2026-12-18
 updated: 2026-12-18
 ---
+
+> **2026-12-22 (D-062):** IVPF is no longer mandatory for this project. This file remains a practical traceability reference; nothing in it is IVPF-verified.
+
 # IVPF traceability (game track v1) and owner-directive coverage
 
 **As of 2026-12-18. Source: IVPF `06e3f9b`, `ivpf/standards/game-v1.json` (read via `ivpf standard show --track game`).** The roadmap is `docs/v2/ivpf/roadmap.json` (digest in `docs/v2/ivpf/README.md`).

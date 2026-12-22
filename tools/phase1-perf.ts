@@ -14,6 +14,7 @@
  * Scenarios: ironvale noon / ironvale night / knuckle-plateau noon, at 1x and 4x CDP CPU throttle.
  * Caveat (also in docs/v2/PHASE_1_SEAM.md): headless software rendering on a shared sandbox, NOT a phone.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { CHROME, DAY_CYCLE_MS, serveDist } from "./phase1-lib.ts";
@@ -46,7 +47,7 @@ const INIT = (phase: number): string => `(() => {
 
 async function main(): Promise<void> {
   const servers = { base: await serveDist(BASE_DIST), seam: await serveDist(SEAM_DIST) };
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const pool: Record<string, { cost: number[]; ivl: number[]; roundMeans: number[] }> = {};
   try {
     for (const [sname, x, y, phase] of SCENARIOS) for (const thr of THROTTLES) {

@@ -17,6 +17,8 @@
  * opening cinematics, and hands us `window.__varath` to teleport with.
  */
 
+import { launchGuarded } from "./net-guard.ts";
+import { stopServer } from "./proc-lib.ts";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -77,6 +79,7 @@ function wanted(label: string): boolean {
 async function startServer(): Promise<ChildProcess> {
   const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
     stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
   });
   const deadline = Date.now() + 60_000;
   for (;;) {
@@ -130,7 +133,7 @@ async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
 
   const srv = await startServer();
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   try {
     // --- The world, four times over. ---
     for (const hour of HOURS) {
@@ -175,7 +178,7 @@ async function main(): Promise<void> {
     }
   } finally {
     await browser.close();
-    srv.kill("SIGTERM");
+    stopServer(srv);
   }
   console.log(`\nshots written to ${OUT}/`);
 }

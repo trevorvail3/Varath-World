@@ -1,3 +1,4 @@
 #!/bin/sh
 # Fail closed: a guard that cannot run blocks the commit. Enable once with: git config core.hooksPath .githooks
-exec node tools/publish-guard.mjs --staged
+node tools/publish-guard.mjs --staged || exit 1
+npx --no-install tsx tools/check-net-isolation.ts || exit 1

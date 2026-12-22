@@ -40,6 +40,7 @@
  * The self-test runs known-bad strobe fixtures (must be flagged) and known-safe fixtures (must pass); the
  * process exits 1 if any control is mis-classified, so a broken analyser cannot report "safe".
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -403,7 +404,7 @@ async function capture(dist: string, label: string, ids: string[], out: string, 
   });
   await new Promise<void>((res) => server.listen(0, res));
   const port = (server.address() as { port: number }).port;
-  const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+  const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
   const results: Record<string, unknown>[] = [];
   for (const base of SCENARIOS.filter((s) => ids.length === 0 || ids.includes(s.id))) {
     const sc: Scenario = base.id.startsWith("storm-") ? { ...base, startMs: stormStart ?? base.startMs, frames: stormFrames ?? base.frames } : base;

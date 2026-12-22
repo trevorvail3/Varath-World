@@ -16,6 +16,7 @@
  * SIM (arithmetic from measured unit costs), ASSUMED (stated assumption), CITED (an existing committed measurement),
  * and PHYSICAL DEVICE: none exists. Throttled Chromium on a shared 4-core VM is not a phone.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { cpus } from "node:os";
@@ -52,7 +53,7 @@ if (!SELF && sub && sub !== "model" && !process.env["P1_PINNED"] && !process.env
 // =================================================================== 1. UNIT COSTS (blank page, real clock)
 interface UnitRow { op: string; n: number; ms1x: number; ms4x: number; per1000_1x: number; per1000_4x: number }
 async function unitCosts(): Promise<void> {
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const profiles = [
     { name: "phone-art (R3 engine buffer, 390x844 view)", w: 225, h: 487, k: 1 },
     { name: "phone-device (production canvas, 390x844@3)", w: 1170, h: 2532, k: 5.2 },
@@ -176,7 +177,7 @@ const PROFILES: Record<string, { w: number; h: number; dsf: number; touch: boole
 async function scenarios(distDir: string): Promise<void> {
   const ROUNDS = Number(env("ROUNDS", "3")), FRAMES = Number(env("FRAMES", "200")), WARM = Number(env("WARM", "60")), LOAD_MAX = Number(env("LOAD_MAX", "99"));
   const THROTTLES = env("THROTTLES", "1,4").split(",").map(Number); const WANT = env("CELLS", CELLS.map((c) => c.id).join(",")).split(","); const PROFS = env("PROFILES", "desktop").split(",");
-  const { server, base } = await serveDist(distDir); const browser = await chromium.launch({ executablePath: CHROME, args: ["--enable-precise-memory-info"] });
+  const { server, base } = await serveDist(distDir); const browser = await launchGuarded(chromium, { executablePath: CHROME, args: ["--enable-precise-memory-info"] });
   const loads: { when: string; load1: number }[] = [];
   type Run = { cb: number[]; ivl: number[]; heapMB: number; canvases: number; canvasMPx: number };
   const data: Record<string, Run[]> = {};
@@ -230,7 +231,7 @@ async function scenarios(distDir: string): Promise<void> {
 
 // =================================================================== 3. BOOT / ASSET GENERATION
 async function boot(distDir: string): Promise<void> {
-  const REPS = Number(env("REPS", "5")); const { server, base } = await serveDist(distDir); const browser = await chromium.launch({ executablePath: CHROME, args: ["--enable-precise-memory-info"] });
+  const REPS = Number(env("REPS", "5")); const { server, base } = await serveDist(distDir); const browser = await launchGuarded(chromium, { executablePath: CHROME, args: ["--enable-precise-memory-info"] });
   const rows: Record<string, unknown>[] = [];
   try {
     for (const thr of [1, 4]) for (const pname of ["desktop", "phone"]) {

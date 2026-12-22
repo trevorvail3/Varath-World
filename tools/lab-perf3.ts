@@ -2,12 +2,13 @@
  *  npx tsx tools/lab-perf3.ts <distDir> <out.json> "<name>|<query>|<mode>|<kind>" ...
  *  mode: desktop | phone4 | phone6 | phone1 (390x844@3 no throttle). kind: 5s | 60s | 15s.
  *  Reports bench text plus per-pass JS recording ms/frame when query has prof=1 (see engine.ts passMs), and Performance.getMetrics deltas. */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http"; import { writeFileSync } from "node:fs"; import { readFile } from "node:fs/promises"; import { extname, join } from "node:path"; import { chromium } from "playwright";
 const [DIST = "dist", OUT = "docs/v2/generated/lab-perf-0_5c-run.json", ...SPECS] = process.argv.slice(2);
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer(async (q, r) => { const p = new URL(q.url ?? "/", "http://x").pathname; try { const b = await readFile(join(DIST, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
 await new Promise<void>((r) => server.listen(0, r)); const PORT = (server.address() as { port: number }).port;
-const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium", args: ["--enable-precise-memory-info"] });
+const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium", args: ["--enable-precise-memory-info"] });
 const MODES: Record<string, { vp: { width: number; height: number }; dpr: number; cpu: number }> = { desktop: { vp: { width: 1280, height: 800 }, dpr: 1, cpu: 1 }, phone1: { vp: { width: 390, height: 844 }, dpr: 3, cpu: 1 }, phone4: { vp: { width: 390, height: 844 }, dpr: 3, cpu: 4 }, phone8: { vp: { width: 390, height: 844 }, dpr: 3, cpu: 8 }, phone6: { vp: { width: 390, height: 844 }, dpr: 3, cpu: 6 } };
 const res: Record<string, unknown>[] = [];
 for (const spec of SPECS) {

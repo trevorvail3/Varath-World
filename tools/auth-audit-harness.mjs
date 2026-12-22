@@ -9,7 +9,7 @@
  * shape the studio proxy gives it). All identifiers and tokens are fake placeholders.
  *
  *   npx vite build --outDir /tmp/aa-dist --emptyOutDir
- *   AUTH_AUDIT_DIST=/tmp/aa-dist node tools/auth-audit-harness.mjs
+ *   AUTH_AUDIT_DIST=/tmp/aa-dist npx tsx tools/auth-audit-harness.mjs   (tsx: it imports the guarded launcher)
  *
  * Each scenario prints PASS or FAIL against the EXPECTATION written next to it; most
  * expectations encode the DEFECTIVE behaviour the audit claims, so PASS means "the claim
@@ -17,6 +17,7 @@
  * Chromium with mocked answers only: it says nothing about production configuration, real
  * GoTrue behaviour, or any physical iPhone.
  */
+import { launchGuarded } from "./net-guard.ts";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -62,7 +63,7 @@ const server = http.createServer(async (req, res) => {
   } catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(PORT, r));
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await launchGuarded(chromium, { executablePath: CHROME });
 
 /** Open the game with a seeded localStorage and mocked Supabase; returns helpers. */
 async function open({ session, local = {}, refresh, saves, hash = "", clock = false }) {

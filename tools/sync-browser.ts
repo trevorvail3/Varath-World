@@ -18,6 +18,7 @@
  *       follow the page clock, not a shared one.
  * Not claimed: physical-device behaviour, real (non-manual) rAF pacing, audio output.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -87,7 +88,7 @@ function summarise(frames: Frame[], activity: "mining" | "combat") {
 
 async function main(): Promise<void> {
   const { server, base } = await serveDist(DIST);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const out: Record<string, unknown> = { generator: "tools/sync-browser.ts", dist: DIST, engine: "headless Chromium (software GL), manual clock", caveat: "not a physical device; frame pacing is a 16.67 ms manual stepper" };
   const verdicts: Record<string, string> = {};
   try {

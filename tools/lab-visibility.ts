@@ -12,6 +12,7 @@
  * Subjects: player, enemies (all on screen, aggregated), ore_node (resource nodes on screen, aggregated).
  * Computed from the engine canvas only (HUD/DOM overlays excluded). Chromium headless; desktop-class GPU-less raster, so absolute timings elsewhere differ but colours do not.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -21,7 +22,7 @@ const [DIST = "dist", OUT = "docs/v2/generated/visibility.json", STYLES = "d,r1,
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 const server = createServer(async (q, r) => { let p = new URL(q.url ?? "/", "http://x").pathname; if (p.endsWith("/")) p += "index.html"; try { const b = await readFile(join(DIST, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end("nf"); } });
 await new Promise<void>((r) => server.listen(0, r)); const PORT = (server.address() as { port: number }).port;
-const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
 
 interface Scn { scene: string; spot: string; tod: "day" | "dusk" | "night"; zoom: number; label: string; subjects: string[] }
 const BASE: Omit<Scn, "zoom">[] = [

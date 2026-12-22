@@ -15,6 +15,7 @@
  *   npx tsx tools/phase1-equivalence.ts <baselineDist> <seamDist> [outDir=docs/v2/generated/phase1-seam]
  * Exit 1 if any diff is non-zero, or the noise floor is not zero (then the harness proves nothing).
  */
+import { launchGuarded } from "./net-guard.ts";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -79,7 +80,7 @@ const hashRgba = (f: Frame): string => createHash("sha256").update(f.rgba).diges
 
 async function main(): Promise<void> {
   const A = await serveDist(BASE_DIST), S = await serveDist(SEAM_DIST);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const rows: Record<string, unknown>[] = []; const runtime: Record<string, unknown>[] = [];
   let bad = 0; let framesCompared = 0; const pageErrors: Record<string, number> = {};
   try {

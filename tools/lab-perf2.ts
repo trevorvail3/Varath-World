@@ -1,12 +1,13 @@
 /** tools/lab-perf2.ts — Phase 0.5B perf matrix in headless Chromium: 5 s bench per style/tod, 60 s sustained, style-switch (atlas dispose/rebuild) test, heap.
  *  DESKTOP = 1280x800 no throttle. PHONE-EMULATED = 390x844@3 + 4x CPU throttle (CDP). Neither is a phone measurement; physical = none yet.
  *  npx tsx tools/lab-perf2.ts <distDir> <out.json> */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http"; import { writeFileSync } from "node:fs"; import { readFile } from "node:fs/promises"; import { extname, join } from "node:path"; import { chromium } from "playwright";
 const [DIST = "dist", OUT = "docs/v2/generated/lab-perf-r.json"] = process.argv.slice(2);
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer(async (q, r) => { const p = new URL(q.url ?? "/", "http://x").pathname; try { const b = await readFile(join(DIST, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
 await new Promise<void>((r) => server.listen(0, r)); const PORT = (server.address() as { port: number }).port;
-const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium", args: ["--enable-precise-memory-info"] });
+const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium", args: ["--enable-precise-memory-info"] });
 type Mode = { name: string; vp: { width: number; height: number }; dpr: number; cpu: number };
 const MODES: Mode[] = [{ name: "desktop", vp: { width: 1280, height: 800 }, dpr: 1, cpu: 1 }, { name: "phone-emulated-4xCPU", vp: { width: 390, height: 844 }, dpr: 3, cpu: 4 }];
 const res: Record<string, unknown>[] = [];

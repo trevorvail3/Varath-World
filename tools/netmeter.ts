@@ -17,6 +17,7 @@
  * Caveat: headless Chromium does not throttle hidden-tab timers the way a phone does, so the
  * background number reflects the app's own pacing only.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -38,7 +39,7 @@ const PORT = (server.address() as { port: number }).port;
 const ME = "00000000-0000-4000-8000-000000000001";
 
 type Scn = "idle" | "active" | "social" | "background";
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await launchGuarded(chromium, { executablePath: CHROME });
 const out: Record<string, unknown> = { label: LABEL, seconds: SECS };
 
 async function run(scn: Scn, latency: boolean): Promise<Record<string, unknown>> {

@@ -12,6 +12,7 @@
  * understandable without sight, colour-only cues in the art, or screen-reader flow; those are listed as manual or
  * outstanding in ACCESSIBILITY_AUDIT.md. Headless Chromium; no real screen reader was run.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -29,7 +30,7 @@ await new Promise<void>((r) => server.listen(0, r));
 const PORT = (server.address() as { port: number }).port;
 const axeSrc = await readFile(AXE, "utf8");
 
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await launchGuarded(chromium, { executablePath: CHROME });
 const phone = KIND === "phone";
 const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 800 } });
 await ctx.addInitScript(() => { (window as unknown as { __name: unknown }).__name = (f: unknown) => f; });

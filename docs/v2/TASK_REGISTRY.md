@@ -2,13 +2,15 @@
 
 **As of 2026-12-18.** The single dependency-aware task list over the full approved roadmap ([ROADMAP.md](ROADMAP.md) holds the phase text; this file holds status). No second planning system: ROADMAP phases are the parent, rows below are the executable units. Security specifics stay in the private Vault; rows here are sanitised.
 
+**D-062 (2026-12-22): the owner withdrew from mandatory IVPF governance. `GATE:G14` below is released: those rows are `ready` once their technical dependencies are done.** `GATE:OWNER`, `GATE:SEC` and the hard stops in *Development vs production* still apply. Network isolation (C0) stays the first prerequisite.
+
 **Authorization states:** `OPEN` = may be done now, no owner needed (docs, sims, tools, evidence; no game-code change) · `GATE:G14` = build work, waits for IVPF plan gate G14 verified (rule C14) or a recorded knowing owner exception · `GATE:OWNER` = needs a named owner action or decision · `GATE:SEC` = waits on the security disposition (public operation only, see *Development vs production*) · `NEVER` = out of scope/forbidden.
 **Status:** `done` · `ready` · `running` · `blocked(<id>)` · `partial` · `not started`. **Verified** means a command or human check recorded in this repo; model review is not human assurance and is not signed IVPF verification.
 **Evidence root:** unless a path is given, a row's evidence is written to `docs/v2/evidence/<row id>.md` (command lines, outputs, screenshots/JSON references). None of these exist yet.
 **Tags in section C:** `[VS-pre]` may run before Milestone VS because the slice needs it · `[VS]` is part of the slice · `[EXP]` expansion, unlocks automatically when Milestone VS passes (see *Milestone VS*). Numbers marked **ESTIMATE** are proposals to be confirmed by a sim or the owner; they are not measurements.
 
 ## Rule for the next-task selector
-Pick the lowest-numbered row whose status is `ready` and whose dependencies are `done`. If the row is `GATE:*`, record the blocker in §Blockers and move on. Never bypass a gate. **Network-isolation precondition (D-060):** no row whose acceptance runs a browser, a `tools/` script or any code path that can issue a network request may start until C0.1 is `done`; C0.1 is the first row executed after G14. Run the *Autonomous work-package loop* for every row. At session end update this file and [HANDOFF.md](HANDOFF.md).
+Pick the lowest-numbered row whose status is `ready` and whose dependencies are `done`. If the row is `GATE:*`, record the blocker in §Blockers and move on. Never bypass a gate. **Network-isolation precondition (D-060):** no row whose acceptance runs a browser, a `tools/` script or any code path that can issue a network request may start until C0.1 is `done`; C0.1 is the first row executed. Run the *Autonomous work-package loop* for every row. At session end update this file and [HANDOFF.md](HANDOFF.md).
 
 ## A. Governance and implementation readiness (OPEN unless stated)
 | ID | Task | Deps | Auth | Status | Evidence / acceptance |
@@ -309,6 +311,13 @@ For every row, in order:
 9. **Update records.** This file (status), HANDOFF.md, DECISIONS.md for decisions, generated counts, the traceability table.
 10. **Commit verified work.** One verified work package per commit, evidence path in the message; revertable on its own.
 11. **Continue.** Return to the selector rule and take the next ready row; stop only at a gate, a genuine owner blocker or context limits (then write fresh-session continuation instructions in HANDOFF.md).
+
+## Progress ledger (coordinator updates after each merge)
+| Row | Status | Evidence |
+|---|---|---|
+| C0.1, C0.2, C0.3 | done 2026-12-22 (layout suite rerun pending) | evidence/C0.md |
+| C0.4 | not started (needs the service worker, C1.15) | — |
+| DEF-39, DEF-40 | fixed 2026-12-22 | evidence/C0.md |
 
 ## D. Work that is OPEN now (no owner, no gate) — selector order
 0. After G14 is recorded: C0.1 → C0.4, then C1.8 and the C1 rows. Nothing that can reach a network runs before C0.1.

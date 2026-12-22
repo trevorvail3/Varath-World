@@ -32,6 +32,7 @@
  * Smoke test only:  ROUNDS=1 FRAMES=60 WARM=30 THROTTLES=1 SCENARIOS=ironvale-noon LOAD_MAX=99 npx tsx tools/phase1-perf2.ts ...
  * Exit: 0 ok, 2 usage, 3 aborted by load gate.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -110,7 +111,7 @@ async function main(): Promise<void> {
   gate("start", LOAD_MAX);
   console.log(`rounds=${ROUNDS} frames=${FRAMES} warm=${WARM} throttles=${THROTTLES} scenarios=${SCENARIOS.map((s) => s[0])} pinned=${process.env["P1_PINNED"] ?? "no"} load1=${load1()}`);
   const servers = { base: await serveDist(BASE_DIST), seam: await serveDist(SEAM_DIST) };
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   // data[cell][variant][round]
   const data: Record<string, Record<V, Run[]>> = {};
   try {

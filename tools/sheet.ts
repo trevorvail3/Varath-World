@@ -16,6 +16,8 @@
  * the art module, which `?test=1` does via `window.__varathArt`.
  */
 
+import { launchGuarded } from "./net-guard.ts";
+import { stopServer } from "./proc-lib.ts";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -39,6 +41,7 @@ const ONLY = onlyIdx >= 0 ? args[onlyIdx + 1] ?? "" : "";
 async function startServer(): Promise<ChildProcess> {
   const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
     stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
   });
   const deadline = Date.now() + 60_000;
   for (;;) {
@@ -125,7 +128,7 @@ async function sheet(page: Page, name: string, spec: Record<string, unknown>): P
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const srv = await startServer();
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.error("  page error:", e.message));
@@ -275,8 +278,8 @@ async function main(): Promise<void> {
   await sheet(page, "walk", { title: "Walk cycle", cells: specs["facings"], cols: 4, now, moving: true });
 
   await browser.close();
-  srv.kill("SIGTERM");
+  stopServer(srv);
   console.log(`\nsheets written to ${OUT}/`);
 }
 
-main().catch((e: unknown) => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0), (e: unknown) => { console.error(e); process.exit(1); });

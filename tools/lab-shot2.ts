@@ -5,6 +5,7 @@
  * Query keys (see src/lab/main.ts): style (d r1 r2 r3 a b c e) scene (varath court interiors) spot tod (day dusk night) tab (world compare chars icons ui info) panel zoom.
  * Extras: &hide=1 hides the HUD overlay chrome for pure-world crops; &attack=1 starts the nearest fight and waits.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { mkdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -15,7 +16,7 @@ mkdirSync(OUT, { recursive: true });
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const server = createServer(async (q, r) => { let p = new URL(q.url ?? "/", "http://x").pathname; if (p.endsWith("/")) p += "index.html"; try { const b = await readFile(join(DIST, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end("nf"); } });
 await new Promise<void>((r) => server.listen(0, r)); const PORT = (server.address() as { port: number }).port;
-const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
 const errs: string[] = [];
 for (const spec of SPECS) {
   const [name = "shot", query = "", vp = "390x844@2", waitS = "1800"] = spec.split("|"); const m = /^(\d+)x(\d+)@(\d+(?:\.\d+)?)$/.exec(vp) ?? ["", "390", "844", "2"];

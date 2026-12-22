@@ -12,6 +12,8 @@
  *   npx tsx tools/perf.ts --perf   → performance mode
  */
 
+import { launchGuarded } from "./net-guard.ts";
+import { stopServer } from "./proc-lib.ts";
 import { spawn, type ChildProcess } from "node:child_process";
 import { chromium } from "playwright";
 
@@ -32,6 +34,7 @@ const STOPS: [string, number, number][] = [
 async function startServer(): Promise<ChildProcess> {
   const srv = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
     stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
   });
   const deadline = Date.now() + 60_000;
   for (;;) {
@@ -46,7 +49,7 @@ async function startServer(): Promise<ChildProcess> {
 
 async function main(): Promise<void> {
   const srv = await startServer();
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   // Turn the readout on, and performance mode with it when asked, before boot.
   await ctx.addInitScript(`(() => {
@@ -70,7 +73,7 @@ async function main(): Promise<void> {
     console.log(`  ${label.padEnd(14)} ${text ?? "(no readout)"}`);
   }
   await browser.close();
-  srv.kill("SIGTERM");
+  stopServer(srv);
 }
 
-main().catch((e: unknown) => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0), (e: unknown) => { console.error(e); process.exit(1); });

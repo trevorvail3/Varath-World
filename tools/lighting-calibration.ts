@@ -25,6 +25,7 @@
  * Navigation proxy: mean luminance of walkable, prop-free tiles by terrain class, as the WCAG-style ratio
  * (L1 + 0.05) / (L2 + 0.05) between path tiles (dirt, cobble, flag, planks) and grass/forest, and between water and grass.
  */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -129,7 +130,7 @@ const PAGE_ANALYSE = `(function(){
 async function runLab(dist: string, outDir: string): Promise<void> {
   const { chromium } = await import("playwright");
   const srv = await serve(dist);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const rows: Record<string, unknown>[] = [];
   const nav: Record<string, unknown>[] = [];
   const vp = { w: 390, h: 844 };
@@ -235,7 +236,7 @@ const VEIL = [0.3, 0.38, 0.46, 0.55, 0.62, 0.7];
 async function runProd(dist: string, outDir: string): Promise<void> {
   const { chromium } = await import("playwright");
   const srv = await serve(dist);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const rows: Record<string, unknown>[] = [];
   for (const sc of PROD_SCENES) {
     const epoch = findEpoch(sc.seed, sc.storm);
@@ -275,7 +276,7 @@ async function runProd(dist: string, outDir: string): Promise<void> {
 async function runPerf(dist: string, outDir: string): Promise<void> {
   const { chromium } = await import("playwright");
   const srv = await serve(dist);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const rows: Record<string, unknown>[] = [];
   const modes = [{ name: "desktop 1280x800 DPR1, no throttle", vp: { width: 1280, height: 800 }, dpr: 1, cpu: 1 }, { name: "phone-emulated 390x844 DPR3, 4x CPU throttle", vp: { width: 390, height: 844 }, dpr: 3, cpu: 4 }];
   for (const mode of modes) for (const alpha of [0.3, 0.46, 0.7, 0.8]) for (const rep of [1, 2]) {

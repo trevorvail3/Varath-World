@@ -7,6 +7,7 @@
  * (window.__varath) does not exist without ?test=1.
  *   npx tsx tools/phase1-flag-check.ts <seamDist>      exit 1 on any failure
  */
+import { launchGuarded } from "./net-guard.ts";
 import { chromium, type Page } from "playwright";
 import { CHROME, serveDist } from "./phase1-lib.ts";
 
@@ -18,7 +19,7 @@ type W = { __varath?: { art: { get(): string; set(m: string): void; stats: Recor
 
 async function main(): Promise<void> {
   const { server, base } = await serveDist(DIST);
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await launchGuarded(chromium, { executablePath: CHROME });
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 } });
   await ctx.route((u) => !u.href.startsWith(base), (r) => r.abort());
   const page = await ctx.newPage(); const errs: string[] = []; page.on("pageerror", (e) => errs.push(e.message));

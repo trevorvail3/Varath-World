@@ -1,10 +1,11 @@
 /** tools/lab-perf3-diff.ts — pixel-wise A/B of the lab world canvas between two builds (frozen time, same state).
  *  npx tsx tools/lab-perf3-diff.ts <distA> <distB> <out.json> [style=r3]   Reports mean abs diff per channel (0-255) and % of pixels differing by >8 in any channel. */
+import { launchGuarded } from "./net-guard.ts";
 import { createServer } from "node:http"; import { writeFileSync } from "node:fs"; import { readFile } from "node:fs/promises"; import { extname, join } from "node:path"; import { chromium } from "playwright";
 const [A = "", B = "", OUT = "diff.json", STYLE = "r3"] = process.argv.slice(2);
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json" };
 const mkServer = async (dist: string) => { const s = createServer(async (q, r) => { const p = new URL(q.url ?? "/", "http://x").pathname; try { const b = await readFile(join(dist, p)); r.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } }); await new Promise<void>((r) => s.listen(0, r)); return { s, port: (s.address() as { port: number }).port }; };
-const sa = await mkServer(A), sb = await mkServer(B); const browser = await chromium.launch({ executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
+const sa = await mkServer(A), sb = await mkServer(B); const browser = await launchGuarded(chromium, { executablePath: process.env["PW_CHROME"] ?? "/opt/pw-browsers/chromium" });
 const VPS: [string, number, number, number][] = [["phone390x844@3", 390, 844, 3], ["desktop1280x800@1", 1280, 800, 1]];
 const SHOTS: [string, string, string][] = [["varath", "gallows", ""], ["varath", "spawn", ""], ["varath", "pool", ""], ["varath", "smithy", ""], ["court", "", ""], ["interiors", "", ""]];
 async function grab(port: number, vp: [string, number, number, number], scene: string, spot: string, tod: string): Promise<Buffer> {
