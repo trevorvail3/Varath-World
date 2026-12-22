@@ -2408,6 +2408,17 @@ export const items: Record<ItemId, ItemDef> = {
     "def": 63,
     "sell": 1350
   },
+  "legs_9": {
+    "id": "legs_9",
+    "name": "Voidstone Leg Plate",
+    "description": "A voidstone leg plate. Cold, dark and very still.",
+    "icon": "🦿",
+    "cat": "Armour",
+    "slot": "legs",
+    "tier": 9,
+    "def": 52,
+    "sell": 1050
+  },
   "boot_1": {
     "id": "boot_1",
     "name": "Knucklestone Boots",
@@ -2617,6 +2628,22 @@ export const items: Record<ItemId, ItemDef> = {
     "twoHand": true,
     "sell": 280
   },
+  "spear_5": {
+    "id": "spear_5",
+    "name": "Spinite Spear",
+    "description": "A spinite spear. Two-handed, fast, accurate. Fills the long gap between ribstone and bloodore.",
+    "icon": "🗡️",
+    "cat": "Weapons",
+    "slot": "mainhand",
+    "tier": 5,
+    "acc": 33,
+    "dmg": 16,
+    "attackStyle": "stab",
+    "wepType": "spear",
+    "speed": 1800,
+    "twoHand": true,
+    "sell": 460
+  },
   "spear_6": {
     "id": "spear_6",
     "name": "Bloodore Spear",
@@ -2814,6 +2841,21 @@ export const items: Record<ItemId, ItemDef> = {
     "wepType": "hammer",
     "speed": 3400,
     "sell": 280
+  },
+  "hammer_5": {
+    "id": "hammer_5",
+    "name": "Spinite Mace",
+    "description": "Blue-grey and ringing-heavy. The weight of a journeyman's patience.",
+    "icon": "🔨",
+    "cat": "Weapons",
+    "slot": "mainhand",
+    "tier": 5,
+    "acc": 15,
+    "dmg": 26,
+    "attackStyle": "crush",
+    "wepType": "hammer",
+    "speed": 3500,
+    "sell": 460
   },
   "hammer_6": {
     "id": "hammer_6",

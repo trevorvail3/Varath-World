@@ -819,6 +819,18 @@ export const actions: SkillAction[] = [
     "produces": "hammer_4"
   },
   {
+    "id": "arms_hammer_5",
+    "skill": "smithing",
+    "name": "Spinite Mace",
+    "levelReq": 45,
+    "xp": 96,
+    "baseTime": 4000,
+    "requires": {
+      "spinite_bar": 2
+    },
+    "produces": "hammer_5"
+  },
+  {
     "id": "arms_hammer_6",
     "skill": "smithing",
     "name": "Bloodore Mace",
@@ -937,6 +949,18 @@ export const actions: SkillAction[] = [
       "ribstone_bar": 2
     },
     "produces": "spear_4"
+  },
+  {
+    "id": "forge_spear_5",
+    "skill": "smithing",
+    "name": "Spinite Spear",
+    "levelReq": 47,
+    "xp": 86,
+    "baseTime": 4000,
+    "requires": {
+      "spinite_bar": 2
+    },
+    "produces": "spear_5"
   },
   {
     "id": "forge_spear_6",
@@ -1093,6 +1117,18 @@ export const actions: SkillAction[] = [
       "bloodore_bar": 4
     },
     "produces": "legs_6"
+  },
+  {
+    "id": "forge_legs_9",
+    "skill": "smithing",
+    "name": "Voidstone Leg Plate",
+    "levelReq": 90,
+    "xp": 300,
+    "baseTime": 4500,
+    "requires": {
+      "voidstone_bar": 4
+    },
+    "produces": "legs_9"
   },
   {
     "id": "forge_legs_8",
