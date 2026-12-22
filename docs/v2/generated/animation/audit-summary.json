@@ -408,7 +408,7 @@
    "bounty",
    "thieving"
   ],
-  "reducedMotionRefsInCanvasCode": 0
+  "reducedMotionRefsInCanvasCode": 3
  },
  "unclassifiable": [
   "Per-asset art quality, readability and style consistency cannot be judged from code: classification is structural (is there an animation, is it keyed to state), not aesthetic.",

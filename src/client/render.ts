@@ -36,6 +36,9 @@ import { itemIconSVG } from "./itemIcon.ts";
 import { findPath } from "./pathfinding.ts";
 import { TERRAIN, darken } from "./palette.ts";
 import { humanoidKit, type HumanoidKit } from "./monsterKit.ts";
+import { windAt, windLean } from "./wind.ts";
+import { impactClock, untilImpact } from "./impactClock.ts";
+import { effectsClock, lightningAllowed, motionReduced, scaleCount } from "./fx.ts";
 import { activeArt, type ObjectDrawReq, type PlayerDrawReq, type TerrainBlitReq } from "./art/provider.ts";
 
 // Ground loot renders as the actual item's icon: rasterise each item's SVG badge
@@ -1711,7 +1714,7 @@ export function drawWorld(
   // Ambient water wildlife on the surface: fins in the deep, leaping fish in the
   // rivers and lakes, the odd whale sounding out at sea. Drawn over the water but
   // under everything else, so the day/night veil tints it with the water.
-  if (!perfMode) drawWaterLife(g, map, cam, minX, maxX, minY, maxY, now, inRegion, outside);
+  if (!perfMode) drawWaterLife(g, map, cam, minX, maxX, minY, maxY, effectsClock(now), inRegion, outside);
 
   // Agility courses: worn track + fence, drawn under the obstacles themselves.
   drawAgilityTracks(g, content, cam, w, h, inRegion);
@@ -1966,7 +1969,7 @@ export function drawWorld(
       const px = t.x * TILE - cam.x;
       const py = t.y * TILE - cam.y;
       if (px < -TILE || py < -TILE || px > w + TILE || py > h + TILE) continue;
-      const pulse = 0.30 + 0.22 * Math.sin(now / 90);
+      const pulse = 0.30 + 0.22 * (motionReduced() ? 0.6 : Math.sin(now / 90)); // C2.1: steady telegraph under reduce-motion
       g.fillStyle = cleave ? `rgba(230, 110, 30, ${pulse.toFixed(3)})` : `rgba(220, 50, 30, ${pulse.toFixed(3)})`;
       g.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
       g.strokeStyle = cleave ? `rgba(255, 170, 70, ${(pulse + 0.25).toFixed(3)})` : `rgba(255, 120, 60, ${(pulse + 0.25).toFixed(3)})`;
@@ -2099,7 +2102,7 @@ export function drawWorld(
     {
       const r = PLAYER_REQ; // art seam: scratch request, same arguments as the original drawPlayer call
       r.g = g; r.pos = rp; r.cam = cam; r.now = now; r.look = pl.appearance;
-      r.moving = moving; r.action = playerAction(pl, content, now);
+      r.moving = moving; r.action = playerAction(pl, content, now, state);
       r.gear = resolveGear(pl.equipment, content); r.facing = playerFacing;
       r.mount = mountId ? {
         id: mountId,
@@ -2119,7 +2122,7 @@ export function drawWorld(
     const striking = act.kind === "woodcutting" || act.kind === "mining" || act.kind === "combat";
     if (striking && act.targetId && act.actionInterval > 0) {
       const strikeT = act.nextActionAt - act.actionInterval; // when the last strike landed
-      const age = now - strikeT;
+      const age = impactClock(state, now, act.nextActionAt) - strikeT;
       if (age >= 0 && age < 320) {
         const tdef = content.objects.find((o) => o.id === act.targetId);
         const tobj = tdef ? state.objects[tdef.id] : undefined;
@@ -2136,7 +2139,7 @@ export function drawWorld(
             : tdef.kind === "tree"
               ? ["#c9a56a", "#a5824c", "#8a6a3c"]
               : ["#d8d8e0", "#b9bcc4", "#f2f2f6"];
-          for (let i = 0; i < 6; i++) {
+          for (let i = 0, nStrike = scaleCount(6); i < nStrike; i++) {
             const hh = hash(i * 7.3, Math.floor(strikeT / 100));
             const ang = -Math.PI * 0.9 + hh * Math.PI * 0.8;
             const dist = (6 + hh * 16) * (age / 320);
@@ -2255,11 +2258,15 @@ export function drawWorld(
   // Weather is the expensive half of the atmosphere (particle fields, mist
   // sprites), so performance mode keeps the grade — one fillRect — and drops
   // this. The far cheaper ambient life was already gated; this was not.
-  if (outdoor && !perfMode) {
-    drawCloudShadows(g, w, h, now, cam, 1 - sv.night);
-    drawWeather(g, w, h, now, biome, sv.night, cam);
+  // C2.1: reduce-motion freezes the decorative loops (static fields, no
+  // lightning); the "minimal" effects level drops them entirely.
+  const fxNow = effectsClock(now);
+  const fxOn = scaleCount(1) > 0;
+  if (outdoor && !perfMode && fxOn) {
+    drawCloudShadows(g, w, h, fxNow, cam, 1 - sv.night);
+    drawWeather(g, w, h, fxNow, biome, sv.night, cam);
   }
-  if (outdoor && !perfMode) drawAmbientLife(g, w, h, now, biome, sv.night, cam);
+  if (outdoor && !perfMode && fxOn) drawAmbientLife(g, w, h, fxNow, biome, sv.night, cam);
   // Draw-distance falloff: fade the last ring of the circle to the void colour so
   // the culled edge reads as a soft horizon, not a hard pixel circle. Centred on
   // the player (who isn't always screen-centre once the camera clamps at edges).
@@ -2706,13 +2713,14 @@ function drawWeather(
       const drops = heavy ? 110 : 60;
       g.strokeStyle = `rgba(180,205,230,${heavy ? 0.38 : 0.26})`;
       g.lineWidth = 1.1;
+      const slant = -2.4 + windAt(now).dir * 3.2 * (0.5 + windAt(now).gust); // C8.3: slant follows the shared wind
       g.beginPath();
       for (let i = 0; i < drops; i++) {
         const sp = 260 + frac(i * 3.7) * 160;
         const x = (frac(i * 12.9) * (w + 60) + now * 28 / 1000) % (w + 60) - 30;
         const y = ((frac(i * 7.7) * h + now * sp / 1000) % (h + 24)) - 12;
         g.moveTo(x, y);
-        g.lineTo(x - 2.4, y + 7.5);
+        g.lineTo(x + slant, y + 7.5);
       }
       g.stroke();
       // Splash ticks land ON the ground, so they hold their world position.
@@ -2725,7 +2733,7 @@ function drawWeather(
         g.beginPath(); g.ellipse(x, y, 2 + ph * 3, 0.8 + ph, 0, 0, Math.PI * 2); g.fill();
       }
       // a storm's lightning: a rare frame-long white wash
-      if (heavy && Math.sin(now / 90) > 0 && frac(Math.floor(now / 4200) * 3.3) > 0.86) {
+      if (heavy && lightningAllowed() && Math.sin(now / 90) > 0 && frac(Math.floor(now / 4200) * 3.3) > 0.86) {
         g.fillStyle = "rgba(235,240,255,0.16)";
         g.fillRect(0, 0, w, h);
       }
@@ -5763,7 +5771,7 @@ function drawReeds(g: CanvasRenderingContext2D, cx: number, cy: number, now: num
   const stalks: [number, number][] = [[-6, 18], [-2, 23], [2, 20], [6, 16], [0, 15]];
   for (let i = 0; i < stalks.length; i++) {
     const [dx, h] = stalks[i]!;
-    const sway = Math.sin(now / 900 + seed + i * 1.7) * 1.6;
+    const sway = windLean(now, h, seed + i * 1.7); // C8.1 shared wind
     g.strokeStyle = i % 2 ? "#5d7042" : "#4e6038";
     g.lineWidth = 1.6;
     g.beginPath();
@@ -7652,7 +7660,7 @@ export function drawHumanoid(
   // While attacking the figure is planted with a gentle bob; else it walks/idles.
   const bob = acting ? Math.sin(now / 280) * 0.5 : a.bob;
   const skin = "#caa472";
-  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind) : -0.12 + a.swing;
+  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind, action!.tool) : -0.12 + a.swing;
   const farAngle = acting ? 0.22 : 0.12 - a.swing;
   const nearTool = acting ? action!.tool : "";
   const B = kit.build;
@@ -8634,6 +8642,7 @@ function playerAction(
   player: WorldState["player"],
   content: Content,
   now: number,
+  clk: { tickNow: number; lastTickAt: number },
 ): AvatarAnim["action"] | undefined {
   const act = player.activity;
   if (act.kind === "idle") return undefined;
@@ -8642,8 +8651,8 @@ function playerAction(
   // through STRIKE_MS right before the blow lands. The cadence (rests between
   // swings) still tracks weapon speed — a fast dagger barely pauses, a slow hammer
   // pauses long. Continuous motions (a bow's aim, a fishing sway) stay linear.
-  const linearFrac = (interval: number) => Math.max(0, Math.min(1, (act.nextActionAt - now) / interval));
-  const strikeFrac = (interval: number) => snapStrike(act.nextActionAt - now, interval);
+  const linearFrac = (interval: number) => Math.max(0, Math.min(1, (untilImpact(clk, now, act.nextActionAt)) / interval));
+  const strikeFrac = (interval: number) => snapStrike(untilImpact(clk, now, act.nextActionAt), interval);
   if (act.kind === "combat") {
     const main = player.equipment.mainhand;
     const interval = (main && content.items[main]?.speed) || 2400; // COMBAT.playerMeleeSpeed
@@ -8657,9 +8666,16 @@ function playerAction(
   }
   // Gathering / crafting: the action interval the engine is repeating on.
   const TOOL: Record<string, string> = {
-    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "",
+    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "", foraging: "",
   };
   if (!(act.kind in TOOL)) return undefined;
+  if (act.kind === "crafting") {
+    // C6.8: the station decides the motion: hammer taps at the anvil and
+    // workbench, a saw stroke at the sawmill, a stir at fires and cauldrons.
+    const sk = act.targetId ? content.objects.find((o) => o.id === act.targetId)?.kind : undefined;
+    const tool = sk === "anvil" || sk === "workbench" ? "hammer" : sk === "sawmill" ? "saw" : "";
+    return { kind: "crafting", tool, frac: linearFrac(act.actionInterval || 600) };
+  }
   // Pick/axe chops snap like a strike; fishing/crafting/trapping keep their sway.
   const overhead = act.kind === "mining" || act.kind === "woodcutting";
   const f = overhead ? strikeFrac : linearFrac;
@@ -8699,7 +8715,7 @@ function monsterAttack(
   const interval = stats.speed || 3000; // COMBAT.monsterSpeed
   // Snap the swing/lunge into a quick strike with a rest between (matches the
   // player), so enemies don't fight in slow motion either.
-  const frac = snapStrike(obj.nextAttackAt - now, interval);
+  const frac = snapStrike(untilImpact(state, now, obj.nextAttackAt), interval);
   // Direction from the creature toward the player, for an animal's lunge.
   const mp = objectPos(def, obj);
   const pp = state.player.pos;

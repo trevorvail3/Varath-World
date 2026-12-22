@@ -334,7 +334,7 @@ function drawAvatarInner(
   const liftR = moving && !riding ? Math.max(0, -Math.sin(step)) * 1.8 : 0;
   // The near arm swings the action, or holds the equipped weapon while idle.
   const heldWeapon = !acting && gear.weapon ? gear.weapon.type : "";
-  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind) : -0.12 + swing;
+  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind, action!.tool) : -0.12 + swing;
   const farAngle = acting ? 0.22 : 0.12 - swing;
   const nearTool = acting ? action!.tool : heldWeapon;
   // Tint the blade by the weapon's material — for the combat swing and the idle
@@ -894,12 +894,29 @@ function drawArm(
  * 1 → 0 across the action interval; the strike lands as it nears 0. Negative
  * raises the hand up-and-forward (over the head); positive brings it down.
  */
-export function actionArmAngle(frac: number, kind: string): number {
-  const t = 1 - Math.max(0, Math.min(1, frac)); // 0 just after a strike → 1 at the next
+export function actionArmAngle(frac: number, kind: string, tool = ""): number {
+  const t = 1 - Math.max(0, Math.min(1, frac)); // 0 just after a strike → 1 at the contact frame
+  const ramp = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
   // Held, swaying motions (a cast, a stir, setting a snare) rather than a chop.
-  if (kind === "fishing" || kind === "crafting" || kind === "trapping") {
+  if (kind === "fishing" || kind === "trapping") {
     return -0.55 + Math.sin(t * Math.PI * 2) * 0.24;
   }
+  // Station work (C6.8): the hand is shaped by what is being used.
+  if (kind === "crafting") {
+    // Forge/anvil/bench hammer: a short lift and two quick taps, contact at t=1.
+    if (tool === "hammer") {
+      if (t < 0.5) return -0.3 - ramp(0, 0.5, t) * 0.9;           // lift
+      if (t < 0.62) return -1.2 + ramp(0.5, 0.62, t) * 1.5;       // tap one down
+      if (t < 0.78) return 0.3 - ramp(0.62, 0.78, t) * 1.2;       // rebound
+      return -0.9 + ramp(0.78, 1, t) * 1.2;                       // tap two: contact at t = 1
+    }
+    // Sawmill: a flat back-and-forth stroke at waist height.
+    if (tool === "saw") return 0.55 + Math.sin(t * Math.PI * 4) * 0.35;
+    // Cooking/herbs: a lower, quicker circular stir (two turns per beat).
+    return -0.2 + Math.sin(t * Math.PI * 4) * 0.2;
+  }
+  // Foraging: stoop low, pluck, and lift: the hand works down by the ground.
+  if (kind === "foraging") return 1.05 - Math.sin(ramp(0, 1, t) * Math.PI) * 0.7;
   // Casting: the staff is held upright-forward with a thrust pulse on the beat.
   if (kind === "cast") {
     return -0.35 - (t < 0.6 ? t / 0.6 : (1 - t) / 0.4) * 0.5;
@@ -908,11 +925,25 @@ export function actionArmAngle(frac: number, kind: string): number {
   if (kind === "ranged") {
     return 0.95 - (t < 0.7 ? t / 0.7 : (1 - t) / 0.3) * 0.35;
   }
-  // Overhead strike: wind up, slam down, brief follow-through (mining, chopping,
-  // melee combat). Resets cleanly to the wind-up as the next swing begins.
-  if (t < 0.5) return -0.12 - (t / 0.5) * 2.1;        // rest → overhead
-  if (t < 0.8) return -2.22 + ((t - 0.5) / 0.3) * 2.9; // strike down fast
-  return 0.68;                                          // follow-through
+  // C6.11: weapon families have their own timing. In every family the contact
+  // pose is reached at t = 1 (frac 0), the frame the core applies the blow
+  // (C6.1), so there is no early follow-through.
+  switch (tool) {
+    case "spear": // draw back low, then drive the point out level
+      return t < 0.6 ? 0.55 - ramp(0, 0.6, t) * 0.25 : 0.3 - ramp(0.6, 1, t) * 1.85;
+    case "dagger": // two short flicks (a fast weapon, a quick double beat)
+      return t < 0.5 ? -0.5 - ramp(0, 0.4, t) * 0.5 + ramp(0.4, 0.5, t) * 1.0
+        : -0.5 - ramp(0.5, 0.9, t) * 0.5 + ramp(0.9, 1, t) * 1.1;
+    case "hammer": case "pickaxe": // slow heavy lift behind the head, fast slam
+      return t < 0.78 ? -0.12 - ramp(0, 0.78, t) * 2.7 : -2.82 + ramp(0.78, 1, t) * 3.5;
+    case "claymore": // a wide two-handed sweep: raised, then across
+      return t < 0.6 ? -0.12 - ramp(0, 0.6, t) * 2.5 : -2.62 + ramp(0.6, 1, t) * 3.9;
+    case "axe": // a lower diagonal chop
+      return t < 0.55 ? -0.12 - ramp(0, 0.55, t) * 1.75 : -1.87 + ramp(0.55, 1, t) * 2.5;
+    default: // sword and everything else: overhead cut
+      if (t < 0.55) return -0.12 - (t / 0.55) * 2.1;
+      return -2.22 + ramp(0.55, 1, t) * 2.9;
+  }
 }
 
 /** A tool/weapon in the hand, drawn in the arm's local frame (points "down").
