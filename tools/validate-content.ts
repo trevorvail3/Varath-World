@@ -14,6 +14,7 @@
  */
 import { content as realContent, playerStart } from "../src/content/index.ts";
 import { createWorld, buildWalkability } from "../src/core/worldCore.ts";
+import { UNRELEASED_ITEMS } from "../src/content/unreleased.ts";
 import type { Content } from "../src/core/types.ts";
 import { readFileSync } from "node:fs";
 
@@ -134,11 +135,17 @@ export function validate(c: Content): Finding[] {
   for (const t of c.thieveTargets as any[]) { if (!seen.has(t.id)) err("thieve-target", `${t.id} not placed`); for (const l of t.loot ?? []) if (!hasItem(l.item)) err("thieve-loot", `${t.id} ${l.item}`); }
 
   // ---- item hygiene --------------------------------------------------------
+  const doseTargets = new Set<string>(Object.values(items).map((x: any) => x.doseNext).filter(Boolean));
   for (const [id, it] of Object.entries(items)) {
     if (!it.name) err("item-name", id);
     if (!it.description) warn("item-desc", `${id} has no description`);
     if (!it.icon) warn("item-icon", `${id} has no icon`);
     if (it.sell === undefined) warn("item-sell", `${id} has no sell value`);
+    // Data-driven grants the core performs from item meta (no literal id in code): skilling pets
+    // (meta.petSkill), gathering outfits (meta.skillBonus) and the lower doses of multi-dose potions (doseNext).
+    const implicit = it.meta?.petSkill || (it.meta?.skillBonus && it.slot !== "companion") || doseTargets.has(id);
+    if (!source.has(id) && implicit) add(id, "implicit:meta");
+    if (!source.has(id) && UNRELEASED_ITEMS[id]) { out.push({ level: "WARN", check: "item-unreleased", msg: `${id}: ${UNRELEASED_ITEMS[id]}` }); continue; }
     if (!source.has(id)) {
       if (CORE_SRC.includes(`"${id}"`)) { /* code-granted: needs a human to confirm reachability */ if (!id.startsWith("pet_")) warn("item-code-granted", `${id} only granted by core code (verify manually)`); }
       else warn("item-unobtainable", `${id} (${it.name}) has no acquisition source in data or core`);

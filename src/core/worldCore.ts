@@ -1689,9 +1689,8 @@ const TOOL_MISSING: Record<string, string> = {
 };
 
 /**
- * Make sure the player is wielding a usable tool of `toolKind`, auto-swapping
- * the best one out of the pack if their hands are empty or holding the wrong
- * thing. Returns the wielded tool's tier, or null if they own no usable tool.
+ * Find the best usable tool of `toolKind` in hand or pack WITHOUT equipping it
+ * (C4.1). Returns its tier, or null if they own no usable tool.
  * "Usable" means the player's gathering level meets the tool's wield requirement.
  */
 function wieldGatherTool(
@@ -1712,29 +1711,17 @@ function wieldGatherTool(
   const inHand = player.equipment.mainhand;
   const heldTier = usable(inHand) ? (content.items[inHand!].tier ?? 1) : -1;
 
-  // Find the best usable tool in the pack. We look even when a usable tool is
-  // already in hand: returning early on ANY usable tool meant a better tool in
-  // the pack was silently ignored, so — because every character starts with a
-  // hatchet equipped — buying a better hatchet did nothing at all until you
-  // equipped it by hand. Pickaxes only escaped this because the starting
-  // mainhand holds a hatchet, forcing the pack scan.
-  let bestIdx = -1;
+  // C4.1 (DEF-20): the tool is USED from hand or pack, never equipped, so a
+  // gather can never displace the wielded weapon. Pure lookup, no state.
   let bestTier = heldTier;
   for (let i = 0; i < player.inventory.length; i++) {
     const slot = player.inventory[i];
-    if (!slot || !usable(slot.item)) continue;
+    if (!slot || slot.noted || !usable(slot.item)) continue;
     const t = content.items[slot.item].tier ?? 1;
-    if (t > bestTier) { bestTier = t; bestIdx = i; }
+    if (t > bestTier) bestTier = t;
   }
-  // Nothing in the pack beats what we're holding — keep holding it.
-  if (bestIdx === -1) return heldTier === -1 ? null : heldTier;
-
-  const toolId = player.inventory[bestIdx]!.item;
-  const displaced = player.equipment.mainhand;
-  player.equipment.mainhand = toolId;
-  player.inventory[bestIdx] = displaced ? { item: displaced, qty: 1 } : null;
-  events.push({ type: "LOG", message: `You ready your ${content.items[toolId].name}.` });
-  return bestTier;
+  void events;
+  return bestTier === -1 ? null : bestTier;
 }
 
 function levelFromXp(xpTable: number[], xp: number): number {

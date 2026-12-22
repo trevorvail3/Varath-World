@@ -154,6 +154,8 @@ const SPAWN_FIXUP: Record<string, { x: number; y: number }> = {
   trail_bone_5: { x: 61, y: 109 },
   cr_sheep1: { x: 58, y: 36 },
   out_cutthroat_hollow_2: { x: 53, y: 103 },
+  // C1.10: the hollow-1 cutthroat was sealed in by its neighbours, the shrine and the wall (unreachable on foot).
+  out_cutthroat_hollow_1: { x: 51, y: 105 },
   // Push the Redrun estuary's heavy hitters out of the Drowned Pier's fishing
   // loop (ashfin shoals ~135–137,117–122; warden 146,118). With wander radius 2
   // and aggro 1.5, ~9 tiles of clearance means neither can ever reach a fisher —
@@ -1362,7 +1364,7 @@ const rawObjects: WorldObjectDef[] = [
   { id: "cr_frog1", kind: "critter", species: "frog", x: 18, y: 86, name: "A Marsh Frog" },
   { id: "cr_frog2", kind: "critter", species: "frog", x: 26, y: 91, name: "A Marsh Frog" },
   { id: "cr_duck1", kind: "critter", species: "duck", x: 14, y: 89, name: "A Moor Duck" },
-  { id: "cr_heron", kind: "critter", species: "crow", x: 22, y: 88, name: "A Bog Heron" },
+  { id: "cr_heron", kind: "critter", species: "duck", x: 22, y: 88, name: "A Bog Duck" },
   // Ashfen Flats:
   { id: "cr_bfly_ash", kind: "critter", species: "butterfly", x: 56, y: 88, name: "Ash-Moths" },
   { id: "cr_crow4", kind: "critter", species: "crow", x: 61, y: 95, name: "A Crow" },

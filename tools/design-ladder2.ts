@@ -270,7 +270,7 @@ export function validateScenario(scn: Scenario, baseRows0: Row[]): { ok: boolean
   for (const [id, lv] of Object.entries(scn.craftLevel ?? {})) { const r = baseRows0.find((x) => x.id === id); if (!r?.craft) problems.push(`craftLevel on ${id}: no existing recipe`); else if (lv > r.craft.level) problems.push(`craftLevel ${id} raised ${r.craft.level} -> ${lv}`); }
   for (const [id, lv] of Object.entries(scn.actionLevel ?? {})) { const a = baseActions.find((x) => x.id === id); if (!a) problems.push(`actionLevel on unknown action ${id}`); else if (lv > a.levelReq) problems.push(`actionLevel ${id} raised ${a.levelReq} -> ${lv}`); }
   for (const id of Object.keys(scn.addRecipes ?? {})) { const r = baseRows0.find((x) => x.id === id); if (!r) problems.push(`addRecipes on unknown item ${id}`); else if (r.craft) problems.push(`addRecipes ${id}: already has a recipe`); }
-  for (const p of scn.placeholders ?? []) if (C.items[p.id]) problems.push(`placeholder ${p.id} collides with an existing item id`);
+  for (const p of scn.placeholders ?? []) if (equipment.some((e: Any) => e.id === p.id)) problems.push(`placeholder ${p.id} collides with an existing item id`);
   return { ok: problems.length === 0, problems };
 }
 

@@ -17,7 +17,7 @@ for (const [id, def] of Object.entries(c.items) as [string, any][]) {
   const kind = def.ranged ? "ranged" : def.magic ? "magic" : "melee";
   const acc = kind === "ranged" ? b.aRange : kind === "magic" ? b.aMagic : Math.max(b.aStab, b.aSlash, b.aCrush);
   const str = kind === "ranged" ? b.rngStr : kind === "magic" ? b.magDmg : b.str;
-  ws.push({ id, fam: wepTypeOf(def), tier: def.tier ?? 0, lvl: def.equipLevel ?? 0, acc, str, speed: def.speed ?? 0, kind });
+  ws.push({ id, fam: wepTypeOf(def), tier: def.tier ?? 0, lvl: def.equipLevel ?? 0, acc, str, speed: def.speed ?? 2400, kind });
 }
 const fams = [...new Set(ws.map((w) => w.fam))].sort();
 const tiers = [...new Set(ws.map((w) => w.tier))].sort((a, b) => a - b);

@@ -10377,12 +10377,12 @@
      "dps": {
       "dagger": 17.53,
       "sword": 22.36,
-      "spear": 30.19,
+      "spear": 31.08,
       "hammer": 8.67,
       "claymore": 21.08
      },
      "winner": "spear",
-     "spearMargin": 1.35
+     "spearMargin": 1.39
     },
     {
      "monster": "cult_magus",
@@ -10713,7 +10713,7 @@
       "dagger": 30.89,
       "sword": 8.75,
       "spear": 53.5,
-      "hammer": 15.61,
+      "hammer": 15.06,
       "claymore": 19.03
      },
      "winner": "spear",
@@ -10761,12 +10761,12 @@
      "dps": {
       "dagger": 19.14,
       "sword": 31.53,
-      "spear": 42.28,
+      "spear": 43.64,
       "hammer": 14.78,
       "claymore": 36.44
      },
      "winner": "spear",
-     "spearMargin": 1.16
+     "spearMargin": 1.2
     },
     {
      "monster": "cult_magus",
@@ -11026,7 +11026,7 @@
       "dagger": 19.67,
       "sword": 17.78,
       "spear": 44.89,
-      "hammer": 11.92,
+      "hammer": 10.92,
       "claymore": 33.97
      },
      "winner": "spear",
@@ -11092,11 +11092,11 @@
       "dagger": 16.78,
       "sword": 10.25,
       "spear": 52.28,
-      "hammer": 26.58,
+      "hammer": 26.89,
       "claymore": 23.67
      },
      "winner": "spear",
-     "spearMargin": 1.97
+     "spearMargin": 1.94
     },
     {
      "monster": "pale_gatekeeper",
@@ -11263,11 +11263,11 @@
       "dagger": 20.94,
       "sword": 13.36,
       "spear": 66.67,
-      "hammer": 37,
+      "hammer": 34.44,
       "claymore": 27.31
      },
      "winner": "spear",
-     "spearMargin": 1.8
+     "spearMargin": 1.94
     },
     {
      "monster": "pale_gatekeeper",
@@ -11397,7 +11397,7 @@
      ],
      "dps": {
       "dagger": 11.36,
-      "sword": 7.33,
+      "sword": 8.64,
       "spear": 18.64,
       "hammer": 9.72,
       "claymore": 7.44
@@ -11461,14 +11461,14 @@
       "stab"
      ],
      "dps": {
-      "dagger": 14.64,
-      "sword": 7.19,
-      "spear": 17.14,
-      "hammer": 7.64,
-      "claymore": 8.14
+      "dagger": 15,
+      "sword": 5.67,
+      "spear": 16.92,
+      "hammer": 5.17,
+      "claymore": 5.56
      },
      "winner": "spear",
-     "spearMargin": 1.17
+     "spearMargin": 1.13
     },
     {
      "monster": "stone_crawler",
@@ -11513,8 +11513,8 @@
       "dagger": 15.61,
       "sword": 5.72,
       "spear": 18.31,
-      "hammer": 4.61,
-      "claymore": 4.89
+      "hammer": 4.72,
+      "claymore": 5
      },
      "winner": "spear",
      "spearMargin": 1.17
@@ -11790,7 +11790,7 @@
        "ranged"
       ],
       "ratioToSpearOnBest": 0.63,
-      "meanRatioToSpear": 0.48,
+      "meanRatioToSpear": 0.47,
       "kToMatchSpearOnBest": 2.17,
       "restoredOk": true
      },
@@ -11827,15 +11827,15 @@
     "kit": "sword_6 + shield_6",
     "win": "4/4",
     "ttkS": 7.3,
-    "hpLost": 1,
+    "hpLost": 0,
     "deaths": 0
    },
    {
     "target": "highwayman",
     "kit": "dagger_6 + shield_6",
     "win": "4/4",
-    "ttkS": 6.1,
-    "hpLost": 2,
+    "ttkS": 4.3,
+    "hpLost": 0,
     "deaths": 0
    },
    {
@@ -11843,7 +11843,7 @@
     "kit": "hammer_6 + shield_6",
     "win": "4/4",
     "ttkS": 10.9,
-    "hpLost": 2.3,
+    "hpLost": 3.3,
     "deaths": 0
    },
    {
@@ -11859,14 +11859,14 @@
     "kit": "sword_6 + shield_6",
     "win": "4/4",
     "ttkS": 9.7,
-    "hpLost": 11,
+    "hpLost": 1.5,
     "deaths": 0
    },
    {
     "target": "cutthroat",
     "kit": "dagger_6 + shield_6",
     "win": "4/4",
-    "ttkS": 7.9,
+    "ttkS": 6.1,
     "hpLost": 0,
     "deaths": 0
    },
@@ -11874,8 +11874,8 @@
     "target": "cutthroat",
     "kit": "hammer_6 + shield_6",
     "win": "4/4",
-    "ttkS": 14.5,
-    "hpLost": 4.5,
+    "ttkS": 10.9,
+    "hpLost": 9.8,
     "deaths": 0
    },
    {
@@ -11891,14 +11891,14 @@
     "kit": "sword_6 + shield_6",
     "win": "4/4",
     "ttkS": 16.9,
-    "hpLost": 8.5,
+    "hpLost": 5.8,
     "deaths": 0
    },
    {
     "target": "marauder",
     "kit": "dagger_6 + shield_6",
     "win": "4/4",
-    "ttkS": 9.7,
+    "ttkS": 7.9,
     "hpLost": 0,
     "deaths": 0
    },
@@ -11906,8 +11906,8 @@
     "target": "marauder",
     "kit": "hammer_6 + shield_6",
     "win": "4/4",
-    "ttkS": 21.7,
-    "hpLost": 14.3,
+    "ttkS": 25.3,
+    "hpLost": 10.5,
     "deaths": 0
    },
    {
@@ -11915,7 +11915,7 @@
     "kit": "spear_6 (2H)",
     "win": "4/4",
     "ttkS": 3.7,
-    "hpLost": 11.8,
+    "hpLost": 5,
     "deaths": 0
    },
    {
@@ -11923,7 +11923,7 @@
     "kit": "sword_6 + shield_6",
     "win": "4/4",
     "ttkS": 9.7,
-    "hpLost": 11.8,
+    "hpLost": 5,
     "deaths": 0
    },
    {
@@ -11931,7 +11931,7 @@
     "kit": "dagger_6 + shield_6",
     "win": "4/4",
     "ttkS": 6.1,
-    "hpLost": 11.8,
+    "hpLost": 5,
     "deaths": 0
    },
    {
@@ -11939,7 +11939,7 @@
     "kit": "hammer_6 + shield_6",
     "win": "4/4",
     "ttkS": 7.3,
-    "hpLost": 7,
+    "hpLost": 4.5,
     "deaths": 0
    }
   ],
@@ -11958,9 +11958,9 @@
       "dmg": 0.85,
       "speed": 0.8
      },
-     "meanRatio": 1.19,
-     "maxRatio": 2.07,
-     "minRatio": 0.72,
+     "meanRatio": 1.22,
+     "maxRatio": 2.09,
+     "minRatio": 0.73,
      "winsOver": [
       "heartmoor_hound(55,stab)",
       "cave_crawler(55,crush)",
@@ -11994,11 +11994,10 @@
       "dmg": 1.35,
       "speed": 1.3
      },
-     "meanRatio": 0.85,
-     "maxRatio": 1.24,
-     "minRatio": 0.52,
+     "meanRatio": 0.84,
+     "maxRatio": 1.23,
+     "minRatio": 0.51,
      "winsOver": [
-      "cult_magus(59,ranged)",
       "bog_knight(61,crush)",
       "drowned_magistrate(76,slash/ranged)"
      ],
@@ -12012,10 +12011,12 @@
       "dmg": 0.9,
       "speed": 1
      },
-     "meanRatio": 0.96,
-     "maxRatio": 0.98,
-     "minRatio": 0.94,
-     "winsOver": [],
+     "meanRatio": 0.97,
+     "maxRatio": 1.1,
+     "minRatio": 0.96,
+     "winsOver": [
+      "iron_maw(100,stab)"
+     ],
      "loses": 0,
      "restoredOk": true
     }
