@@ -17,6 +17,7 @@
 import { content, makeWorld, SimClock, TICK_MS, levelMatchedPlayer } from "./harness.ts";
 import { applyIntent, tick } from "../src/core/worldCore.ts";
 import { untilImpact, TICK_MS_VISUAL } from "../src/client/impactClock.ts";
+import { actionArmAngle } from "../src/client/avatar.ts";
 import {
   setFxForTest, shakeMag, scaleCount, particleScale, effectsClock, lightningAllowed, motionReduced,
 } from "../src/client/fx.ts";
@@ -90,6 +91,33 @@ for (const stall of [0, 20_000]) {
   console.log(`stall ${stall} ms: tick-derived swings aligned ${good.filter(ok).length}/${good.length}; old wall-clock formula aligned ${bad.filter(ok).length}/${bad.length}`);
   check(good.length >= 2 && good.every(ok), `stall ${stall}: every swing winds up, reaches contact on the frame before DAMAGE and resets on it`);
   if (stall >= 20_000) check(bad.some((r) => !ok(r)) || bad.length === 0, "negative control: old formula misaligns after a stall");
+}
+
+// --- 3. weapon-family and activity pose identity (C6.11, C6.5, C6.7, C6.8) ---
+const sig = (kind: string, tool: string): number[] =>
+  Array.from({ length: 24 }, (_, i) => actionArmAngle(1 - i / 23, kind, tool));
+const FAMILIES: [string, string][] = [
+  ["combat", "sword"], ["combat", "spear"], ["combat", "dagger"], ["combat", "hammer"], ["combat", "claymore"],
+  ["mining", "pickaxe"], ["woodcutting", "axe"], ["crafting", "hammer"], ["crafting", "saw"], ["crafting", ""],
+  ["foraging", ""], ["fishing", "rod"],
+];
+const rms = (a: number[], b: number[]): number => Math.sqrt(a.reduce((m, v, i) => m + (v - b[i]!) ** 2, 0) / a.length);
+let minPair = 9;
+for (let i = 0; i < FAMILIES.length; i++) for (let j = i + 1; j < FAMILIES.length; j++) {
+  const [ka, ta] = FAMILIES[i]!, [kb, tb] = FAMILIES[j]!;
+  const d = rms(sig(ka, ta), sig(kb, tb));
+  // the same motion under two names is allowed only where the design says so (pickaxe = hammer curve, mining vs smith differ)
+  if (ta === tb && ka === kb) continue;
+  if (ta === "hammer" && tb === "pickaxe") continue; // a hammer weapon and a pick share the heavy-slam curve by design (their tools differ)
+  if (d < 0.05) check(false, `${ka}/${ta} and ${kb}/${tb} are indistinguishable (rms ${d.toFixed(3)})`);
+  minPair = Math.min(minPair, d);
+}
+console.log(`pose families: ${FAMILIES.length}, smallest pairwise rms difference ${minPair.toFixed(3)} rad`);
+for (const [k, t] of FAMILIES) for (const v of sig(k, t)) check(Number.isFinite(v) && Math.abs(v) < 3.2, `${k}/${t} angle in range`);
+// contact pose: combat/gather families end their swing at the strike (frac 0), not before
+for (const [k, t] of FAMILIES.filter(([k]) => k === "combat" || k === "mining" || k === "woodcutting")) {
+  const lead = Math.abs(actionArmAngle(0, k, t) - actionArmAngle(0.08, k, t));
+  check(lead > 0.15, `${k}/${t}: still moving into contact on the last 8% of the swing (delta ${lead.toFixed(2)})`);
 }
 
 if (fails.length) { console.error("FAIL\n" + fails.map((f) => " - " + f).join("\n")); process.exit(1); }

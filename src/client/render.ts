@@ -7658,7 +7658,7 @@ export function drawHumanoid(
   // While attacking the figure is planted with a gentle bob; else it walks/idles.
   const bob = acting ? Math.sin(now / 280) * 0.5 : a.bob;
   const skin = "#caa472";
-  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind) : -0.12 + a.swing;
+  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind, action!.tool) : -0.12 + a.swing;
   const farAngle = acting ? 0.22 : 0.12 - a.swing;
   const nearTool = acting ? action!.tool : "";
   const B = kit.build;
@@ -8664,9 +8664,16 @@ function playerAction(
   }
   // Gathering / crafting: the action interval the engine is repeating on.
   const TOOL: Record<string, string> = {
-    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "",
+    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "", foraging: "",
   };
   if (!(act.kind in TOOL)) return undefined;
+  if (act.kind === "crafting") {
+    // C6.8: the station decides the motion: hammer taps at the anvil and
+    // workbench, a saw stroke at the sawmill, a stir at fires and cauldrons.
+    const sk = act.targetId ? content.objects.find((o) => o.id === act.targetId)?.kind : undefined;
+    const tool = sk === "anvil" || sk === "workbench" ? "hammer" : sk === "sawmill" ? "saw" : "";
+    return { kind: "crafting", tool, frac: linearFrac(act.actionInterval || 600) };
+  }
   // Pick/axe chops snap like a strike; fishing/crafting/trapping keep their sway.
   const overhead = act.kind === "mining" || act.kind === "woodcutting";
   const f = overhead ? strikeFrac : linearFrac;
