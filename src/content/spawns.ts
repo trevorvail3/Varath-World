@@ -1364,7 +1364,7 @@ const rawObjects: WorldObjectDef[] = [
   { id: "cr_frog1", kind: "critter", species: "frog", x: 18, y: 86, name: "A Marsh Frog" },
   { id: "cr_frog2", kind: "critter", species: "frog", x: 26, y: 91, name: "A Marsh Frog" },
   { id: "cr_duck1", kind: "critter", species: "duck", x: 14, y: 89, name: "A Moor Duck" },
-  { id: "cr_heron", kind: "critter", species: "crow", x: 22, y: 88, name: "A Bog Heron" },
+  { id: "cr_heron", kind: "critter", species: "duck", x: 22, y: 88, name: "A Bog Duck" },
   // Ashfen Flats:
   { id: "cr_bfly_ash", kind: "critter", species: "butterfly", x: 56, y: 88, name: "Ash-Moths" },
   { id: "cr_crow4", kind: "critter", species: "crow", x: 61, y: 95, name: "A Crow" },

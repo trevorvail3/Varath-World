@@ -44,6 +44,7 @@
     "audit:skills": "tsx tools/audit-skills.ts",
     "audit:quests": "tsx tools/audit-quests.ts",
     "audit:weapons": "tsx tools/audit-weapons.ts",
+    "audit:consistency": "tsx tools/audit-consistency.ts",
     "audit:economy": "tsx tools/audit-economy.ts",
     "validate": "tsx tools/validate-content.ts",
     "validate:negative": "tsx tools/validate-content.ts --inject",
