@@ -25,6 +25,7 @@
  *   - Volume / mute persist in localStorage and apply to one master gain.
  */
 
+import { DAY_CYCLE_MS } from "../core/worldCore.ts";
 const VOL_KEY = "varath-audio-vol";
 const MUTE_KEY = "varath-audio-mute";
 const readVol = (): number => {
@@ -37,8 +38,7 @@ const readVol = (): number => {
 const readMute = (): boolean => localStorage.getItem(MUTE_KEY) === "1";
 const clamp01 = (n: number): number => Math.max(0, Math.min(1, n));
 
-/** Mirrors render.ts's day cycle so the soundscape agrees with the sky. */
-const DAY_CYCLE_MS = 420000;
+/** The soundscape uses the core's day cycle so it agrees with the sky. */
 /** 0 by day … 1 at midnight (same curve the renderer's veil uses). */
 const nightNow = (): number => {
   const phase = (Date.now() % DAY_CYCLE_MS) / DAY_CYCLE_MS;
