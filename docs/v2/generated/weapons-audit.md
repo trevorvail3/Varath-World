@@ -17,26 +17,18 @@
 
 ## Cross-family static dominance (same tier & kind, other family ≥ on accuracy, strength and speed, > on at least one)
 
-- sword_1 (sword) < marrow_flail (hammer) @tier 0
-- sword_3 (sword) < marrow_flail (hammer) @tier 0
-- sword_4 (sword) < marrow_flail (hammer) @tier 0
-- stalker_fangs (dagger) < sword_10 (sword) @tier 0
-- marrow_flail (hammer) < orun_reaver (sword) @tier 0
+- sword_1 (sword) < stalker_fangs (dagger) @tier 0
+- sword_3 (sword) < stalker_fangs (dagger) @tier 0
+- sword_4 (sword) < stalker_fangs (dagger) @tier 0
+- sword_6 (sword) < stalker_fangs (dagger) @tier 0
+- sword_10 (sword) < ascendant_spear (spear) @tier 0
+- stalker_fangs (dagger) < ascendant_spear (spear) @tier 0
+- blade_of_graves (sword) < stalker_fangs (dagger) @tier 0
+- marrow_flail (hammer) < sword_10 (sword) @tier 0
+- orun_reaver (sword) < hunger_fang (dagger) @tier 0
 - hunger_fang (dagger) < ascendant_spear (spear) @tier 0
 - gaunt_maul (hammer) < ascendant_spear (spear) @tier 0
 - wyrm_blade (sword) < hunger_fang (dagger) @tier 0
 - bonesaw (sword) < hunger_fang (dagger) @tier 0
-- ascendant_maul (hammer) < ascendant_claymore (claymore) @tier 0
-- hammer_1 (hammer) < claymore_1 (claymore) @tier 1
-- hammer_3 (hammer) < claymore_3 (claymore) @tier 3
-- dagger_4 (dagger) < spear_4 (spear) @tier 4
-- hammer_4 (hammer) < claymore_4 (claymore) @tier 4
-- dagger_5 (dagger) < spear_5 (spear) @tier 5
-- dagger_6 (dagger) < spear_6 (spear) @tier 6
-- hammer_6 (hammer) < claymore_6 (claymore) @tier 6
-- dagger_9 (dagger) < spear_9 (spear) @tier 9
-- hammer_9 (hammer) < claymore_9 (claymore) @tier 9
-- dagger_10 (dagger) < spear_10 (spear) @tier 10
-- hammer_10 (hammer) < claymore_10 (claymore) @tier 10
 
-(21 flagged. Only static stats are compared. Attack options, specials, weaknesses and speed interplay are not modelled here.)
+(13 flagged. Only static stats are compared. Attack options, specials, weaknesses and speed interplay are not modelled here.)

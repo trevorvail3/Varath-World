@@ -7,16 +7,16 @@ A competent bot following the on-screen coach, through the real core and the cli
 
 - 0 min: spawn at 160,163, gold 30, hp 11
 - 0 min: quest accepted from Aldric
-- 0.3 min: mined 3 ore in 15s
-- 0.3 min: bar smelted (have 1)
+- 0.3 min: mined 3 ore in 18s
+- 0.4 min: bar smelted (have 1)
 - 0.4 min: FIRST QUEST DONE
-- 0.7 min: first fight vs Footpad (L4, 25 hp, max hit 2) with hatchet_1: WON in 23s, hp 11 -> 7/11
-- 6.7 min: mining 6 min: mining +19
-- 12.7 min: woodcutting 6 min: forestry +48
-- 18.7 min: fishing 6 min: fishing +594
-- 19 min: walked 36 tiles to the Quartermaster in 16s; sold the pack: gold 30 -> 82
-- 19 min: food shop (food_vendor) is 2s walk from the general store; bought cooked fish: gold 82 -> 32, held 5
-- 19.1 min: bank (bank_1): deposited, pack 7 -> 2 slots
+- 0.9 min: first fight vs Footpad (L4, 25 hp, max hit 2) with hatchet_1: WON in 27s, hp 11 -> 10/11
+- 6.9 min: mining 6 min: mining +57
+- 12.9 min: woodcutting 6 min: forestry +143
+- 18.9 min: fishing 6 min: fishing +528
+- 19.1 min: walked 38 tiles to the Quartermaster in 17s; sold the pack: gold 30 -> 96
+- 19.2 min: food shop (food_vendor) is 2s walk from the general store; bought cooked fish: gold 96 -> 46, held 5
+- 19.2 min: bank (bank_1): deposited, pack 7 -> 2 slots
 
 ## First quest
 
@@ -26,19 +26,19 @@ Completed: **true** at 0.4 game min with 5 taps; gold 30.
 
 | Activity | XP gained | Pack slots added | Taps | Time walking | Pack full for | Minutes |
 |---|---|---|---|---|---|---|
-| mining | mining +19 | 1 slots | 1 | 7s | 0s | 6 |
-| woodcutting | forestry +48 | 1 slots | 1 | 4s | 0s | 6 |
-| fishing | fishing +594 | 9 slots | 1 | 5s | 0s | 6 |
+| mining | mining +57 | 3 slots | 1 | 6s | 0s | 6 |
+| woodcutting | forestry +143 | 3 slots | 1 | 4s | 0s | 6 |
+| fishing | fishing +528 | 8 slots | 1 | 5s | 0s | 6 |
 
 ## First fight
 
-Footpad L4: won, 23 s, player max HP 11, no food, no combat gear beyond the starting hatchet_1
+Footpad L4: won, 27 s, player max HP 11, no food, no combat gear beyond the starting hatchet_1
 
 ## Shop
 
-The nearest general shop keeper is 36 tiles from the spawn (about 16 s of walking). Cheapest five general-shop items: pestle 12g, plant_fiber 15g, seed_ashweed 20g, flint 20g, pickaxe_1 20g.
+The nearest general shop keeper is 38 tiles from the spawn (about 17 s of walking). Cheapest five general-shop items: pestle 12g, plant_fiber 15g, seed_ashweed 20g, flint 20g, pickaxe_1 20g.
 
 ## Totals
 
-19.1 game minutes, 17 taps, 0 death(s), 0.8 min walking (4%), 0 min with a full pack.
-Levels now: mining 1, smithing 1, fishing 5, vitality 1, edge 1. Save round-trip lossy keys: none.
+19.2 game minutes, 17 taps, 0 death(s), 0.8 min walking (4%), 0 min with a full pack.
+Levels now: mining 1, smithing 1, fishing 4, vitality 1, edge 1. Save round-trip lossy keys: none.

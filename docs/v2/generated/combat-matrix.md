@@ -8,186 +8,186 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
 | Red Deer | sword | orun_reaver | 7.3 | 86 | 0/4 | 0 |  |
-| Red Deer | dagger | dagger_4 | 3.7 | 100 | 0/4 | 0 |  |
-| Red Deer | spear | spear_4 | 3.7 | 100 | 0/4 | 0 |  |
-| Red Deer | hammer | hammer_4 | 10.3 | 67 | 0/4 | 0 |  |
-| Red Deer | claymore | claymore_4 | 10.3 | 67 | 0/4 | 0 |  |
-| Red Deer | bow | longbow | 7.3 | 88 | 0/4 | 0 | 3 |
-| Red Deer | staff:bolt | staff_stonewood | 10.9 | 100 | 0/4 | 0 |  |
+| Red Deer | dagger | dagger_4 | 5.5 | 67 | 0/4 | 0 |  |
+| Red Deer | spear | spear_4 | 6.1 | 75 | 0/4 | 0 |  |
+| Red Deer | hammer | hammer_4 | 6.7 | 100 | 0/4 | 0 |  |
+| Red Deer | claymore | claymore_4 | 10.3 | 80 | 0/4 | 0 |  |
+| Red Deer | bow | longbow | 9.7 | 88 | 0/4 | 0 | 4 |
+| Red Deer | staff:bolt | staff_stonewood | 10.9 | 83 | 0/4 | 0 |  |
 | Red Deer | staff:autocast | staff_stonewood | 5.5 | 100 | 0/4 | 0 | 12 |
-| Hired Blade | sword | orun_reaver | 7.3 | 67 | 0/4 | 0 |  |
+| Hired Blade | sword | orun_reaver | 4.9 | 100 | 0/4 | 0 |  |
 | Hired Blade | dagger | dagger_4 | 3.7 | 67 | 0/4 | 0 |  |
-| Hired Blade | spear | spear_4 | 3.7 | 67 | 0/4 | 0 |  |
-| Hired Blade | hammer | hammer_4 | 10.3 | 67 | 0/4 | 0 |  |
-| Hired Blade | claymore | claymore_4 | 10.3 | 67 | 0/4 | 0 |  |
-| Hired Blade | bow | longbow | 7.3 | 67 | 0/4 | 0 | 3 |
-| Hired Blade | staff:bolt | staff_stonewood | 13.3 | 83 | 0/4 | 0 |  |
+| Hired Blade | spear | spear_4 | 4.3 | 100 | 0/4 | 0 |  |
+| Hired Blade | hammer | hammer_4 | 13.3 | 75 | 0/4 | 0 |  |
+| Hired Blade | claymore | claymore_4 | 10.3 | 71 | 0/4 | 0 |  |
+| Hired Blade | bow | longbow | 7.3 | 100 | 0/4 | 0 | 3 |
+| Hired Blade | staff:bolt | staff_stonewood | 13.3 | 80 | 0/4 | 0 |  |
 | Hired Blade | staff:autocast | staff_stonewood | 5.5 | 100 | 0/4 | 0 | 12 |
 | Forest Bear | sword | orun_reaver | 7.3 | 100 | 0/4 | 0 |  |
-| Forest Bear | dagger | dagger_4 | 12.7 | 83 | 0/4 | 0 |  |
-| Forest Bear | spear | spear_4 | 10.9 | 86 | 0/4 | 0 |  |
-| Forest Bear | hammer | hammer_4 | 17.5 | 71 | 0/4 | 0 |  |
+| Forest Bear | dagger | dagger_4 | 14.5 | 75 | 0/4 | 0 |  |
+| Forest Bear | spear | spear_4 | 14.5 | 82 | 0/4 | 0 |  |
+| Forest Bear | hammer | hammer_4 | 19.3 | 73 | 0/4 | 0 |  |
 | Forest Bear | claymore | claymore_4 | 17.5 | 80 | 0/4 | 0 |  |
 | Forest Bear | bow | longbow | 9.7 | 100 | 0/4 | 0 | 4 |
 | Forest Bear | staff:bolt | staff_stonewood | 26.5 | 90 | 0/4 | 0 |  |
-| Forest Bear | staff:autocast | staff_stonewood | 7.9 | 75 | 0/4 | 0 | 18 |
-| The Greymane Boar | sword | orun_reaver | 16.9 | 71 | 0/4 | 1 |  |
-| The Greymane Boar | dagger | dagger_4 | 10.9 | 78 | 0/4 | 0 |  |
-| The Greymane Boar | spear | spear_4 | 10.9 | 78 | 0/4 | 0 |  |
-| The Greymane Boar | hammer | hammer_4 | 27.7 | 78 | 0/4 | 1 |  |
-| The Greymane Boar | claymore | claymore_4 | 24.1 | 78 | 0/4 | 1 |  |
+| Forest Bear | staff:autocast | staff_stonewood | 7.9 | 80 | 0/4 | 0 | 18 |
+| The Greymane Boar | sword | orun_reaver | 16.9 | 75 | 0/4 | 1 |  |
+| The Greymane Boar | dagger | dagger_4 | 10.9 | 86 | 0/4 | 0 |  |
+| The Greymane Boar | spear | spear_4 | 14.5 | 90 | 0/4 | 1 |  |
+| The Greymane Boar | hammer | hammer_4 | 22.9 | 73 | 0/4 | 0 |  |
+| The Greymane Boar | claymore | claymore_4 | 27.7 | 86 | 0/4 | 0 |  |
 | The Greymane Boar | bow | longbow | 19.3 | 75 | 0/4 | 1 | 8 |
-| The Greymane Boar | staff:bolt | staff_stonewood | 42.1 | 77 | 0/4 | 2 |  |
+| The Greymane Boar | staff:bolt | staff_stonewood | 42.1 | 78 | 0/4 | 2 |  |
 | The Greymane Boar | staff:autocast | staff_stonewood | 15.7 | 83 | 0/4 | 0 | 36 |
-| Cutthroat | sword | orun_reaver | 16.9 | 83 | 1/4 | 1 |  |
-| Cutthroat | dagger | dagger_4 | 19.9 | 64 | 0/4 | 1 |  |
-| Cutthroat | spear | spear_4 | 14.5 | 71 | 0/4 | 1 |  |
-| Cutthroat | hammer | hammer_4 | 37.9 | 70 | 0/4 | 1 |  |
-| Cutthroat | claymore | claymore_4 | 34.3 | 70 | 0/4 | 1 |  |
-| Cutthroat | bow | longbow | 24.1 | 77 | 1/4 | 1 | 10 |
-| Cutthroat | staff:bolt | staff_stonewood | 46.9 | 73 | 0/4 | 4 |  |
-| Cutthroat | staff:autocast | staff_stonewood | 18.7 | 75 | 0/4 | 1 | 42 |
+| Cutthroat | sword | orun_reaver | 24.1 | 83 | 0/4 | 1 |  |
+| Cutthroat | dagger | dagger_4 | 12.7 | 86 | 1/4 | 1 |  |
+| Cutthroat | spear | spear_4 | 14.5 | 89 | 0/4 | 1 |  |
+| Cutthroat | hammer | hammer_4 | 28.9 | 78 | 0/4 | 2 |  |
+| Cutthroat | claymore | claymore_4 | 30.7 | 73 | 1/4 | 1 |  |
+| Cutthroat | bow | longbow | 28.9 | 73 | 0/4 | 1 | 12 |
+| Cutthroat | staff:bolt | staff_stonewood | 49.9 | 77 | 2/4 | 2 |  |
+| Cutthroat | staff:autocast | staff_stonewood | 21.1 | 88 | 0/4 | 1 | 48 |
 
 ## Band L50  (targets: Ironvale Guard L38, The Bog Warden L42 boss, Cave Crawler L55, The Spine Warlord L60 boss, Court-Light L62)
 
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
-| Ironvale Guard | sword | sword_9 | 19.3 | 78 | 0/4 | 0 |  |
+| Ironvale Guard | sword | sword_9 | 14.5 | 83 | 0/4 | 0 |  |
 | Ironvale Guard | dagger | dagger_10 | 8.5 | 100 | 0/4 | 0 |  |
-| Ironvale Guard | spear | spear_10 | 3.7 | 100 | 0/4 | 0 |  |
-| Ironvale Guard | hammer | hammer_10 | 19.3 | 100 | 0/4 | 0 |  |
-| Ironvale Guard | claymore | claymore_10 | 14.5 | 100 | 0/4 | 0 |  |
-| Ironvale Guard | bow | deeproot_warbow | 12.1 | 100 | 0/4 | 0 | 5 |
+| Ironvale Guard | spear | spear_10 | 8.5 | 100 | 0/4 | 0 |  |
+| Ironvale Guard | hammer | hammer_10 | 14.5 | 83 | 0/4 | 0 |  |
+| Ironvale Guard | claymore | claymore_10 | 14.5 | 83 | 0/4 | 0 |  |
+| Ironvale Guard | bow | deeproot_warbow | 12.1 | 80 | 0/4 | 0 | 5 |
 | Ironvale Guard | staff:bolt | staff_deeproot | 13.3 | 100 | 0/4 | 0 |  |
 | Ironvale Guard | staff:autocast | staff_deeproot | 5.5 | 100 | 0/4 | 0 | 12 |
-| The Bog Warden | sword | sword_9 | 57.7 | 93 | 0/4 | 4 |  |
-| The Bog Warden | dagger | dagger_10 | 44.5 | 86 | 0/4 | 3 |  |
-| The Bog Warden | spear | spear_10 | 28.9 | 88 | 1/4 | 2 |  |
-| The Bog Warden | hammer | hammer_10 | 27.1 | 86 | 0/4 | 1 |  |
-| The Bog Warden | claymore | claymore_10 | 54.1 | 83 | 0/4 | 3 |  |
+| The Bog Warden | sword | sword_9 | 50.5 | 92 | 0/4 | 3 |  |
+| The Bog Warden | dagger | dagger_10 | 44.5 | 87 | 0/4 | 3 |  |
+| The Bog Warden | spear | spear_10 | 40.3 | 87 | 0/4 | 2 |  |
+| The Bog Warden | hammer | hammer_10 | 25.3 | 88 | 0/4 | 1 |  |
+| The Bog Warden | claymore | claymore_10 | 39.7 | 88 | 0/4 | 3 |  |
 | The Bog Warden | bow | deeproot_warbow | 43.3 | 91 | 0/4 | 3 | 18 |
-| The Bog Warden | staff:bolt | staff_deeproot | 88.9 | 87 | 0/4 | 6 |  |
-| The Bog Warden | staff:autocast | staff_deeproot | 28.9 | 87 | 0/4 | 2 | 66 |
+| The Bog Warden | staff:bolt | staff_deeproot | 101.5 | 87 | 0/4 | 6 |  |
+| The Bog Warden | staff:autocast | staff_deeproot | 34.3 | 87 | 0/4 | 2 | 78 |
 | Cave Crawler | sword | sword_9 | 9.7 | 100 | 0/4 | 0 |  |
 | Cave Crawler | dagger | dagger_10 | 6.1 | 100 | 0/4 | 0 |  |
-| Cave Crawler | spear | spear_10 | 5.5 | 100 | 0/4 | 0 |  |
-| Cave Crawler | hammer | hammer_10 | 11.5 | 100 | 0/4 | 0 |  |
-| Cave Crawler | claymore | claymore_10 | 7.3 | 80 | 0/4 | 0 |  |
+| Cave Crawler | spear | spear_10 | 6.1 | 100 | 0/4 | 0 |  |
+| Cave Crawler | hammer | hammer_10 | 7.3 | 100 | 0/4 | 0 |  |
+| Cave Crawler | claymore | claymore_10 | 7.3 | 100 | 0/4 | 0 |  |
 | Cave Crawler | bow | deeproot_warbow | 9.7 | 100 | 0/4 | 0 | 4 |
-| Cave Crawler | staff:bolt | staff_deeproot | 21.1 | 89 | 0/4 | 0 |  |
+| Cave Crawler | staff:bolt | staff_deeproot | 18.7 | 88 | 0/4 | 0 |  |
 | Cave Crawler | staff:autocast | staff_deeproot | 7.9 | 100 | 0/4 | 0 | 18 |
-| The Spine Warlord | sword | sword_9 | 50.5 | 83 | 4/4 | 0 |  |
+| The Spine Warlord | sword | sword_9 | 45.7 | 84 | 4/4 | 0 |  |
 | The Spine Warlord | dagger | dagger_10 | 14.5 | 100 | 4/4 | 0 |  |
-| The Spine Warlord | spear | spear_10 | 10.9 | 100 | 1/4 | 0 |  |
-| The Spine Warlord | hammer | hammer_10 | 61.3 | 75 | 4/4 | 0 |  |
-| The Spine Warlord | claymore | claymore_10 | 43.3 | 89 | 4/4 | 0 |  |
+| The Spine Warlord | spear | spear_10 | 14.5 | 100 | 3/4 | 0 |  |
+| The Spine Warlord | hammer | hammer_10 | 42.7 | 89 | 4/4 | 0 |  |
+| The Spine Warlord | claymore | claymore_10 | 46.9 | 86 | 4/4 | 0 |  |
 | The Spine Warlord | bow | deeproot_warbow | 33.7 | 93 | 4/4 | 0 | 14 |
-| The Spine Warlord | staff:bolt | staff_deeproot | 70.3 | 84 | 4/4 | 0 |  |
-| The Spine Warlord | staff:autocast | staff_deeproot | 23.5 | 79 | 4/4 | 0 | 54 |
-| Court-Light | sword | sword_9 | 7.3 | 83 | 0/4 | 0 |  |
-| Court-Light | dagger | dagger_10 | 4.3 | 100 | 0/4 | 0 |  |
-| Court-Light | spear | spear_10 | 3.7 | 100 | 0/4 | 0 |  |
-| Court-Light | hammer | hammer_10 | 11.5 | 67 | 0/4 | 0 |  |
+| The Spine Warlord | staff:bolt | staff_deeproot | 83.5 | 84 | 4/4 | 0 |  |
+| The Spine Warlord | staff:autocast | staff_deeproot | 23.5 | 78 | 4/4 | 0 | 54 |
+| Court-Light | sword | sword_9 | 4.9 | 100 | 0/4 | 0 |  |
+| Court-Light | dagger | dagger_10 | 4.3 | 80 | 0/4 | 0 |  |
+| Court-Light | spear | spear_10 | 4.3 | 75 | 0/4 | 0 |  |
+| Court-Light | hammer | hammer_10 | 3.7 | 100 | 0/4 | 0 |  |
 | Court-Light | claymore | claymore_10 | 3.7 | 100 | 0/4 | 0 |  |
 | Court-Light | bow | deeproot_warbow | 2.5 | 100 | 0/4 | 0 | 1 |
-| Court-Light | staff:bolt | staff_deeproot | 13.3 | 83 | 0/4 | 0 |  |
-| Court-Light | staff:autocast | staff_deeproot | 7.9 | 100 | 0/4 | 0 | 18 |
+| Court-Light | staff:bolt | staff_deeproot | 13.3 | 100 | 1/4 | 0 |  |
+| Court-Light | staff:autocast | staff_deeproot | 5.5 | 100 | 0/4 | 0 | 12 |
 
 ## Band L80  (targets: The Reliquarist L68, The Vaultwright L70, The Drowned Magistrate L76, Herald of the Deep Stair L86, The Pale Warden L92 boss)
 
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
 | The Reliquarist | sword | sword_9 | 9.7 | 83 | 0/4 | 0 |  |
-| The Reliquarist | dagger | dagger_10 | 6.1 | 100 | 0/4 | 0 |  |
-| The Reliquarist | spear | spear_10 | 3.7 | 100 | 0/4 | 0 |  |
-| The Reliquarist | hammer | hammer_10 | 7.9 | 100 | 0/4 | 0 |  |
-| The Reliquarist | claymore | claymore_10 | 10.9 | 86 | 0/4 | 0 |  |
+| The Reliquarist | dagger | dagger_10 | 8.5 | 100 | 0/4 | 0 |  |
+| The Reliquarist | spear | spear_10 | 6.1 | 100 | 0/4 | 0 |  |
+| The Reliquarist | hammer | hammer_10 | 7.3 | 80 | 0/4 | 0 |  |
+| The Reliquarist | claymore | claymore_10 | 14.5 | 75 | 0/4 | 0 |  |
 | The Reliquarist | bow | baron_longbow | 9.7 | 80 | 0/4 | 0 | 4 |
-| The Reliquarist | staff:bolt | prophet_staff | 15.7 | 86 | 0/4 | 0 |  |
+| The Reliquarist | staff:bolt | prophet_staff | 13.3 | 100 | 0/4 | 0 |  |
 | The Reliquarist | staff:autocast | prophet_staff | 5.5 | 100 | 0/4 | 0 | 44 |
 | The Vaultwright | sword | sword_9 | 7.3 | 100 | 0/4 | 0 |  |
-| The Vaultwright | dagger | dagger_10 | 14.5 | 100 | 0/4 | 0 |  |
-| The Vaultwright | spear | spear_10 | 7.3 | 100 | 0/4 | 0 |  |
-| The Vaultwright | hammer | hammer_10 | 15.7 | 83 | 0/4 | 1 |  |
-| The Vaultwright | claymore | claymore_10 | 7.3 | 100 | 0/4 | 0 |  |
+| The Vaultwright | dagger | dagger_10 | 10.3 | 100 | 0/4 | 0 |  |
+| The Vaultwright | spear | spear_10 | 10.3 | 100 | 0/4 | 0 |  |
+| The Vaultwright | hammer | hammer_10 | 14.5 | 100 | 0/4 | 0 |  |
+| The Vaultwright | claymore | claymore_10 | 10.9 | 100 | 0/4 | 0 |  |
 | The Vaultwright | bow | baron_longbow | 7.3 | 100 | 0/4 | 0 | 3 |
-| The Vaultwright | staff:bolt | prophet_staff | 26.5 | 100 | 0/4 | 0 |  |
+| The Vaultwright | staff:bolt | prophet_staff | 31.3 | 93 | 0/4 | 1 |  |
 | The Vaultwright | staff:autocast | prophet_staff | 10.9 | 100 | 0/4 | 0 | 88 |
 | The Drowned Magistrate | sword | sword_9 | 9.7 | 100 | 0/4 | 0 |  |
-| The Drowned Magistrate | dagger | dagger_10 | 18.1 | 90 | 0/4 | 1 |  |
-| The Drowned Magistrate | spear | spear_10 | 9.1 | 100 | 0/4 | 0 |  |
-| The Drowned Magistrate | hammer | hammer_10 | 19.3 | 80 | 0/4 | 0 |  |
+| The Drowned Magistrate | dagger | dagger_10 | 16.3 | 88 | 0/4 | 2 |  |
+| The Drowned Magistrate | spear | spear_10 | 16.3 | 88 | 0/4 | 1 |  |
+| The Drowned Magistrate | hammer | hammer_10 | 18.1 | 83 | 0/4 | 1 |  |
 | The Drowned Magistrate | claymore | claymore_10 | 7.3 | 100 | 0/4 | 0 |  |
 | The Drowned Magistrate | bow | baron_longbow | 7.3 | 100 | 0/4 | 0 | 3 |
-| The Drowned Magistrate | staff:bolt | prophet_staff | 26.5 | 100 | 0/4 | 2 |  |
+| The Drowned Magistrate | staff:bolt | prophet_staff | 26.5 | 93 | 0/4 | 1 |  |
 | The Drowned Magistrate | staff:autocast | prophet_staff | 7.9 | 100 | 0/4 | 0 | 66 |
-| Herald of the Deep Stair | sword | sword_9 | 16.9 | 88 | 0/4 | 0 |  |
+| Herald of the Deep Stair | sword | sword_9 | 14.5 | 83 | 0/4 | 0 |  |
 | Herald of the Deep Stair | dagger | dagger_10 | 10.3 | 100 | 0/4 | 0 |  |
-| Herald of the Deep Stair | spear | spear_10 | 7.3 | 100 | 0/4 | 0 |  |
-| Herald of the Deep Stair | hammer | hammer_10 | 11.5 | 100 | 0/4 | 1 |  |
-| Herald of the Deep Stair | claymore | claymore_10 | 18.1 | 80 | 0/4 | 0 |  |
-| Herald of the Deep Stair | bow | baron_longbow | 14.5 | 86 | 0/4 | 0 | 6 |
-| Herald of the Deep Stair | staff:bolt | prophet_staff | 21.1 | 89 | 0/4 | 0 |  |
+| Herald of the Deep Stair | spear | spear_10 | 10.3 | 100 | 0/4 | 0 |  |
+| Herald of the Deep Stair | hammer | hammer_10 | 7.3 | 100 | 0/4 | 0 |  |
+| Herald of the Deep Stair | claymore | claymore_10 | 14.5 | 80 | 0/4 | 0 |  |
+| Herald of the Deep Stair | bow | baron_longbow | 9.7 | 100 | 0/4 | 0 | 4 |
+| Herald of the Deep Stair | staff:bolt | prophet_staff | 18.7 | 89 | 0/4 | 0 |  |
 | Herald of the Deep Stair | staff:autocast | prophet_staff | 7.9 | 100 | 0/4 | 0 | 66 |
-| The Pale Warden | sword | sword_9 | 21.7 | 89 | 1/4 | 3 |  |
+| The Pale Warden | sword | sword_9 | 21.7 | 100 | 1/4 | 3 |  |
 | The Pale Warden | dagger | dagger_10 | 40.3 | 87 | 2/4 | 2 |  |
-| The Pale Warden | spear | spear_10 | 21.7 | 92 | 0/4 | 3 |  |
-| The Pale Warden | hammer | hammer_10 | 45.7 | 91 | 3/4 | 4 |  |
-| The Pale Warden | claymore | claymore_10 | 21.7 | 100 | 0/4 | 3 |  |
+| The Pale Warden | spear | spear_10 | 36.1 | 86 | 2/4 | 3 |  |
+| The Pale Warden | hammer | hammer_10 | 39.1 | 100 | 2/4 | 5 |  |
+| The Pale Warden | claymore | claymore_10 | 18.1 | 100 | 0/4 | 2 |  |
 | The Pale Warden | bow | baron_longbow | 12.1 | 100 | 0/4 | 0 | 5 |
-| The Pale Warden | staff:bolt | prophet_staff | 73.3 | 90 | 1/4 | 2 |  |
-| The Pale Warden | staff:autocast | prophet_staff | 15.7 | 89 | 0/4 | 0 | 132 |
+| The Pale Warden | staff:bolt | prophet_staff | 65.5 | 92 | 1/4 | 3 |  |
+| The Pale Warden | staff:autocast | prophet_staff | 13.3 | 100 | 0/4 | 0 | 110 |
 
 ## Band L100  (targets: The Greyback L88 boss, Cindrath, the Ashen Wyrm L90 boss, The Delve Horror L95 boss, The Dread Ferryman L98 boss, The Gaunt Below L110 boss)
 
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
-| The Greyback | sword | sword_9 | 76.9 | 85 | 4/4 | 0 |  |
-| The Greyback | dagger | dagger_10 | 30.1 | 100 | 4/4 | 0 |  |
-| The Greyback | spear | spear_10 | 21.7 | 89 | 4/4 | 1 |  |
-| The Greyback | hammer | hammer_10 | 91.3 | 88 | 4/4 | 0 |  |
-| The Greyback | claymore | claymore_10 | 64.9 | 80 | 4/4 | 0 |  |
-| The Greyback | bow | baron_longbow | 55.3 | 84 | 4/4 | 0 | 23 |
-| The Greyback | staff:bolt | prophet_staff | 120.1 | 91 | 4/4 | 0 |  |
+| The Greyback | sword | sword_9 | 64.9 | 88 | 4/4 | 0 |  |
+| The Greyback | dagger | dagger_10 | 30.1 | 93 | 4/4 | 0 |  |
+| The Greyback | spear | spear_10 | 28.3 | 93 | 4/4 | 0 |  |
+| The Greyback | hammer | hammer_10 | 57.1 | 89 | 4/4 | 0 |  |
+| The Greyback | claymore | claymore_10 | 61.3 | 88 | 4/4 | 0 |  |
+| The Greyback | bow | baron_longbow | 52.9 | 96 | 4/4 | 0 | 22 |
+| The Greyback | staff:bolt | prophet_staff | 122.5 | 91 | 4/4 | 0 |  |
 | The Greyback | staff:autocast | prophet_staff | 31.3 | 92 | 4/4 | 0 | 264 |
-| Cindrath, the Ashen Wyrm | sword | sword_9 | 72.1 | 84 | 4/4 | 1 |  |
-| Cindrath, the Ashen Wyrm | dagger | dagger_10 | 28.3 | 88 | 4/4 | 3 |  |
-| Cindrath, the Ashen Wyrm | spear | spear_10 | 18.1 | 100 | 4/4 | 4 |  |
-| Cindrath, the Ashen Wyrm | hammer | hammer_10 | 84.1 | 86 | 4/4 | 1 |  |
-| Cindrath, the Ashen Wyrm | claymore | claymore_10 | 75.7 | 90 | 4/4 | 1 |  |
-| Cindrath, the Ashen Wyrm | bow | baron_longbow | 52.9 | 91 | 4/4 | 0 | 22 |
-| Cindrath, the Ashen Wyrm | staff:bolt | prophet_staff | 120.1 | 92 | 4/4 | 0 |  |
+| Cindrath, the Ashen Wyrm | sword | sword_9 | 64.9 | 96 | 4/4 | 1 |  |
+| Cindrath, the Ashen Wyrm | dagger | dagger_10 | 28.3 | 93 | 4/4 | 3 |  |
+| Cindrath, the Ashen Wyrm | spear | spear_10 | 24.1 | 100 | 4/4 | 4 |  |
+| Cindrath, the Ashen Wyrm | hammer | hammer_10 | 75.1 | 90 | 4/4 | 1 |  |
+| Cindrath, the Ashen Wyrm | claymore | claymore_10 | 72.1 | 81 | 4/4 | 1 |  |
+| Cindrath, the Ashen Wyrm | bow | baron_longbow | 48.1 | 89 | 4/4 | 0 | 20 |
+| Cindrath, the Ashen Wyrm | staff:bolt | prophet_staff | 106.9 | 90 | 4/4 | 0 |  |
 | Cindrath, the Ashen Wyrm | staff:autocast | prophet_staff | 26.5 | 92 | 4/4 | 0 | 220 |
-| The Delve Horror | sword | sword_9 | 67.3 | 93 | 4/4 | 0 |  |
-| The Delve Horror | dagger | dagger_10 | 26.5 | 92 | 4/4 | 0 |  |
-| The Delve Horror | spear | spear_10 | 18.1 | 100 | 4/4 | 0 |  |
-| The Delve Horror | hammer | hammer_10 | 68.5 | 94 | 4/4 | 0 |  |
-| The Delve Horror | claymore | claymore_10 | 54.1 | 90 | 4/4 | 0 |  |
-| The Delve Horror | bow | baron_longbow | 21.7 | 92 | 4/4 | 0 | 9 |
-| The Delve Horror | staff:bolt | prophet_staff | 104.5 | 88 | 4/4 | 0 |  |
-| The Delve Horror | staff:autocast | prophet_staff | 28.9 | 79 | 4/4 | 0 | 242 |
-| The Dread Ferryman | sword | sword_9 | 60.1 | 91 | 4/4 | 0 |  |
-| The Dread Ferryman | dagger | dagger_10 | 18.1 | 100 | 4/4 | 0 |  |
-| The Dread Ferryman | spear | spear_10 | 14.5 | 100 | 4/4 | 0 |  |
-| The Dread Ferryman | hammer | hammer_10 | 30.7 | 88 | 4/4 | 0 |  |
-| The Dread Ferryman | claymore | claymore_10 | 57.7 | 89 | 4/4 | 0 |  |
+| The Delve Horror | sword | sword_9 | 57.7 | 92 | 4/4 | 0 |  |
+| The Delve Horror | dagger | dagger_10 | 26.5 | 91 | 4/4 | 0 |  |
+| The Delve Horror | spear | spear_10 | 24.1 | 92 | 4/4 | 0 |  |
+| The Delve Horror | hammer | hammer_10 | 60.7 | 90 | 4/4 | 0 |  |
+| The Delve Horror | claymore | claymore_10 | 50.5 | 93 | 4/4 | 0 |  |
+| The Delve Horror | bow | baron_longbow | 19.3 | 91 | 4/4 | 0 | 8 |
+| The Delve Horror | staff:bolt | prophet_staff | 101.5 | 95 | 4/4 | 0 |  |
+| The Delve Horror | staff:autocast | prophet_staff | 26.5 | 90 | 4/4 | 0 | 220 |
+| The Dread Ferryman | sword | sword_9 | 52.9 | 92 | 4/4 | 0 |  |
+| The Dread Ferryman | dagger | dagger_10 | 20.5 | 100 | 4/4 | 0 |  |
+| The Dread Ferryman | spear | spear_10 | 16.3 | 100 | 4/4 | 0 |  |
+| The Dread Ferryman | hammer | hammer_10 | 21.7 | 100 | 4/4 | 0 |  |
+| The Dread Ferryman | claymore | claymore_10 | 50.5 | 93 | 4/4 | 0 |  |
 | The Dread Ferryman | bow | baron_longbow | 40.9 | 92 | 4/4 | 0 | 17 |
-| The Dread Ferryman | staff:bolt | prophet_staff | 88.9 | 93 | 4/4 | 0 |  |
+| The Dread Ferryman | staff:bolt | prophet_staff | 88.9 | 95 | 4/4 | 0 |  |
 | The Dread Ferryman | staff:autocast | prophet_staff | 18.7 | 100 | 4/4 | 0 | 154 |
-| The Gaunt Below | sword | sword_9 | 127.3 | 85 | 4/4 | 0 |  |
+| The Gaunt Below | sword | sword_9 | 120.1 | 87 | 4/4 | 0 |  |
 | The Gaunt Below | dagger | dagger_10 | 94.3 | 88 | 4/4 | 0 |  |
-| The Gaunt Below | spear | spear_10 | 64.9 | 89 | 4/4 | 0 |  |
-| The Gaunt Below | hammer | hammer_10 | 133.3 | 88 | 4/4 | 0 |  |
-| The Gaunt Below | claymore | claymore_10 | 126.1 | 86 | 4/4 | 0 |  |
-| The Gaunt Below | bow | baron_longbow | 40.9 | 93 | 4/4 | 0 | 17 |
-| The Gaunt Below | staff:bolt | prophet_staff | 184.9 | 91 | 4/4 | 0 |  |
-| The Gaunt Below | staff:autocast | prophet_staff | 42.1 | 93 | 4/4 | 0 | 352 |
+| The Gaunt Below | spear | spear_10 | 82.3 | 88 | 4/4 | 0 |  |
+| The Gaunt Below | hammer | hammer_10 | 114.1 | 88 | 4/4 | 0 |  |
+| The Gaunt Below | claymore | claymore_10 | 86.5 | 91 | 4/4 | 0 |  |
+| The Gaunt Below | bow | baron_longbow | 36.1 | 93 | 4/4 | 0 | 15 |
+| The Gaunt Below | staff:bolt | prophet_staff | 166.9 | 91 | 4/4 | 0 |  |
+| The Gaunt Below | staff:autocast | prophet_staff | 42.1 | 89 | 4/4 | 0 | 352 |
 
 ## Summary: TTK relative to the fastest melee family on the same target (1.00 = as fast; higher = slower)
 
 | Band | sword | dagger | spear | hammer | claymore | bow | staff:bolt | staff:autocast |
 |---|---|---|---|---|---|---|---|---|
-| L20 | 1.55 | 1.00 | 1.00 | 2.61 | 2.40 | 1.77 | 3.59 | 1.44 |
-| L50 | 2.13 | 1.33 | 1.00 | 3.11 | 2.00 | 1.76 | 3.59 | 1.49 |
-| L80 | 1.33 | 1.86 | 1.00 | 2.14 | 1.00 | 1.00 | 3.63 | 1.08 |
-| L100 | 3.72 | 1.45 | 1.00 | 3.78 | 2.99 | 2.55 | 5.77 | 1.44 |
+| L20 | 1.33 | 1.00 | 1.16 | 2.28 | 2.42 | 1.77 | 3.63 | 1.44 |
+| L50 | 1.71 | 1.00 | 1.00 | 1.20 | 1.57 | 1.59 | 3.59 | 1.36 |
+| L80 | 1.33 | 1.41 | 1.41 | 1.99 | 1.49 | 1.00 | 3.62 | 1.08 |
+| L100 | 2.39 | 1.15 | 1.00 | 2.02 | 2.17 | 1.87 | 4.33 | 1.10 |
