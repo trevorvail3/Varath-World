@@ -154,6 +154,8 @@ const SPAWN_FIXUP: Record<string, { x: number; y: number }> = {
   trail_bone_5: { x: 61, y: 109 },
   cr_sheep1: { x: 58, y: 36 },
   out_cutthroat_hollow_2: { x: 53, y: 103 },
+  // C1.10: the hollow-1 cutthroat was sealed in by its neighbours, the shrine and the wall (unreachable on foot).
+  out_cutthroat_hollow_1: { x: 51, y: 105 },
   // Push the Redrun estuary's heavy hitters out of the Drowned Pier's fishing
   // loop (ashfin shoals ~135–137,117–122; warden 146,118). With wander radius 2
   // and aggro 1.5, ~9 tiles of clearance means neither can ever reach a fisher —

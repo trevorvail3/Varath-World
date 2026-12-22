@@ -1838,6 +1838,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "➶",
     "cat": "Arrows",
     "slot": "ammo",
+    "rngAcc": 14,
+    "rngDmg": 12,
     "sell": 38
   },
   "bloodore_arrow": {
@@ -1847,6 +1849,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "➶",
     "cat": "Arrows",
     "slot": "ammo",
+    "rngAcc": 18,
+    "rngDmg": 13,
     "sell": 105
   },
   "voidstone_arrow": {
@@ -1856,6 +1860,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "➶",
     "cat": "Arrows",
     "slot": "ammo",
+    "rngAcc": 23,
+    "rngDmg": 14,
     "sell": 230
   },
   "wood_ash": {
@@ -4466,8 +4472,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "🏹",
     "cat": "Arrows",
     "slot": "ammo",
-    "acc": 3,
-    "dmg": 5,
+    "rngAcc": 3,
+    "rngDmg": 5,
     "sell": 12
   },
   "arrow_ashiron": {
@@ -4477,8 +4483,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "🏹",
     "cat": "Arrows",
     "slot": "ammo",
-    "acc": 8,
-    "dmg": 10,
+    "rngAcc": 8,
+    "rngDmg": 10,
     "sell": 40
   },
   "arrow_ashiron_resin": {
@@ -4488,8 +4494,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "🏹",
     "cat": "Arrows",
     "slot": "ammo",
-    "acc": 10,
-    "dmg": 10,
+    "rngAcc": 10,
+    "rngDmg": 10,
     "sell": 44
   },
   "arrow_hearthite": {
@@ -4499,8 +4505,8 @@ export const items: Record<ItemId, ItemDef> = {
     "icon": "🏹",
     "cat": "Arrows",
     "slot": "ammo",
-    "acc": 28,
-    "dmg": 16,
+    "rngAcc": 28,
+    "rngDmg": 16,
     "sell": 200
   },
   "plant_fiber": {
