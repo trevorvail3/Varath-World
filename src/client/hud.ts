@@ -45,6 +45,7 @@ import { currentTrade, requestTrade } from "./trade.ts";
 import { recentChat, sendChat } from "./chat.ts";
 import { listFriends } from "./friends.ts";
 import { currentUser } from "./supabase.ts";
+import { getEffectsLevel, getShakeEnabled, refreshFx, setEffectsLevel, setShakeEnabled } from "./fx.ts";
 import { startPoll } from "./pollGovernor.ts";
 import { getTrackedQuest, setTrackedQuest, dismissTracking } from "./questTrack.ts";
 import { BRIGHT_KEY, compactViewport, LOG_MIN_KEY, PERF_KEY, readBrightness, readLogMinimized, readPerfMode, readUiScale, UI_SCALE_KEY } from "./prefs.ts";
@@ -85,6 +86,7 @@ function getReduceMotion(): boolean {
 function setReduceMotion(on: boolean): void {
   try { localStorage.setItem(REDUCE_MOTION_KEY, on ? "1" : "0"); } catch { /* ignore */ }
   document.documentElement.classList.toggle("reduce-motion", on);
+  refreshFx(); // the canvas reads the same setting (DEF-26)
 }
 
 /** High-contrast accessibility toggle: a root class the stylesheet reacts to
@@ -1112,6 +1114,14 @@ export class Hud {
         access.appendChild(item(
           toggleRow("Reduce motion", getReduceMotion(), setReduceMotion),
           "Stills the interface's slides, pulses and fades for anyone who finds motion distracting."));
+
+        access.appendChild(item(
+          toggleRow("Screen shake", getShakeEnabled(), setShakeEnabled),
+          "Rattles the view when you are hit hard or a boss slams. Off, or with Reduce motion on, the view stays still."));
+
+        access.appendChild(item(
+          toggleRow("Reduced weather and particles", getEffectsLevel() !== "full", (on) => setEffectsLevel(on ? "reduced" : "full")),
+          "Fewer sparks, and rain, snow and ambient motes drawn still instead of moving. Storm flashes are off."));
 
         access.appendChild(item(
           toggleRow("High contrast", getHighContrast(), setHighContrast),

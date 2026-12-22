@@ -44,6 +44,8 @@ import type { Guide } from "./guide.ts";
 import type { Tutorial } from "./tutorial.ts";
 import { Hud } from "./hud.ts";
 import { Minimap, WorldMapModal } from "./minimap.ts";
+import { shakeMag, scaleCount, motionReduced } from "./fx.ts";
+import { impactClock } from "./impactClock.ts";
 import { biomeAt, type Biome, Camera, getFrameMeter, drawWorld, interpTile, stepProgress, setCombatHits, setDrawDistance, setLootLabels, TILE, type HitFx } from "./render.ts";
 import { CRIER_SHOUTS } from "./crier.ts";
 import { audio, type CreatureVoice, type SceneKey, type Sfx } from "./audio.ts";
@@ -837,7 +839,7 @@ export class Game {
     const age = now - this.shake.born;
     if (age >= this.shake.dur) { this.shake = null; return [0, 0]; }
     const decay = 1 - age / this.shake.dur;
-    const amp = this.shake.mag * decay * this.dpr;
+    const amp = shakeMag(this.shake.mag) * decay * this.dpr; // C2.1: 0 under reduce-motion / shake off
     // Fast oscillation, phase-shifted per axis, for a sharp rattle.
     const ox = Math.sin(age / 18) * amp;
     const oy = Math.cos(age / 13) * amp;
@@ -1985,7 +1987,7 @@ export class Game {
 
     // Timed gathering / cooking / smelting: a filling progress ring.
     if (act.actionInterval > 0) {
-      const remain = Math.max(0, act.nextActionAt - now);
+      const remain = Math.max(0, act.nextActionAt - impactClock(this.bridge.state, now, act.nextActionAt));
       const progress = 1 - Math.min(1, remain / act.actionInterval);
       const r = TILE * 0.42;
       this.g.lineWidth = 3;
@@ -2267,7 +2269,7 @@ export class Game {
     const flash = flashAge >= 0 && flashAge < FLASH ? 1 - flashAge / FLASH : 0;
     // Steady danger pulse below 25% HP (and only while alive).
     const low = player.hp > 0 && lowFrac < 0.25 ? (1 - lowFrac / 0.25) : 0;
-    const pulse = low > 0 ? 0.5 + 0.5 * Math.sin(now / 220) : 0;
+    const pulse = low > 0 ? (motionReduced() ? 0.8 : 0.5 + 0.5 * Math.sin(now / 220)) : 0;
     const alpha = Math.min(0.6, flash * 0.5 + low * pulse * 0.32);
     if (alpha <= 0.01) return;
 
@@ -2485,9 +2487,9 @@ export class Game {
       g.strokeStyle = s.color;
       g.lineWidth = 2;
       const reach = 4 + t * 12;
-      for (let i = 0; i < s.n; i++) {
+      for (let i = 0, nShard = scaleCount(s.n); i < nShard; i++) {
         // Stable per-shard angle so a given burst doesn't jitter frame to frame.
-        const a = (i / s.n) * Math.PI * 2 + (s.born % 6);
+        const a = (i / scaleCount(s.n)) * Math.PI * 2 + (s.born % 6);
         const dx = Math.cos(a), dy = Math.sin(a);
         g.beginPath();
         g.moveTo(cx + dx * (reach - 4), cy + dy * (reach - 4));

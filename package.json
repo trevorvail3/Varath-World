@@ -20,6 +20,7 @@
     "sim:appearance": "tsx sims/appearance.ts",
     "sim:artseam": "tsx sims/artseam.ts",
     "sim:art": "tsx sims/art.ts",
+    "sim:visualfx": "tsx sims/visualfx.ts",
     "sim:bonus": "tsx sims/bonus.ts",
     "sim:camps": "tsx sims/camps.ts",
     "sim:collection": "tsx sims/collection.ts",
