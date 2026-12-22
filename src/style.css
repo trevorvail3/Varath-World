@@ -5239,3 +5239,34 @@ button.inv-slot {
 }
 .log-filter-btn, .log-min-btn { min-height: 24px; }
 .settings-toggle input[type="checkbox"] { width: 20px; height: 20px; }
+
+/* --- Stop pill: one clear, 44px way out of a fight / gather / long walk --- */
+.stop-pill {
+  position: absolute;
+  top: var(--top-2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 56;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(60, 24, 16, 0.94), rgba(34, 14, 10, 0.94));
+  border: 1px solid #a8452f;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.stop-pill.hidden { display: none; }
+.stop-pill:hover, .stop-pill:active { background: rgba(120, 40, 24, 0.95); }
+
+/* --- Touch: context-menu targets reach the 44px floor on coarse pointers --- */
+@media (pointer: coarse) {
+  .ctx-item { min-height: 44px; display: flex; align-items: center; }
+  .worldmap-close, .ctx-close, .bank-close, .shop-close, .hiscores-close, .players-close,
+  .trade-close, .duel-close, .ge-close, .skilldetail-close { min-width: 44px; min-height: 44px; }
+  .ctx-tab { min-height: 44px; padding-left: 12px; padding-right: 12px; }
+  .bank-depositall { min-height: 44px; }
+}
