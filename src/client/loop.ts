@@ -38,6 +38,7 @@ import { DuelUI } from "./duelUI.ts";
 import { TensionUI } from "./tensionUI.ts";
 import { LevelUp } from "./levelUp.ts";
 import { ActiveSkill } from "./activeSkill.ts";
+import { StopControl } from "./stopControl.ts";
 import type { ContextMenu, MenuItem, MenuTab } from "./contextMenu.ts";
 import { Dialogue } from "./dialogue.ts";
 import type { Guide } from "./guide.ts";
@@ -210,6 +211,9 @@ interface Press {
   tile: Vec2;
   longFired: boolean;
   moved: boolean;
+  /** "mouse" | "touch" | "pen" — touch/pen get a hold-progress ring + a haptic tick. */
+  kind: string;
+  born: number;
 }
 
 const LONG_PRESS_MS = 330;
@@ -399,6 +403,7 @@ export class Game {
   private combatHits: Map<string, HitFx> = new Map();
   private levelUp: LevelUp;
   private activeSkill: ActiveSkill;
+  private stopControl: StopControl;
   private camInitialised = false;
   /** Frame-time meter state: the readout element, a rolling mean, and the worst
    *  frame in the current window (a mean alone hides the stutter that is felt). */
@@ -433,6 +438,13 @@ export class Game {
   private press: Press | null = null;
   private longTimer: number | null = null;
   private marker: Marker | null = null;
+  /** Desktop hover: the live object under the mouse (null = ground), for the
+   *  outline + "Verb Target" label. Mouse only; touch has no hover. */
+  private hover: { id: string; label: string } | null = null;
+  private hoverClient = { x: 0, y: 0 };
+  /** Where the off-screen quest arrow is pinned this frame (view px) and the
+   *  tile it points at — tapping it walks toward the objective. */
+  private questArrow: { x: number; y: number; tile: Vec2 } | null = null;
   private tapFlash: TapFlash | null = null;
   /** OSRS-style overhead chat: the last thing the player said, floating over their
    *  head until `until` (performance.now() ms). Set by the HUD on send. */
@@ -484,6 +496,7 @@ export class Game {
     this.tension = new TensionUI(uiRoot, (success) => this.dispatch({ type: "LAND_FISH", success }));
     this.levelUp = new LevelUp(uiRoot, bridge.content);
     this.activeSkill = new ActiveSkill(uiRoot, bridge.content);
+    this.stopControl = new StopControl(uiRoot, () => this.stopActivity());
     this.decorate = new DecorateUI(uiRoot, {
       state: () => this.bridge.state,
       content: bridge.content,
@@ -511,8 +524,10 @@ export class Game {
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         for (const ui of [this.menu, this.dialogue, this.tension, this.records, this.worldMap, this.bank, this.shop, this.bounty]) {
-          if (ui.isOpen()) { ui.close(); break; }
+          if (ui.isOpen()) { ui.close(); return; }
         }
+        // Nothing open: Escape is "stop what I'm doing" (disengage / cancel walk).
+        this.stopActivity();
         return;
       }
       // Everything below is a game shortcut, so bail out the moment the player
@@ -773,6 +788,7 @@ export class Game {
     );
     this.drawMarker(now);
     this.drawHighlights(now);
+    this.drawInteractionFeedback(now);
     this.drawActivityFeedback(now);
     this.drawTutorialArrow(now);
     this.drawQuestMarkers(now);
@@ -793,6 +809,7 @@ export class Game {
     // 4) Refresh the HUD readouts and the minimap.
     this.hud.update(this.bridge.state);
     this.activeSkill.update(this.bridge.state, now);
+    this.stopControl.update(this.bridge.state);
     this.duel.tick(); // pop the ring window when a challenge lands + drain fight events
     this.minimap.draw(this.bridge.state, this.bridge.content, this.frameAlpha);
     if (this.worldMap.isOpen()) {
@@ -1868,8 +1885,116 @@ export class Game {
     g.restore();
   }
 
+  // --- Interaction feedback (hover, hold ring, quest-arrow travel, stop) ---
+
+  /** The verb a plain tap performs on this object — mirrors defaultAction. */
+  private tapVerb(obj: WorldObjectDef): string {
+    if (obj.kind === "npc" && this.isShopkeeper(obj.id)) return "Talk / Shop";
+    return VERB[obj.kind];
+  }
+
+  /** Desktop hover: find what a click here would act on and remember its label. */
+  private updateHover(clientX: number, clientY: number): void {
+    this.hoverClient = { x: clientX, y: clientY };
+    const blocked = this.menu.isOpen() || this.dialogue.isOpen() || this.bank.isOpen() || this.shop.isOpen();
+    let next: { id: string; label: string } | null = null;
+    if (!blocked && !this.useItem) {
+      const tile = this.tileAtScreen(clientX, clientY);
+      const obj = this.objectAt(tile) ?? this.nearestObjectAt(clientX, clientY);
+      const st = obj ? this.bridge.state.objects[obj.id] : undefined;
+      if (obj && !(st && !st.available)) next = { id: obj.id, label: `${this.tapVerb(obj)} ${obj.name}` };
+    }
+    this.hover = next;
+    this.canvas.style.cursor = next ? "pointer" : "";
+  }
+
+  /** Read-only snapshot for automated interaction tests (exposed only through
+   *  the `?test=1` seam). No game effect. */
+  interactionProbe(): {
+    marker: boolean; hover: string | null; holdRing: boolean; questArrow: { x: number; y: number } | null;
+    zoom: number; tileToClient(x: number, y: number): { x: number; y: number };
+  } {
+    const r = this.canvas.getBoundingClientRect();
+    const pr = this.press;
+    return {
+      marker: !!this.marker,
+      hover: this.hover?.label ?? null,
+      holdRing: !!pr && pr.kind !== "mouse" && !pr.longFired && !pr.moved && (performance.now() - pr.born) / LONG_PRESS_MS > 0.25,
+      questArrow: this.questArrow ? { x: r.left + this.questArrow.x * this.zoom, y: r.top + this.questArrow.y * this.zoom } : null,
+      zoom: this.zoom,
+      tileToClient: (x, y) => ({ x: r.left + (x * TILE + TILE / 2 - this.cam.x) * this.zoom, y: r.top + (y * TILE + TILE / 2 - this.cam.y) * this.zoom }),
+    };
+  }
+
+  /** Stop whatever the player is doing (walking, gathering, fighting). */
+  stopActivity(): void {
+    const p = this.bridge.state.player;
+    if (p.path.length === 0 && p.activity.kind === "idle" && !p.pendingInteractId && !p.pendingPickup) return;
+    this.marker = null;
+    this.dispatch({ type: "CANCEL" });
+  }
+
+  /** A tap on the off-screen quest arrow walks toward the objective. */
+  private tapQuestArrow(clientX: number, clientY: number): boolean {
+    const a = this.questArrow;
+    if (!a) return false;
+    const rect = this.canvas.getBoundingClientRect();
+    const vx = (clientX - rect.left) / this.zoom;
+    const vy = (clientY - rect.top) / this.zoom;
+    const reach = 24 + 10 / this.zoom;
+    if (Math.hypot(vx - a.x, vy - a.y) > reach) return false;
+    this.walkToWorldTile(a.tile);
+    this.hud.log("You head toward your objective.");
+    return true;
+  }
+
+  /** Hover outline + label, and the hold-to-menu progress ring. View-space. */
+  private drawInteractionFeedback(now: number): void {
+    const g = this.g;
+    const rect = this.canvas.getBoundingClientRect();
+    if (this.hover) {
+      const pos = this.positionOf(this.hover.id);
+      if (pos) {
+        const { x: cx, y: cy } = this.toScreen(pos.x, pos.y);
+        g.globalAlpha = 0.85;
+        g.strokeStyle = "#f2cf6b";
+        g.lineWidth = 2;
+        g.strokeRect(cx - TILE * 0.5, cy - TILE * 0.5, TILE, TILE);
+        g.globalAlpha = 1;
+        g.save();
+        g.font = "bold 13px 'EB Garamond', serif";
+        const tw = g.measureText(this.hover.label).width;
+        const lx = Math.max(4, Math.min(this.viewW - tw - 12, (this.hoverClient.x - rect.left) / this.zoom + 12));
+        const ly = Math.max(18, (this.hoverClient.y - rect.top) / this.zoom - 10);
+        g.fillStyle = "rgba(20,14,8,0.82)";
+        g.fillRect(lx - 4, ly - 13, tw + 8, 18);
+        g.fillStyle = "#f6e9c8";
+        g.fillText(this.hover.label, lx, ly);
+        g.restore();
+      }
+    }
+    const pr = this.press;
+    if (pr && pr.kind !== "mouse" && !pr.longFired && !pr.moved && this.pointers.size < 2) {
+      const t = (now - pr.born) / LONG_PRESS_MS;
+      if (t > 0.25 && t < 1.2) {
+        const vx = (pr.startX - rect.left) / this.zoom, vy = (pr.startY - rect.top) / this.zoom;
+        g.strokeStyle = "#f2cf6b";
+        g.lineWidth = 3;
+        g.globalAlpha = 0.9;
+        g.beginPath();
+        g.arc(vx, vy, 16, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, t));
+        g.stroke();
+        g.globalAlpha = 1;
+      }
+    }
+  }
+
   private drawMarker(now: number): void {
     if (!this.marker) return;
+    // The destination stays put (a steady, slightly pulsing mark) for as long as
+    // the player is still walking toward it, and only fades once they arrive.
+    const pl = this.bridge.state.player;
+    if (pl.path.length > 0) this.marker.born = now - MARKER_LIFE * 0.2;
     const age = now - this.marker.born;
     if (age >= MARKER_LIFE) {
       this.marker = null;
@@ -2205,6 +2330,7 @@ export class Game {
     // --- Tracked quest: a persistent gold guide toward the chosen objective. If
     //     its target NPC is on-screen, a bobbing chevron sits over them; if it's
     //     off-screen, a gold arrow pins to the screen edge pointing the way. ---
+    this.questArrow = null;
     const tid = getTrackedQuest();
     const tst = tid ? player.quests[tid] : undefined;
     if (tid && tst) {
@@ -2244,6 +2370,7 @@ export class Game {
           const cxp = Math.max(pad, Math.min(W - pad, sx));
           const cyp = Math.max(pad, Math.min(H - pad, sy));
           const ang = Math.atan2(sy - cyp, sx - cxp);
+          this.questArrow = { x: cxp, y: cyp, tile: { x: Math.round(tp.x), y: Math.round(tp.y) } };
           g.translate(cxp, cyp); g.rotate(ang);
           g.beginPath();
           g.moveTo(12, 0); g.lineTo(-6, -7); g.lineTo(-6, 7);
@@ -2660,6 +2787,8 @@ export class Game {
       tile,
       longFired: false,
       moved: false,
+      kind: e.pointerType,
+      born: performance.now(),
     };
 
     // Right-click opens the menu immediately; touch/left-click waits for a hold.
@@ -2671,6 +2800,7 @@ export class Game {
     this.longTimer = window.setTimeout(() => {
       if (this.press && !this.press.moved) {
         this.press.longFired = true;
+        if (this.press.kind !== "mouse") navigator.vibrate?.(12); // a felt "menu opened" tick
         this.openMenu(e.clientX, e.clientY, tile);
       }
     }, LONG_PRESS_MS);
@@ -2684,6 +2814,11 @@ export class Game {
       if (this.pinchDist > 0 && d > 0) this.setZoom(this.zoom * (d / this.pinchDist));
       this.pinchDist = d;
       return;
+    }
+    if (e.pointerType === "mouse" && !this.press) {
+      // Only the bare canvas hovers; over HUD panels the highlight clears.
+      if (e.target === this.canvas) this.updateHover(e.clientX, e.clientY);
+      else if (this.hover) { this.hover = null; this.canvas.style.cursor = ""; }
     }
     if (!this.press) return;
     const dx = e.clientX - this.press.startX;
@@ -2730,6 +2865,7 @@ export class Game {
   private defaultAction(tile: Vec2, sx: number, sy: number): void {
     // Decorate mode swallows world taps (place / move / pick pieces).
     if (this.decorate.isActive() && this.decorate.handleWorldTap(tile, sx, sy)) return;
+    if (this.tapQuestArrow(sx, sy)) return;
     this.cookAll = null; // any deliberate tap ends a "Cook all" run
     const obj = this.objectAt(tile);
     // An item is armed with "Use": this tap picks the target.

@@ -12,6 +12,7 @@ import type { ContextMenu, MenuItem } from "./contextMenu.ts";
 import { equipRequirement } from "../core/worldCore.ts";
 import { audio } from "./audio.ts";
 import { askAmount, askText } from "./prompt.ts";
+import { lastBankQty, quickQuantities, rememberBankQty } from "./bankQty.ts";
 
 export class BankUI {
   private backdrop: HTMLElement;
@@ -413,7 +414,9 @@ export class BankUI {
     );
     if (!this.menu || held <= 1) { dep(); return; } // nothing to choose
     const items: MenuItem[] = [
-      { label: "Deposit", target: "1", tone: "action", onSelect: () => dep(1) },
+      ...quickQuantities(held, lastBankQty()).map((n, i): MenuItem => ({
+        label: "Deposit", target: String(n), ...(i === 0 ? { tone: "action" as const } : {}), onSelect: () => dep(n),
+      })),
       { label: "Deposit", target: "amount…", onSelect: () => {
         void this.askAmount(name, held).then((n) => { if (n > 0) dep(n); });
       } },
@@ -430,7 +433,9 @@ export class BankUI {
       this.dispatchAndRender({ type: "WITHDRAW", item, qty, ...(noted ? { noted: true } : {}) });
     if (!this.menu) { wd(1); return; }
     const items: MenuItem[] = [
-      { label: "Withdraw", target: "1", tone: "action", onSelect: () => wd(1) },
+      ...quickQuantities(have, lastBankQty()).map((n, i): MenuItem => ({
+        label: "Withdraw", target: String(n), ...(i === 0 ? { tone: "action" as const } : {}), onSelect: () => wd(n),
+      })),
       { label: "Withdraw", target: "amount…", onSelect: () => {
         void this.askAmount(name, have).then((n) => { if (n > 0) wd(n); });
       } },
@@ -460,7 +465,8 @@ export class BankUI {
   }
 
   private async askAmount(name: string, max: number): Promise<number> {
-    const n = await askAmount(`How many ${name}?`, max);
+    const n = await askAmount(`How many ${name}?`, max, lastBankQty() || max);
+    if (n) rememberBankQty(n);
     return n ?? 0;
   }
 
