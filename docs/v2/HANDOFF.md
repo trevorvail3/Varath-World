@@ -59,3 +59,10 @@ Secure: no unescaped untrusted strings; Exchange either restored under the satis
 6. Never push the security branch to a public repository or create a PR for it.
 
 **Interim network rule (2026-12-19, D-060):** until registry C0.1 is done, run browser/network-capable tools only under `unshare -rn` (loopback up) or not at all. Offline-first (D-061) is a core requirement: registry C1.15-C1.18. Second advisory research pass merged: `ivpf/research/SECOND_PASS_MERGE.md`. Evidence recording commands for G1-G14: `ivpf/RECORD_COMMANDS.sh`.
+
+## 9. Implementation state (2026-12-22, D-062: IVPF no longer mandatory; full roadmap authorized)
+- **Done:** C0.1-C0.3 network isolation (`tools/net-guard.ts`, `npm run check:net-isolation`, pre-commit), DEF-39/DEF-40 fixed. Evidence `docs/v2/evidence/C0.md`.
+- **Wave 1 running (separate worktrees, local branches, merged by the coordinator, not pushed by agents):** `wave1/offline` (C0.4, C1.1-C1.9, C1.15-C1.18, offline-first), `wave1/interaction` (point-and-click audit and top fixes), `wave1/progression` (C4.1/C4.2, C1.10, C4.6, C5.1, weapon-family balance), `wave1/visual` (C2.1, C6.1, activity/weapon animations, living-world gaps). Rules for agents: `docs/v2/AGENT_BRIEF.md`.
+- **Next after merge:** run the full regression under isolation (build, validate, sims, layout, onboarding, cloud, net), record in the registry ledger, then the next wave (C2.x accessibility, C3 vertical slice rows, C5 remaining, C6/C8, C10 auth UX, C11 performance), vertical slice VS as an internal checkpoint.
+- **Not done / not claimed:** no human play, no physical-device test, no production change, no deployment; security remediation (C13, GATE:SEC) waits on the owner's production steps; commercial/hosting decisions deferred (D-058, D-059).
+- **Resuming in a fresh session:** read this file, `TASK_REGISTRY.md` (progress ledger), `AGENT_BRIEF.md`; `git worktree list`; run agents only from the brief; run browser tools only through the guard inside `unshare -rn python3 <loopback helper>` (the helper just brings `lo` up then execs; recreate it if missing: SIOCSIFFLAGS ioctl on `lo`).
