@@ -36,6 +36,7 @@ import { itemIconSVG } from "./itemIcon.ts";
 import { findPath } from "./pathfinding.ts";
 import { TERRAIN, darken } from "./palette.ts";
 import { humanoidKit, type HumanoidKit } from "./monsterKit.ts";
+import { windAt, windLean } from "./wind.ts";
 import { impactClock, untilImpact } from "./impactClock.ts";
 import { effectsClock, lightningAllowed, motionReduced, scaleCount } from "./fx.ts";
 import { activeArt, type ObjectDrawReq, type PlayerDrawReq, type TerrainBlitReq } from "./art/provider.ts";
@@ -2712,13 +2713,14 @@ function drawWeather(
       const drops = heavy ? 110 : 60;
       g.strokeStyle = `rgba(180,205,230,${heavy ? 0.38 : 0.26})`;
       g.lineWidth = 1.1;
+      const slant = -2.4 + windAt(now).dir * 3.2 * (0.5 + windAt(now).gust); // C8.3: slant follows the shared wind
       g.beginPath();
       for (let i = 0; i < drops; i++) {
         const sp = 260 + frac(i * 3.7) * 160;
         const x = (frac(i * 12.9) * (w + 60) + now * 28 / 1000) % (w + 60) - 30;
         const y = ((frac(i * 7.7) * h + now * sp / 1000) % (h + 24)) - 12;
         g.moveTo(x, y);
-        g.lineTo(x - 2.4, y + 7.5);
+        g.lineTo(x + slant, y + 7.5);
       }
       g.stroke();
       // Splash ticks land ON the ground, so they hold their world position.
@@ -5769,7 +5771,7 @@ function drawReeds(g: CanvasRenderingContext2D, cx: number, cy: number, now: num
   const stalks: [number, number][] = [[-6, 18], [-2, 23], [2, 20], [6, 16], [0, 15]];
   for (let i = 0; i < stalks.length; i++) {
     const [dx, h] = stalks[i]!;
-    const sway = Math.sin(now / 900 + seed + i * 1.7) * 1.6;
+    const sway = windLean(now, h, seed + i * 1.7); // C8.1 shared wind
     g.strokeStyle = i % 2 ? "#5d7042" : "#4e6038";
     g.lineWidth = 1.6;
     g.beginPath();

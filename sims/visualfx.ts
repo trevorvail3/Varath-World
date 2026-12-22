@@ -17,6 +17,7 @@
 import { content, makeWorld, SimClock, TICK_MS, levelMatchedPlayer } from "./harness.ts";
 import { applyIntent, tick } from "../src/core/worldCore.ts";
 import { untilImpact, TICK_MS_VISUAL } from "../src/client/impactClock.ts";
+import { windAt, windLean } from "../src/client/wind.ts";
 import { actionArmAngle } from "../src/client/avatar.ts";
 import {
   setFxForTest, shakeMag, scaleCount, particleScale, effectsClock, lightningAllowed, motionReduced,
@@ -119,6 +120,18 @@ for (const [k, t] of FAMILIES.filter(([k]) => k === "combat" || k === "mining" |
   const lead = Math.abs(actionArmAngle(0, k, t) - actionArmAngle(0.08, k, t));
   check(lead > 0.15, `${k}/${t}: still moving into contact on the last 8% of the swing (delta ${lead.toFixed(2)})`);
 }
+
+// --- 4. shared wind (C8.1) ---
+setFxForTest({ reduce: false });
+const w1 = { ...windAt(123_456) }, w2 = { ...windAt(123_456) };
+check(w1.dir === w2.dir && w1.gust === w2.gust, "wind is deterministic in time");
+let maxLean = 0, moved = false;
+for (let t = 0; t < 120_000; t += 250) { maxLean = Math.max(maxLean, Math.abs(windLean(t, 23, 0.3))); if (Math.abs(windAt(t).dir) > 0.2) moved = true; }
+check(moved && maxLean > 0.2, `wind moves foliage (max lean ${maxLean.toFixed(2)} px)`);
+check(maxLean <= 3, `lean stays small (${maxLean.toFixed(2)} px on a 23 px reed)`);
+setFxForTest({ reduce: true });
+check(windLean(5000, 23, 0.3) === 0 && windAt(5000).gust === 0, "reduce-motion: wind calm, foliage still");
+setFxForTest({ reduce: false });
 
 if (fails.length) { console.error("FAIL\n" + fails.map((f) => " - " + f).join("\n")); process.exit(1); }
 console.log("visualfx: OK");
