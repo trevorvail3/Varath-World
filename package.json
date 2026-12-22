@@ -51,6 +51,7 @@
     "sim:matrix:kit": "KIT=1 tsx sims/combatMatrix.ts",
     "sim:matrix:dodge": "KIT=1 DODGE=1 tsx sims/combatMatrix.ts",
     "test:onboarding": "tsx tools/onboarding-smoke.ts",
+    "sim:gathertool": "tsx sims/gathertool.ts",
     "sim:firsthour": "tsx sims/firsthour.ts",
     "test:layout": "npm run build && tsx tools/layout-check.ts dist current shots/layout-current",
     "test:net": "npm run build && tsx tools/netmeter.ts dist current 20",

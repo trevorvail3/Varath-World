@@ -10,7 +10,7 @@ A competent bot following the on-screen coach, through the real core and the cli
 - 0.3 min: mined 3 ore in 15s
 - 0.3 min: bar smelted (have 1)
 - 0.4 min: FIRST QUEST DONE
-- 0.7 min: first fight vs Footpad (L4, 25 hp, max hit 2) with pickaxe_1: WON in 23s, hp 11 -> 7/11
+- 0.7 min: first fight vs Footpad (L4, 25 hp, max hit 2) with hatchet_1: WON in 23s, hp 11 -> 7/11
 - 6.7 min: mining 6 min: mining +19
 - 12.7 min: woodcutting 6 min: forestry +48
 - 18.7 min: fishing 6 min: fishing +594
@@ -32,7 +32,7 @@ Completed: **true** at 0.4 game min with 5 taps; gold 30.
 
 ## First fight
 
-Footpad L4: won, 23 s, player max HP 11, no food, no combat gear beyond the starting pickaxe_1
+Footpad L4: won, 23 s, player max HP 11, no food, no combat gear beyond the starting hatchet_1
 
 ## Shop
 
