@@ -317,6 +317,13 @@ For every row, in order:
 |---|---|---|
 | C0.1, C0.2, C0.3 | done 2026-12-22 (layout suite rerun pending) | evidence/C0.md |
 | C0.4 | not started (needs the service worker, C1.15) | — |
+| C4.1 (DEF-20), C4.2 (DEF-19), C4.3 (DEF-33 dominance), C1.10 | done 2026-12-22 (automated sims; human feel untested) | evidence/C4.1.md, C4.2.md, C4.3.md, C1.10.md, progression-decisions.md |
+| C4.6 | done 2026-12-22 (audit:consistency 0 mismatches, negative control caught) | evidence/C4.6.md |
+| C5.1 | partial: spear_5, hammer_5, legs_9 added; C5.2 voidstone recipes, C5.4, C5.5 open | evidence/C5.1.md |
+| C2.1 (DEF-26), C6.1 (DEF-27 S1) | done 2026-12-22 (automated) | evidence/C2.1.md, C6.1.md |
+| C6.8/C6.11 poses, C8.1 wind | partial | evidence/C6.11.md, C8.1.md |
+| Interaction (directive section 4): Stop control, persistent destination marker, hover label, hold ring, quest-arrow travel, 44 px touch menus, bank quantity shortcuts | done 2026-12-22 (automated emulation; no device) | evidence/interaction-audit.md |
+| Open after wave 1 | DEF-27 S2-S7 (C6.2), C2.2 lightning, C6.14-C6.16 creature death/boss telegraphs, farming/thieving/agility/construction poses, water/weather/fog/day-night, fire/smoke, wildlife, audio mixer; C5.2-C5.13; dead levels (C5.6); craft_neck_orun_make faucet (C5.11); phone inventory slot size, quest banner un-track, crafting make-N | — |
 | DEF-39, DEF-40 | fixed 2026-12-22 | evidence/C0.md |
 
 ## D. Work that is OPEN now (no owner, no gate) — selector order
