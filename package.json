@@ -21,6 +21,7 @@
     "sim:artseam": "tsx sims/artseam.ts",
     "sim:art": "tsx sims/art.ts",
     "sim:visualfx": "tsx sims/visualfx.ts",
+    "sim:sync": "tsx sims/syncverdicts.ts",
     "sim:bonus": "tsx sims/bonus.ts",
     "sim:camps": "tsx sims/camps.ts",
     "sim:collection": "tsx sims/collection.ts",

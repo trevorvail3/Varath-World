@@ -152,7 +152,7 @@ export interface AvatarAnim {
    * combat), `tool` the shape to draw, and `frac` is how much of the current
    * swing remains (1 just after a strike → 0 at the next strike).
    */
-  action?: { kind: string; tool: string; frac: number };
+  action?: { kind: string; tool: string; frac: number; /** arm curve family when it differs from the tool shape (attack option) */ motion?: string; /** px the whole figure is lifted (an agility vault) */ lift?: number };
   /** Mirror the figure horizontally — used to face the way it's walking.
    *  Superseded by `facing`; kept for callers that only track left/right. */
   flip?: boolean;
@@ -326,15 +326,17 @@ function drawAvatarInner(
   // carries them) and no arm swing — hands stay on the reins.
   // The rider's bob mirrors the mount rig's gallop bob — which draws at 1.7x
   // scale, so the rider matches the SCALED amplitude or they bounce apart.
-  const bob = riding ? -(moving ? Math.abs(Math.sin(t / 130)) * 2.7 : Math.sin(t / 460) * 1.0)
+  const bob0 = riding ? -(moving ? Math.abs(Math.sin(t / 130)) * 2.7 : Math.sin(t / 460) * 1.0)
     : acting ? Math.sin(t / 280) * 0.5
     : moving ? -Math.abs(Math.sin(step)) * 1.4 : Math.sin(t / 200) * 0.9;
+  const hop = action?.lift ?? 0; // an agility vault lifts the whole figure
+  const bob = bob0 - hop;
   const swing = moving && !riding ? Math.sin(step) * 0.5 : (!acting ? Math.sin(t / 340) * 0.05 : 0);
-  const liftL = moving && !riding ? Math.max(0, Math.sin(step)) * 1.8 : 0;
-  const liftR = moving && !riding ? Math.max(0, -Math.sin(step)) * 1.8 : 0;
+  const liftL = (moving && !riding ? Math.max(0, Math.sin(step)) * 1.8 : 0) + hop;
+  const liftR = (moving && !riding ? Math.max(0, -Math.sin(step)) * 1.8 : 0) + hop * 0.7;
   // The near arm swings the action, or holds the equipped weapon while idle.
   const heldWeapon = !acting && gear.weapon ? gear.weapon.type : "";
-  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind, action!.tool) : -0.12 + swing;
+  const nearAngle = acting ? actionArmAngle(action!.frac, action!.kind, action!.motion ?? action!.tool) : -0.12 + swing;
   const farAngle = acting ? 0.22 : 0.12 - swing;
   const nearTool = acting ? action!.tool : heldWeapon;
   // Tint the blade by the weapon's material — for the combat swing and the idle
@@ -677,7 +679,8 @@ function drawAvatarInner(
   }
 
   // --- The near arm (in front of the torso), holding the weapon/tool ---
-  drawArm(g, cx, cy, s, bob, look, V.armX[0] * B.shoulder, nearAngle, nearTool, nearMetal, 0, B.limb);
+  drawArm(g, cx, cy, s, bob, look, V.armX[0] * B.shoulder, nearAngle, nearTool, nearMetal, 0, B.limb,
+    acting ? actionReach(action!.frac, action!.kind, action!.motion ?? action!.tool) : 0);
 
   // --- Pauldrons over both shoulders (plate only — leather/robes have none) ---
   if (gear.body && gear.body.style === "plate") {
@@ -854,6 +857,8 @@ function drawArm(
   depth = 0,
   /** Limb thickness, from the build. A lean frame's arms are slimmer. */
   thick = 1,
+  /** px the held tool is driven out along the arm (a spear thrust reaches a tile) */
+  reach = 0,
 ): void {
   const px = cx + shoulderDX * s;
   const py = cy - 5 * s + bob;
@@ -862,7 +867,7 @@ function drawArm(
   g.save();
   g.translate(px, py);
   g.rotate(angle);
-  if (tool) drawTool(g, s, tool, metal); // behind the hand, swings with the arm
+  if (tool) { if (reach) g.translate(0, reach * s); drawTool(g, s, tool, metal); if (reach) g.translate(0, -reach * s); } // behind the hand, swings with the arm
   // An arm, not two dominoes. The deltoid is a cap over the joint itself, which
   // is what makes the limb read as attached to a shoulder rather than as hung
   // beside the body; below it the upper arm narrows to the elbow and the
@@ -894,6 +899,24 @@ function drawArm(
  * 1 → 0 across the action interval; the strike lands as it nears 0. Negative
  * raises the hand up-and-forward (over the head); positive brings it down.
  */
+/** Arm-curve family for the selected attack option's damage type (DEF-27 S6); undefined = the weapon's own. */
+export function attackMotion(dtype: string | undefined, wepType: string): string | undefined {
+  if (dtype === "stab") return "spear";
+  if (dtype === "crush") return "hammer";
+  if (dtype === "slash") return wepType === "claymore" ? "claymore" : "sword";
+  return undefined;
+}
+
+/** C6.11: how far (px) the held tool is driven out along the arm. A spear thrust adds 22 px to its 19.5 px
+ *  point so the tip reaches past one 40 px tile at contact; a dagger jabs 4 px. Zero everywhere else. */
+export function actionReach(frac: number, kind: string, tool: string): number {
+  if (kind !== "combat") return 0;
+  const t = 1 - Math.max(0, Math.min(1, frac));
+  if (tool === "spear") return Math.max(0, Math.min(1, (t - 0.6) / 0.4)) * 22;
+  if (tool === "dagger") return (t > 0.9 ? (t - 0.9) / 0.1 : t > 0.4 && t < 0.5 ? (t - 0.4) / 0.1 : 0) * 4;
+  return 0;
+}
+
 export function actionArmAngle(frac: number, kind: string, tool = ""): number {
   const t = 1 - Math.max(0, Math.min(1, frac)); // 0 just after a strike → 1 at the contact frame
   const ramp = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -915,15 +938,29 @@ export function actionArmAngle(frac: number, kind: string, tool = ""): number {
     // Cooking/herbs: a lower, quicker circular stir (two turns per beat).
     return -0.2 + Math.sin(t * Math.PI * 4) * 0.2;
   }
+  // C6.9: instant-intent poses (a one-shot, contact near t = 0.5 so the flourish reads)
+  if (kind === "thieving") { // reach out low, snatch back to the hip
+    if (t < 0.4) return 0.2 + ramp(0, 0.4, t) * 0.95;
+    if (t < 0.6) return 1.15 - ramp(0.4, 0.6, t) * 1.0;
+    return 0.15 - ramp(0.6, 1, t) * 0.25;
+  }
+  if (kind === "agility") return -1.6 + Math.sin(t * Math.PI) * 0.9 - ramp(0.6, 1, t) * 0.2; // arms thrown up for balance
+  if (kind === "farming") { // hoe: two digs at the ground
+    const dig = (a: number, b: number): number => (t >= a && t < b ? Math.sin(ramp(a, b, t) * Math.PI) : 0);
+    return 0.35 + (dig(0.05, 0.45) + dig(0.5, 0.95)) * 0.95;
+  }
+  if (kind === "scouting") return -1.35 + Math.sin(ramp(0, 1, t) * Math.PI * 2) * 0.12; // arm out level, shading the eyes, a slow sweep
   // Foraging: stoop low, pluck, and lift: the hand works down by the ground.
   if (kind === "foraging") return 1.05 - Math.sin(ramp(0, 1, t) * Math.PI) * 0.7;
-  // Casting: the staff is held upright-forward with a thrust pulse on the beat.
+  // Casting: the staff is held upright-forward and thrust out; the bolt leaves on the thrust (t = 1).
   if (kind === "cast") {
-    return -0.35 - (t < 0.6 ? t / 0.6 : (1 - t) / 0.4) * 0.5;
+    return -0.35 - Math.min(1, t / 0.85) * 0.5 - ramp(0.85, 1, t) * 0.12;
   }
-  // Ranged: bow held out front, with a quick draw-and-loose pulse on the beat.
+  // Ranged (C6.12): draw back, aim (a slow creep), RELEASE in the last 5% so the string snaps forward on
+  // the contact frame, the frame the core applies the shot and the projectile spawns.
   if (kind === "ranged") {
-    return 0.95 - (t < 0.7 ? t / 0.7 : (1 - t) / 0.3) * 0.35;
+    if (t < 0.95) return 0.95 - ramp(0, 0.9, t) * 0.4 - ramp(0.9, 0.95, t) * 0.05; // draw, aim
+    return 0.5 + ramp(0.95, 1, t) * 0.45; // release to the rest pose
   }
   // C6.11: weapon families have their own timing. In every family the contact
   // pose is reached at t = 1 (frac 0), the frame the core applies the blow
@@ -979,6 +1016,25 @@ export function drawTool(g: Ctx, s: number, tool: string, metal?: Metal & { tier
     case "hammer":
       haft(8);
       g.fillStyle = iron; g.fillRect(-3.2 * s, 12 * s, 6.4 * s, 3 * s);
+      break;
+    case "hoe":
+      haft(10);
+      g.fillStyle = iron; g.beginPath();
+      g.moveTo(-0.7 * s, 14.4 * s); g.lineTo(3.6 * s, 15.2 * s); g.lineTo(3.2 * s, 16.6 * s); g.lineTo(-0.7 * s, 15.6 * s);
+      g.closePath(); g.fill();
+      break;
+    case "ladle":
+      haft(7);
+      g.fillStyle = "#9a9aa2"; g.beginPath(); g.arc(0, 12.6 * s, 2.1 * s, 0, Math.PI * 2); g.fill();
+      break;
+    case "basket":
+      g.fillStyle = "#a9814a"; g.fillRect(-2.6 * s, 8 * s, 5.2 * s, 3.4 * s);
+      g.strokeStyle = "#7a5a30"; g.lineWidth = 0.6 * s; g.strokeRect(-2.6 * s, 8 * s, 5.2 * s, 3.4 * s);
+      g.fillStyle = "#6a9a3e"; g.fillRect(-1.6 * s, 7.2 * s, 3.2 * s, 1 * s);
+      break;
+    case "pouch": // a small purse in the fingers
+      g.fillStyle = "#6a4a2e"; g.beginPath(); g.arc(0.4 * s, 9 * s, 2.3 * s, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#c9a34a"; g.fillRect(-0.6 * s, 6.4 * s, 2 * s, 0.9 * s);
       break;
     case "rod":
       g.strokeStyle = "#7a5a36"; g.lineWidth = 1 * s;
