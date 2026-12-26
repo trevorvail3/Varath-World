@@ -37,7 +37,7 @@ const VIEWPORTS: [string, number, number][] = [
   ["small-phone-portrait", 360, 640], ["phone-portrait", 390, 844], ["large-phone-portrait", 430, 932],
   ["phone-landscape", 844, 390], ["small-phone-landscape", 640, 360], ["tablet-portrait", 768, 1024], ["desktop", 1280, 800],
 ];
-const PANELS = [".hud-log", ".hud-dock", ".tutorial-panel", ".guide-banner", ".hud-minimap", ".hud-vitals"];
+const PANELS = [".hud-log", ".hud-dock", ".tutorial-panel", ".guide-banner", ".hud-minimap", ".hud-vitals", ".hud-quickrail"];
 
 async function boot(page: Page, prefs: Record<string, string> = {}): Promise<boolean> {
   await page.addInitScript(([prefs]) => {
@@ -56,7 +56,7 @@ async function boot(page: Page, prefs: Record<string, string> = {}): Promise<boo
   return true;
 }
 
-interface Meas { player: { x: number; y: number; source: string }; occluded: string[]; overlaps: string[]; rects: Record<string, number[]>; dockCollapsed: boolean | null; logCollapsed: boolean | null; smallTargets: string[]; free: number }
+interface Meas { player: { x: number; y: number; source: string }; occluded: string[]; overlaps: string[]; rects: Record<string, number[]>; dockCollapsed: boolean | null; logCollapsed: boolean | null; smallTargets: string[]; under44: string[]; free: number }
 async function measure(page: Page): Promise<Meas> {
   return page.evaluate(([panels]) => {
     const vis = (el: Element): DOMRect | null => { const s = getComputedStyle(el as HTMLElement); if (s.display === "none" || s.visibility === "hidden") return null; const r = el.getBoundingClientRect(); return r.width < 4 || r.height < 4 ? null : r; };
@@ -80,10 +80,13 @@ async function measure(page: Page): Promise<Meas> {
     }
     const small: string[] = [];
     for (const el of Array.from(document.querySelectorAll(".dock-tab, .log-filter-btn, .log-min-btn, .tutorial-skip, .tutorial-toggle, .qb-btn"))) { const r = vis(el); if (r && (r.width < 32 || r.height < 32)) small.push(`${(el as HTMLElement).className.toString().split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`); }
+    // C3.10: the controls a thumb uses under pressure are 44 px (quick bar, inventory slots).
+    const under44: string[] = [];
+    for (const el of Array.from(document.querySelectorAll(".qb-btn, .inv-slot"))) { const r = vis(el); if (r && (r.width < 43.5 || r.height < 43.5)) under44.push(`${(el as HTMLElement).className.toString().split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`); }
     const dock = document.querySelector(".hud-dock"), log = document.querySelector(".hud-log");
     // free playfield = canvas area not under any panel (rough: panel rect union via grid sampling)
     let free = 0, tot = 0; for (let gx = 0; gx < 24; gx++) for (let gy = 0; gy < 24; gy++) { const x = cv.left + (gx + 0.5) / 24 * cv.width, y = cv.top + (gy + 0.5) / 24 * cv.height; tot++; const t = document.elementFromPoint(x, y); if (t && (t.id === "game" || t.tagName === "CANVAS")) free++; }
-    return { player: { x: Math.round(px), y: Math.round(py), source }, occluded, overlaps, rects, dockCollapsed: dock ? dock.classList.contains("collapsed") : null, logCollapsed: log ? log.classList.contains("collapsed") : null, smallTargets: Array.from(new Set(small)), free: Math.round(free / tot * 100) };
+    return { player: { x: Math.round(px), y: Math.round(py), source }, occluded, overlaps, rects, dockCollapsed: dock ? dock.classList.contains("collapsed") : null, logCollapsed: log ? log.classList.contains("collapsed") : null, smallTargets: Array.from(new Set(small)), under44: Array.from(new Set(under44)), free: Math.round(free / tot * 100) };
   }, [PANELS] as const);
 }
 
@@ -97,11 +100,13 @@ for (const [name, w, h] of VIEWPORTS) {
   const row: Record<string, unknown> = { viewport: `${name} ${w}x${h}`, start };
   if (start.occluded.length) hardFail++;
   if (start.overlaps.length) hardFail++;
+  if (w < 800 && start.under44.length) { hardFail++; console.log("UNDER 44px", name, start.under44); }
   // open every dock tab, re-measure, then close
   const tabs = await page.locator(".dock-tab").count(); const perTab: Record<string, string[]> = {};
   for (let i = 0; i < tabs; i++) {
     await page.locator(".dock-tab").nth(i).click({ force: true }).catch(() => {}); await page.waitForTimeout(900);
-    const m = await measure(page); perTab[`tab${i}`] = m.occluded; if (i === 0) await page.screenshot({ path: `${OUT}/${name}-tab0-open.png` });
+    const m = await measure(page); perTab[`tab${i}`] = m.occluded;
+    if (i === 0 && w < 800 && m.under44.length) { hardFail++; console.log("UNDER 44px (pack open)", name, m.under44); } if (i === 0) await page.screenshot({ path: `${OUT}/${name}-tab0-open.png` });
   }
   row["tabs"] = perTab; row["tabOcclusions"] = Object.values(perTab).filter((o) => o.length).length;
   // rotate
