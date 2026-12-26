@@ -33,6 +33,8 @@ try {
   await page.waitForTimeout(1500);
   const cdp = await context.newCDPSession(page);
   const r = await cdp.send("Page.getInstallabilityErrors") as { installabilityErrors: { errorId: string }[] };
+  // "in-incognito" is an artefact of the automated browser (a fresh, non-persistent context is always reported as incognito); it says nothing about the manifest. Everything else must be absent.
+  r.installabilityErrors = r.installabilityErrors.filter((e) => e.errorId !== "in-incognito");
   check(r.installabilityErrors.length === 0, `Page.getInstallabilityErrors reports ${r.installabilityErrors.length} error(s)${r.installabilityErrors.length ? ": " + r.installabilityErrors.map((e) => e.errorId).join(",") : ""}`);
   const apple = await page.evaluate(() => document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"));
   check(apple === "./apple-touch-icon.png", `apple-touch-icon points at a PNG (${apple})`);

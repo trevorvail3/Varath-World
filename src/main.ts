@@ -154,7 +154,7 @@ const SIGN_IN = `${STUDIO}/account?next=%2Fworld%2F`;
 const STUDIO_LINK = `<a class="iv-studio" href="${STUDIO}/"><b>Iron</b><i>Vail</i>&nbsp;Studios</a>`;
 
 function showGate(message = ""): void {
-  const offline = readSaveFor(OFFLINE_ACCOUNT) !== null;
+  const offline = loadSave(OFFLINE_ACCOUNT).status !== "none"; // a damaged offline save still counts as "a character exists" (never offered as a fresh start)
   const back = document.createElement("div");
   back.className = "login-backdrop";
   back.innerHTML = `

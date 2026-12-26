@@ -44,7 +44,8 @@ ok(reachable && path.length >= 3, `auto-approach: path of ${path.length} tiles t
 ok(stopVisible(state) === false, "stop pill hidden while idle");
 applyIntent(state, content, { type: "INTERACT", objId: mon.id, path }, clock.ctx());
 ok(stopVisible(state) === (p.path.length >= 6 || p.activity.kind !== "idle"), "stop pill rule matches state after INTERACT");
-advance(state, clock, 600 * (path.length + 6));
+// step until engaged (balance changes can make the target die quickly, so do not run past the first engagement)
+for (let i = 0; i < path.length + 12 && p.activity.kind !== "combat"; i++) advance(state, clock, 600);
 ok(p.activity.kind === "combat" && p.activity.targetId === mon.id, `walked into range and engaged (activity=${p.activity.kind})`);
 ok(stopVisible(state) === true, "stop pill visible during combat");
 applyIntent(state, content, { type: "CANCEL" }, clock.ctx());

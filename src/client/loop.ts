@@ -1936,6 +1936,21 @@ export class Game {
     g.restore();
   }
 
+  /** Slide an edge marker along the edge until a HUD control is not on top of it (so it stays tappable). */
+  private clearOfHud(x: number, y: number, lo: number, hi: number): number {
+    const r = this.canvas.getBoundingClientRect();
+    const hit = (yy: number): boolean => {
+      const e = document.elementFromPoint(r.left + x * this.zoom, r.top + yy * this.zoom);
+      return !!e && e !== this.canvas && !e.contains(this.canvas) && !this.canvas.contains(e);
+    };
+    if (!hit(y)) return y;
+    for (let d = 24; d <= hi - lo; d += 24) {
+      if (y - d >= lo && !hit(y - d)) return y - d;
+      if (y + d <= hi && !hit(y + d)) return y + d;
+    }
+    return y;
+  }
+
   // --- Interaction feedback (hover, hold ring, quest-arrow travel, stop) ---
 
   /** The verb a plain tap performs on this object — mirrors defaultAction. */
@@ -2419,7 +2434,8 @@ export class Game {
         } else {
           // Off-screen: clamp to the edge and point an arrow toward it.
           const cxp = Math.max(pad, Math.min(W - pad, sx));
-          const cyp = Math.max(pad, Math.min(H - pad, sy));
+          let cyp = Math.max(pad, Math.min(H - pad, sy));
+          cyp = this.clearOfHud(cxp, cyp, pad, H - pad);
           const ang = Math.atan2(sy - cyp, sx - cxp);
           this.questArrow = { x: cxp, y: cyp, tile: { x: Math.round(tp.x), y: Math.round(tp.y) } };
           g.translate(cxp, cyp); g.rotate(ang);
