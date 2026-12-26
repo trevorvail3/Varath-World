@@ -117,10 +117,10 @@ export const actions: SkillAction[] = [
     "id": "mine_voidstone",
     "skill": "mining",
     "name": "Voidstone",
-    "levelReq": 88,
+    "levelReq": 72,
     "xp": 220,
     "produces": "voidstone_ore",
-    "note": "The deepest mineable ore. Hearthite lies beyond it.",
+    "note": "Cold ore from the deep shafts. Hearthite lies beyond it.",
     "rareDrop": {
       "item": "rough_gem",
       "chance": 0.08
@@ -130,7 +130,7 @@ export const actions: SkillAction[] = [
     "id": "mine_hearthite",
     "skill": "mining",
     "name": "Hearthite Seam",
-    "levelReq": 93,
+    "levelReq": 88,
     "xp": 340,
     "produces": "hearthite_ore",
     "note": "The forge-ore itself, past the voidstone. Mine it and the game's best gear no longer depends on a boss's whim — Mining 100 finally smiths its own.",
@@ -226,7 +226,7 @@ export const actions: SkillAction[] = [
     "id": "smelt_voidstone",
     "skill": "smithing",
     "name": "Voidstone Bar",
-    "levelReq": 88,
+    "levelReq": 76,
     "xp": 310,
     "requires": {
       "voidstone_ore": 1,
@@ -238,7 +238,7 @@ export const actions: SkillAction[] = [
     "id": "smelt_hearthite",
     "skill": "smithing",
     "name": "Hearthite Bar",
-    "levelReq": 95,
+    "levelReq": 90,
     "xp": 330,
     "requires": {
       "hearthite_ore": 1,
@@ -311,7 +311,7 @@ export const actions: SkillAction[] = [
     "id": "forge_pick_9",
     "skill": "smithing",
     "name": "Voidstone Pickaxe",
-    "levelReq": 90,
+    "levelReq": 80,
     "xp": 236,
     "baseTime": 4000,
     "requires": {
@@ -396,7 +396,7 @@ export const actions: SkillAction[] = [
     "id": "forge_hatch_9",
     "skill": "smithing",
     "name": "Voidstone Hatchet",
-    "levelReq": 89,
+    "levelReq": 79,
     "xp": 225,
     "baseTime": 4000,
     "requires": {
@@ -472,7 +472,7 @@ export const actions: SkillAction[] = [
     "id": "arms_tips_9",
     "skill": "smithing",
     "name": "Voidstone Tips ×10",
-    "levelReq": 88,
+    "levelReq": 77,
     "xp": 160,
     "baseTime": 2000,
     "requires": {
@@ -1122,7 +1122,7 @@ export const actions: SkillAction[] = [
     "id": "forge_legs_9",
     "skill": "smithing",
     "name": "Voidstone Leg Plate",
-    "levelReq": 90,
+    "levelReq": 81,
     "xp": 300,
     "baseTime": 4500,
     "requires": {
@@ -1130,6 +1130,15 @@ export const actions: SkillAction[] = [
     },
     "produces": "legs_9"
   },
+  { "id": "forge_boot_9", "skill": "smithing", "name": "Voidstone Boots", "levelReq": 78, "xp": 85, "baseTime": 3500, "requires": { "voidstone_bar": 2 }, "produces": "boot_9" },
+  { "id": "forge_helm_9", "skill": "smithing", "name": "Voidstone Helm", "levelReq": 79, "xp": 135, "baseTime": 4000, "requires": { "voidstone_bar": 3 }, "produces": "helm_9" },
+  { "id": "arms_dagger_9", "skill": "smithing", "name": "Voidstone Dagger", "levelReq": 79, "xp": 160, "baseTime": 3500, "requires": { "voidstone_bar": 3 }, "produces": "dagger_9" },
+  { "id": "arms_sword_9", "skill": "smithing", "name": "Voidstone Sword", "levelReq": 80, "xp": 205, "baseTime": 4000, "requires": { "voidstone_bar": 3 }, "produces": "sword_9" },
+  { "id": "arms_hammer_9", "skill": "smithing", "name": "Voidstone Mace", "levelReq": 81, "xp": 340, "baseTime": 4500, "requires": { "voidstone_bar": 4 }, "produces": "hammer_9" },
+  { "id": "forge_spear_9", "skill": "smithing", "name": "Voidstone Spear", "levelReq": 82, "xp": 205, "baseTime": 4500, "requires": { "voidstone_bar": 4 }, "produces": "spear_9" },
+  { "id": "forge_shld_9", "skill": "smithing", "name": "Voidstone Shield", "levelReq": 82, "xp": 190, "baseTime": 4000, "requires": { "voidstone_bar": 4 }, "produces": "shield_9" },
+  { "id": "arms_claymore_9", "skill": "smithing", "name": "Voidstone Greatsword", "levelReq": 83, "xp": 400, "baseTime": 5500, "requires": { "voidstone_bar": 5 }, "produces": "claymore_9" },
+  { "id": "arms_armor_9", "skill": "smithing", "name": "Voidstone Plate", "levelReq": 85, "xp": 460, "baseTime": 5000, "requires": { "voidstone_bar": 5 }, "produces": "armor_9" },
   {
     "id": "forge_legs_8",
     "skill": "smithing",

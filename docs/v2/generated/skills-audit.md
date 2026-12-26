@@ -5,8 +5,8 @@ Counts come from `content.actions`. Skills with no registry actions are trained 
 
 | Skill | Actions | Distinct unlock levels | Unlock span | Biggest gap between unlocks | Levels past last unlock | Flags |
 |---|---|---|---|---|---|---|
-| mining | 14 | 14 | L1–L96 | 15 (L60→L75) | 4 |  |
-| smithing | 94 | 54 | L1–L100 | 12 (L8→L20) | 0 |  |
+| mining | 14 | 14 | L1–L96 | 13 (L75→L88) | 4 |  |
+| smithing | 106 | 61 | L1–L100 | 12 (L8→L20) | 0 |  |
 | forestry | 11 | 11 | L1–L90 | 15 (L30→L45) | 10 |  no new unlock for last 10 levels |
 | woodcraft | 43 | 18 | L1–L100 | 13 (L75→L88) | 0 |  |
 | hunter | 11 | 11 | L1–L90 | 15 (L75→L90) | 10 |  no new unlock for last 10 levels |

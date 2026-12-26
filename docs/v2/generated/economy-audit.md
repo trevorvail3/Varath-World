@@ -38,23 +38,23 @@ Gold enters only by **selling items** (no monster drops coins). Sale price = sel
 
 | Monster | Lvl | Boss | Gold/kill | Gold/hr | Deaths/100 |
 |---|---|---|---|---|---|
-| ashen_wyrm | 90 | yes | 23,387 | 2,815,792 | 100 |
-| delve_horror | 95 | yes | 15,190 | 1,725,047 | 100 |
-| pale_warden | 92 | yes | 14,836 | 1,594,340 | 10 |
-| storm_herald | 80 |  | 8,655 | 1,372,625 | 0 |
-| greyback | 88 | yes | 13,836 | 1,342,589 | 100 |
-| dread_ferryman | 98 | yes | 8,630 | 1,268,150 | 100 |
-| drowned_magistrate | 76 |  | 7,691 | 1,219,724 | 0 |
-| gaunt_below | 110 | yes | 24,014 | 1,154,207 | 100 |
-| vorlag | 125 | yes | 33,344 | 1,100,244 | 100 |
-| vault_warden | 70 |  | 6,159 | 976,805 | 0 |
-| green_baron | 58 | yes | 9,045 | 971,980 | 0 |
-| spine_warlord | 60 | yes | 5,208 | 897,024 | 0 |
-| iron_maw | 100 |  | 2,160 | 372,077 | 0 |
-| aerie_harpy | 64 |  | 446 | 117,301 | 0 |
-| marauder | 40 |  | 271 | 30,734 | 0 |
+| ashen_wyrm | 90 | yes | 23,387 | 2,306,635 | 100 |
+| delve_horror | 95 | yes | 15,190 | 1,603,636 | 100 |
+| pale_warden | 92 | yes | 14,836 | 1,394,527 | 30 |
+| greyback | 88 | yes | 13,836 | 1,242,146 | 100 |
+| dread_ferryman | 98 | yes | 8,630 | 1,181,357 | 100 |
+| vault_warden | 70 |  | 6,159 | 1,092,290 | 0 |
+| drowned_magistrate | 76 |  | 7,691 | 1,052,766 | 0 |
+| storm_herald | 80 |  | 8,655 | 1,021,593 | 0 |
+| vorlag | 125 | yes | 33,344 | 881,974 | 100 |
+| gaunt_below | 110 | yes | 24,014 | 879,452 | 100 |
+| spine_warlord | 60 | yes | 5,208 | 848,316 | 10 |
+| green_baron | 58 | yes | 9,045 | 766,149 | 10 |
+| iron_maw | 100 |  | 2,160 | 317,405 | 0 |
+| marrow_wraith | 64 |  | 529 | 118,298 | 0 |
+| cult_acolyte | 22 |  | 141 | 27,404 | 0 |
 
-Median combat gold/hr: 117,301.
+Median combat gold/hr: 118,298.
 
 ## D. One-time faucets and sinks
 
