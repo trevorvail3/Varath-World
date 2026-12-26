@@ -53,7 +53,13 @@ if (args.includes("--staged") || args.includes("--range")) {
   for (const l of out.split("\n")) {
     if (l.startsWith("+++ ")) { file = l.slice(4).replace(/^b\//, ""); if (l === "+++ /dev/null") file = ""; inputs++; continue; }
     const h = l.match(/^@@ -\d+(?:,\d+)? \+(\d+)/); if (h) { ln = +h[1]; continue; }
-    if (l.startsWith("Binary files")) die("binary change in diff; review by hand");
+    if (l.startsWith("Binary files")) {
+      // Binary changes fail closed, except generated PNG icons under public/: their bytes (including metadata chunks) are scanned like text.
+      const m = l.match(/^Binary files .* and b\/(public\/[\w.-]+\.png) differ$/);
+      if (!m || !existsSync(m[1])) die("binary change in diff; review by hand");
+      readFileSync(m[1], "latin1").split("\n").forEach((t, i) => units.push({ file: m[1], line: i + 1, text: t }));
+      inputs++; continue;
+    }
     if (l.startsWith("+") && !l.startsWith("+++")) { if (file) units.push({ file, line: ln, text: l.slice(1) }); ln++; }
   }
 } else {
