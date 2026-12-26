@@ -23,6 +23,7 @@ import { cpus } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { CHROME, serveDist } from "./sync-lib.ts";
+import { windowState } from "../src/client/weather.ts";
 
 const OUT = join(process.cwd(), "docs/v2/generated/budget");
 const env = (k: string, d: string): string => process.env[k] ?? d;
@@ -156,9 +157,13 @@ const WIN = 300_000, DAYMS = 420_000;
 export function findEpoch(biome: "city" | "hills", rain: "heavy" | "dry", phase: number, needMs = 150_000): number {
   const seed = RAIN_SEED[biome]!; const target = Math.round(phase * DAYMS);
   for (let w = 6_000_000; w < 6_020_000; w++) {
-    const wet = frac(w * 17.31 + seed); const ok = rain === "heavy" ? wet > 0.85 : wet < 0.5;
+    // WEATHER_TABLE=1 selects windows by the C8.3 table (weather.ts); default keeps the pre-C8.3 hash for the OLD dist.
+    const tbl = process.env["WEATHER_TABLE"] === "1";
+    let ok: boolean;
+    if (tbl) { const st = windowState(biome, w); ok = rain === "heavy" ? st === "storm" : st === "clear"; }
+    else { const wet = frac(w * 17.31 + seed); ok = rain === "heavy" ? wet > 0.85 : wet < 0.5; }
     if (!ok) continue; const off = (((target - w * WIN) % DAYMS) + DAYMS) % DAYMS;
-    if (off + needMs <= WIN) return w * WIN + off;
+    if (off + needMs <= WIN && (!tbl || off >= 45_000)) return w * WIN + off;
   }
   throw new Error("no epoch found");
 }

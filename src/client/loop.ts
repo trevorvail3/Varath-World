@@ -46,8 +46,8 @@ import type { Tutorial } from "./tutorial.ts";
 import { Hud } from "./hud.ts";
 import { Minimap, WorldMapModal } from "./minimap.ts";
 import { shakeMag, scaleCount, motionReduced } from "./fx.ts";
-import { impactClock } from "./impactClock.ts";
-import { biomeAt, type Biome, Camera, getFrameMeter, drawWorld, interpTile, stepProgress, setCombatHits, setDrawDistance, setLootLabels, TILE, type HitFx } from "./render.ts";
+import { impactClock, launchesProjectile } from "./impactClock.ts";
+import { biomeAt, type Biome, Camera, getFrameMeter, drawWorld, interpTile, stepProgress, setCombatHits, markMonsterDeath, triggerSkillPose, setDrawDistance, setLootLabels, TILE, type HitFx } from "./render.ts";
 import { CRIER_SHOUTS } from "./crier.ts";
 import { audio, type CreatureVoice, type SceneKey, type Sfx } from "./audio.ts";
 import { CharacterCreator, type CreatedCharacter } from "./characterCreator.ts";
@@ -1029,6 +1029,7 @@ export class Game {
           // you're training — including bursty skills like agility that aren't
           // a standing activity.
           this.activeSkill.onXp(ev.skill, ev.amount, now);
+          if (this.bridge.state.player.activity.kind === "idle") triggerSkillPose(ev.skill, now); // C6.9: steal/vault/farm/build/scout flourish
           // A little impact burst on the thing you're working, on the beat.
           const tid = this.bridge.state.player.activity.targetId;
           const tp = tid ? this.positionOf(tid) : null;
@@ -1062,6 +1063,7 @@ export class Game {
         case "MONSTER_KILLED": {
           const mkey = this.monsterKeyOf(ev.objId);
           const isBoss = mkey ? !!this.bridge.content.monsters[mkey]?.boss : false;
+          markMonsterDeath(ev.objId, isBoss, now); // C6.14: the body falls by its class before the scuff
           // A death poof: a shockwave ring and a scatter of dark debris.
           const kp = this.positionOf(ev.objId);
           if (kp) {
@@ -1318,7 +1320,7 @@ export class Game {
         case "DAMAGE": {
           // A ranged/magic blow sends a visible arrow or bolt streaking from the
           // shooter to the struck target.
-          this.spawnProjectile(ev.targetId, now);
+          if (launchesProjectile(ev.kind)) this.spawnProjectile(ev.targetId, now); // S3: not for poison/venom ticks
           // Taking a real hit flashes the screen edges red — the harder the hit
           // (relative to max HP), the stronger the flash, with a little shake.
           if (ev.targetId === "player") {

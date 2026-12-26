@@ -29,7 +29,7 @@ import type {
 } from "../core/types.ts";
 import { objectPos, objectHidden, NPC_STEP_TICKS } from "../core/worldCore.ts";
 import { type RoofStyle, type EnterableBuilding, INTERIOR_TOP, DUNGEON_TOP, homeLayout, HOMES, cityDoor, cityRoof, cityPalette, ENTERABLE, instanceRectAt, tileAt, REGIONS, CITY } from "../content/map.ts";
-import { type AvatarAnim, actionArmAngle, drawAvatar, drawTool, withDefaults } from "./avatar.ts";
+import { type AvatarAnim, actionArmAngle, attackMotion, drawAvatar, drawTool, withDefaults } from "./avatar.ts";
 import type { Ghost } from "./presence.ts";
 import { type GearLook, resolveGear } from "./gearLook.ts";
 import { itemIconSVG } from "./itemIcon.ts";
@@ -37,7 +37,11 @@ import { findPath } from "./pathfinding.ts";
 import { TERRAIN, darken } from "./palette.ts";
 import { humanoidKit, type HumanoidKit } from "./monsterKit.ts";
 import { windAt, windLean } from "./wind.ts";
-import { impactClock, untilImpact } from "./impactClock.ts";
+import { impactClock, untilImpact, cadenceStep, newCadence, walkPhase } from "./impactClock.ts";
+import { activeAttackOption } from "../core/worldCore.ts";
+import { bodyClassOf, deathPose, attackPose, deathDuration } from "./bodyClass.ts";
+import { capLights, Budget, MAX_LIGHTS, MAX_SMOKE_EMITTERS, MAX_BUTTERFLIES } from "./caps.ts";
+import { weatherAt, lightningAt, worldClockMs } from "./weather.ts";
 import { effectsClock, lightningAllowed, motionReduced, scaleCount } from "./fx.ts";
 import { activeArt, type ObjectDrawReq, type PlayerDrawReq, type TerrainBlitReq } from "./art/provider.ts";
 
@@ -138,6 +142,44 @@ function snapStrike(untilSwing: number, interval: number): number {
   if (untilSwing > win) return 1; // resting between swings
   return Math.max(0, Math.min(1, untilSwing / win)); // quick strike
 }
+
+/** C6.14: monsters in their death animation (id -> start). Set by the loop on MONSTER_KILLED. */
+const deaths = new Map<string, { born: number; boss: boolean }>();
+export function markMonsterDeath(objId: string, boss: boolean, now: number): void { deaths.set(objId, { born: now, boss }); }
+/** C6.16: how far through its wind-up a boss's slam/cleave is, 0..1 (0 when none). Tick-derived (C6.1). */
+function slamProgress(def: WorldObjectDef, obj: WorldObjectState, state: WorldState, content: Content, now: number): number {
+  const slam = obj.slam;
+  if (!slam || !def.monster) return 0;
+  const m = content.monsters[def.monster]?.mechanics?.find((x) => x.type === "slam" || x.type === "cleave");
+  const wind = m && (m.type === "slam" || m.type === "cleave") ? m.windupMs : 1500;
+  return Math.max(0, Math.min(1, 1 - untilImpact(state, now, slam.at) / wind));
+}
+let curSlamProg = 0;
+/** C8.6: chimney/forge smoke columns drawn this frame (reset at the top of drawWorld). */
+const smokeBudget = new Budget(MAX_SMOKE_EMITTERS);
+/** C6.9/C6.10: one-shot poses for instant intents (steal, farm, build, vault an obstacle, hunt). Set by the loop on the matching XP event. */
+const ONE_SHOT: Record<string, { kind: string; tool: string; ms: number }> = {
+  thieving: { kind: "thieving", tool: "pouch", ms: 650 },
+  agility: { kind: "agility", tool: "", ms: 800 },
+  farming: { kind: "farming", tool: "hoe", ms: 900 },
+  construction: { kind: "crafting", tool: "hammer", ms: 900 },
+  bounty: { kind: "scouting", tool: "", ms: 800 },
+  hunter: { kind: "scouting", tool: "", ms: 800 },
+};
+let oneShot: { skill: string; born: number } | null = null;
+export function triggerSkillPose(skill: string, now: number): void { if (ONE_SHOT[skill]) oneShot = { skill, born: now }; }
+export function oneShotAction(now: number): AvatarAnim["action"] | undefined {
+  if (!oneShot) return undefined;
+  const o = ONE_SHOT[oneShot.skill]!, age = now - oneShot.born;
+  if (age < 0 || age >= o.ms) { if (age >= o.ms) oneShot = null; return undefined; }
+  const frac = 1 - age / o.ms;
+  return { kind: o.kind, tool: o.tool, frac, ...(o.kind === "agility" ? { lift: Math.sin(Math.PI * (1 - frac)) * 7 } : {}) };
+}
+
+/** The object being drawn right now and the raw frame clock (drawMonster gets a phase-shifted `now`). */
+const curMonster = { id: "", now: 0 };
+/** Death animation length for the loop/tests. */
+export { deathDuration };
 
 /** One entity's recent hit, driving a brief pop-and-recoil when it's struck. */
 export interface HitFx { born: number; dx: number; dy: number; crit: boolean }
@@ -1591,6 +1633,7 @@ export function drawWorld(
   // too), so the reference is parked here rather than threaded through.
   biomeMap = state.map;
   labelRects.length = 0;   // names claim their spot afresh each frame
+  smokeBudget.reset();
   // Phase 1 art seam (src/client/art): the provider for this frame. Default is the legacy provider,
   // which calls the original drawing code unchanged. See docs/v2/PHASE_1_SEAM.md.
   const art = activeArt();
@@ -1906,6 +1949,7 @@ export function drawWorld(
         const r = OBJECT_REQ; // art seam: one reused scratch request (no per-object allocation)
         r.g = g; r.def = def; r.available = obj.available; r.px = px; r.py = py; r.now = now;
         r.moving = !!obj.wanderTarget; r.attack = monsterAttack(def, obj, state, content, now);
+        curSlamProg = def.kind === "monster" && obj.slam ? slamProgress(def, obj, state, content, now) : 0;
         r.flip = flip; r.superior = superior; r.facing = facing; r.respawnAt = obj.respawnAt;
         art.drawObject(r, legacyDrawObject);
       }
@@ -1964,15 +2008,28 @@ export function drawWorld(
       return box;
     })();
     const cleave = !!slam.tiles;
+    const prog = slamProgress(bdef, bobj!, state, content, now);
+    const aura = (bdef.monster && BOSS_AURA[bdef.monster]) || (cleave ? "255,170,70" : "255,120,60");
+    const reach = cleave ? Math.max(1, tiles.length / 3) : 1;
+    let rank = 0;
     for (const t of tiles) {
+      const tr = cleave ? Math.floor(rank++ / 3) : 0; // a cleave sweeps from the boss outward, 3 tiles per rank
       if (!inRegion(t.x, t.y) || outside(t.x, t.y)) continue;
       const px = t.x * TILE - cam.x;
       const py = t.y * TILE - cam.y;
       if (px < -TILE || py < -TILE || px > w + TILE || py > h + TILE) continue;
-      const pulse = 0.30 + 0.22 * (motionReduced() ? 0.6 : Math.sin(now / 90)); // C2.1: steady telegraph under reduce-motion
+      // C6.16: a slow pulse (0.6 Hz, not a strobe) under a CHARGING fill that is the time to impact.
+      const pulse = 0.22 + 0.10 * (motionReduced() ? 0.6 : Math.sin(now / 260));
       g.fillStyle = cleave ? `rgba(230, 110, 30, ${pulse.toFixed(3)})` : `rgba(220, 50, 30, ${pulse.toFixed(3)})`;
       g.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
-      g.strokeStyle = cleave ? `rgba(255, 170, 70, ${(pulse + 0.25).toFixed(3)})` : `rgba(255, 120, 60, ${(pulse + 0.25).toFixed(3)})`;
+      const fill = cleave ? Math.max(0, Math.min(1, prog * (reach + 1) - tr)) : prog;
+      if (fill > 0) {
+        const sz = (TILE - 6) * (cleave ? 1 : Math.sqrt(fill));
+        g.fillStyle = `rgba(${aura},${(0.18 + 0.4 * fill).toFixed(3)})`;
+        if (cleave) g.fillRect(px + 3, py + 3 + (TILE - 6) * (1 - fill), TILE - 6, (TILE - 6) * fill);
+        else g.fillRect(px + TILE / 2 - sz / 2, py + TILE / 2 - sz / 2, sz, sz);
+      }
+      g.strokeStyle = `rgba(${aura},${(0.5 + 0.35 * prog).toFixed(3)})`;
       g.lineWidth = 2;
       g.strokeRect(px + 2, py + 2, TILE - 4, TILE - 4);
     }
@@ -2212,9 +2269,10 @@ export function drawWorld(
         g.fillStyle = "#3a3540"; g.fillRect(chx - 4, chTop - 6, 8, 12); // stack
         g.fillStyle = "#2a262f"; g.fillRect(chx - 5, chTop - 8, 10, 3); // cap
         g.save(); g.globalAlpha = 0.35;
-        for (let i = 0; i < 3; i++) {
+        const puffs = smokeBudget.take() ? 3 : 0; // one column = one budget unit
+        for (let i = 0; i < puffs; i++) {
           const t = ((now / 900) + i / 3) % 1;
-          const sxp = chx + Math.sin((now / 500) + i) * 4;
+          const sxp = chx + Math.sin((now / 500) + i) * 4 + windAt(now).dir * t * 9 * (0.4 + windAt(now).gust); // C8.1: smoke streams downwind
           g.fillStyle = "rgba(210,210,215,1)";
           g.beginPath(); g.arc(sxp, chTop - 8 - t * 26, 3 + t * 5, 0, Math.PI * 2); g.fill();
         }
@@ -2244,6 +2302,7 @@ export function drawWorld(
   const biome = outdoor ? biomeAt(Math.round(ppos.x), Math.round(ppos.y)) : "city";
   // A soft bloom over fires and lamps (before the player's carried light, so it
   // never gets a daytime halo) — flames glow gently even by day.
+  capLights(lights, ppos.x * TILE - cam.x, ppos.y * TILE - cam.y, MAX_LIGHTS - 1); // C8.5: <= 24 pools in view (one slot kept for the player's torch)
   drawLightBloom(g, lights, now);
   if (playerGlow) lights.push(playerGlow); // the player's torch joins the night pools
   if (outdoor) drawBiomeGrade(g, w, h, biome);
@@ -2495,7 +2554,7 @@ function drawDaylight(
     g.globalCompositeOperation = "source-over";
     return;
   }
-  const phase = (Date.now() % DAY_CYCLE_MS) / DAY_CYCLE_MS;
+  const phase = (worldClockMs() % DAY_CYCLE_MS) / DAY_CYCLE_MS;
   const sun = Math.sin(phase * Math.PI * 2 - Math.PI / 2); // -1 midnight … +1 noon
   const night = Math.max(0, -sun) * 0.46 * darkFactor(); // brightness thins the veil
   const twilight = Math.max(0, 1 - Math.abs(sun) * 3) * 0.17;
@@ -2673,18 +2732,6 @@ function drawBiomeGrade(g: CanvasRenderingContext2D, w: number, h: number, b: Bi
   g.fillRect(0, 0, w, h);
 }
 
-/**
- * Where showers pass. Every green, open mood gets the same passing weather —
- * the country outside the six regions used to have none at all. Each carries
- * its own seed so a shower over the farmland is not the same shower as one over
- * Greyoak; the window index is shared, so a storm is a storm everywhere.
- */
-const RAIN_SEED: Partial<Record<Biome, number>> = {
-  city: 0.13, hills: 0.41, greyoak: 0.67, redrun: 0.89,
-  farmland: 0.23, wild: 0.53, moor: 0.71, coast: 0.31,
-};
-const RAINS_ON = new Set<Biome>(Object.keys(RAIN_SEED) as Biome[]);
-
 /** Per-biome ambient weather/particles, animated by wall-clock `now`. `night`
  *  (0 by day … 1 at midnight) makes glowing motes read brighter after dark. */
 function drawWeather(
@@ -2701,42 +2748,84 @@ function drawWeather(
   const gx = (wx: number, span: number): number => wrap(wx - cam.x, span);
   const gy = (wy: number, span: number): number => wrap(wy - cam.y, span);
   const dark = darkFactor();
-  // Passing showers over the green country: deterministic 5-minute weather
-  // windows (hash of the wall-clock window index), so rain arrives, soaks the
-  // hills for a few minutes, and moves on — with the rare white crack of
-  // lightning at the height of a storm.
-  if (RAINS_ON.has(b)) {
-    const win = Math.floor(Date.now() / 300_000);
-    const wet = frac(win * 17.31 + RAIN_SEED[b]!);
-    if (wet > 0.62) {
-      const heavy = wet > 0.85;
-      const drops = heavy ? 110 : 60;
-      g.strokeStyle = `rgba(180,205,230,${heavy ? 0.38 : 0.26})`;
-      g.lineWidth = 1.1;
-      const slant = -2.4 + windAt(now).dir * 3.2 * (0.5 + windAt(now).gust); // C8.3: slant follows the shared wind
-      g.beginPath();
-      for (let i = 0; i < drops; i++) {
-        const sp = 260 + frac(i * 3.7) * 160;
-        const x = (frac(i * 12.9) * (w + 60) + now * 28 / 1000) % (w + 60) - 30;
-        const y = ((frac(i * 7.7) * h + now * sp / 1000) % (h + 24)) - 12;
-        g.moveTo(x, y);
-        g.lineTo(x + slant, y + 7.5);
-      }
-      g.stroke();
-      // Splash ticks land ON the ground, so they hold their world position.
-      g.fillStyle = "rgba(190,215,235,0.22)";
-      const sw = w + 120, sh = h + 120;
-      for (let i = 0; i < (heavy ? 26 : 12); i++) {
-        const x = gx(frac(i * 5.3) * sw + now * 11 / 1000, sw) - 60;
-        const y = gy(frac(i * 9.1) * sh + now * 17 / 1000, sh) - 60;
-        const ph = (now / 260 + i) % 1;
-        g.beginPath(); g.ellipse(x, y, 2 + ph * 3, 0.8 + ph, 0, 0, Math.PI * 2); g.fill();
-      }
-      // a storm's lightning: a rare frame-long white wash
-      if (heavy && lightningAllowed() && Math.sin(now / 90) > 0 && frac(Math.floor(now / 4200) * 3.3) > 0.86) {
-        g.fillStyle = "rgba(235,240,255,0.16)";
-        g.fillRect(0, 0, w, h);
-      }
+  // C8.3/C8.4: weather comes from the per-biome table in weather.ts, read off the
+  // shared world clock (DEF-27 S7: no per-client Date.now() windows here), with
+  // rain slant from the one wind variable and localised lightning (C2.2).
+  const clock = worldClockMs();
+  const wx = weatherAt(b, clock);
+  if (wx.rain > 0) {
+    const drops = scaleCount(Math.round(110 * wx.rain));
+    g.strokeStyle = `rgba(180,205,230,${(0.18 + 0.2 * wx.rain).toFixed(2)})`;
+    g.lineWidth = 1.1;
+    const slant = -2.4 + windAt(now).dir * 3.2 * (0.5 + windAt(now).gust); // C8.3: slant follows the shared wind
+    g.beginPath();
+    for (let i = 0; i < drops; i++) {
+      const sp = 260 + frac(i * 3.7) * 160;
+      const x = (frac(i * 12.9) * (w + 60) + now * 28 / 1000) % (w + 60) - 30;
+      const y = ((frac(i * 7.7) * h + now * sp / 1000) % (h + 24)) - 12;
+      g.moveTo(x, y);
+      g.lineTo(x + slant, y + 7.5);
+    }
+    g.stroke();
+    // Splash ticks land ON the ground, so they hold their world position.
+    g.fillStyle = "rgba(190,215,235,0.22)";
+    const sw = w + 120, sh = h + 120;
+    const splashes = scaleCount(Math.round(26 * wx.rain));
+    for (let i = 0; i < splashes; i++) {
+      const x = gx(frac(i * 5.3) * sw + now * 11 / 1000, sw) - 60;
+      const y = gy(frac(i * 9.1) * sh + now * 17 / 1000, sh) - 60;
+      const ph = (now / 260 + i) % 1;
+      g.beginPath(); g.ellipse(x, y, 2 + ph * 3, 0.8 + ph, 0, 0, Math.PI * 2); g.fill();
+    }
+  }
+  if (wx.fog > 0) { // drifting fog banks (<= 8 sprite draws) over a faint veil
+    const fb = discSprite("fog-bank", 64, [[0, "rgba(184,194,196,1)"], [1, "rgba(184,194,196,0)"]]);
+    g.fillStyle = `rgba(176,186,190,${(0.10 * wx.fog * dark).toFixed(3)})`;
+    g.fillRect(0, 0, w, h);
+    g.globalAlpha = 0.09 * wx.fog * dark;
+    const bw = w + 360, bh = h + 360, drift = windAt(now).dir;
+    for (let i = 0; i < 8; i++) {
+      const r = 90 + frac(i * 3.1) * 90;
+      const x = gx(frac(i * 5.7) * bw + now * (5 + frac(i) * 5 + Math.abs(drift) * 6) / 1000 * (drift < 0 ? -1 : 1), bw) - 180;
+      const y = gy(frac(i * 8.9) * bh, bh) - 180;
+      g.drawImage(fb, x - r, y - r, r * 2, r * 2);
+    }
+    g.globalAlpha = 1;
+  }
+  if (wx.snow > 0 && b !== "spine") { // a fall of snow over the high country (the Spine already has its own)
+    g.fillStyle = "rgba(240,247,255,0.8)";
+    const n = scaleCount(Math.round(60 * wx.snow)), lean = windAt(now).dir * 20;
+    for (let i = 0; i < n; i++) {
+      const x = (frac(i * 12.9) * (w + 40) + Math.sin(now / 1400 + i) * 12 + lean * (now / 1000 % 6)) % (w + 40) - 20;
+      const y = ((frac(i * 7.1) * h + now * (18 + frac(i * 1.7) * 24) / 1000) % (h + 20)) - 10;
+      g.globalAlpha = (0.3 + 0.5 * frac(i * 5.5)) * wx.snow;
+      g.beginPath(); g.arc(x, y, 1 + frac(i * 3.3) * 1.5, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  if (wx.ash > 0 && b !== "ashfen") { // grey ash drifting down from the fen's smoke
+    g.fillStyle = "rgba(170,166,160,0.7)";
+    const n = scaleCount(Math.round(34 * wx.ash));
+    for (let i = 0; i < n; i++) {
+      const x = (frac(i * 11.1) * (w + 40) + Math.sin(now / 1600 + i) * 10) % (w + 40) - 20;
+      const y = ((frac(i * 6.3) * h + now * (14 + frac(i * 2.7) * 16) / 1000) % (h + 20)) - 10;
+      g.globalAlpha = 0.25 + 0.4 * frac(i * 4.4);
+      g.beginPath(); g.arc(x, y, 0.9 + frac(i * 8.1), 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  // C2.2 / DEF-25: lightning is LOCAL and GRADUAL: a soft radial glow at the strike
+  // point rising over 120 ms and decaying over 300 ms (<= 2 pulses per strike, strikes
+  // >= 4.2 s apart), plus a faint sky lift. Never a full-frame white step.
+  if (wx.storm > 0 && lightningAllowed()) {
+    const bolt = lightningAt(clock, wx.storm);
+    if (bolt) {
+      const cx = bolt.x * w, cy = bolt.y * h, r = Math.max(w, h) * 0.55;
+      const glow = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+      glow.addColorStop(0, `rgba(235,240,255,${(0.2 * bolt.level).toFixed(3)})`);
+      glow.addColorStop(1, "rgba(235,240,255,0)");
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
     }
   }
   switch (b) {
@@ -3000,10 +3089,12 @@ function drawAmbientLife(g: CanvasRenderingContext2D, w: number, h: number, now:
     const sx = Math.floor(c0x / 3) * 3, sy = Math.floor(c0y / 3) * 3;
     g.save();
     g.globalAlpha = 0.7 * day;
+    let nButterflies = 0;
     for (let cy = sy; cy <= c1y; cy += 3) {
       for (let cx = sx; cx <= c1x; cx += 3) {
         const seed = frac(cx * 1.73 + cy * 3.11);
         if (seed > 0.16) continue; // sparse — only a few cells host one
+        if (++nButterflies > MAX_BUTTERFLIES) continue; // C8.7 cap
         // World position: cell origin + a fixed in-cell offset + a slow wander.
         const wx = cx * TILE + frac(cx * 5 + cy) * TILE * 2.5 + Math.sin(t * 0.7 + seed * 40) * 16;
         const wy = cy * TILE + frac(cy * 5 + cx) * TILE * 2.5 + Math.cos(t * 0.9 + seed * 30) * 13;
@@ -3289,6 +3380,10 @@ function drawObject(
       const foot = cy + 11;
       g.save();
       g.translate(cx, foot); g.scale(s, s); g.translate(-cx, -foot);
+      { // C8.1: the canopy leans with the shared wind (tip shift <= ~1 native px; the trunk stays rooted)
+        const lean = windLean(now, 6, def.x * 0.7 + def.y * 0.5);
+        if (lean !== 0) { g.translate(cx, foot); g.transform(1, 0, -lean / 24, 1, 0, 0); g.translate(-cx, -foot); }
+      }
       drawTree(g, cx, cy, available, def.species);
       g.restore();
       break;
@@ -3327,7 +3422,8 @@ function drawObject(
         const foot = cy + 14;
         g.translate(cx, foot); g.scale(1.45, 1.45); g.translate(-cx, -foot);
       }
-      drawMonster(g, def.monster, available, cx, cy, now, moving, attack, respawnAt);
+      curMonster.id = def.id; curMonster.now = now;
+      drawMonster(g, def.monster, available, cx, cy, now + walkPhase(def.id) * 110, moving, attack, respawnAt); // S5: no lockstep
       g.restore();
       break;
     }
@@ -3700,10 +3796,11 @@ function drawHomeExterior(
     g.fillStyle = "#6a5140"; g.fillRect(chx - 4, chTop, 8, top - chTop + 4);
     g.fillStyle = "#4e3b2d"; g.fillRect(chx - 5, chTop - 2, 10, 3);
     g.save(); g.globalAlpha = 0.3;
-    for (let i = 0; i < 3; i++) {
+    const puffs = smokeBudget.take() ? 3 : 0;
+    for (let i = 0; i < puffs; i++) {
       const s = ((now / 1100) + i / 3) % 1;
       g.fillStyle = "rgba(210,210,215,1)";
-      g.beginPath(); g.arc(chx + Math.sin((now / 600) + i) * 3, chTop - 4 - s * 22, 2.5 + s * 4, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(chx + Math.sin((now / 600) + i) * 3 + windAt(now).dir * s * 8 * (0.4 + windAt(now).gust), chTop - 4 - s * 22, 2.5 + s * 4, 0, Math.PI * 2); g.fill();
     }
     g.restore();
   }
@@ -4979,6 +5076,13 @@ function drawSignpost(g: CanvasRenderingContext2D, cx: number, cy: number): void
  * colours. The wave uses a per-banner phase so neighbouring flags don't ripple
  * in lockstep.
  */
+/** C8.1: cloth sway from the shared wind: ripple amplitude follows the gust, the free end streams downwind. */
+function bannerSway(now: number, phase: number, t: number): number {
+  const w = windAt(now);
+  if (w.gust === 0) return 0;
+  return Math.sin(now / 420 + phase + t * 2.4) * (1 + t * 2.4) * (0.4 + 0.9 * w.gust) + w.dir * t * 4.5;
+}
+
 function drawBanner(
   g: CanvasRenderingContext2D,
   cx: number,
@@ -5009,7 +5113,7 @@ function drawBanner(
   for (let i = 0; i < slats; i++) {
     const t = i / (slats - 1);
     const yy = top + t * h;
-    const sway = Math.sin(now / 420 + phase + t * 2.4) * (2 + t * 3);
+    const sway = bannerSway(now, phase, t);
     const x0 = left + sway;
     // Swallow-tail notch at the very bottom two slats.
     const inset = t > 0.82 ? (t - 0.82) * (w * 2.6) : 0;
@@ -5027,14 +5131,14 @@ function drawBanner(
   for (let i = 0; i < slats; i++) {
     const t = i / (slats - 1);
     const yy = top + t * h;
-    const sway = Math.sin(now / 420 + phase + t * 2.4) * (2 + t * 3);
+    const sway = bannerSway(now, phase, t);
     if (i === 0) g.moveTo(left + sway + 1, yy); else g.lineTo(left + sway + 1, yy);
   }
   g.strokeStyle = light; g.lineWidth = 1.4; g.stroke();
   g.restore();
   // A pale heraldic charge (a simple lozenge) mid-field.
   const midT = 0.42;
-  const midSway = Math.sin(now / 420 + phase + midT * 2.4) * (2 + midT * 3);
+  const midSway = bannerSway(now, phase, midT);
   const chx = left + midSway + w / 2, chy = top + midT * h + 4;
   g.fillStyle = "rgba(240,236,220,0.9)";
   g.beginPath();
@@ -6446,7 +6550,7 @@ function scaled(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, 
  *  short and crisp at noon, gone at night. Shares the day cycle with the veil. */
 interface SunCast { night: number; ox: number; oy: number; len: number; alpha: number }
 function sunCast(): SunCast {
-  const phase = (Date.now() % DAY_CYCLE_MS) / DAY_CYCLE_MS;
+  const phase = (worldClockMs() % DAY_CYCLE_MS) / DAY_CYCLE_MS;
   const sun = Math.sin(phase * Math.PI * 2 - Math.PI / 2); // -1 midnight … +1 noon
   const day = Math.max(0, sun);   // 0 by night, 1 at noon
   const low = 1 - day;            // long shadows when the sun sits low
@@ -6820,7 +6924,7 @@ const NPC_HAIRS = ["#5b4a33", "#2e2620", "#7a6a4a", "#8a8f98", "#3a2c1e", "#a06a
 
 /** Exported for the contact sheet — see drawHumanoid. */
 export function drawNpc(g: CanvasRenderingContext2D, cx: number, cy: number, now: number, moving = false, wx = 0, wy = 0, facing: Facing = "down"): void {
-  const a = walkAnim(now, moving);
+  const a = walkAnim(now + (((wx * 37 + wy * 91) % 57) + 57) % 57 * 38, moving); // S5: each NPC on its own step phase
   const th = npcTheme(wx, wy);
   const h = frac(wx * 12.9898 + wy * 78.233);
   const tunic = th.tunic;
@@ -6988,20 +7092,44 @@ function drawMonster(
   attack?: MonsterAttack,
   respawnAt = 0,
 ): void {
-  if (!available) return drawRespawning(g, cx, cy, now, respawnAt);
+  if (!available) {
+    // C6.14: a 5-step death by body class, then the respawn scuff.
+    const d = deaths.get(curMonster.id);
+    if (d && monster) {
+      const dp = deathPose(bodyClassOf(monster, HUMANOID_MONSTERS.has(monster)), curMonster.now - d.born, d.boss, motionReduced());
+      if (dp) {
+        const foot = cy + 14;
+        g.save();
+        g.globalAlpha = dp.alpha;
+        g.translate(cx, foot); g.rotate(dp.rot); g.scale(dp.sx, dp.sy); g.translate(-cx, -foot + dp.dy);
+        if (dp.flash > 0) g.filter = "brightness(1.8)";
+        drawMonsterScaled(g, monster, cx, cy, now, false, undefined);
+        g.restore();
+        return;
+      }
+      deaths.delete(curMonster.id);
+    }
+    return drawRespawning(g, cx, cy, now, respawnAt);
+  }
+  if (curSlamProg > 0) { // C6.16: the boss rears up and gathers as its slam/cleave charges
+    const gp = curSlamProg;
+    g.save();
+    g.translate(cx, cy + 14); g.scale(1 + 0.07 * gp, 1 + 0.12 * gp); g.translate(-cx, -cy - 14 - 3 * gp);
+    drawMonsterScaled(g, monster, cx, cy, now, moving, attack?.action);
+    g.restore();
+    return;
+  }
   // Animals (no weapon action) lunge toward the player on the strike; humanoids
   // swing a weapon instead, so they don't lunge.
   const lunge = attack && !attack.action ? attack : null;
   if (lunge) {
-    // A pounce on the strike: lunge toward the player and swell a little, easing
-    // back out. Concentrated in the back half of the swing so it reads as a snap.
-    const t = 1 - lunge.frac;
-    const hit = t > 0.5 ? (t - 0.5) / 0.5 : 0;
-    const push = hit * 7;
-    const k = 1 + hit * 0.14;
+    // C6.15: the strike by body class. A quadruped pounces and swells, a serpent recoils
+    // then strikes long, a spider rears, a bat dives, a wraith swells, sludge squashes
+    // and springs, a golem lumbers. Concentrated in the back half of the swing so it reads as a snap.
+    const ap = attackPose(bodyClassOf(monster, false), 1 - lunge.frac);
     g.save();
-    g.translate(lunge.dx * push, lunge.dy * push);
-    g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy);
+    g.translate(lunge.dx * ap.push, lunge.dy * ap.push + ap.rise);
+    g.translate(cx, cy + 14); g.scale(ap.sx, ap.sy); g.translate(-cx, -cy - 14);
     drawMonsterScaled(g, monster, cx, cy, now, moving, undefined);
     g.restore();
     return;
@@ -8627,7 +8755,7 @@ function drawGhost(g: CanvasRenderingContext2D, gh: Ghost, cam: Camera, now: num
   shadow(g, cx, cy + TILE / 2 - 4, 8, 3);
   g.save();
   g.globalAlpha = 0.4; // translucent so it clearly reads as "not really here"
-  drawAvatar(g, cx, cy, 1, withDefaults(gh.look), { now, moving: gh.moving, facing: gh.facing }, gh.gear);
+  drawAvatar(g, cx, cy, 1, withDefaults(gh.look), { now: now + walkPhase(gh.name) * 110, moving: gh.moving, facing: gh.facing }, gh.gear);
   g.restore();
   label(g, gh.name, cx, cy - TILE / 2 - 2, "#a9d8e8"); // cool, spectral blue
 }
@@ -8645,7 +8773,7 @@ function playerAction(
   clk: { tickNow: number; lastTickAt: number },
 ): AvatarAnim["action"] | undefined {
   const act = player.activity;
-  if (act.kind === "idle") return undefined;
+  if (act.kind === "idle") return oneShotAction(now);
   // A swing should look like a strike, not slow-motion: hold a ready pose for most
   // of the weapon's interval, then snap the full wind-up→strike→follow-through
   // through STRIKE_MS right before the blow lands. The cadence (rests between
@@ -8662,18 +8790,22 @@ function playerAction(
     if (main && content.items[main]?.ranged) return { kind: "ranged", tool: "bow", frac: linearFrac(interval) };
     // The Bonesaw swings as a sword but renders its own toothed-saw blade.
     const type = main === "bonesaw" ? "saw" : ((main && content.items[main]?.wepType) || "sword");
-    return { kind: "combat", tool: type, frac: strikeFrac(interval) };
+    // C6.11 / DEF-27 S6: the selected attack option decides the MOTION (a stab thrusts, a
+    // slash cuts, a crush pounds) while the weapon keeps its own shape in the hand.
+    const dtype = main && type !== "saw" ? activeAttackOption(player, content).type : undefined;
+    const motion = attackMotion(dtype, type);
+    return { kind: "combat", tool: type, frac: strikeFrac(interval), ...(motion && motion !== type ? { motion } : {}) };
   }
   // Gathering / crafting: the action interval the engine is repeating on.
   const TOOL: Record<string, string> = {
-    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "", foraging: "",
+    mining: "pickaxe", woodcutting: "axe", fishing: "rod", crafting: "", trapping: "", foraging: "basket",
   };
   if (!(act.kind in TOOL)) return undefined;
   if (act.kind === "crafting") {
     // C6.8: the station decides the motion: hammer taps at the anvil and
     // workbench, a saw stroke at the sawmill, a stir at fires and cauldrons.
     const sk = act.targetId ? content.objects.find((o) => o.id === act.targetId)?.kind : undefined;
-    const tool = sk === "anvil" || sk === "workbench" ? "hammer" : sk === "sawmill" ? "saw" : "";
+    const tool = sk === "anvil" || sk === "workbench" ? "hammer" : sk === "sawmill" ? "saw" : sk === "fire" || sk === "cauldron" ? "ladle" : "";
     return { kind: "crafting", tool, frac: linearFrac(act.actionInterval || 600) };
   }
   // Pick/axe chops snap like a strike; fishing/crafting/trapping keep their sway.
@@ -8682,8 +8814,11 @@ function playerAction(
   // The pier champion wields a golden rod — draw it gold when fishing with it.
   let tool = TOOL[act.kind]!;
   if (act.kind === "fishing" && player.equipment.mainhand === "rod_gold") tool = "rod_gold";
-  return { kind: act.kind, tool, frac: f(act.actionInterval || 600) };
+  // C6.2 / S2: scale the swing by the step the core actually took, not the frozen first roll.
+  const step = cadenceStep(gatherCadence, `${act.kind}:${act.targetId}:${act.actionId}`, act.nextActionAt, act.actionInterval || 600);
+  return { kind: act.kind, tool, frac: f(step) };
 }
+const gatherCadence = newCadence();
 
 /** The human-type monsters that swing a weapon; the rest are animals that lunge. */
 const HUMANOID_MONSTERS = new Set([
