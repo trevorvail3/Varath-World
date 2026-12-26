@@ -33,14 +33,14 @@
          so every device uses its own serif until they are, and boot makes no third-party request. -->
   </head>
   <body>
-    <div id="app">
+    <main id="app" aria-label="Varath World">
       <!-- The whole game renders into this canvas. -->
-      <canvas id="game"></canvas>
+      <canvas id="game" role="img" aria-label="The game world. Move with the arrow keys or W A S D, press F to use what is next to you, Escape to stop."></canvas>
 
       <!-- HUD overlays (skills, inventory, log, dialogue) are built by the
            client at runtime and layered on top of the canvas. -->
       <div id="hud"></div>
-    </div>
+    </main>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

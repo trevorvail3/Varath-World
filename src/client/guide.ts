@@ -24,7 +24,7 @@
  */
 
 import type { Content, Player, WorldState } from "../core/types.ts";
-import { getTrackedQuest, setTrackedQuest, isTrackingDismissed, dismissTracking } from "./questTrack.ts";
+import { getTrackedQuest, setTrackedQuest, isTrackingDismissed } from "./questTrack.ts";
 import { tutorialRetired } from "./tutorial.ts";
 
 /** Quest-derived phases of the opening coach, in the order a new player meets them. */
@@ -206,7 +206,8 @@ export class Guide {
     this.content = content;
     this.banner = document.createElement("div");
     this.banner.className = "guide-banner hidden";
-    this.banner.title = "Tap to dismiss";
+    this.banner.title = "Tap to collapse or expand";
+    this.banner.setAttribute("role", "status");
     // Click/tap anywhere on the banner to dismiss it — works with a mouse on
     // desktop and a touch on mobile, and covers every layer (opening coach,
     // contextual tips, and the pinned quest objective).
@@ -214,24 +215,26 @@ export class Guide {
     root.appendChild(this.banner);
   }
 
-  /** Hide the banner in response to a user tap, and keep it quiet:
-   *  - a live tip is cleared;
+  /** The player tapped the banner:
+   *  - a live tip is cleared (the objective returns beneath it);
    *  - the opening coach is retired (the player has opted out of the tutorial);
-   *  - the pinned objective is turned off (same as un-tracking the quest) so it
-   *    doesn't just reappear on the next tick. */
+   *  - the pinned objective COLLAPSES to a small chip, or expands again. Tapping
+   *    never un-tracks the quest: tracking is only turned off from the Quests tab
+   *    (a stray tap on a banner must not silently drop the player's guidance). */
   private dismissBanner(): void {
-    if (this.tipTimer !== null) { window.clearTimeout(this.tipTimer); this.tipTimer = null; }
-    // Turn the pinned objective off (same as un-tracking the quest) so it does
-    // not just reappear on the next tick.
-    dismissTracking();
-    this.objectiveText = null;
+    if (this.tipTimer !== null) { window.clearTimeout(this.tipTimer); this.tipTimer = null; this.showObjective(); return; }
     if (this.active) {
       // Opening coach was showing — the player has chosen to dismiss the tutorial.
       try { localStorage.setItem(COACH_KEY, "1"); } catch { /* ignore */ }
       this.retireOpeningCoach();
+      this.banner.classList.add("hidden");
+      return;
     }
-    this.banner.classList.add("hidden");
+    if (!this.objectiveText) { this.banner.classList.add("hidden"); return; }
+    this.objCollapsed = !this.objCollapsed;
+    this.showObjective();
   }
+  private objCollapsed = false;
 
   get currentStep(): Phase {
     return this.phase;
@@ -282,8 +285,13 @@ export class Guide {
   /** The pinned objective line, or hide the banner if there's no active quest. */
   private objectiveText: string | null = null;
   private showObjective(): void {
-    if (this.objectiveText) this.show(this.objectiveText);
-    else this.banner.classList.add("hidden");
+    if (!this.objectiveText) { this.banner.classList.add("hidden"); return; }
+    this.show(this.objectiveText);
+    this.banner.classList.toggle("collapsed", this.objCollapsed);
+    if (this.objCollapsed) {
+      this.banner.setAttribute("aria-label", this.objectiveText);
+      this.banner.textContent = "\u25C6 Quest";
+    } else this.banner.removeAttribute("aria-label");
   }
 
   /** Resolve the tracked quest's current step into a one-line objective, and
@@ -412,6 +420,7 @@ export class Guide {
   }
 
   private show(text: string): void {
+    this.banner.classList.remove("collapsed");
     this.banner.textContent = text;
     this.banner.classList.remove("hidden");
   }

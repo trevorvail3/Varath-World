@@ -428,17 +428,23 @@ export class Hud {
       <div class="hunt-chip hidden" title="Your active bounty task"></div>
       <div class="grave-chip hidden" title="Your grave — reach it before it crumbles"></div>
       <button class="spec-chip hidden" type="button" title="Special attack — the bar charges as your blows land; tap at full to arm the next swing"></button>
-      <button class="clue-chip hidden" type="button" title="A trail scroll in your pack — tap to read its riddle again"></button>
-      <div class="quickbar">
-        <button class="qb-btn" data-qb="eat" type="button" title="Eat the best food in your pack (E)"></button>
-        <button class="qb-btn" data-qb="style" type="button" title="Cycle your attack style (Q)"></button>
-        <button class="qb-btn" data-qb="bless" type="button" title="Toggle your last blessing (B)"></button>
-        <button class="qb-btn" data-qb="spec" type="button" title="Arm your special attack (Space)"></button>
-      </div>`;
+      <button class="clue-chip hidden" type="button" title="A trail scroll in your pack — tap to read its riddle again"></button>`;
     this.huntChip = vitals.querySelector(".hunt-chip") as HTMLElement;
     this.graveChip = vitals.querySelector(".grave-chip") as HTMLElement;
     this.specChip = vitals.querySelector(".spec-chip") as HTMLElement;
-    this.quickbar = vitals.querySelector(".quickbar") as HTMLElement;
+    // The quick bar is its own rail (44 px buttons, never clipped by the narrow vitals
+    // box): eat / style / blessing / special, one tap each under pressure.
+    const rail = panel("hud-panel hud-quickrail");
+    rail.setAttribute("role", "toolbar");
+    rail.setAttribute("aria-label", "Quick actions");
+    rail.innerHTML = `<div class="quickbar">
+        <button class="qb-btn" data-qb="eat" type="button" title="Eat the best food in your pack (E)" aria-label="Eat"></button>
+        <button class="qb-btn" data-qb="style" type="button" title="Cycle your attack style (Q)" aria-label="Attack style"></button>
+        <button class="qb-btn" data-qb="bless" type="button" title="Toggle your last blessing (B)" aria-label="Blessing"></button>
+        <button class="qb-btn" data-qb="spec" type="button" title="Arm your special attack (Space)" aria-label="Special attack"></button>
+      </div>`;
+    root.appendChild(rail);
+    this.quickbar = rail.querySelector(".quickbar") as HTMLElement;
     for (const b of Array.from(this.quickbar.querySelectorAll<HTMLElement>(".qb-btn"))) {
       b.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -465,6 +471,8 @@ export class Hud {
     this.graceBar = vitals.querySelector(".grace-bar") as HTMLElement;
     this.graceNum = vitals.querySelector(".grace-num") as HTMLElement;
     this.vitals = vitals;
+    vitals.setAttribute("role", "group");
+    vitals.setAttribute("aria-label", "Hitpoints and run energy");
     // The boot orb: a ring that drains as energy spends; click toggles run/walk.
     const runCtl = vitals.querySelector(".run-control") as HTMLElement;
     this.runToggle = runCtl.querySelector(".run-toggle") as HTMLElement;
@@ -539,6 +547,8 @@ export class Hud {
     // --- Game log + world chat (bottom-left), OSRS-style: game messages and
     //     other players' chat share one scrollback, with a typing line below. ---
     const logPanel = panel("hud-panel hud-log");
+    logPanel.setAttribute("role", "region");
+    logPanel.setAttribute("aria-label", "Game log and chat");
     // Filter row: show All, only Game updates, or only world Chat.
     const filterRow = document.createElement("div");
     filterRow.className = "log-filter";
@@ -600,6 +610,8 @@ export class Hud {
     // --- Tabbed dock (bottom-right); tab column up the left side ---
     const dock = panel("hud-panel hud-dock");
     this.dock = dock;
+    dock.setAttribute("role", "region");
+    dock.setAttribute("aria-label", "Pack, skills, quests and settings");
     const tabsCol = document.createElement("div");
     tabsCol.className = "dock-tabs";
     const body = document.createElement("div");

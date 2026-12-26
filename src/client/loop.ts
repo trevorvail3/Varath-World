@@ -15,6 +15,7 @@
  *   - a marker shows where you tapped, and the thing you're busy with glows.
  */
 
+import { closeTopOverlay } from "./escapeClose.ts";
 import type {
   Content,
   FishRecord,
@@ -437,6 +438,11 @@ export class Game {
   private useItem: { slot: number; item: ItemId } | null = null;
   /** A bounded craft run (Use → cook N): stop after `n` of `rawItem` are used. */
   private craftLimit: { rawItem: string; startCount: number; n: number } | null = null;
+  /** "Make 1 / 5 / 10 / All" chosen in the station menu (a display preference, not part of the save). */
+  private makeQty: "1" | "5" | "10" | "all" = ((): "1" | "5" | "10" | "all" => {
+    try { const v = localStorage.getItem("varath.makeqty"); if (v === "1" || v === "5" || v === "10" || v === "all") return v; } catch { /* ignore */ }
+    return "all";
+  })();
   private press: Press | null = null;
   private longTimer: number | null = null;
   private marker: Marker | null = null;
@@ -528,6 +534,7 @@ export class Game {
         for (const ui of [this.menu, this.dialogue, this.tension, this.records, this.worldMap, this.bank, this.shop, this.bounty]) {
           if (ui.isOpen()) { ui.close(); return; }
         }
+        if (closeTopOverlay()) return;
         // Nothing open: Escape is "stop what I'm doing" (disengage / cancel walk).
         this.stopActivity();
         return;
@@ -550,6 +557,15 @@ export class Game {
         this.hud.quickKey(qb);
         return;
       }
+      // Keyboard play (C2.7): arrows / W A S D step one tile, F acts on the nearest thing.
+      const step = key === "arrowup" || key === "w" ? [0, -1] : key === "arrowdown" || key === "s" ? [0, 1]
+        : key === "arrowleft" || key === "a" ? [-1, 0] : key === "arrowright" || key === "d" ? [1, 0] : null;
+      if (step && !this.menu.isOpen() && !document.querySelector('[class*="-backdrop"]:not(.hidden):not(.ctx-backdrop)')) {
+        e.preventDefault();
+        this.keyboardStep(step[0]!, step[1]!);
+        return;
+      }
+      if (key === "f" && !this.menu.isOpen()) { e.preventDefault(); this.keyboardInteract(); return; }
       if (key === "r") {
         e.preventDefault();
         this.dispatch({ type: "TOGGLE_RUN" });
@@ -1459,6 +1475,7 @@ export class Game {
             return;
           }
           this.dispatch({ type: "CRAFT", actionId: a.id, objId });
+          this.applyMakeQty(a);
         },
       };
     };
@@ -1503,10 +1520,40 @@ export class Game {
       window.innerHeight / 2,
       title,
       items,
-      "Pick a recipe — you'll keep making it until the materials run out.",
+      "Pick a recipe. Choose how many to make (1, 5, 10 or All) above; it stops when the materials run out.",
       undefined,
       tabs.length > 1 ? tabs : undefined,
+      {
+        label: "Make",
+        options: [{ id: "1", label: "1" }, { id: "5", label: "5" }, { id: "10", label: "10" }, { id: "all", label: "All" }],
+        current: this.makeQty,
+        onPick: (id) => {
+          this.makeQty = id as "1" | "5" | "10" | "all";
+          try { localStorage.setItem("varath.makeqty", id); } catch { /* ignore */ }
+        },
+      },
     );
+  }
+
+  /** After a recipe starts, bound the run to the chosen quantity (the core keeps crafting until
+   *  the materials run out, so the client cancels once N crafts' worth of the main ingredient is
+   *  gone; burns count, as for the Use-on path). "All" leaves the run unbounded. */
+  private applyMakeQty(a: SkillAction): void {
+    this.craftLimit = null;
+    if (this.makeQty === "all") return;
+    const n = Number(this.makeQty);
+    let raw: string | null = null;
+    let per = 1;
+    if (a.requires) {
+      const first = Object.entries(a.requires).find(([, q]) => (q ?? 0) > 0);
+      if (first) { raw = first[0]; per = first[1] ?? 1; }
+    } else if (a.requiresAny?.length) {
+      raw = a.requiresAny.find((it) => this.invCount(it) > 0) ?? null;
+    }
+    if (!raw) return;
+    const have = this.invCount(raw);
+    if (n * per >= have) return; // the pack runs out first anyway
+    this.craftLimit = { rawItem: raw, startCount: have, n: n * per };
   }
 
   /** How many of an item id are in the pack right now. */
@@ -3352,6 +3399,26 @@ export class Game {
     if (path.length === 0) return; // already there, or unreachable
     this.setMarker(tile);
     this.dispatch({ type: "MOVE", path });
+  }
+
+  /** Keyboard movement: one tile in a direction (walkTo handles blocked tiles). */
+  private keyboardStep(dx: number, dy: number): void {
+    const p = this.bridge.state.player;
+    if (!p.alive) return;
+    this.walkTo({ x: p.pos.x + dx, y: p.pos.y + dy });
+  }
+
+  /** Keyboard interact: act on the nearest live object within about two tiles of the player
+   *  (the same flow as tapping it), else say there is nothing to do. */
+  private keyboardInteract(): void {
+    const p = this.bridge.state.player;
+    if (!p.alive) return;
+    const rect = this.canvas.getBoundingClientRect();
+    const sx = rect.left + ((p.pos.x + 0.5) * TILE - this.cam.x) * this.zoom;
+    const sy = rect.top + ((p.pos.y + 0.5) * TILE - this.cam.y) * this.zoom;
+    const obj = this.nearestObjectAt(sx, sy, 2.2);
+    if (!obj) { this.hud.log("Nothing close enough to use. Move next to it, then press F."); return; }
+    this.actOnObject(obj, sx, sy);
   }
 
   /**

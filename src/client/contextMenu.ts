@@ -21,6 +21,14 @@ export interface MenuTab {
   items: MenuItem[];
 }
 
+/** A row of mutually exclusive chips shown above a menu's list. */
+export interface MenuChips {
+  label: string;
+  options: { id: string; label: string }[];
+  current: string;
+  onPick: (id: string) => void;
+}
+
 export class ContextMenu {
   private backdrop: HTMLElement;
   private menu: HTMLElement;
@@ -64,6 +72,9 @@ export class ContextMenu {
     /** Optional category tabs — when present, `items` is ignored and each tab's
      *  items show behind its tab (for long station recipe lists). */
     tabs?: MenuTab[],
+    /** Optional row of toggle chips (e.g. "Make: 1 5 10 All") above the list; picking one
+     *  keeps the menu open. */
+    chips?: MenuChips,
   ): void {
     this.menu.innerHTML = "";
 
@@ -87,6 +98,36 @@ export class ContextMenu {
       desc.className = "ctx-desc";
       desc.textContent = description;
       this.menu.appendChild(desc);
+    }
+
+    if (chips) {
+      const row = document.createElement("div");
+      row.className = "ctx-chips";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", chips.label);
+      const lab = document.createElement("span");
+      lab.className = "ctx-chips-label";
+      lab.textContent = chips.label;
+      row.appendChild(lab);
+      const btns: HTMLElement[] = [];
+      chips.options.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ctx-chip" + (o.id === chips.current ? " on" : "");
+        b.textContent = o.label;
+        b.setAttribute("aria-pressed", o.id === chips.current ? "true" : "false");
+        b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); });
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          btns.forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+          chips.onPick(o.id);
+        });
+        row.appendChild(b);
+        btns.push(b);
+      });
+      this.menu.appendChild(row);
     }
 
     // Actions live in a scroll region, so a long list (e.g. every cooking
