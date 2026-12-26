@@ -37,6 +37,10 @@ import { Hud } from "./client/hud.ts";
 import {
   clearAllSaves,
   listAccounts,
+  loadSave,
+  maybeRequestPersistence,
+  markSynced,
+  stampForCloud,
   readSave,
   readSaveFor,
   setCurrentAccount,
@@ -55,6 +59,9 @@ import { audio } from "./client/audio.ts";
 import { ping, setStateProvider } from "./client/ops.ts";
 import { founderEntitled, loadFounderEntitlement, maybeShowFounderClaim } from "./client/founder.ts";
 import { loadCloud, saveCloud, deleteCloud, type CloudFailure } from "./client/cloudSave.ts";
+import { gateLocalSave, mountSaveIndicator } from "./client/saveUI.ts";
+import { reconcileAtLogin } from "./client/saveFlow.ts";
+import { registerOfflineShell } from "./client/swClient.ts";
 
 // The opening atmosphere lines — mood first, mechanics never. Framed as legend
 // (never stated as fact) to honour the world's load-bearing ambiguity.
@@ -116,7 +123,7 @@ function start(): void {
   // Test seam (?test=1): skip the sign-in gate entirely and boot a purely local
   // character. Automated screenshot runs need a deterministic, one-step start;
   // the same flag also opens the `__varath` handle at the end of boot().
-  if (TEST_MODE) { playOffline(); return; }
+  if (TEST_MODE) { void playOffline(); return; }
   // A reset or confirmation link from before the studio became the front door
   // can still land here holding a live credential. Only the studio's account
   // page can spend it, so hand it over with the fragment intact.
@@ -169,7 +176,7 @@ function showGate(message = ""): void {
   back.querySelector("#gate-offline")?.addEventListener("click", () => {
     audio.unlock();
     back.remove();
-    playOffline();
+    void playOffline();
   });
   app!.appendChild(back);
 }
@@ -223,9 +230,12 @@ function showCharacter(data: unknown, enter: () => void): void {
 //     touches the cloud. ---
 const OFFLINE_ACCOUNT = "__offline__";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function playOffline(): void {
+async function playOffline(): Promise<void> {
   setCurrentAccount(OFFLINE_ACCOUNT);
-  if (readSave()) { boot(null, false); return; }
+  // Never offer a new character over a save that exists but cannot be read, or that is gone (C1.2, C1.17).
+  const gate = await gateLocalSave(app!, { retry: () => void playOffline(), signInUrl: SIGN_IN });
+  if (gate === "handled") return;
+  if (gate === "play") { boot(null, false); return; }
   // An automated run has nobody to work the colour creator, so it gets the
   // default look under a fixed name — unless the run is here to look AT the
   // creator, in which case it stops on it.
@@ -251,6 +261,7 @@ async function afterLogin(): Promise<void> {
 
   setCurrentAccount(user.id); // saves now target this account's slot
 
+  const localLoad = loadSave(); // classifies the local copy; an unreadable one is set aside, never overwritten
   const cloud = await loadCloud();
   await loadFounderEntitlement(); // supporter status for this account (fail-silent)
 
@@ -267,6 +278,11 @@ async function afterLogin(): Promise<void> {
   // Cloud unreachable — its state is unknown. Play from a local copy if we have
   // one (cloudReady=false: we won't push and risk clobbering), else explain.
   if (!cloud.ok) {
+    if (localLoad.status === "corrupt" || localLoad.status === "newer") {
+      // The local copy cannot be used and the cloud cannot be read: explain, never start fresh.
+      void gateLocalSave(app!, { retry: () => void afterLogin(), signInUrl: SIGN_IN });
+      return;
+    }
     const local = readSave() ?? priorSave;
     if (local) {
       if (!readSave()) writeSave(local);
@@ -279,8 +295,10 @@ async function afterLogin(): Promise<void> {
 
   // Cloud has a save: it wins. Mirror it locally and play.
   if (cloud.data) {
-    writeSave(cloud.data);
-    showCharacter(cloud.data, () => boot(null, true));
+    if (localLoad.status === "newer") { void gateLocalSave(app!, { retry: () => void afterLogin(), signInUrl: SIGN_IN }); return; }
+    // C1.6: pull / keep / ask by revision, never by clock; the copy not used is backed up.
+    const r = await reconcileAtLogin(app!, localLoad, cloud.data);
+    showCharacter(r.data, () => boot(null, true));
     return;
   }
 
@@ -460,12 +478,15 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
   saveTag.className = "save-tag";
   saveTag.textContent = "Saved";
   hudRoot!.appendChild(saveTag);
+  mountSaveIndicator(app!); // "not saved" warning, hidden while saving works
 
   // Local autosave: periodically and whenever the tab is hidden.
   const persist = (showTag = false): void => {
     if (wiped) return;
-    writeSave(serializePlayer(state));
-    if (showTag) {
+    const blob = serializePlayer(state);
+    const saved = writeSave(blob); // false = the "not saved" indicator is showing; the next tick retries
+    if (saved) maybeRequestPersistence(blob);
+    if (showTag && saved) {
       saveTag.classList.remove("show");
       void saveTag.offsetWidth; // restart the fade
       saveTag.classList.add("show");
@@ -484,12 +505,15 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
     if (!cloudReady || wiped || cloudInFlight) return;
     cloudInFlight = true;
     try {
-      const blob = serializePlayer(state);
+      const plain = serializePlayer(state);
+      const blob = plain;
       // playMs ticks every frame, so it is excluded from the comparison; an otherwise identical
       // save is still re-sent every 5 minutes so time-played stays roughly right.
       const json = JSON.stringify({ ...blob, playMs: 0 });
       if (json === lastCloudJson && Date.now() - lastCloudAt < 300_000) return;
-      if (await saveCloud(blob, state.player.appearance.name)) {
+      const stamped = stampForCloud(plain as unknown as Record<string, unknown>); // same content saved locally under this revision
+      if (await saveCloud(stamped.blob, state.player.appearance.name)) {
+        if (stamped.localOk) markSynced(stamped.rev, stamped.rev);
         // Keep the shared hiscores board live as you play, not only when you
         // happen to open it. No-ops when signed out (reads stay public).
         await submitCurrent(content);
@@ -512,6 +536,10 @@ function boot(newChar: CreatedCharacter | null, cloudReady: boolean): void {
   // local character or starting fresh) to the cloud.
   persist();
   void cloudPersist();
+
+  // Offline app shell: registered once the game is running (never delays first play); automated
+  // ?test=1 runs skip it unless they pass &sw=1, so existing tools measure what they always measured.
+  registerOfflineShell(app!, { allow: !TEST_MODE || new URLSearchParams(location.search).has("sw") });
 
   audio.setMode("world"); // theme fades; the region's ambience takes over
   game.start();

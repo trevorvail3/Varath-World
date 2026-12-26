@@ -1,0 +1,192 @@
+{
+ "farms": {},
+ "housing": {
+  "plots": [],
+  "furniture": {}
+ },
+ "home": {
+  "storage": {},
+  "placed": [],
+  "tier": 0
+ },
+ "spawn": {
+  "x": 193,
+  "y": 199
+ },
+ "version": 1,
+ "skills": {
+  "mining": 300,
+  "smithing": 800,
+  "forestry": 1500,
+  "woodcraft": 2400,
+  "hunter": 3500,
+  "fishing": 4800,
+  "cooking": 6300,
+  "farming": 8000,
+  "survivalist": 9900,
+  "herblore": 12000,
+  "construction": 14300,
+  "crafting": 16800,
+  "bounty": 19500,
+  "thieving": 22400,
+  "agility": 25500,
+  "vitality": 28800,
+  "edge": 32300,
+  "vigour": 36000,
+  "ward": 39900,
+  "draw": 44000,
+  "faith": 48300
+ },
+ "inventory": [
+  {
+   "item": "knucklestone_ore",
+   "qty": 3
+  },
+  {
+   "item": "rod_1",
+   "qty": 1
+  },
+  null,
+  null,
+  null,
+  {
+   "item": "ashiron_bar",
+   "qty": 1
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "bank": {
+  "ribstone_ore": 40,
+  "pickaxe_5": 7
+ },
+ "equipment": {
+  "mainhand": "hatchet_1"
+ },
+ "quiver": 0,
+ "spec": 0,
+ "clues": {},
+ "running": true,
+ "energy": 100,
+ "grace": 30,
+ "autocastSpell": null,
+ "combatStyle": "vigour",
+ "quests": {},
+ "questsDone": [],
+ "lore": [],
+ "flags": [],
+ "gold": 12345,
+ "reputation": {
+  "ashforge": 0,
+  "lodge": 0,
+  "pale_record": 0,
+  "heartmoor_cult": 0
+ },
+ "stats": {
+  "goldEarned": 0,
+  "monstersSlain": 0
+ },
+ "bossKills": {},
+ "bossMilestonesClaimed": [],
+ "playMs": 18000000,
+ "delveLastFullPlayMs": 0,
+ "delveDepthRecord": 0,
+ "achievements": [],
+ "diariesClaimed": [],
+ "tradesApplied": [],
+ "killsSinceShard": 0,
+ "trailLaps": 0,
+ "xpLamps": [],
+ "collection": [
+  "hatchet_1",
+  "pickaxe_1",
+  "rod_1"
+ ],
+ "combatFeats": [],
+ "recallReadyEpoch": 0,
+ "appearance": {
+  "name": "Fixturehead",
+  "skin": "#e3bd92",
+  "hair": "#4a3320",
+  "tunic": "#6b6157",
+  "legColor": "#9a5a2a",
+  "shoeColor": "#3a2c20",
+  "hairStyle": "short",
+  "facial": "none",
+  "top": "plain",
+  "legs": "trousers",
+  "shoes": "boots",
+  "eyes": "open",
+  "eyeColor": "#4a3626",
+  "brows": "even",
+  "jaw": "oval"
+ },
+ "bounty": {
+  "marks": 0,
+  "guideId": "rook",
+  "task": null,
+  "streak": 0,
+  "tasksDone": 0,
+  "lastClaimDay": 0,
+  "blocked": [],
+  "history": [],
+  "unlocks": []
+ },
+ "hp": 11,
+ "fishingRecords": [
+  {
+   "species": "Pale Flounder",
+   "weight": 4,
+   "length": 48,
+   "angler": "Old Coll"
+  },
+  {
+   "species": "Saltgill",
+   "weight": 3.3,
+   "length": 50,
+   "angler": "Mirren the Net"
+  },
+  {
+   "species": "Saltgill",
+   "weight": 2.7,
+   "length": 45,
+   "angler": "The Saltreach Guild"
+  },
+  {
+   "species": "Saltgill",
+   "weight": 2.1,
+   "length": 41,
+   "angler": "Brannoch Tide"
+  },
+  {
+   "species": "Saltgill",
+   "weight": 1.5,
+   "length": 36,
+   "angler": "A Saltreach lad"
+  }
+ ],
+ "pos": {
+  "x": 162,
+  "y": 164
+ }
+}

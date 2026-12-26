@@ -92,3 +92,11 @@ export async function saveCloud(data: unknown, name: string): Promise<boolean> {
     return false;
   }
 }
+
+// Reconcile policy (registry C1.6, SD-6). The pure decision lives in saveCore.ts so a sim can test it
+// without a network; these are re-exported here so every cloud-save caller finds the rules in one place.
+// Rules: a local/cloud pair is ordered by revision and last-synced revision, never by clock; a failed
+// cloud READ forbids every cloud WRITE (`cloudWriteAllowed(false, ...)` is false); different progress that
+// cannot be ordered stops and asks, and the copy that is not kept is backed up first.
+export { decideReconcile, cloudWriteAllowed } from "./saveCore.ts";
+export type { ReconcileDecision, ReconcileInput } from "./saveCore.ts";
