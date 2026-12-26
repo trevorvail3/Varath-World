@@ -58,6 +58,9 @@ export function recentErrors(): CapturedError[] { return [...recent]; }
 const pinged = new Set<string>();
 export function ping(kind: string): void {
   if (pinged.has(kind)) return;
+  // Offline: skip quietly (and do not mark it sent, so a later online ping still counts). Offline play
+  // must not even try the network (registry C1.15/C1.17 "0 network requests").
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
   pinged.add(kind);
   try {
     void rest("telemetry", {

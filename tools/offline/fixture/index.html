@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>sw fixture</title>
+<body><div id="out">fixture-v1</div><script src="./app.js"></script>
+<script>navigator.serviceWorker.register("./fixture-sw.js",{scope:"./"}).then(()=>{document.title="registered"});</script>

@@ -425,6 +425,9 @@ export function restoreQuarantined(index: number): LoadStatus {
   return adoptSave(d.data, "restored from quarantine").ok ? "ok" : "corrupt";
 }
 
+/** The active account's primary slot exactly as stored (for downloading a save this build cannot read). */
+export function rawPrimaryText(): string | null { return current ? rawGet(saveKey(current)) : null; }
+
 // ---- Export / import (SD-4) -------------------------------------------------------------------
 export function exportCurrent(): { ok: true; text: string; filename: string } | { ok: false; message: string } {
   if (!current) return { ok: false, message: "No character is open." };

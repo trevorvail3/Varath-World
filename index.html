@@ -17,7 +17,7 @@
          default globe in the tab and no preview at all. Relative paths, to match
          vite's base: "./" so a build works from any path. -->
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Varath World" />
@@ -28,13 +28,9 @@
     <meta property="og:image" content="./icon.svg" />
     <meta name="twitter:card" content="summary" />
 
-    <!-- Google Fonts: Cinzel (headings) + EB Garamond (body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts: none are fetched. Headings ask for Cinzel and body text for EB Garamond (see style.css);
+         the font files are not yet self-hosted in the repo (docs/v2/FONT_LICENCES.md, evidence/C1.18.md),
+         so every device uses its own serif until they are, and boot makes no third-party request. -->
   </head>
   <body>
     <div id="app">

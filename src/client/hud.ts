@@ -46,6 +46,7 @@ import { recentChat, sendChat } from "./chat.ts";
 import { listFriends } from "./friends.ts";
 import { currentUser } from "./supabase.ts";
 import { startPoll } from "./pollGovernor.ts";
+import { openSavePanel } from "./saveUI.ts";
 import { getTrackedQuest, setTrackedQuest, dismissTracking } from "./questTrack.ts";
 import { BRIGHT_KEY, compactViewport, LOG_MIN_KEY, PERF_KEY, readBrightness, readLogMinimized, readPerfMode, readUiScale, UI_SCALE_KEY } from "./prefs.ts";
 
@@ -1147,6 +1148,14 @@ export class Hud {
         bug.title = "Tell us what broke — the game attaches its own state";
         bug.addEventListener("click", () => this.openBugReport());
         gameplay.appendChild(bug);
+        // Save status, export / import of a backup file, storage protection (registry C1.4, C1.5).
+        const saveOpts = document.createElement("button");
+        saveOpts.type = "button";
+        saveOpts.className = "settings-help";
+        saveOpts.textContent = "Save & backup";
+        saveOpts.title = "See whether progress is saved; export or import a backup file";
+        saveOpts.addEventListener("click", () => openSavePanel((document.getElementById("app") ?? document.body) as HTMLElement));
+        gameplay.appendChild(saveOpts);
         const reset = document.createElement("button");
         reset.type = "button";
         reset.className = "settings-reset";
