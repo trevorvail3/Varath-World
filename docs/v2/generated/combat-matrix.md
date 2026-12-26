@@ -53,7 +53,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
 | Ironvale Guard | sword | sword_9 | 14.5 | 83 | 0/4 | 0 |  |
-| Ironvale Guard | dagger | dagger_10 | 8.5 | 100 | 0/4 | 0 |  |
+| Ironvale Guard | dagger | dagger_10 | 6.1 | 100 | 0/4 | 0 |  |
 | Ironvale Guard | spear | spear_10 | 8.5 | 100 | 0/4 | 0 |  |
 | Ironvale Guard | hammer | hammer_10 | 14.5 | 83 | 0/4 | 0 |  |
 | Ironvale Guard | claymore | claymore_10 | 14.5 | 83 | 0/4 | 0 |  |
@@ -61,7 +61,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Ironvale Guard | staff:bolt | staff_deeproot | 13.3 | 100 | 0/4 | 0 |  |
 | Ironvale Guard | staff:autocast | staff_deeproot | 5.5 | 100 | 0/4 | 0 | 12 |
 | The Bog Warden | sword | sword_9 | 50.5 | 92 | 0/4 | 3 |  |
-| The Bog Warden | dagger | dagger_10 | 44.5 | 87 | 0/4 | 3 |  |
+| The Bog Warden | dagger | dagger_10 | 40.3 | 90 | 0/4 | 2 |  |
 | The Bog Warden | spear | spear_10 | 40.3 | 87 | 0/4 | 2 |  |
 | The Bog Warden | hammer | hammer_10 | 25.3 | 88 | 0/4 | 1 |  |
 | The Bog Warden | claymore | claymore_10 | 39.7 | 88 | 0/4 | 3 |  |
@@ -69,7 +69,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Bog Warden | staff:bolt | staff_deeproot | 101.5 | 87 | 0/4 | 6 |  |
 | The Bog Warden | staff:autocast | staff_deeproot | 34.3 | 87 | 0/4 | 2 | 78 |
 | Cave Crawler | sword | sword_9 | 9.7 | 100 | 0/4 | 0 |  |
-| Cave Crawler | dagger | dagger_10 | 6.1 | 100 | 0/4 | 0 |  |
+| Cave Crawler | dagger | dagger_10 | 11.5 | 83 | 0/4 | 0 |  |
 | Cave Crawler | spear | spear_10 | 6.1 | 100 | 0/4 | 0 |  |
 | Cave Crawler | hammer | hammer_10 | 7.3 | 100 | 0/4 | 0 |  |
 | Cave Crawler | claymore | claymore_10 | 7.3 | 100 | 0/4 | 0 |  |
@@ -77,7 +77,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Cave Crawler | staff:bolt | staff_deeproot | 18.7 | 88 | 0/4 | 0 |  |
 | Cave Crawler | staff:autocast | staff_deeproot | 7.9 | 100 | 0/4 | 0 | 18 |
 | The Spine Warlord | sword | sword_9 | 45.7 | 84 | 4/4 | 0 |  |
-| The Spine Warlord | dagger | dagger_10 | 14.5 | 100 | 4/4 | 0 |  |
+| The Spine Warlord | dagger | dagger_10 | 13.3 | 100 | 2/4 | 0 |  |
 | The Spine Warlord | spear | spear_10 | 14.5 | 100 | 3/4 | 0 |  |
 | The Spine Warlord | hammer | hammer_10 | 42.7 | 89 | 4/4 | 0 |  |
 | The Spine Warlord | claymore | claymore_10 | 46.9 | 86 | 4/4 | 0 |  |
@@ -85,7 +85,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Spine Warlord | staff:bolt | staff_deeproot | 83.5 | 84 | 4/4 | 0 |  |
 | The Spine Warlord | staff:autocast | staff_deeproot | 23.5 | 78 | 4/4 | 0 | 54 |
 | Court-Light | sword | sword_9 | 4.9 | 100 | 0/4 | 0 |  |
-| Court-Light | dagger | dagger_10 | 4.3 | 80 | 0/4 | 0 |  |
+| Court-Light | dagger | dagger_10 | 6.1 | 75 | 0/4 | 0 |  |
 | Court-Light | spear | spear_10 | 4.3 | 75 | 0/4 | 0 |  |
 | Court-Light | hammer | hammer_10 | 3.7 | 100 | 0/4 | 0 |  |
 | Court-Light | claymore | claymore_10 | 3.7 | 100 | 0/4 | 0 |  |
@@ -98,7 +98,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
 | The Reliquarist | sword | sword_9 | 9.7 | 83 | 0/4 | 0 |  |
-| The Reliquarist | dagger | dagger_10 | 8.5 | 100 | 0/4 | 0 |  |
+| The Reliquarist | dagger | dagger_10 | 7.9 | 100 | 0/4 | 0 |  |
 | The Reliquarist | spear | spear_10 | 6.1 | 100 | 0/4 | 0 |  |
 | The Reliquarist | hammer | hammer_10 | 7.3 | 80 | 0/4 | 0 |  |
 | The Reliquarist | claymore | claymore_10 | 14.5 | 75 | 0/4 | 0 |  |
@@ -106,7 +106,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Reliquarist | staff:bolt | prophet_staff | 13.3 | 100 | 0/4 | 0 |  |
 | The Reliquarist | staff:autocast | prophet_staff | 5.5 | 100 | 0/4 | 0 | 44 |
 | The Vaultwright | sword | sword_9 | 7.3 | 100 | 0/4 | 0 |  |
-| The Vaultwright | dagger | dagger_10 | 10.3 | 100 | 0/4 | 0 |  |
+| The Vaultwright | dagger | dagger_10 | 11.5 | 86 | 0/4 | 0 |  |
 | The Vaultwright | spear | spear_10 | 10.3 | 100 | 0/4 | 0 |  |
 | The Vaultwright | hammer | hammer_10 | 14.5 | 100 | 0/4 | 0 |  |
 | The Vaultwright | claymore | claymore_10 | 10.9 | 100 | 0/4 | 0 |  |
@@ -114,7 +114,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Vaultwright | staff:bolt | prophet_staff | 31.3 | 93 | 0/4 | 1 |  |
 | The Vaultwright | staff:autocast | prophet_staff | 10.9 | 100 | 0/4 | 0 | 88 |
 | The Drowned Magistrate | sword | sword_9 | 9.7 | 100 | 0/4 | 0 |  |
-| The Drowned Magistrate | dagger | dagger_10 | 16.3 | 88 | 0/4 | 2 |  |
+| The Drowned Magistrate | dagger | dagger_10 | 19.3 | 78 | 0/4 | 1 |  |
 | The Drowned Magistrate | spear | spear_10 | 16.3 | 88 | 0/4 | 1 |  |
 | The Drowned Magistrate | hammer | hammer_10 | 18.1 | 83 | 0/4 | 1 |  |
 | The Drowned Magistrate | claymore | claymore_10 | 7.3 | 100 | 0/4 | 0 |  |
@@ -122,7 +122,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Drowned Magistrate | staff:bolt | prophet_staff | 26.5 | 93 | 0/4 | 1 |  |
 | The Drowned Magistrate | staff:autocast | prophet_staff | 7.9 | 100 | 0/4 | 0 | 66 |
 | Herald of the Deep Stair | sword | sword_9 | 14.5 | 83 | 0/4 | 0 |  |
-| Herald of the Deep Stair | dagger | dagger_10 | 10.3 | 100 | 0/4 | 0 |  |
+| Herald of the Deep Stair | dagger | dagger_10 | 9.7 | 100 | 0/4 | 0 |  |
 | Herald of the Deep Stair | spear | spear_10 | 10.3 | 100 | 0/4 | 0 |  |
 | Herald of the Deep Stair | hammer | hammer_10 | 7.3 | 100 | 0/4 | 0 |  |
 | Herald of the Deep Stair | claymore | claymore_10 | 14.5 | 80 | 0/4 | 0 |  |
@@ -130,7 +130,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Herald of the Deep Stair | staff:bolt | prophet_staff | 18.7 | 89 | 0/4 | 0 |  |
 | Herald of the Deep Stair | staff:autocast | prophet_staff | 7.9 | 100 | 0/4 | 0 | 66 |
 | The Pale Warden | sword | sword_9 | 21.7 | 100 | 1/4 | 3 |  |
-| The Pale Warden | dagger | dagger_10 | 40.3 | 87 | 2/4 | 2 |  |
+| The Pale Warden | dagger | dagger_10 | 42.1 | 90 | 1/4 | 4 |  |
 | The Pale Warden | spear | spear_10 | 36.1 | 86 | 2/4 | 3 |  |
 | The Pale Warden | hammer | hammer_10 | 39.1 | 100 | 2/4 | 5 |  |
 | The Pale Warden | claymore | claymore_10 | 18.1 | 100 | 0/4 | 2 |  |
@@ -143,7 +143,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Monster | Loadout | Weapon | TTK s | Hit% | Dies | Food | Spent |
 |---|---|---|---|---|---|---|---|
 | The Greyback | sword | sword_9 | 64.9 | 88 | 4/4 | 0 |  |
-| The Greyback | dagger | dagger_10 | 30.1 | 93 | 4/4 | 0 |  |
+| The Greyback | dagger | dagger_10 | 27.1 | 92 | 4/4 | 0 |  |
 | The Greyback | spear | spear_10 | 28.3 | 93 | 4/4 | 0 |  |
 | The Greyback | hammer | hammer_10 | 57.1 | 89 | 4/4 | 0 |  |
 | The Greyback | claymore | claymore_10 | 61.3 | 88 | 4/4 | 0 |  |
@@ -151,7 +151,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Greyback | staff:bolt | prophet_staff | 122.5 | 91 | 4/4 | 0 |  |
 | The Greyback | staff:autocast | prophet_staff | 31.3 | 92 | 4/4 | 0 | 264 |
 | Cindrath, the Ashen Wyrm | sword | sword_9 | 64.9 | 96 | 4/4 | 1 |  |
-| Cindrath, the Ashen Wyrm | dagger | dagger_10 | 28.3 | 93 | 4/4 | 3 |  |
+| Cindrath, the Ashen Wyrm | dagger | dagger_10 | 28.9 | 85 | 4/4 | 2 |  |
 | Cindrath, the Ashen Wyrm | spear | spear_10 | 24.1 | 100 | 4/4 | 4 |  |
 | Cindrath, the Ashen Wyrm | hammer | hammer_10 | 75.1 | 90 | 4/4 | 1 |  |
 | Cindrath, the Ashen Wyrm | claymore | claymore_10 | 72.1 | 81 | 4/4 | 1 |  |
@@ -159,7 +159,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Cindrath, the Ashen Wyrm | staff:bolt | prophet_staff | 106.9 | 90 | 4/4 | 0 |  |
 | Cindrath, the Ashen Wyrm | staff:autocast | prophet_staff | 26.5 | 92 | 4/4 | 0 | 220 |
 | The Delve Horror | sword | sword_9 | 57.7 | 92 | 4/4 | 0 |  |
-| The Delve Horror | dagger | dagger_10 | 26.5 | 91 | 4/4 | 0 |  |
+| The Delve Horror | dagger | dagger_10 | 22.9 | 91 | 4/4 | 0 |  |
 | The Delve Horror | spear | spear_10 | 24.1 | 92 | 4/4 | 0 |  |
 | The Delve Horror | hammer | hammer_10 | 60.7 | 90 | 4/4 | 0 |  |
 | The Delve Horror | claymore | claymore_10 | 50.5 | 93 | 4/4 | 0 |  |
@@ -167,7 +167,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Delve Horror | staff:bolt | prophet_staff | 101.5 | 95 | 4/4 | 0 |  |
 | The Delve Horror | staff:autocast | prophet_staff | 26.5 | 90 | 4/4 | 0 | 220 |
 | The Dread Ferryman | sword | sword_9 | 52.9 | 92 | 4/4 | 0 |  |
-| The Dread Ferryman | dagger | dagger_10 | 20.5 | 100 | 4/4 | 0 |  |
+| The Dread Ferryman | dagger | dagger_10 | 19.3 | 92 | 4/4 | 0 |  |
 | The Dread Ferryman | spear | spear_10 | 16.3 | 100 | 4/4 | 0 |  |
 | The Dread Ferryman | hammer | hammer_10 | 21.7 | 100 | 4/4 | 0 |  |
 | The Dread Ferryman | claymore | claymore_10 | 50.5 | 93 | 4/4 | 0 |  |
@@ -175,7 +175,7 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | The Dread Ferryman | staff:bolt | prophet_staff | 88.9 | 95 | 4/4 | 0 |  |
 | The Dread Ferryman | staff:autocast | prophet_staff | 18.7 | 100 | 4/4 | 0 | 154 |
 | The Gaunt Below | sword | sword_9 | 120.1 | 87 | 4/4 | 0 |  |
-| The Gaunt Below | dagger | dagger_10 | 94.3 | 88 | 4/4 | 0 |  |
+| The Gaunt Below | dagger | dagger_10 | 99.1 | 83 | 4/4 | 0 |  |
 | The Gaunt Below | spear | spear_10 | 82.3 | 88 | 4/4 | 0 |  |
 | The Gaunt Below | hammer | hammer_10 | 114.1 | 88 | 4/4 | 0 |  |
 | The Gaunt Below | claymore | claymore_10 | 86.5 | 91 | 4/4 | 0 |  |
@@ -188,6 +188,6 @@ Seeded (4 seeds), single target, best wearable weapon per family at each level b
 | Band | sword | dagger | spear | hammer | claymore | bow | staff:bolt | staff:autocast |
 |---|---|---|---|---|---|---|---|---|
 | L20 | 1.33 | 1.00 | 1.16 | 2.28 | 2.42 | 1.77 | 3.63 | 1.44 |
-| L50 | 1.71 | 1.00 | 1.00 | 1.20 | 1.57 | 1.59 | 3.59 | 1.36 |
-| L80 | 1.33 | 1.41 | 1.41 | 1.99 | 1.49 | 1.00 | 3.62 | 1.08 |
-| L100 | 2.39 | 1.15 | 1.00 | 2.02 | 2.17 | 1.87 | 4.33 | 1.10 |
+| L50 | 2.00 | 1.59 | 1.16 | 1.20 | 1.57 | 1.71 | 3.59 | 1.36 |
+| L80 | 1.33 | 1.58 | 1.41 | 1.99 | 1.49 | 1.00 | 3.62 | 1.08 |
+| L100 | 2.52 | 1.18 | 1.00 | 2.11 | 2.26 | 1.95 | 4.44 | 1.15 |

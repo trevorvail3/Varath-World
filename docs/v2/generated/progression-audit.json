@@ -8,7 +8,7 @@
   "outstanding"
  ],
  "inventory": {
-  "itemCount": 710,
+  "itemCount": 713,
   "byCategory": {
    "Ores": 9,
    "Bars": 8,
@@ -16,13 +16,13 @@
    "Materials": 55,
    "Infrastructure": 3,
    "Logs": 10,
-   "Weapons": 47,
+   "Weapons": 49,
    "Fish": 14,
    "Finds": 6,
    "Gems": 7,
    "Rare Drops": 7,
    "Food": 45,
-   "Armour": 41,
+   "Armour": 42,
    "Meat": 8,
    "Hides": 3,
    "Drops": 24,
@@ -66,7 +66,7 @@
   },
   "bySlot": {
    "-": 335,
-   "mainhand": 86,
+   "mainhand": 88,
    "armor": 38,
    "companion": 30,
    "necklace": 10,
@@ -75,7 +75,7 @@
    "helmet": 41,
    "offhand": 17,
    "cape": 39,
-   "legs": 34,
+   "legs": 35,
    "boots": 33,
    "mount": 25
   },
@@ -84,7 +84,7 @@
    "monster_drop": 151,
    "shop": 178,
    "world_object": 4,
-   "craft": 288,
+   "craft": 300,
    "boss_drop": 85,
    "world_chest": 16,
    "container": 19,
@@ -543,8 +543,8 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 2,
-   "dmg": 1,
+   "acc": 3,
+   "dmg": 2,
    "def": 0,
    "speed": 2400,
    "twoHand": false,
@@ -553,7 +553,7 @@
    "rarity": null,
    "bonus": {
     "aStab": 1,
-    "aSlash": 2,
+    "aSlash": 3,
     "aCrush": 1,
     "aMagic": 0,
     "aRange": 0,
@@ -562,7 +562,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 1,
+    "str": 2,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -575,10 +575,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 25,
-   "gearPower": 13.93,
-   "refMaxHit": 83,
-   "dpsAtNominalLevel": 0.37,
-   "power": 13.93
+   "gearPower": 14.15,
+   "refMaxHit": 84,
+   "dpsAtNominalLevel": 0.38,
+   "power": 14.15
   },
   {
    "id": "sword_3",
@@ -593,57 +593,7 @@
    "mastery": 0,
    "nominalLevel": 10,
    "obtainLevel": 1,
-   "acc": 9,
-   "dmg": 4,
-   "def": 0,
-   "speed": 2400,
-   "twoHand": false,
-   "rngAcc": 0,
-   "magAcc": 0,
-   "rarity": null,
-   "bonus": {
-    "aStab": 3,
-    "aSlash": 9,
-    "aCrush": 3,
-    "aMagic": 0,
-    "aRange": 0,
-    "dStab": 0,
-    "dSlash": 0,
-    "dCrush": 0,
-    "dMagic": 0,
-    "dRange": 0,
-    "str": 4,
-    "rngStr": 0,
-    "magDmg": 0,
-    "prayer": 0
-   },
-   "sources": [
-    "craft",
-    "monster_drop",
-    "shop"
-   ],
-   "bestSource": "shop",
-   "bossOnly": false,
-   "sell": 130,
-   "gearPower": 14.77,
-   "refMaxHit": 86,
-   "dpsAtNominalLevel": 1.5,
-   "power": 14.77
-  },
-  {
-   "id": "sword_4",
-   "name": "Ribstone Sword",
-   "slot": "mainhand",
-   "cat": "Weapons",
-   "style": "melee",
-   "wep": "sword",
-   "tier": 4,
-   "reqSkill": "edge",
-   "reqLevel": 20,
-   "mastery": 0,
-   "nominalLevel": 20,
-   "obtainLevel": 1,
-   "acc": 14,
+   "acc": 12,
    "dmg": 6,
    "def": 0,
    "speed": 2400,
@@ -652,9 +602,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 5,
-    "aSlash": 14,
-    "aCrush": 5,
+    "aStab": 4,
+    "aSlash": 12,
+    "aCrush": 4,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -670,16 +620,66 @@
    "sources": [
     "craft",
     "monster_drop",
+    "shop"
+   ],
+   "bestSource": "shop",
+   "bossOnly": false,
+   "sell": 130,
+   "gearPower": 15.41,
+   "refMaxHit": 89,
+   "dpsAtNominalLevel": 1.64,
+   "power": 15.41
+  },
+  {
+   "id": "sword_4",
+   "name": "Ribstone Sword",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "style": "melee",
+   "wep": "sword",
+   "tier": 4,
+   "reqSkill": "edge",
+   "reqLevel": 20,
+   "mastery": 0,
+   "nominalLevel": 20,
+   "obtainLevel": 1,
+   "acc": 18,
+   "dmg": 10,
+   "def": 0,
+   "speed": 2400,
+   "twoHand": false,
+   "rngAcc": 0,
+   "magAcc": 0,
+   "rarity": null,
+   "bonus": {
+    "aStab": 6,
+    "aSlash": 18,
+    "aCrush": 6,
+    "aMagic": 0,
+    "aRange": 0,
+    "dStab": 0,
+    "dSlash": 0,
+    "dCrush": 0,
+    "dMagic": 0,
+    "dRange": 0,
+    "str": 10,
+    "rngStr": 0,
+    "magDmg": 0,
+    "prayer": 0
+   },
+   "sources": [
+    "craft",
+    "monster_drop",
     "shop",
     "quest_reward"
    ],
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 250,
-   "gearPower": 15.49,
-   "refMaxHit": 89,
-   "dpsAtNominalLevel": 3.84,
-   "power": 15.49
+   "gearPower": 16.34,
+   "refMaxHit": 93,
+   "dpsAtNominalLevel": 4.11,
+   "power": 16.34
   },
   {
    "id": "sword_5",
@@ -694,8 +694,8 @@
    "mastery": 0,
    "nominalLevel": 25,
    "obtainLevel": 46,
-   "acc": 21,
-   "dmg": 9,
+   "acc": 27,
+   "dmg": 14,
    "def": 0,
    "speed": 2400,
    "twoHand": false,
@@ -703,9 +703,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 7,
-    "aSlash": 21,
-    "aCrush": 7,
+    "aStab": 9,
+    "aSlash": 27,
+    "aCrush": 9,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -713,7 +713,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 9,
+    "str": 14,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -724,10 +724,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 460,
-   "gearPower": 16.27,
-   "refMaxHit": 92,
-   "dpsAtNominalLevel": 5.49,
-   "power": 16.27
+   "gearPower": 17.54,
+   "refMaxHit": 98,
+   "dpsAtNominalLevel": 5.97,
+   "power": 17.54
   },
   {
    "id": "sword_6",
@@ -742,8 +742,8 @@
    "mastery": 0,
    "nominalLevel": 30,
    "obtainLevel": 48,
-   "acc": 28,
-   "dmg": 12,
+   "acc": 36,
+   "dmg": 19,
    "def": 0,
    "speed": 2400,
    "twoHand": false,
@@ -751,9 +751,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 10,
-    "aSlash": 28,
-    "aCrush": 10,
+    "aStab": 13,
+    "aSlash": 36,
+    "aCrush": 13,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -761,7 +761,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 12,
+    "str": 19,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -773,10 +773,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 700,
-   "gearPower": 17.21,
-   "refMaxHit": 96,
-   "dpsAtNominalLevel": 7.14,
-   "power": 17.21
+   "gearPower": 18.89,
+   "refMaxHit": 104,
+   "dpsAtNominalLevel": 7.98,
+   "power": 18.89
   },
   {
    "id": "sword_9",
@@ -791,8 +791,8 @@
    "mastery": 0,
    "nominalLevel": 40,
    "obtainLevel": 63,
-   "acc": 44,
-   "dmg": 20,
+   "acc": 57,
+   "dmg": 32,
    "def": 0,
    "speed": 2400,
    "twoHand": false,
@@ -800,9 +800,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 15,
-    "aSlash": 44,
-    "aCrush": 15,
+    "aStab": 20,
+    "aSlash": 57,
+    "aCrush": 20,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -810,21 +810,22 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 20,
+    "str": 32,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1350,
-   "gearPower": 19.46,
-   "refMaxHit": 106,
-   "dpsAtNominalLevel": 10.93,
-   "power": 19.46
+   "gearPower": 22.35,
+   "refMaxHit": 120,
+   "dpsAtNominalLevel": 12.76,
+   "power": 22.35
   },
   {
    "id": "sword_10",
@@ -839,8 +840,8 @@
    "mastery": 0,
    "nominalLevel": 50,
    "obtainLevel": 93,
-   "acc": 48,
-   "dmg": 21,
+   "acc": 62,
+   "dmg": 34,
    "def": 0,
    "speed": 2400,
    "twoHand": false,
@@ -848,9 +849,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 17,
-    "aSlash": 48,
-    "aCrush": 17,
+    "aStab": 22,
+    "aSlash": 62,
+    "aCrush": 22,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -858,7 +859,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 21,
+    "str": 34,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -869,10 +870,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 1750,
-   "gearPower": 19.74,
-   "refMaxHit": 107,
-   "dpsAtNominalLevel": 14.28,
-   "power": 19.74
+   "gearPower": 23.02,
+   "refMaxHit": 123,
+   "dpsAtNominalLevel": 16.54,
+   "power": 23.02
   },
   {
    "id": "armor_1",
@@ -1135,10 +1136,11 @@
     "prayer": 0
    },
    "sources": [
+    "craft",
     "boss_drop"
    ],
-   "bestSource": "boss_drop",
-   "bossOnly": true,
+   "bestSource": "craft",
+   "bossOnly": false,
    "sell": 1900,
    "power": 40
   },
@@ -1247,7 +1249,7 @@
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 14,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
@@ -1255,14 +1257,14 @@
     "aSlash": 0,
     "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 14,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
     "str": 0,
-    "rngStr": 0,
+    "rngStr": 12,
     "magDmg": 0,
     "prayer": 0
    },
@@ -1291,7 +1293,7 @@
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 18,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
@@ -1299,14 +1301,14 @@
     "aSlash": 0,
     "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 18,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
     "str": 0,
-    "rngStr": 0,
+    "rngStr": 13,
     "magDmg": 0,
     "prayer": 0
    },
@@ -1338,7 +1340,7 @@
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 23,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
@@ -1346,14 +1348,14 @@
     "aSlash": 0,
     "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 23,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
     "str": 0,
-    "rngStr": 0,
+    "rngStr": 14,
     "magDmg": 0,
     "prayer": 0
    },
@@ -1851,9 +1853,10 @@
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 850,
    "power": 32
@@ -2531,6 +2534,50 @@
    "power": 63
   },
   {
+   "id": "legs_9",
+   "name": "Voidstone Leg Plate",
+   "slot": "legs",
+   "cat": "Armour",
+   "style": "melee",
+   "tier": 9,
+   "reqSkill": "ward",
+   "reqLevel": 40,
+   "mastery": 0,
+   "nominalLevel": 40,
+   "obtainLevel": 81,
+   "acc": 0,
+   "dmg": 0,
+   "def": 52,
+   "speed": null,
+   "twoHand": false,
+   "rngAcc": 0,
+   "magAcc": 0,
+   "rarity": null,
+   "bonus": {
+    "aStab": 0,
+    "aSlash": 0,
+    "aCrush": 0,
+    "aMagic": 0,
+    "aRange": 0,
+    "dStab": 52,
+    "dSlash": 55,
+    "dCrush": 49,
+    "dMagic": 29,
+    "dRange": 52,
+    "str": 0,
+    "rngStr": 0,
+    "magDmg": 0,
+    "prayer": 0
+   },
+   "sources": [
+    "craft"
+   ],
+   "bestSource": "craft",
+   "bossOnly": false,
+   "sell": 1050,
+   "power": 52
+  },
+  {
    "id": "boot_1",
    "name": "Knucklestone Boots",
    "slot": "boots",
@@ -2790,10 +2837,11 @@
     "prayer": 0
    },
    "sources": [
+    "craft",
     "boss_drop"
    ],
-   "bestSource": "boss_drop",
-   "bossOnly": true,
+   "bestSource": "craft",
+   "bossOnly": false,
    "sell": 510,
    "power": 20
   },
@@ -3101,9 +3149,10 @@
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1050,
    "power": 48
@@ -3165,18 +3214,18 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 5,
+   "acc": 4,
    "dmg": 2,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 5,
-    "aSlash": 2,
-    "aCrush": 2,
+    "aStab": 4,
+    "aSlash": 1,
+    "aCrush": 1,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3197,10 +3246,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 28,
-   "gearPower": 17.56,
+   "gearPower": 15.75,
    "refMaxHit": 77,
-   "dpsAtNominalLevel": 0.52,
-   "power": 17.56
+   "dpsAtNominalLevel": 0.46,
+   "power": 15.75
   },
   {
    "id": "spear_3",
@@ -3215,18 +3264,18 @@
    "mastery": 0,
    "nominalLevel": 10,
    "obtainLevel": 24,
-   "acc": 15,
-   "dmg": 7,
+   "acc": 11,
+   "dmg": 5,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 15,
-    "aSlash": 5,
-    "aCrush": 5,
+    "aStab": 11,
+    "aSlash": 4,
+    "aCrush": 4,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3234,7 +3283,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 7,
+    "str": 5,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3245,10 +3294,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 145,
-   "gearPower": 19.45,
-   "refMaxHit": 83,
-   "dpsAtNominalLevel": 2.17,
-   "power": 19.45
+   "gearPower": 16.91,
+   "refMaxHit": 81,
+   "dpsAtNominalLevel": 1.77,
+   "power": 16.91
   },
   {
    "id": "spear_4",
@@ -3263,18 +3312,18 @@
    "mastery": 0,
    "nominalLevel": 20,
    "obtainLevel": 25,
-   "acc": 23,
-   "dmg": 11,
+   "acc": 17,
+   "dmg": 8,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 23,
-    "aSlash": 8,
-    "aCrush": 8,
+    "aStab": 17,
+    "aSlash": 6,
+    "aCrush": 6,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3282,7 +3331,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 11,
+    "str": 8,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3294,10 +3343,58 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 280,
-   "gearPower": 20.73,
-   "refMaxHit": 87,
-   "dpsAtNominalLevel": 5.7,
-   "power": 20.73
+   "gearPower": 17.8,
+   "refMaxHit": 84,
+   "dpsAtNominalLevel": 4.59,
+   "power": 17.8
+  },
+  {
+   "id": "spear_5",
+   "name": "Spinite Spear",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "style": "melee",
+   "wep": "spear",
+   "tier": 5,
+   "reqSkill": "edge",
+   "reqLevel": 25,
+   "mastery": 0,
+   "nominalLevel": 25,
+   "obtainLevel": 47,
+   "acc": 24,
+   "dmg": 12,
+   "def": 0,
+   "speed": 2000,
+   "twoHand": true,
+   "rngAcc": 0,
+   "magAcc": 0,
+   "rarity": null,
+   "bonus": {
+    "aStab": 24,
+    "aSlash": 8,
+    "aCrush": 8,
+    "aMagic": 0,
+    "aRange": 0,
+    "dStab": 0,
+    "dSlash": 0,
+    "dCrush": 0,
+    "dMagic": 0,
+    "dRange": 0,
+    "str": 12,
+    "rngStr": 0,
+    "magDmg": 0,
+    "prayer": 0
+   },
+   "sources": [
+    "craft"
+   ],
+   "bestSource": "craft",
+   "bossOnly": false,
+   "sell": 460,
+   "gearPower": 18.91,
+   "refMaxHit": 88,
+   "dpsAtNominalLevel": 6.49,
+   "power": 18.91
   },
   {
    "id": "spear_6",
@@ -3312,18 +3409,18 @@
    "mastery": 0,
    "nominalLevel": 30,
    "obtainLevel": 48,
-   "acc": 46,
-   "dmg": 23,
+   "acc": 33,
+   "dmg": 17,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 46,
-    "aSlash": 16,
-    "aCrush": 16,
+    "aStab": 33,
+    "aSlash": 12,
+    "aCrush": 12,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3331,7 +3428,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 23,
+    "str": 17,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3343,10 +3440,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 775,
-   "gearPower": 24.9,
-   "refMaxHit": 101,
-   "dpsAtNominalLevel": 10.65,
-   "power": 24.9
+   "gearPower": 20.51,
+   "refMaxHit": 94,
+   "dpsAtNominalLevel": 8.64,
+   "power": 20.51
   },
   {
    "id": "spear_9",
@@ -3361,18 +3458,18 @@
    "mastery": 0,
    "nominalLevel": 40,
    "obtainLevel": 65,
-   "acc": 78,
-   "dmg": 41,
+   "acc": 56,
+   "dmg": 31,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 78,
-    "aSlash": 27,
-    "aCrush": 27,
+    "aStab": 56,
+    "aSlash": 20,
+    "aCrush": 20,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3380,21 +3477,22 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 41,
+    "str": 31,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1530,
-   "gearPower": 30.69,
-   "refMaxHit": 121,
-   "dpsAtNominalLevel": 17.9,
-   "power": 30.69
+   "gearPower": 24.67,
+   "refMaxHit": 110,
+   "dpsAtNominalLevel": 14.16,
+   "power": 24.67
   },
   {
    "id": "spear_10",
@@ -3409,18 +3507,18 @@
    "mastery": 0,
    "nominalLevel": 50,
    "obtainLevel": 94,
-   "acc": 83,
-   "dmg": 44,
+   "acc": 60,
+   "dmg": 33,
    "def": 0,
-   "speed": 1800,
+   "speed": 2000,
    "twoHand": true,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 83,
-    "aSlash": 29,
-    "aCrush": 29,
+    "aStab": 60,
+    "aSlash": 21,
+    "aCrush": 21,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3428,7 +3526,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 44,
+    "str": 33,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3439,10 +3537,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 1950,
-   "gearPower": 31.55,
-   "refMaxHit": 124,
-   "dpsAtNominalLevel": 23.15,
-   "power": 31.55
+   "gearPower": 25.21,
+   "refMaxHit": 112,
+   "dpsAtNominalLevel": 18.17,
+   "power": 25.21
   },
   {
    "id": "dagger_1",
@@ -3507,7 +3605,7 @@
    "mastery": 0,
    "nominalLevel": 10,
    "obtainLevel": 22,
-   "acc": 12,
+   "acc": 10,
    "dmg": 4,
    "def": 0,
    "speed": 1700,
@@ -3516,7 +3614,7 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 12,
+    "aStab": 10,
     "aSlash": 4,
     "aCrush": 4,
     "aMagic": 0,
@@ -3538,10 +3636,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 110,
-   "gearPower": 21.02,
+   "gearPower": 20.91,
    "refMaxHit": 86,
-   "dpsAtNominalLevel": 2.21,
-   "power": 21.02
+   "dpsAtNominalLevel": 2.15,
+   "power": 20.91
   },
   {
    "id": "dagger_4",
@@ -3556,7 +3654,7 @@
    "mastery": 0,
    "nominalLevel": 20,
    "obtainLevel": 32,
-   "acc": 18,
+   "acc": 15,
    "dmg": 6,
    "def": 0,
    "speed": 1800,
@@ -3565,9 +3663,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 18,
-    "aSlash": 6,
-    "aCrush": 6,
+    "aStab": 15,
+    "aSlash": 5,
+    "aCrush": 5,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3586,10 +3684,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 210,
-   "gearPower": 20.85,
+   "gearPower": 20.71,
    "refMaxHit": 89,
-   "dpsAtNominalLevel": 5.33,
-   "power": 20.85
+   "dpsAtNominalLevel": 5.17,
+   "power": 20.71
   },
   {
    "id": "dagger_5",
@@ -3604,7 +3702,7 @@
    "mastery": 0,
    "nominalLevel": 25,
    "obtainLevel": 44,
-   "acc": 26,
+   "acc": 22,
    "dmg": 9,
    "def": 0,
    "speed": 1850,
@@ -3613,9 +3711,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 26,
-    "aSlash": 9,
-    "aCrush": 9,
+    "aStab": 22,
+    "aSlash": 8,
+    "aCrush": 8,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3634,10 +3732,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 400,
-   "gearPower": 21.32,
+   "gearPower": 21.15,
    "refMaxHit": 92,
-   "dpsAtNominalLevel": 7.35,
-   "power": 21.32
+   "dpsAtNominalLevel": 7.17,
+   "power": 21.15
   },
   {
    "id": "dagger_6",
@@ -3652,7 +3750,7 @@
    "mastery": 0,
    "nominalLevel": 30,
    "obtainLevel": 62,
-   "acc": 34,
+   "acc": 29,
    "dmg": 12,
    "def": 0,
    "speed": 1900,
@@ -3661,9 +3759,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 34,
-    "aSlash": 12,
-    "aCrush": 12,
+    "aStab": 29,
+    "aSlash": 10,
+    "aCrush": 10,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3682,10 +3780,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 590,
-   "gearPower": 21.96,
+   "gearPower": 21.78,
    "refMaxHit": 96,
-   "dpsAtNominalLevel": 9.24,
-   "power": 21.96
+   "dpsAtNominalLevel": 9.05,
+   "power": 21.78
   },
   {
    "id": "dagger_9",
@@ -3700,18 +3798,18 @@
    "mastery": 0,
    "nominalLevel": 40,
    "obtainLevel": 55,
-   "acc": 54,
+   "acc": 46,
    "dmg": 19,
    "def": 0,
-   "speed": 2000,
+   "speed": 1900,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 54,
-    "aSlash": 19,
-    "aCrush": 19,
+    "aStab": 46,
+    "aSlash": 16,
+    "aCrush": 16,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3725,15 +3823,16 @@
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1160,
-   "gearPower": 23.17,
+   "gearPower": 24.18,
    "refMaxHit": 104,
-   "dpsAtNominalLevel": 13.38,
-   "power": 23.17
+   "dpsAtNominalLevel": 13.86,
+   "power": 24.18
   },
   {
    "id": "dagger_10",
@@ -3748,18 +3847,18 @@
    "mastery": 0,
    "nominalLevel": 50,
    "obtainLevel": 92,
-   "acc": 58,
+   "acc": 49,
    "dmg": 21,
    "def": 0,
-   "speed": 2000,
+   "speed": 1900,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 58,
-    "aSlash": 20,
-    "aCrush": 20,
+    "aStab": 49,
+    "aSlash": 17,
+    "aCrush": 17,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3778,10 +3877,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 1480,
-   "gearPower": 23.94,
+   "gearPower": 24.96,
    "refMaxHit": 107,
-   "dpsAtNominalLevel": 17.39,
-   "power": 23.94
+   "dpsAtNominalLevel": 18.06,
+   "power": 24.96
   },
   {
    "id": "hammer_1",
@@ -3796,18 +3895,18 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 1,
-   "dmg": 3,
+   "acc": 2,
+   "dmg": 4,
    "def": 0,
-   "speed": 3200,
+   "speed": 3000,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 0,
-    "aSlash": 0,
-    "aCrush": 1,
+    "aStab": 1,
+    "aSlash": 1,
+    "aCrush": 2,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3815,7 +3914,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 3,
+    "str": 4,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3827,10 +3926,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 28,
-   "gearPower": 10.66,
-   "refMaxHit": 85,
-   "dpsAtNominalLevel": 0.27,
-   "power": 10.66
+   "gearPower": 11.55,
+   "refMaxHit": 86,
+   "dpsAtNominalLevel": 0.32,
+   "power": 11.55
   },
   {
    "id": "hammer_3",
@@ -3845,18 +3944,18 @@
    "mastery": 0,
    "nominalLevel": 10,
    "obtainLevel": 1,
-   "acc": 6,
-   "dmg": 12,
+   "acc": 14,
+   "dmg": 20,
    "def": 0,
-   "speed": 3400,
+   "speed": 3200,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 2,
-    "aSlash": 2,
-    "aCrush": 6,
+    "aStab": 5,
+    "aSlash": 5,
+    "aCrush": 14,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3864,7 +3963,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 12,
+    "str": 20,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3877,10 +3976,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 145,
-   "gearPower": 11.53,
-   "refMaxHit": 96,
-   "dpsAtNominalLevel": 1.11,
-   "power": 11.53
+   "gearPower": 13.84,
+   "refMaxHit": 106,
+   "dpsAtNominalLevel": 1.43,
+   "power": 13.84
   },
   {
    "id": "hammer_4",
@@ -3895,18 +3994,18 @@
    "mastery": 0,
    "nominalLevel": 20,
    "obtainLevel": 34,
-   "acc": 10,
-   "dmg": 18,
+   "acc": 19,
+   "dmg": 27,
    "def": 0,
-   "speed": 3400,
+   "speed": 3200,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 4,
-    "aSlash": 4,
-    "aCrush": 10,
+    "aStab": 7,
+    "aSlash": 7,
+    "aCrush": 19,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3914,7 +4013,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 18,
+    "str": 27,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3926,10 +4025,58 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 280,
-   "gearPower": 12.52,
-   "refMaxHit": 103,
-   "dpsAtNominalLevel": 2.97,
-   "power": 12.52
+   "gearPower": 15.06,
+   "refMaxHit": 114,
+   "dpsAtNominalLevel": 3.74,
+   "power": 15.06
+  },
+  {
+   "id": "hammer_5",
+   "name": "Spinite Mace",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "style": "melee",
+   "wep": "hammer",
+   "tier": 5,
+   "reqSkill": "edge",
+   "reqLevel": 25,
+   "mastery": 0,
+   "nominalLevel": 25,
+   "obtainLevel": 45,
+   "acc": 24,
+   "dmg": 34,
+   "def": 0,
+   "speed": 3300,
+   "twoHand": false,
+   "rngAcc": 0,
+   "magAcc": 0,
+   "rarity": null,
+   "bonus": {
+    "aStab": 8,
+    "aSlash": 8,
+    "aCrush": 24,
+    "aMagic": 0,
+    "aRange": 0,
+    "dStab": 0,
+    "dSlash": 0,
+    "dCrush": 0,
+    "dMagic": 0,
+    "dRange": 0,
+    "str": 34,
+    "rngStr": 0,
+    "magDmg": 0,
+    "prayer": 0
+   },
+   "sources": [
+    "craft"
+   ],
+   "bestSource": "craft",
+   "bossOnly": false,
+   "sell": 460,
+   "gearPower": 15.92,
+   "refMaxHit": 123,
+   "dpsAtNominalLevel": 5.36,
+   "power": 15.92
   },
   {
    "id": "hammer_6",
@@ -3944,18 +4091,18 @@
    "mastery": 0,
    "nominalLevel": 30,
    "obtainLevel": 64,
-   "acc": 22,
-   "dmg": 36,
+   "acc": 35,
+   "dmg": 47,
    "def": 0,
-   "speed": 3600,
+   "speed": 3400,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 8,
-    "aSlash": 8,
-    "aCrush": 22,
+    "aStab": 12,
+    "aSlash": 12,
+    "aCrush": 35,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -3963,7 +4110,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 36,
+    "str": 47,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -3974,10 +4121,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 775,
-   "gearPower": 14.77,
-   "refMaxHit": 125,
-   "dpsAtNominalLevel": 5.97,
-   "power": 14.77
+   "gearPower": 17.66,
+   "refMaxHit": 138,
+   "dpsAtNominalLevel": 7.34,
+   "power": 17.66
   },
   {
    "id": "hammer_9",
@@ -3992,18 +4139,18 @@
    "mastery": 0,
    "nominalLevel": 40,
    "obtainLevel": 60,
-   "acc": 36,
-   "dmg": 60,
+   "acc": 58,
+   "dmg": 78,
    "def": 0,
-   "speed": 3800,
+   "speed": 3550,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 13,
-    "aSlash": 13,
-    "aCrush": 36,
+    "aStab": 20,
+    "aSlash": 20,
+    "aCrush": 58,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -4011,21 +4158,22 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 60,
+    "str": 78,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1530,
-   "gearPower": 17.66,
-   "refMaxHit": 154,
-   "dpsAtNominalLevel": 9.89,
-   "power": 17.66
+   "gearPower": 22.18,
+   "refMaxHit": 176,
+   "dpsAtNominalLevel": 12.61,
+   "power": 22.18
   },
   {
    "id": "hammer_10",
@@ -4040,18 +4188,18 @@
    "mastery": 0,
    "nominalLevel": 50,
    "obtainLevel": 94,
-   "acc": 40,
-   "dmg": 64,
+   "acc": 64,
+   "dmg": 83,
    "def": 0,
-   "speed": 3800,
+   "speed": 3550,
    "twoHand": false,
    "rngAcc": 0,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 14,
-    "aSlash": 14,
-    "aCrush": 40,
+    "aStab": 22,
+    "aSlash": 22,
+    "aCrush": 64,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -4059,7 +4207,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 64,
+    "str": 83,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -4070,10 +4218,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 1950,
-   "gearPower": 18.34,
-   "refMaxHit": 159,
-   "dpsAtNominalLevel": 13.06,
-   "power": 18.34
+   "gearPower": 23.06,
+   "refMaxHit": 182,
+   "dpsAtNominalLevel": 16.57,
+   "power": 23.06
   },
   {
    "id": "claymore_1",
@@ -4089,7 +4237,7 @@
    "nominalLevel": 1,
    "obtainLevel": 1,
    "acc": 1,
-   "dmg": 5,
+   "dmg": 6,
    "def": 0,
    "speed": 3200,
    "twoHand": true,
@@ -4107,7 +4255,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 5,
+    "str": 6,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -4119,10 +4267,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 32,
-   "gearPower": 10.91,
-   "refMaxHit": 87,
+   "gearPower": 11.16,
+   "refMaxHit": 89,
    "dpsAtNominalLevel": 0.3,
-   "power": 10.91
+   "power": 11.16
   },
   {
    "id": "claymore_3",
@@ -4137,58 +4285,8 @@
    "mastery": 0,
    "nominalLevel": 10,
    "obtainLevel": 1,
-   "acc": 7,
-   "dmg": 17,
-   "def": 0,
-   "speed": 3400,
-   "twoHand": true,
-   "rngAcc": 0,
-   "magAcc": 0,
-   "rarity": null,
-   "bonus": {
-    "aStab": 2,
-    "aSlash": 7,
-    "aCrush": 2,
-    "aMagic": 0,
-    "aRange": 0,
-    "dStab": 0,
-    "dSlash": 0,
-    "dCrush": 0,
-    "dMagic": 0,
-    "dRange": 0,
-    "str": 17,
-    "rngStr": 0,
-    "magDmg": 0,
-    "prayer": 0
-   },
-   "sources": [
-    "craft",
-    "monster_drop",
-    "shop"
-   ],
-   "bestSource": "shop",
-   "bossOnly": false,
-   "sell": 165,
-   "gearPower": 12.29,
-   "refMaxHit": 102,
-   "dpsAtNominalLevel": 1.22,
-   "power": 12.29
-  },
-  {
-   "id": "claymore_4",
-   "name": "Ribstone Greatsword",
-   "slot": "mainhand",
-   "cat": "Weapons",
-   "style": "melee",
-   "wep": "claymore",
-   "tier": 4,
-   "reqSkill": "edge",
-   "reqLevel": 20,
-   "mastery": 0,
-   "nominalLevel": 20,
-   "obtainLevel": 1,
    "acc": 12,
-   "dmg": 25,
+   "dmg": 24,
    "def": 0,
    "speed": 3400,
    "twoHand": true,
@@ -4206,7 +4304,57 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 25,
+    "str": 24,
+    "rngStr": 0,
+    "magDmg": 0,
+    "prayer": 0
+   },
+   "sources": [
+    "craft",
+    "monster_drop",
+    "shop"
+   ],
+   "bestSource": "shop",
+   "bossOnly": false,
+   "sell": 165,
+   "gearPower": 13.45,
+   "refMaxHit": 110,
+   "dpsAtNominalLevel": 1.41,
+   "power": 13.45
+  },
+  {
+   "id": "claymore_4",
+   "name": "Ribstone Greatsword",
+   "slot": "mainhand",
+   "cat": "Weapons",
+   "style": "melee",
+   "wep": "claymore",
+   "tier": 4,
+   "reqSkill": "edge",
+   "reqLevel": 20,
+   "mastery": 0,
+   "nominalLevel": 20,
+   "obtainLevel": 1,
+   "acc": 19,
+   "dmg": 33,
+   "def": 0,
+   "speed": 3400,
+   "twoHand": true,
+   "rngAcc": 0,
+   "magAcc": 0,
+   "rarity": null,
+   "bonus": {
+    "aStab": 7,
+    "aSlash": 19,
+    "aCrush": 7,
+    "aMagic": 0,
+    "aRange": 0,
+    "dStab": 0,
+    "dSlash": 0,
+    "dCrush": 0,
+    "dMagic": 0,
+    "dRange": 0,
+    "str": 33,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -4219,10 +4367,10 @@
    "bestSource": "shop",
    "bossOnly": false,
    "sell": 320,
-   "gearPower": 13.69,
-   "refMaxHit": 112,
-   "dpsAtNominalLevel": 3.27,
-   "power": 13.69
+   "gearPower": 15.04,
+   "refMaxHit": 121,
+   "dpsAtNominalLevel": 3.77,
+   "power": 15.04
   },
   {
    "id": "claymore_6",
@@ -4237,8 +4385,8 @@
    "mastery": 0,
    "nominalLevel": 30,
    "obtainLevel": 64,
-   "acc": 24,
-   "dmg": 48,
+   "acc": 31,
+   "dmg": 55,
    "def": 0,
    "speed": 3500,
    "twoHand": true,
@@ -4246,9 +4394,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 8,
-    "aSlash": 24,
-    "aCrush": 8,
+    "aStab": 11,
+    "aSlash": 31,
+    "aCrush": 11,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -4256,7 +4404,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 48,
+    "str": 55,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -4268,10 +4416,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 890,
-   "gearPower": 16.96,
-   "refMaxHit": 139,
-   "dpsAtNominalLevel": 6.91,
-   "power": 16.96
+   "gearPower": 18.29,
+   "refMaxHit": 148,
+   "dpsAtNominalLevel": 7.54,
+   "power": 18.29
   },
   {
    "id": "claymore_9",
@@ -4286,8 +4434,8 @@
    "mastery": 0,
    "nominalLevel": 40,
    "obtainLevel": 61,
-   "acc": 40,
-   "dmg": 80,
+   "acc": 52,
+   "dmg": 92,
    "def": 0,
    "speed": 3600,
    "twoHand": true,
@@ -4295,9 +4443,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 14,
-    "aSlash": 40,
-    "aCrush": 14,
+    "aStab": 18,
+    "aSlash": 52,
+    "aCrush": 18,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -4305,21 +4453,22 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 80,
+    "str": 92,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
    },
    "sources": [
+    "craft",
     "monster_drop"
    ],
-   "bestSource": "monster_drop",
+   "bestSource": "craft",
    "bossOnly": false,
    "sell": 1750,
-   "gearPower": 21.67,
-   "refMaxHit": 178,
-   "dpsAtNominalLevel": 12.1,
-   "power": 21.67
+   "gearPower": 23.84,
+   "refMaxHit": 193,
+   "dpsAtNominalLevel": 13.44,
+   "power": 23.84
   },
   {
    "id": "claymore_10",
@@ -4334,8 +4483,8 @@
    "mastery": 0,
    "nominalLevel": 50,
    "obtainLevel": 95,
-   "acc": 43,
-   "dmg": 86,
+   "acc": 56,
+   "dmg": 99,
    "def": 0,
    "speed": 3600,
    "twoHand": true,
@@ -4343,9 +4492,9 @@
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 15,
-    "aSlash": 43,
-    "aCrush": 15,
+    "aStab": 20,
+    "aSlash": 56,
+    "aCrush": 20,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -4353,7 +4502,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 86,
+    "str": 99,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -4364,10 +4513,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 2230,
-   "gearPower": 22.61,
-   "refMaxHit": 185,
-   "dpsAtNominalLevel": 16.19,
-   "power": 22.61
+   "gearPower": 24.93,
+   "refMaxHit": 201,
+   "dpsAtNominalLevel": 17.96,
+   "power": 24.93
   },
   {
    "id": "ring_1",
@@ -8123,27 +8272,27 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 3,
-   "dmg": 5,
+   "acc": 0,
+   "dmg": 0,
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 3,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 1,
-    "aSlash": 1,
-    "aCrush": 1,
+    "aStab": 0,
+    "aSlash": 0,
+    "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 3,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 5,
-    "rngStr": 0,
+    "str": 0,
+    "rngStr": 5,
     "magDmg": 0,
     "prayer": 0
    },
@@ -8169,27 +8318,27 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 8,
-   "dmg": 10,
+   "acc": 0,
+   "dmg": 0,
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 8,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 3,
-    "aSlash": 3,
-    "aCrush": 3,
+    "aStab": 0,
+    "aSlash": 0,
+    "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 8,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 10,
-    "rngStr": 0,
+    "str": 0,
+    "rngStr": 10,
     "magDmg": 0,
     "prayer": 0
    },
@@ -8218,27 +8367,27 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 28,
-   "acc": 10,
-   "dmg": 10,
+   "acc": 0,
+   "dmg": 0,
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 10,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 4,
-    "aSlash": 4,
-    "aCrush": 4,
+    "aStab": 0,
+    "aSlash": 0,
+    "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 10,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 10,
-    "rngStr": 0,
+    "str": 0,
+    "rngStr": 10,
     "magDmg": 0,
     "prayer": 0
    },
@@ -8262,27 +8411,27 @@
    "mastery": 0,
    "nominalLevel": 1,
    "obtainLevel": 1,
-   "acc": 28,
-   "dmg": 16,
+   "acc": 0,
+   "dmg": 0,
    "def": 0,
    "speed": null,
    "twoHand": false,
-   "rngAcc": 0,
+   "rngAcc": 28,
    "magAcc": 0,
    "rarity": null,
    "bonus": {
-    "aStab": 10,
-    "aSlash": 10,
-    "aCrush": 10,
+    "aStab": 0,
+    "aSlash": 0,
+    "aCrush": 0,
     "aMagic": 0,
-    "aRange": 0,
+    "aRange": 28,
     "dStab": 0,
     "dSlash": 0,
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 16,
-    "rngStr": 0,
+    "str": 0,
+    "rngStr": 16,
     "magDmg": 0,
     "prayer": 0
    },
@@ -13368,8 +13517,8 @@
    "mastery": 6,
    "nominalLevel": 100,
    "obtainLevel": 100,
-   "acc": 52,
-   "dmg": 100,
+   "acc": 68,
+   "dmg": 118,
    "def": 0,
    "speed": 3600,
    "twoHand": true,
@@ -13377,9 +13526,9 @@
    "magAcc": 0,
    "rarity": "legendary",
    "bonus": {
-    "aStab": 18,
-    "aSlash": 52,
-    "aCrush": 18,
+    "aStab": 24,
+    "aSlash": 68,
+    "aCrush": 24,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -13387,7 +13536,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 100,
+    "str": 118,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -13398,10 +13547,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 30000,
-   "gearPower": 24.95,
-   "refMaxHit": 202,
-   "dpsAtNominalLevel": 35.91,
-   "power": 24.95
+   "gearPower": 28.09,
+   "refMaxHit": 224,
+   "dpsAtNominalLevel": 40.16,
+   "power": 28.09
   },
   {
    "id": "ascendant_spear",
@@ -13464,8 +13613,8 @@
    "mastery": 6,
    "nominalLevel": 100,
    "obtainLevel": 100,
-   "acc": 48,
-   "dmg": 76,
+   "acc": 70,
+   "dmg": 104,
    "def": 0,
    "speed": 3800,
    "twoHand": true,
@@ -13473,9 +13622,9 @@
    "magAcc": 0,
    "rarity": "legendary",
    "bonus": {
-    "aStab": 17,
-    "aSlash": 17,
-    "aCrush": 48,
+    "aStab": 25,
+    "aSlash": 25,
+    "aCrush": 70,
     "aMagic": 0,
     "aRange": 0,
     "dStab": 0,
@@ -13483,7 +13632,7 @@
     "dCrush": 0,
     "dMagic": 0,
     "dRange": 0,
-    "str": 76,
+    "str": 104,
     "rngStr": 0,
     "magDmg": 0,
     "prayer": 0
@@ -13494,10 +13643,10 @@
    "bestSource": "craft",
    "bossOnly": false,
    "sell": 30000,
-   "gearPower": 20.16,
-   "refMaxHit": 173,
-   "dpsAtNominalLevel": 28.97,
-   "power": 20.16
+   "gearPower": 24.63,
+   "refMaxHit": 207,
+   "dpsAtNominalLevel": 35.27,
+   "power": 24.63
   },
   {
    "id": "ascendant_bow",
@@ -13725,7 +13874,7 @@
     "lvl": 1,
     "obtain": 1,
     "tier": 1,
-    "power": 13.93,
+    "power": 14.15,
     "ratioToPrev": null,
     "lvGapToPrev": null,
     "src": "shop",
@@ -13737,8 +13886,8 @@
     "lvl": 10,
     "obtain": 1,
     "tier": 3,
-    "power": 14.77,
-    "ratioToPrev": 1.06,
+    "power": 15.41,
+    "ratioToPrev": 1.09,
     "lvGapToPrev": 9,
     "src": "shop",
     "boss": false,
@@ -13749,8 +13898,8 @@
     "lvl": 20,
     "obtain": 1,
     "tier": 4,
-    "power": 15.49,
-    "ratioToPrev": 1.05,
+    "power": 16.34,
+    "ratioToPrev": 1.06,
     "lvGapToPrev": 10,
     "src": "shop",
     "boss": false,
@@ -13761,8 +13910,8 @@
     "lvl": 25,
     "obtain": 46,
     "tier": 5,
-    "power": 16.27,
-    "ratioToPrev": 1.05,
+    "power": 17.54,
+    "ratioToPrev": 1.07,
     "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
@@ -13773,8 +13922,8 @@
     "lvl": 30,
     "obtain": 48,
     "tier": 6,
-    "power": 17.21,
-    "ratioToPrev": 1.06,
+    "power": 18.89,
+    "ratioToPrev": 1.08,
     "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
@@ -13786,7 +13935,7 @@
     "obtain": 38,
     "tier": null,
     "power": 18.47,
-    "ratioToPrev": 1.07,
+    "ratioToPrev": 0.98,
     "lvGapToPrev": 8,
     "src": "boss_drop",
     "boss": true,
@@ -13797,10 +13946,10 @@
     "lvl": 40,
     "obtain": 63,
     "tier": 9,
-    "power": 19.46,
-    "ratioToPrev": 1.05,
+    "power": 22.35,
+    "ratioToPrev": 1.21,
     "lvGapToPrev": 2,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -13809,8 +13958,8 @@
     "lvl": 50,
     "obtain": 93,
     "tier": 10,
-    "power": 19.74,
-    "ratioToPrev": 1.01,
+    "power": 23.02,
+    "ratioToPrev": 1.03,
     "lvGapToPrev": 10,
     "src": "craft",
     "boss": false,
@@ -13822,7 +13971,7 @@
     "obtain": 60,
     "tier": null,
     "power": 20.94,
-    "ratioToPrev": 1.06,
+    "ratioToPrev": 0.91,
     "lvGapToPrev": 10,
     "src": "boss_drop",
     "boss": true,
@@ -14018,8 +14167,8 @@
     "power": 40,
     "ratioToPrev": 1.14,
     "lvGapToPrev": 2,
-    "src": "boss_drop",
-    "boss": true,
+    "src": "craft",
+    "boss": false,
     "mastery": 0
    },
    {
@@ -14748,7 +14897,7 @@
     "power": 48,
     "ratioToPrev": 1.71,
     "lvGapToPrev": 2,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -15038,7 +15187,7 @@
     "power": 32,
     "ratioToPrev": 1.45,
     "lvGapToPrev": 2,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -15579,7 +15728,7 @@
     "lvl": 10,
     "obtain": 22,
     "tier": 3,
-    "power": 21.02,
+    "power": 20.91,
     "ratioToPrev": 1,
     "lvGapToPrev": 9,
     "src": "craft",
@@ -15591,7 +15740,7 @@
     "lvl": 20,
     "obtain": 32,
     "tier": 4,
-    "power": 20.85,
+    "power": 20.71,
     "ratioToPrev": 0.99,
     "lvGapToPrev": 10,
     "src": "craft",
@@ -15603,7 +15752,7 @@
     "lvl": 25,
     "obtain": 44,
     "tier": 5,
-    "power": 21.32,
+    "power": 21.15,
     "ratioToPrev": 1.02,
     "lvGapToPrev": 5,
     "src": "craft",
@@ -15615,7 +15764,7 @@
     "lvl": 30,
     "obtain": 62,
     "tier": 6,
-    "power": 21.96,
+    "power": 21.78,
     "ratioToPrev": 1.03,
     "lvGapToPrev": 5,
     "src": "craft",
@@ -15628,7 +15777,7 @@
     "obtain": 50,
     "tier": null,
     "power": 22.91,
-    "ratioToPrev": 1.04,
+    "ratioToPrev": 1.05,
     "lvGapToPrev": 10,
     "src": "monster_drop",
     "boss": false,
@@ -15639,10 +15788,10 @@
     "lvl": 40,
     "obtain": 55,
     "tier": 9,
-    "power": 23.17,
-    "ratioToPrev": 1.01,
+    "power": 24.18,
+    "ratioToPrev": 1.06,
     "lvGapToPrev": 0,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -15651,7 +15800,7 @@
     "lvl": 50,
     "obtain": 92,
     "tier": 10,
-    "power": 23.94,
+    "power": 24.96,
     "ratioToPrev": 1.03,
     "lvGapToPrev": 10,
     "src": "craft",
@@ -15664,7 +15813,7 @@
     "obtain": 125,
     "tier": null,
     "power": 27.35,
-    "ratioToPrev": 1.14,
+    "ratioToPrev": 1.1,
     "lvGapToPrev": 35,
     "src": "boss_drop",
     "boss": true,
@@ -15805,13 +15954,25 @@
     "mastery": 0
    },
    {
+    "id": "legs_9",
+    "lvl": 40,
+    "obtain": 81,
+    "tier": 9,
+    "power": 52,
+    "ratioToPrev": 1.53,
+    "lvGapToPrev": 10,
+    "src": "craft",
+    "boss": false,
+    "mastery": 0
+   },
+   {
     "id": "legs_8",
     "lvl": 50,
     "obtain": 96,
     "tier": 10,
     "power": 63,
-    "ratioToPrev": 1.85,
-    "lvGapToPrev": 20,
+    "ratioToPrev": 1.21,
+    "lvGapToPrev": 10,
     "src": "craft",
     "boss": false,
     "mastery": 0
@@ -16006,8 +16167,8 @@
     "power": 20,
     "ratioToPrev": 1.43,
     "lvGapToPrev": 10,
-    "src": "boss_drop",
-    "boss": true,
+    "src": "craft",
+    "boss": false,
     "mastery": 0
    },
    {
@@ -16053,7 +16214,7 @@
     "lvl": 1,
     "obtain": 1,
     "tier": 1,
-    "power": 17.56,
+    "power": 15.75,
     "ratioToPrev": null,
     "lvGapToPrev": null,
     "src": "shop",
@@ -16065,8 +16226,8 @@
     "lvl": 10,
     "obtain": 24,
     "tier": 3,
-    "power": 19.45,
-    "ratioToPrev": 1.11,
+    "power": 16.91,
+    "ratioToPrev": 1.07,
     "lvGapToPrev": 9,
     "src": "craft",
     "boss": false,
@@ -16077,9 +16238,21 @@
     "lvl": 20,
     "obtain": 25,
     "tier": 4,
-    "power": 20.73,
-    "ratioToPrev": 1.07,
+    "power": 17.8,
+    "ratioToPrev": 1.05,
     "lvGapToPrev": 10,
+    "src": "craft",
+    "boss": false,
+    "mastery": 0
+   },
+   {
+    "id": "spear_5",
+    "lvl": 25,
+    "obtain": 47,
+    "tier": 5,
+    "power": 18.91,
+    "ratioToPrev": 1.06,
+    "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
     "mastery": 0
@@ -16089,9 +16262,9 @@
     "lvl": 30,
     "obtain": 48,
     "tier": 6,
-    "power": 24.9,
-    "ratioToPrev": 1.2,
-    "lvGapToPrev": 10,
+    "power": 20.51,
+    "ratioToPrev": 1.08,
+    "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
     "mastery": 0
@@ -16101,10 +16274,10 @@
     "lvl": 40,
     "obtain": 65,
     "tier": 9,
-    "power": 30.69,
-    "ratioToPrev": 1.23,
+    "power": 24.67,
+    "ratioToPrev": 1.2,
     "lvGapToPrev": 10,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -16113,8 +16286,8 @@
     "lvl": 50,
     "obtain": 94,
     "tier": 10,
-    "power": 31.55,
-    "ratioToPrev": 1.03,
+    "power": 25.21,
+    "ratioToPrev": 1.02,
     "lvGapToPrev": 10,
     "src": "craft",
     "boss": false,
@@ -16126,7 +16299,7 @@
     "obtain": 100,
     "tier": null,
     "power": 34.13,
-    "ratioToPrev": 1.08,
+    "ratioToPrev": 1.35,
     "lvGapToPrev": 50,
     "src": "craft",
     "boss": false,
@@ -16139,7 +16312,7 @@
     "lvl": 1,
     "obtain": 1,
     "tier": 1,
-    "power": 10.66,
+    "power": 11.55,
     "ratioToPrev": null,
     "lvGapToPrev": null,
     "src": "shop",
@@ -16151,8 +16324,8 @@
     "lvl": 10,
     "obtain": 1,
     "tier": 3,
-    "power": 11.53,
-    "ratioToPrev": 1.08,
+    "power": 13.84,
+    "ratioToPrev": 1.2,
     "lvGapToPrev": 9,
     "src": "shop",
     "boss": false,
@@ -16163,9 +16336,21 @@
     "lvl": 20,
     "obtain": 34,
     "tier": 4,
-    "power": 12.52,
+    "power": 15.06,
     "ratioToPrev": 1.09,
     "lvGapToPrev": 10,
+    "src": "craft",
+    "boss": false,
+    "mastery": 0
+   },
+   {
+    "id": "hammer_5",
+    "lvl": 25,
+    "obtain": 45,
+    "tier": 5,
+    "power": 15.92,
+    "ratioToPrev": 1.06,
+    "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
     "mastery": 0
@@ -16175,9 +16360,9 @@
     "lvl": 30,
     "obtain": 64,
     "tier": 6,
-    "power": 14.77,
-    "ratioToPrev": 1.18,
-    "lvGapToPrev": 10,
+    "power": 17.66,
+    "ratioToPrev": 1.11,
+    "lvGapToPrev": 5,
     "src": "craft",
     "boss": false,
     "mastery": 0
@@ -16188,7 +16373,7 @@
     "obtain": 38,
     "tier": null,
     "power": 19.5,
-    "ratioToPrev": 1.32,
+    "ratioToPrev": 1.1,
     "lvGapToPrev": 8,
     "src": "boss_drop",
     "boss": true,
@@ -16199,10 +16384,10 @@
     "lvl": 40,
     "obtain": 60,
     "tier": 9,
-    "power": 17.66,
-    "ratioToPrev": 0.91,
+    "power": 22.18,
+    "ratioToPrev": 1.14,
     "lvGapToPrev": 2,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -16211,7 +16396,7 @@
     "lvl": 50,
     "obtain": 94,
     "tier": 10,
-    "power": 18.34,
+    "power": 23.06,
     "ratioToPrev": 1.04,
     "lvGapToPrev": 10,
     "src": "craft",
@@ -16223,8 +16408,8 @@
     "lvl": 100,
     "obtain": 100,
     "tier": null,
-    "power": 20.16,
-    "ratioToPrev": 1.1,
+    "power": 24.63,
+    "ratioToPrev": 1.07,
     "lvGapToPrev": 50,
     "src": "craft",
     "boss": false,
@@ -16236,7 +16421,7 @@
     "obtain": 110,
     "tier": null,
     "power": 19.69,
-    "ratioToPrev": 0.98,
+    "ratioToPrev": 0.8,
     "lvGapToPrev": 0,
     "src": "boss_drop",
     "boss": true,
@@ -16249,7 +16434,7 @@
     "lvl": 1,
     "obtain": 1,
     "tier": 1,
-    "power": 10.91,
+    "power": 11.16,
     "ratioToPrev": null,
     "lvGapToPrev": null,
     "src": "shop",
@@ -16261,8 +16446,8 @@
     "lvl": 10,
     "obtain": 1,
     "tier": 3,
-    "power": 12.29,
-    "ratioToPrev": 1.13,
+    "power": 13.45,
+    "ratioToPrev": 1.21,
     "lvGapToPrev": 9,
     "src": "shop",
     "boss": false,
@@ -16273,8 +16458,8 @@
     "lvl": 20,
     "obtain": 1,
     "tier": 4,
-    "power": 13.69,
-    "ratioToPrev": 1.11,
+    "power": 15.04,
+    "ratioToPrev": 1.12,
     "lvGapToPrev": 10,
     "src": "shop",
     "boss": false,
@@ -16285,8 +16470,8 @@
     "lvl": 30,
     "obtain": 64,
     "tier": 6,
-    "power": 16.96,
-    "ratioToPrev": 1.24,
+    "power": 18.29,
+    "ratioToPrev": 1.22,
     "lvGapToPrev": 10,
     "src": "craft",
     "boss": false,
@@ -16297,10 +16482,10 @@
     "lvl": 40,
     "obtain": 61,
     "tier": 9,
-    "power": 21.67,
-    "ratioToPrev": 1.28,
+    "power": 23.84,
+    "ratioToPrev": 1.3,
     "lvGapToPrev": 10,
-    "src": "monster_drop",
+    "src": "craft",
     "boss": false,
     "mastery": 0
    },
@@ -16309,8 +16494,8 @@
     "lvl": 50,
     "obtain": 95,
     "tier": 10,
-    "power": 22.61,
-    "ratioToPrev": 1.04,
+    "power": 24.93,
+    "ratioToPrev": 1.05,
     "lvGapToPrev": 10,
     "src": "craft",
     "boss": false,
@@ -16321,8 +16506,8 @@
     "lvl": 100,
     "obtain": 100,
     "tier": null,
-    "power": 24.95,
-    "ratioToPrev": 1.1,
+    "power": 28.09,
+    "ratioToPrev": 1.13,
     "lvGapToPrev": 50,
     "src": "craft",
     "boss": false,
@@ -17153,7 +17338,7 @@
    "kind": "flat",
    "from": "sword_9",
    "to": "sword_10",
-   "ratio": 1.01,
+   "ratio": 1.03,
    "levels": "40->50"
   },
   {
@@ -17170,22 +17355,6 @@
    "to": "armor_3",
    "ratio": 0.17,
    "levels": "1->10"
-  },
-  {
-   "ladder": "melee/armor",
-   "kind": "steep",
-   "from": "armor_6",
-   "to": "armor_10",
-   "ratio": 1.71,
-   "levels": "30->50"
-  },
-  {
-   "ladder": "melee/armor",
-   "kind": "level-gap",
-   "from": "armor_6",
-   "to": "armor_10",
-   "ratio": 1.71,
-   "levels": "30->50"
   },
   {
    "ladder": "melee/armor",
@@ -17327,26 +17496,18 @@
   },
   {
    "ladder": "melee/dagger",
+   "kind": "flat",
+   "from": "dagger_5",
+   "to": "dagger_6",
+   "ratio": 1.03,
+   "levels": "25->30"
+  },
+  {
+   "ladder": "melee/dagger",
    "kind": "standard-ladder-ends-early",
    "at": "dagger_10",
    "level": 50,
    "note": "no standard (non-boss, non-mastery, non-rare) item above this level"
-  },
-  {
-   "ladder": "melee/legs",
-   "kind": "steep",
-   "from": "legs_6",
-   "to": "legs_8",
-   "ratio": 1.85,
-   "levels": "30->50"
-  },
-  {
-   "ladder": "melee/legs",
-   "kind": "level-gap",
-   "from": "legs_6",
-   "to": "legs_8",
-   "ratio": 1.85,
-   "levels": "30->50"
   },
   {
    "ladder": "melee/legs",
@@ -17365,14 +17526,6 @@
   },
   {
    "ladder": "melee/boots",
-   "kind": "level-gap",
-   "from": "boot_6",
-   "to": "boot_10",
-   "ratio": 1.57,
-   "levels": "30->50"
-  },
-  {
-   "ladder": "melee/boots",
    "kind": "standard-ladder-ends-early",
    "at": "boot_10",
    "level": 50,
@@ -17383,7 +17536,7 @@
    "kind": "flat",
    "from": "spear_9",
    "to": "spear_10",
-   "ratio": 1.03,
+   "ratio": 1.02,
    "levels": "40->50"
   },
   {
@@ -17730,13 +17883,13 @@
     1,
     3,
     4,
+    5,
     6,
     9,
     10
    ],
    "missingOf1to10": [
     2,
-    5,
     7,
     8
    ]
@@ -17746,13 +17899,13 @@
     1,
     3,
     4,
+    5,
     6,
     9,
     10
    ],
    "missingOf1to10": [
     2,
-    5,
     7,
     8
    ]
@@ -17812,13 +17965,13 @@
     4,
     5,
     6,
+    9,
     10
    ],
    "missingOf1to10": [
     2,
     7,
-    8,
-    9
+    8
    ]
   },
   "melee-boots": {
@@ -17903,11 +18056,11 @@
   {
    "family": "melee plate (cat Armour)",
    "tierKey": "9",
-   "pieces": 2,
-   "setDef": 80,
+   "pieces": 5,
+   "setDef": 192,
    "wieldLevel": 40,
-   "obtainLevelRange": "60-65",
-   "defRollMultVsPrev": 0.73
+   "obtainLevelRange": "60-81",
+   "defRollMultVsPrev": 1.3
   },
   {
    "family": "melee plate (cat Armour)",
@@ -17916,7 +18069,7 @@
    "setDef": 232,
    "wieldLevel": 50,
    "obtainLevelRange": "90-97",
-   "defRollMultVsPrev": 2.06
+   "defRollMultVsPrev": 1.16
   },
   {
    "family": "ranged armour",
@@ -18052,7 +18205,7 @@
   {
    "tier": 5,
    "wield": "edge25",
-   "pieces": 7,
+   "pieces": 9,
    "obtainLevels": "42-52",
    "sources": "craft"
   },
@@ -18066,9 +18219,9 @@
   {
    "tier": 9,
    "wield": "edge40",
-   "pieces": 9,
-   "obtainLevels": "55-72",
-   "sources": "monster_drop/boss_drop"
+   "pieces": 10,
+   "obtainLevels": "55-81",
+   "sources": "craft/monster_drop/boss_drop"
   },
   {
    "tier": 10,
@@ -18083,60 +18236,60 @@
   "rows": [
    {
     "level": 10,
-    "tier1SwordDps": 1.31,
+    "tier1SwordDps": 1.38,
     "bestStandardSword": "sword_3",
-    "bestStandardDps": 1.5,
-    "gearLeverVsTier1": 1.15,
-    "maxHitTier1": 20,
-    "maxHitBest": 22
+    "bestStandardDps": 1.64,
+    "gearLeverVsTier1": 1.19,
+    "maxHitTier1": 22,
+    "maxHitBest": 23
    },
    {
     "level": 20,
-    "tier1SwordDps": 2.98,
+    "tier1SwordDps": 3.13,
     "bestStandardSword": "sword_4",
-    "bestStandardDps": 3.84,
-    "gearLeverVsTier1": 1.29,
-    "maxHitTier1": 31,
-    "maxHitBest": 34
+    "bestStandardDps": 4.11,
+    "gearLeverVsTier1": 1.32,
+    "maxHitTier1": 32,
+    "maxHitBest": 35
    },
    {
     "level": 30,
-    "tier1SwordDps": 5.13,
+    "tier1SwordDps": 5.31,
     "bestStandardSword": "sword_6",
-    "bestStandardDps": 7.14,
-    "gearLeverVsTier1": 1.39,
-    "maxHitTier1": 41,
-    "maxHitBest": 48
+    "bestStandardDps": 7.98,
+    "gearLeverVsTier1": 1.5,
+    "maxHitTier1": 42,
+    "maxHitBest": 52
    },
    {
     "level": 50,
-    "tier1SwordDps": 9.69,
+    "tier1SwordDps": 9.74,
     "bestStandardSword": "sword_10",
-    "bestStandardDps": 14.28,
-    "gearLeverVsTier1": 1.47,
+    "bestStandardDps": 16.54,
+    "gearLeverVsTier1": 1.7,
     "maxHitTier1": 63,
-    "maxHitBest": 81
+    "maxHitBest": 92
    },
    {
     "level": 70,
-    "tier1SwordDps": 13.93,
+    "tier1SwordDps": 14.15,
     "bestStandardSword": "sword_10",
-    "bestStandardDps": 19.74,
-    "gearLeverVsTier1": 1.42,
-    "maxHitTier1": 83,
-    "maxHitBest": 107
+    "bestStandardDps": 23.02,
+    "gearLeverVsTier1": 1.63,
+    "maxHitTier1": 84,
+    "maxHitBest": 123
    },
    {
     "level": 100,
-    "tier1SwordDps": 20.42,
+    "tier1SwordDps": 20.64,
     "bestStandardSword": "sword_10",
-    "bestStandardDps": 28.09,
-    "gearLeverVsTier1": 1.38,
-    "maxHitTier1": 114,
-    "maxHitBest": 147
+    "bestStandardDps": 32.62,
+    "gearLeverVsTier1": 1.58,
+    "maxHitTier1": 115,
+    "maxHitBest": 169
    }
   ],
-  "tier1SwordL100overL10": 15.64
+  "tier1SwordL100overL10": 14.95
  },
  "gearTierReqs": [
   0,
@@ -18166,9 +18319,9 @@
  ],
  "dominance": {
   "definition": "A is dominated by B when same slot, same style class, same damage type (weapons), B has <= wield level, B >= A on every stat and speed and > on one. 'redundant' = B is also obtainable at an equal-or-lower level than A, so A is never a useful stepping stone.",
-  "pairs": 172,
-  "dominatedItems": 73,
-  "trulyRedundantItems": 40,
+  "pairs": 179,
+  "dominatedItems": 76,
+  "trulyRedundantItems": 41,
   "redundantExamples": [
    {
     "worse": "armor_1",
@@ -18765,6 +18918,17 @@
     "redundant": true
    },
    {
+    "worse": "bonesaw",
+    "better": "sword_9",
+    "slot": "mainhand",
+    "worseReq": 60,
+    "betterReq": 40,
+    "worseObtain": 69,
+    "betterObtain": 63,
+    "bossOnlyBetter": false,
+    "redundant": true
+   },
+   {
     "worse": "greenhood_boots",
     "better": "rng_boots_4",
     "slot": "boots",
@@ -18813,17 +18977,6 @@
     "better": "ring_3",
     "slot": "ring",
     "worseReq": 0,
-    "betterReq": 0,
-    "worseObtain": 1,
-    "betterObtain": 1,
-    "bossOnlyBetter": false,
-    "redundant": true
-   },
-   {
-    "worse": "delvers_lantern",
-    "better": "shield_1",
-    "slot": "offhand",
-    "worseReq": 10,
     "betterReq": 0,
     "worseObtain": 1,
     "betterObtain": 1,
@@ -19276,22 +19429,9 @@
  },
  "ammo": {
   "count": 7,
-  "withNoRangedEffect": 7,
-  "ids": [
-   "ribstone_arrow",
-   "bloodore_arrow",
-   "voidstone_arrow",
-   "arrow_knucklestone",
-   "arrow_ashiron",
-   "arrow_ashiron_resin",
-   "arrow_hearthite"
-  ],
-  "withRawAccOrDmg": [
-   "arrow_knucklestone",
-   "arrow_ashiron",
-   "arrow_ashiron_resin",
-   "arrow_hearthite"
-  ]
+  "withNoRangedEffect": 0,
+  "ids": [],
+  "withRawAccOrDmg": []
  },
  "ungatedBossDrops": [
   {
@@ -19352,7 +19492,7 @@
  "prayerBonus": {
   "itemsWithPrayerBonus": 67,
   "coreReferences": [
-   "worldCore.ts:2321"
+   "worldCore.ts:2308"
   ]
  },
  "xpCurve": {
@@ -19440,14 +19580,14 @@
    "levelsWithAnUnlock": 18,
    "firstUnlock": 1,
    "lastUnlock": 100,
-   "longestDeadRun": 14,
-   "longestDeadRunFrom": 61,
+   "longestDeadRun": 12,
+   "longestDeadRunFrom": 76,
    "levelsAfterLastUnlock": 0,
    "statOnly": false
   },
   "smithing": {
-   "unlockEvents": 95,
-   "levelsWithAnUnlock": 54,
+   "unlockEvents": 107,
+   "levelsWithAnUnlock": 61,
    "firstUnlock": 1,
    "lastUnlock": 100,
    "longestDeadRun": 11,
@@ -19596,7 +19736,7 @@
    "statOnly": true
   },
   "edge": {
-   "unlockEvents": 33,
+   "unlockEvents": 35,
    "levelsWithAnUnlock": 10,
    "firstUnlock": 10,
    "lastUnlock": 100,
@@ -19616,7 +19756,7 @@
    "statOnly": true
   },
   "ward": {
-   "unlockEvents": 46,
+   "unlockEvents": 47,
    "levelsWithAnUnlock": 12,
    "firstUnlock": 10,
    "lastUnlock": 100,
@@ -19681,12 +19821,12 @@
    {
     "from": "combat",
     "to": "smithing",
-    "weight": 74
+    "weight": 84
    },
    {
     "from": "smithing",
     "to": "combat",
-    "weight": 65
+    "weight": 77
    },
    {
     "from": "crafting",
@@ -19975,15 +20115,15 @@
    "inEdges": 2
   },
   "smithing": {
-   "itemsProduced": 93,
+   "itemsProduced": 105,
    "otherSkillInput": 14,
-   "gear": 79,
+   "gear": 91,
    "consumable": 0,
    "tool": 14,
    "furniture": 5,
    "goldOnly": 0,
    "questOnly": 0,
-   "feedsCombat": 65,
+   "feedsCombat": 77,
    "outEdges": 6,
    "inEdges": 3
   },
@@ -20277,15 +20417,15 @@
     "xpRate": 1.9,
     "hoursToL25": 0.3,
     "hoursToL50": 1,
-    "hoursToL75": 5.1,
-    "hoursToL90": 12.4,
-    "hoursToL100": 21.1,
+    "hoursToL75": 4.6,
+    "hoursToL90": 10.1,
+    "hoursToL100": 17.9,
     "bestMethodAtL10": "mine_silica",
     "bestMethodAtL50": "mine_embercite_deep",
-    "bestMethodAtL90": "mine_voidstone",
+    "bestMethodAtL90": "mine_hearthite",
     "xphAtL10": 26861,
     "xphAtL50": 225589,
-    "xphAtL90": 598660
+    "xphAtL90": 925201
    },
    "smithing": {
     "modelled": true,
@@ -20293,8 +20433,8 @@
     "hoursToL25": 0.1,
     "hoursToL50": 0.6,
     "hoursToL75": 4,
-    "hoursToL90": 13.3,
-    "hoursToL100": 25.6,
+    "hoursToL90": 11.2,
+    "hoursToL100": 23.5,
     "bestMethodAtL10": "arms_armor_1",
     "bestMethodAtL50": "arms_armor_4",
     "bestMethodAtL90": "arms_tips_10",
@@ -20501,61 +20641,61 @@
     "modelled": true,
     "xpRate": 1,
     "hoursToL25": 0.8,
-    "hoursToL50": 4.2,
-    "hoursToL75": 23.9,
-    "hoursToL90": 77.5,
-    "hoursToL100": 167.7,
+    "hoursToL50": 4,
+    "hoursToL75": 22.5,
+    "hoursToL90": 73.2,
+    "hoursToL100": 155.9,
     "bestMethodAtL10": "melee by-product (0.5xp/dmg)",
     "bestMethodAtL50": "melee by-product (0.5xp/dmg)",
     "bestMethodAtL90": "melee by-product (0.5xp/dmg)",
-    "xphAtL10": 8746,
-    "xphAtL50": 42928,
-    "xphAtL90": 75926
+    "xphAtL10": 8668,
+    "xphAtL50": 46825,
+    "xphAtL90": 82812
    },
    "edge": {
     "modelled": true,
     "xpRate": 1.2,
     "hoursToL25": 0.2,
     "hoursToL50": 1.3,
-    "hoursToL75": 8.1,
-    "hoursToL90": 26.7,
-    "hoursToL100": 59.7,
+    "hoursToL75": 7.4,
+    "hoursToL90": 24.7,
+    "hoursToL100": 53.9,
     "bestMethodAtL10": "melee:edge stance",
     "bestMethodAtL50": "melee:edge stance",
     "bestMethodAtL90": "melee:edge stance",
     "xphAtL10": 29660,
-    "xphAtL50": 120565,
-    "xphAtL90": 205799
+    "xphAtL50": 138128,
+    "xphAtL90": 234103
    },
    "vigour": {
     "modelled": true,
     "xpRate": 1.2,
     "hoursToL25": 0.2,
-    "hoursToL50": 1.2,
-    "hoursToL75": 6.6,
-    "hoursToL90": 21.5,
-    "hoursToL100": 46.6,
+    "hoursToL50": 1.1,
+    "hoursToL75": 6.2,
+    "hoursToL90": 20.3,
+    "hoursToL100": 43.3,
     "bestMethodAtL10": "melee:vigour stance",
     "bestMethodAtL50": "melee:vigour stance",
     "bestMethodAtL90": "melee:vigour stance",
-    "xphAtL10": 31485,
-    "xphAtL50": 154539,
-    "xphAtL90": 273334
+    "xphAtL10": 31203,
+    "xphAtL50": 168569,
+    "xphAtL90": 298122
    },
    "ward": {
     "modelled": true,
     "xpRate": 1.2,
     "hoursToL25": 0.3,
-    "hoursToL50": 1.3,
-    "hoursToL75": 8,
-    "hoursToL90": 27.8,
-    "hoursToL100": 65,
+    "hoursToL50": 1.4,
+    "hoursToL75": 8.1,
+    "hoursToL90": 27.2,
+    "hoursToL100": 59.9,
     "bestMethodAtL10": "melee:ward stance",
     "bestMethodAtL50": "melee:ward stance",
     "bestMethodAtL90": "melee:ward stance",
     "xphAtL10": 26966,
-    "xphAtL50": 108100,
-    "xphAtL90": 184037
+    "xphAtL50": 123340,
+    "xphAtL90": 208416
    },
    "draw": {
     "modelled": true,
@@ -20603,13 +20743,13 @@
    "modelled": [
     {
      "skill": "mining",
-     "hoursToL100": 21.1,
-     "ratioToClaim": 0.84
+     "hoursToL100": 17.9,
+     "ratioToClaim": 0.72
     },
     {
      "skill": "smithing",
-     "hoursToL100": 25.6,
-     "ratioToClaim": 1.02
+     "hoursToL100": 23.5,
+     "ratioToClaim": 0.94
     },
     {
      "skill": "forestry",
@@ -20663,23 +20803,23 @@
     },
     {
      "skill": "vitality",
-     "hoursToL100": 167.7,
-     "ratioToClaim": 6.71
+     "hoursToL100": 155.9,
+     "ratioToClaim": 6.24
     },
     {
      "skill": "edge",
-     "hoursToL100": 59.7,
-     "ratioToClaim": 2.39
+     "hoursToL100": 53.9,
+     "ratioToClaim": 2.16
     },
     {
      "skill": "vigour",
-     "hoursToL100": 46.6,
-     "ratioToClaim": 1.86
+     "hoursToL100": 43.3,
+     "ratioToClaim": 1.73
     },
     {
      "skill": "ward",
-     "hoursToL100": 65,
-     "ratioToClaim": 2.6
+     "hoursToL100": 59.9,
+     "ratioToClaim": 2.4
     },
     {
      "skill": "draw",
@@ -23084,8 +23224,8 @@
     "cut_gem@0.2",
     "pet_brann@0.003"
    ],
-   "estHoursToFullUniqueSet": 2.3,
-   "estSecondsPerKill": 16
+   "estHoursToFullUniqueSet": 2.6,
+   "estSecondsPerKill": 19
   },
   {
    "id": "ashen_widow",
@@ -23254,8 +23394,8 @@
      "style": "melee",
      "req": 0,
      "power": 18.47,
-     "standardCeilingAtThatLevel": 24.9,
-     "ratioToCeiling": 0.74,
+     "standardCeilingAtThatLevel": 21.78,
+     "ratioToCeiling": 0.85,
      "isUpgrade": false
     },
     {
@@ -23266,8 +23406,8 @@
      "style": "melee",
      "req": 0,
      "power": 19.5,
-     "standardCeilingAtThatLevel": 24.9,
-     "ratioToCeiling": 0.78,
+     "standardCeilingAtThatLevel": 21.78,
+     "ratioToCeiling": 0.9,
      "isUpgrade": false
     },
     {
@@ -23323,8 +23463,8 @@
     "bloodore_bar@0.15",
     "mount_hollowsteed@0.005"
    ],
-   "estHoursToFullUniqueSet": 3.4,
-   "estSecondsPerKill": 13
+   "estHoursToFullUniqueSet": 3.9,
+   "estSecondsPerKill": 16
   },
   {
    "id": "bog_warden",
@@ -23392,8 +23532,8 @@
     "ashiron_bar@0.8",
     "shard_of_orun@0.015"
    ],
-   "estHoursToFullUniqueSet": 3.8,
-   "estSecondsPerKill": 18
+   "estHoursToFullUniqueSet": 4.4,
+   "estSecondsPerKill": 22
   },
   {
    "id": "green_baron",
@@ -23540,8 +23680,8 @@
     "cut_gem@0.3",
     "seed_bloodberry@0.4"
    ],
-   "estHoursToFullUniqueSet": 3.2,
-   "estSecondsPerKill": 14
+   "estHoursToFullUniqueSet": 3.8,
+   "estSecondsPerKill": 18
   },
   {
    "id": "spine_warlord",
@@ -23617,8 +23757,8 @@
      "style": "melee",
      "req": 0,
      "power": 20.94,
-     "standardCeilingAtThatLevel": 31.55,
-     "ratioToCeiling": 0.66,
+     "standardCeilingAtThatLevel": 25.21,
+     "ratioToCeiling": 0.83,
      "isUpgrade": false
     },
     {
@@ -23682,8 +23822,8 @@
     "worn_coin@1",
     "bloodore_bar@0.4"
    ],
-   "estHoursToFullUniqueSet": 2.8,
-   "estSecondsPerKill": 11
+   "estHoursToFullUniqueSet": 3.2,
+   "estSecondsPerKill": 14
   },
   {
    "id": "hollow_prophet",
@@ -23945,8 +24085,8 @@
      "style": "melee",
      "req": 60,
      "power": 18.77,
-     "standardCeilingAtThatLevel": 31.55,
-     "ratioToCeiling": 0.59,
+     "standardCeilingAtThatLevel": 25.21,
+     "ratioToCeiling": 0.74,
      "isUpgrade": false
     }
    ],
@@ -23966,8 +24106,8 @@
     "hearthite_bar@0.25",
     "seed_bloodberry@0.4"
    ],
-   "estHoursToFullUniqueSet": 3.8,
-   "estSecondsPerKill": 18
+   "estHoursToFullUniqueSet": 4.3,
+   "estSecondsPerKill": 22
   },
   {
    "id": "marrow_keeper",
@@ -24079,8 +24219,8 @@
     "voidstone_bar@0.4",
     "mount_deepstrider@0.006"
    ],
-   "estHoursToFullUniqueSet": 3.9,
-   "estSecondsPerKill": 17
+   "estHoursToFullUniqueSet": 4.5,
+   "estSecondsPerKill": 21
   },
   {
    "id": "greyback",
@@ -24146,8 +24286,8 @@
     "cut_gem@0.4",
     "shard_of_orun@0.03"
    ],
-   "estHoursToFullUniqueSet": 2.6,
-   "estSecondsPerKill": 27
+   "estHoursToFullUniqueSet": 2.9,
+   "estSecondsPerKill": 31
   },
   {
    "id": "ashen_wyrm",
@@ -24272,8 +24412,8 @@
      "style": "melee",
      "req": 75,
      "power": 24.38,
-     "standardCeilingAtThatLevel": 31.55,
-     "ratioToCeiling": 0.77,
+     "standardCeilingAtThatLevel": 25.21,
+     "ratioToCeiling": 0.97,
      "isUpgrade": false
     }
    ],
@@ -24289,8 +24429,8 @@
     "cut_gem@0.4",
     "shard_of_orun@0.05"
    ],
-   "estHoursToFullUniqueSet": 9.2,
-   "estSecondsPerKill": 24
+   "estHoursToFullUniqueSet": 10.3,
+   "estSecondsPerKill": 28
   },
   {
    "id": "pale_warden",
@@ -24379,7 +24519,7 @@
     "shard_of_orun@0.03"
    ],
    "estHoursToFullUniqueSet": 0.3,
-   "estSecondsPerKill": 11
+   "estSecondsPerKill": 13
   },
   {
    "id": "delve_horror",
@@ -24448,7 +24588,7 @@
     "shard_of_orun@0.04"
    ],
    "estHoursToFullUniqueSet": 0.3,
-   "estSecondsPerKill": 21
+   "estSecondsPerKill": 24
   },
   {
    "id": "dread_ferryman",
@@ -24522,8 +24662,8 @@
     "shard_of_orun@0.02",
     "mount_ferryman@0.006"
    ],
-   "estHoursToFullUniqueSet": 1.3,
-   "estSecondsPerKill": 17
+   "estHoursToFullUniqueSet": 1.4,
+   "estSecondsPerKill": 19
   },
   {
    "id": "gaunt_below",
@@ -24581,8 +24721,8 @@
      "style": "melee",
      "req": 100,
      "power": 19.69,
-     "standardCeilingAtThatLevel": 31.55,
-     "ratioToCeiling": 0.62,
+     "standardCeilingAtThatLevel": 25.21,
+     "ratioToCeiling": 0.78,
      "isUpgrade": false
     }
    ],
@@ -24675,9 +24815,9 @@
      "style": "melee",
      "req": 85,
      "power": 27.35,
-     "standardCeilingAtThatLevel": 31.55,
-     "ratioToCeiling": 0.87,
-     "isUpgrade": false
+     "standardCeilingAtThatLevel": 25.21,
+     "ratioToCeiling": 1.08,
+     "isUpgrade": true
     },
     {
      "item": "sealbreaker_bulwark",
@@ -24705,7 +24845,6 @@
     }
    ],
    "nonUpgradeGearDrops": [
-    "hunger_fang",
     "sealbreaker_bulwark"
    ],
    "materialDrops": [
@@ -24748,7 +24887,7 @@
     "bestWeaponByStyle": {
      "melee": {
       "id": "spear_4",
-      "dps": 11.77,
+      "dps": 9.91,
       "type": "crush"
      },
      "ranged": {
@@ -24768,7 +24907,7 @@
      "damageType": "crush",
      "option": "pound"
     },
-    "estTimeToKillSec": 16,
+    "estTimeToKillSec": 19,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -24788,8 +24927,8 @@
       "type": "ranged"
      },
      "melee": {
-      "id": "spear_6",
-      "dps": 7.77,
+      "id": "dagger_6",
+      "dps": 6.65,
       "type": "stab"
      },
      "magic": {
@@ -24820,7 +24959,7 @@
     "bestWeaponByStyle": {
      "melee": {
       "id": "spear_6",
-      "dps": 20.56,
+      "dps": 17.06,
       "type": "crush"
      },
      "ranged": {
@@ -24840,23 +24979,23 @@
      "damageType": "crush",
      "option": "pound"
     },
-    "estTimeToKillSec": 13,
+    "estTimeToKillSec": 16,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
     "boss": "bog_warden",
     "assumedPlayerLevel": 42,
     "incoming": "slash",
-    "bestArmourTotalDef": 214,
+    "bestArmourTotalDef": 233,
     "hitChanceBare": 0.41,
     "hitChanceBestSet": 0.09,
-    "armourReducesHitChanceBy": 0.77,
+    "armourReducesHitChanceBy": 0.78,
     "bossDpsVsBare": 1,
     "bossDpsVsBestSet": 0.2,
     "bestWeaponByStyle": {
      "melee": {
       "id": "spear_9",
-      "dps": 26.78,
+      "dps": 21.65,
       "type": "crush"
      },
      "ranged": {
@@ -24876,7 +25015,7 @@
      "damageType": "crush",
      "option": "pound"
     },
-    "estTimeToKillSec": 18,
+    "estTimeToKillSec": 22,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -24892,7 +25031,7 @@
     "bestWeaponByStyle": {
      "melee": {
       "id": "spear_10",
-      "dps": 36.9,
+      "dps": 29.53,
       "type": "crush"
      },
      "ranged": {
@@ -24912,7 +25051,7 @@
      "damageType": "crush",
      "option": "pound"
     },
-    "estTimeToKillSec": 14,
+    "estTimeToKillSec": 18,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -24927,8 +25066,8 @@
     "bossDpsVsBestSet": 0.8,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 39.99,
+      "id": "dagger_10",
+      "dps": 31.95,
       "type": "stab"
      },
      "ranged": {
@@ -24943,12 +25082,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "dagger_10",
      "style": "melee",
      "damageType": "stab",
-     "option": "lunge"
+     "option": "gouge"
     },
-    "estTimeToKillSec": 11,
+    "estTimeToKillSec": 14,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -24969,7 +25108,7 @@
      },
      "melee": {
       "id": "spear_10",
-      "dps": 16.87,
+      "dps": 13.42,
       "type": "stab"
      },
      "magic": {
@@ -24999,8 +25138,8 @@
     "bossDpsVsBestSet": 0.5,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 42.73,
+      "id": "claymore_10",
+      "dps": 34.27,
       "type": "crush"
      },
      "ranged": {
@@ -25015,12 +25154,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "claymore_10",
      "style": "melee",
      "damageType": "crush",
-     "option": "pound"
+     "option": "smash"
     },
-    "estTimeToKillSec": 18,
+    "estTimeToKillSec": 22,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25035,8 +25174,8 @@
     "bossDpsVsBestSet": 1.3,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 44.85,
+      "id": "claymore_10",
+      "dps": 37.01,
       "type": "slash"
      },
      "ranged": {
@@ -25051,12 +25190,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "claymore_10",
      "style": "melee",
      "damageType": "slash",
-     "option": "swipe"
+     "option": "hack"
     },
-    "estTimeToKillSec": 17,
+    "estTimeToKillSec": 21,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25071,8 +25210,8 @@
     "bossDpsVsBestSet": 0.9,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 55.15,
+      "id": "hunger_fang",
+      "dps": 48.73,
       "type": "stab"
      },
      "ranged": {
@@ -25087,12 +25226,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "hunger_fang",
      "style": "melee",
      "damageType": "stab",
-     "option": "lunge"
+     "option": "gouge"
     },
-    "estTimeToKillSec": 27,
+    "estTimeToKillSec": 31,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25107,8 +25246,8 @@
     "bossDpsVsBestSet": 1.5,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 56.13,
+      "id": "hunger_fang",
+      "dps": 48.86,
       "type": "stab"
      },
      "ranged": {
@@ -25123,12 +25262,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "hunger_fang",
      "style": "melee",
      "damageType": "stab",
-     "option": "lunge"
+     "option": "gouge"
     },
-    "estTimeToKillSec": 24,
+    "estTimeToKillSec": 28,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25142,15 +25281,15 @@
     "bossDpsVsBare": 6.3,
     "bossDpsVsBestSet": 1.7,
     "bestWeaponByStyle": {
-     "melee": {
-      "id": "spear_10",
-      "dps": 57.65,
-      "type": "slash"
-     },
      "ranged": {
       "id": "baron_longbow",
       "dps": 49.82,
       "type": "ranged"
+     },
+     "melee": {
+      "id": "claymore_10",
+      "dps": 47.85,
+      "type": "slash"
      },
      "magic": {
       "id": "prophet_staff",
@@ -25159,12 +25298,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
-     "style": "melee",
-     "damageType": "slash",
-     "option": "swipe"
+     "id": "baron_longbow",
+     "style": "ranged",
+     "damageType": "ranged",
+     "option": "rapid"
     },
-    "estTimeToKillSec": 11,
+    "estTimeToKillSec": 13,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25179,8 +25318,8 @@
     "bossDpsVsBestSet": 1.7,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 59.9,
+      "id": "hunger_fang",
+      "dps": 52.81,
       "type": "stab"
      },
      "ranged": {
@@ -25195,12 +25334,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "hunger_fang",
      "style": "melee",
      "damageType": "stab",
-     "option": "lunge"
+     "option": "gouge"
     },
-    "estTimeToKillSec": 21,
+    "estTimeToKillSec": 24,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25215,8 +25354,8 @@
     "bossDpsVsBestSet": 1.5,
     "bestWeaponByStyle": {
      "melee": {
-      "id": "spear_10",
-      "dps": 61.92,
+      "id": "hunger_fang",
+      "dps": 54.39,
       "type": "stab"
      },
      "ranged": {
@@ -25231,12 +25370,12 @@
      }
     },
     "bestWeapon": {
-     "id": "spear_10",
+     "id": "hunger_fang",
      "style": "melee",
      "damageType": "stab",
-     "option": "lunge"
+     "option": "gouge"
     },
-    "estTimeToKillSec": 17,
+    "estTimeToKillSec": 19,
     "weaponStyleWinnerMatchesWeakness": true
    },
    {
@@ -25256,8 +25395,8 @@
       "type": "ranged"
      },
      "melee": {
-      "id": "spear_10",
-      "dps": 25.91,
+      "id": "hunger_fang",
+      "dps": 22.57,
       "type": "stab"
      },
      "magic": {
@@ -25292,8 +25431,8 @@
       "type": "magic"
      },
      "melee": {
-      "id": "spear_10",
-      "dps": 23.47,
+      "id": "hunger_fang",
+      "dps": 20.4,
       "type": "stab"
      },
      "ranged": {
@@ -25315,7 +25454,7 @@
  },
  "specialisation": {
   "bosses": 16,
-  "distinctBestWeapons": 7,
+  "distinctBestWeapons": 10,
   "distinctBestWeaponStyles": [
    "melee",
    "ranged",
@@ -25327,7 +25466,10 @@
    "spear_6",
    "spear_9",
    "spear_10",
+   "dagger_10",
    "baron_longbow",
+   "claymore_10",
+   "hunger_fang",
    "prophet_staff"
   ],
   "distinctArmourSetsByIncomingStyle": {
@@ -25542,112 +25684,112 @@
  "bossFixtureCompare": [
   {
    "boss": "quartermaster_brann",
-   "fixtureTtkSec": 34,
+   "fixtureTtkSec": 39,
    "fixtureDeathsPer100": 0,
-   "modelTtkSec": 16,
+   "modelTtkSec": 19,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "ashen_widow",
-   "fixtureTtkSec": 51,
+   "fixtureTtkSec": 64,
    "fixtureDeathsPer100": 100,
    "modelTtkSec": 30,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "hollow_warden",
-   "fixtureTtkSec": 20,
-   "fixtureDeathsPer100": 20,
-   "modelTtkSec": 13,
+   "fixtureTtkSec": 21,
+   "fixtureDeathsPer100": 10,
+   "modelTtkSec": 16,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "bog_warden",
-   "fixtureTtkSec": 67,
-   "fixtureDeathsPer100": 40,
-   "modelTtkSec": 18,
+   "fixtureTtkSec": 58,
+   "fixtureDeathsPer100": 30,
+   "modelTtkSec": 22,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "green_baron",
-   "fixtureTtkSec": 24,
-   "fixtureDeathsPer100": 0,
-   "modelTtkSec": 14,
+   "fixtureTtkSec": 33,
+   "fixtureDeathsPer100": 10,
+   "modelTtkSec": 18,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "spine_warlord",
-   "fixtureTtkSec": 11,
-   "fixtureDeathsPer100": 0,
-   "modelTtkSec": 11,
+   "fixtureTtkSec": 12,
+   "fixtureDeathsPer100": 10,
+   "modelTtkSec": 14,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "hollow_prophet",
-   "fixtureTtkSec": 38,
-   "fixtureDeathsPer100": 0,
+   "fixtureTtkSec": 42,
+   "fixtureDeathsPer100": 10,
    "modelTtkSec": 18,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "boneman",
-   "fixtureTtkSec": 38,
+   "fixtureTtkSec": 52,
    "fixtureDeathsPer100": 60,
-   "modelTtkSec": 18,
+   "modelTtkSec": 22,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "marrow_keeper",
-   "fixtureTtkSec": 36,
-   "fixtureDeathsPer100": 100,
-   "modelTtkSec": 17,
-   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
-  },
-  {
-   "boss": "greyback",
-   "fixtureTtkSec": 27,
-   "fixtureDeathsPer100": 100,
-   "modelTtkSec": 27,
-   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
-  },
-  {
-   "boss": "ashen_wyrm",
-   "fixtureTtkSec": 20,
-   "fixtureDeathsPer100": 100,
-   "modelTtkSec": 24,
-   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
-  },
-  {
-   "boss": "pale_warden",
-   "fixtureTtkSec": 24,
-   "fixtureDeathsPer100": 10,
-   "modelTtkSec": 11,
-   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
-  },
-  {
-   "boss": "delve_horror",
-   "fixtureTtkSec": 22,
+   "fixtureTtkSec": 46,
    "fixtureDeathsPer100": 100,
    "modelTtkSec": 21,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
-   "boss": "dread_ferryman",
-   "fixtureTtkSec": 15,
+   "boss": "greyback",
+   "fixtureTtkSec": 30,
    "fixtureDeathsPer100": 100,
-   "modelTtkSec": 17,
+   "modelTtkSec": 31,
+   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
+  },
+  {
+   "boss": "ashen_wyrm",
+   "fixtureTtkSec": 27,
+   "fixtureDeathsPer100": 100,
+   "modelTtkSec": 28,
+   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
+  },
+  {
+   "boss": "pale_warden",
+   "fixtureTtkSec": 28,
+   "fixtureDeathsPer100": 30,
+   "modelTtkSec": 13,
+   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
+  },
+  {
+   "boss": "delve_horror",
+   "fixtureTtkSec": 24,
+   "fixtureDeathsPer100": 100,
+   "modelTtkSec": 24,
+   "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
+  },
+  {
+   "boss": "dread_ferryman",
+   "fixtureTtkSec": 16,
+   "fixtureDeathsPer100": 100,
+   "modelTtkSec": 19,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "gaunt_below",
-   "fixtureTtkSec": 65,
+   "fixtureTtkSec": 88,
    "fixtureDeathsPer100": 100,
    "modelTtkSec": 39,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
   },
   {
    "boss": "vorlag",
-   "fixtureTtkSec": 99,
+   "fixtureTtkSec": 126,
    "fixtureDeathsPer100": 100,
    "modelTtkSec": 96,
    "evidence": "fixture=reported (sims/baseline.ttk.json, level-matched harness player); model=assumed"
@@ -26040,8 +26182,8 @@
    }
   ],
   "recipeGraph": {
-   "recipes": 294,
-   "withNegativeValueAdd": 116,
+   "recipes": 306,
+   "withNegativeValueAdd": 119,
    "examples": [
     {
      "id": "forge_pick_6",
@@ -26160,7 +26302,7 @@
     {
      "id": "arms_tips_9",
      "skill": "smithing",
-     "level": 88,
+     "level": 77,
      "xp": 160,
      "inputs": [
       "1xvoidstone_bar"
@@ -26734,7 +26876,7 @@
   "prayerBonus": {
    "itemsWithPrayerBonus": 67,
    "coreReferences": [
-    "worldCore.ts:2321"
+    "worldCore.ts:2308"
    ]
   }
  },
@@ -26742,7 +26884,7 @@
   "note": "Never rename or delete these identifiers; saves persist them verbatim (src/core/save.ts SavedProgress; SAVE_VERSION=1 with an empty migration table).",
   "persistedIdKinds": {
    "itemIds": {
-    "count": 710,
+    "count": 713,
     "via": "inventory[].item, bank keys, equipment values, home.storage keys, home.placed[].item, collection[]",
     "note": "ALL item ids"
    },
@@ -26954,8 +27096,8 @@
  "artDependencies": {
   "note": "Render approach is from src/client/render.ts/gearLook.ts read-only: gear art is a tier-ladder metal palette; named unique sets have bespoke looks keyed by id prefix.",
   "equipmentTotals": {
-   "equippable": 297,
-   "ladderTiered": 127,
+   "equippable": 300,
+   "ladderTiered": 130,
    "namedUniqueOrRare": 63,
    "capes": 39,
    "jewellery": 25,
@@ -27480,23 +27622,6 @@
  },
  "findings": [
   {
-   "rank": 1,
-   "code": "AMMO_INERT",
-   "cls": "verified",
-   "title": "All 7 ammo items contribute 0 ranged accuracy and 0 ranged strength: the ammo ladder is combat-inert (only the poison coat and the quiver count matter)",
-   "evidence": "derived EquipBonus.aRange/rngStr == 0 for ribstone_arrow, bloodore_arrow, voidstone_arrow, arrow_knucklestone, arrow_ashiron, arrow_ashiron_resin, arrow_hearthite; equipBonusTotal reads only aRange/rngStr from the ammo slot",
-   "cite": "src/core/worldCore.ts:2311; src/content/equipBonus.ts (ranged branch needs def.ranged or rngAcc/rngDmg; arrows carry acc/dmg and are derived as melee)",
-   "ids": [
-    "ribstone_arrow",
-    "bloodore_arrow",
-    "voidstone_arrow",
-    "arrow_knucklestone",
-    "arrow_ashiron",
-    "arrow_ashiron_resin",
-    "arrow_hearthite"
-   ]
-  },
-  {
    "rank": 2,
    "code": "ORPHAN_ITEM",
    "cls": "verified",
@@ -27539,7 +27664,7 @@
    "rank": 3,
    "code": "REDUNDANT_GEAR",
    "cls": "verified",
-   "title": "40 equippable items are strictly dominated by an item that is wearable and obtainable no later (never a useful rung)",
+   "title": "41 equippable items are strictly dominated by an item that is wearable and obtainable no later (never a useful rung)",
    "evidence": "armor_1 < pale_cuirass; armor_1 < marrow_keep_plate; armor_3 < marrow_keep_plate; armor_4 < marrow_keep_plate; armor_5 < marrow_keep_plate; armor_6 < marrow_keep_plate; armor_9 < marrow_keep_plate; armor_10 < marrow_keep_plate; watchmans_sallet < bog_ward_helm; helm_1 < wayfarers_hat; helm_1 < pale_mask; helm_1 < bog_ward_helm",
    "ids": [
     "armor_1",
@@ -27576,6 +27701,7 @@
     "sealbreaker_bulwark",
     "bone_body",
     "bone_shield",
+    "bonesaw",
     "greenhood_boots",
     "prophet_sandals",
     "mag_hood_3",
@@ -27607,7 +27733,7 @@
    "code": "PRAYER_BONUS_INERT",
    "cls": "verified",
    "title": "EquipBonus.prayer is derived for 67 items (robes, capes) and summed, but never read by a combat or Grace formula; it is only displayed (hud.ts:2327 'Grace')",
-   "evidence": "only reference in src/core: worldCore.ts:2321",
+   "evidence": "only reference in src/core: worldCore.ts:2308",
    "cite": "src/core/worldCore.ts:2321; src/client/hud.ts:2327; src/content/equipBonus.ts prayerOf()"
   },
   {
@@ -27615,7 +27741,7 @@
    "code": "BOSS_DROP_NOT_UPGRADE",
    "cls": "verified",
    "title": "13 bosses drop weapons/armour whose power does not exceed the best standard (non-boss, non-rare) item available at that level",
-   "evidence": "quartermaster_brann: bloodore_arrow/watchmans_buckler/watchmans_sallet; hollow_warden: blade_of_graves/marrow_flail/ashward_shield/greymail_plate/barrow_helm; bog_warden: bog_ward_helm; green_baron: greenhood_boots/arrow_hearthite; spine_warlord: orun_reaver/stoneguard_plate/ironveil_legs; hollow_prophet: prophet_hood/prophet_robe/prophet_skirt/prophet_sandals; boneman: bone_helm/bone_body/bone_legs/bone_shield/bonesaw; marrow_keeper: marrow_keep_plate/armor_9/boot_9; ashen_wyrm: wyrm_shield/wyrm_blade; pale_warden: pale_mask/pale_greaves; delve_horror: horror_lantern; gaunt_below: gaunt_maul; vorlag: hunger_fang/sealbreaker_bulwark",
+   "evidence": "quartermaster_brann: bloodore_arrow/watchmans_buckler/watchmans_sallet; hollow_warden: blade_of_graves/marrow_flail/ashward_shield/greymail_plate/barrow_helm; bog_warden: bog_ward_helm; green_baron: greenhood_boots/arrow_hearthite; spine_warlord: orun_reaver/stoneguard_plate/ironveil_legs; hollow_prophet: prophet_hood/prophet_robe/prophet_skirt/prophet_sandals; boneman: bone_helm/bone_body/bone_legs/bone_shield/bonesaw; marrow_keeper: marrow_keep_plate/armor_9/boot_9; ashen_wyrm: wyrm_shield/wyrm_blade; pale_warden: pale_mask/pale_greaves; delve_horror: horror_lantern; gaunt_below: gaunt_maul; vorlag: sealbreaker_bulwark",
    "ids": [
     "quartermaster_brann",
     "hollow_warden",
@@ -27710,7 +27836,7 @@
    "rank": 4,
    "code": "NEGATIVE_VALUE_RECIPE",
    "cls": "verified",
-   "title": "116 recipes output less sell value than their inputs (pure XP sinks; acceptable only if intended)",
+   "title": "119 recipes output less sell value than their inputs (pure XP sinks; acceptable only if intended)",
    "evidence": "forge_pick_6 (-280); forge_pick_5 (-70); forge_pick_7 (-350); forge_pick_10 (-1590); forge_hatch_6 (-280); forge_axe_5 (-70); forge_axe_7 (-350); forge_hatch_10 (-1590)",
    "ids": [
     "forge_pick_6",
@@ -27749,6 +27875,9 @@
     "forge_legs_4",
     "forge_legs_5",
     "forge_legs_6",
+    "forge_legs_9",
+    "forge_boot_9",
+    "forge_shld_9",
     "forge_legs_8",
     "arms_armor_4",
     "arms_armor_6",
@@ -27910,7 +28039,7 @@
    "rank": 5,
    "code": "DOMINATED_STEPPING_STONE",
    "cls": "verified",
-   "title": "33 further items are dominated on stats but obtainable earlier than the item that beats them (legitimate stepping stones)",
+   "title": "35 further items are dominated on stats but obtainable earlier than the item that beats them (legitimate stepping stones)",
    "evidence": "watchmans_buckler < crest_shield; watchmans_buckler < crest_shield_master; helm_3 < watchmans_sallet; helm_4 < watchmans_sallet; bounty_helm < helm_6; stalker_fangs < dagger_9; shield_1 < crest_shield; shield_1 < crest_shield_master",
    "ids": [
     "watchmans_buckler",
@@ -27940,7 +28069,9 @@
     "neck_warden",
     "neck_amber",
     "crest_shield",
+    "blade_of_graves",
     "ashward_shield",
+    "orun_reaver",
     "ironveil_legs",
     "wyrm_shield",
     "bone_helm",
@@ -27950,13 +28081,13 @@
   }
  ],
  "counts": {
-  "items": 710,
-  "actions": 355,
+  "items": 713,
+  "actions": 367,
   "monsters": 85,
   "bosses": 16,
   "shops": 17,
   "quests": 49,
   "skills": 21,
-  "equippable": 297
+  "equippable": 300
  }
 }
